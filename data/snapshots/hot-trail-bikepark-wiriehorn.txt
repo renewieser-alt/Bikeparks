@@ -591,7 +591,7 @@ Täglich, sofern es die Schneeverhältnisse erlauben.
 Wetter
 Temperatur
 Talstation Riedli (984 m.ü.M.)
-3 °C
+2 °C
 Bergstation Nüegg (1418 m.ü.M.)
 0 °C
 Schnee / Lawinengefahr
@@ -675,7 +675,7 @@ offen
 in Vorbereitung
 geschlossen
 keine Meldung
-Letzte Änderung: 11.12.2026 15:45 Uhr
+Letzte Änderung: 11.12.2026 16:00 Uhr
 Pistenplan
 Preise Sommer
 Bergbahn

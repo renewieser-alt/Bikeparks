@@ -280,7 +280,7 @@ Accessibility
 © Ötztal Tourismus / Bergbahnen Sölden
 -1.0 °C
 Live
-20-131 cm
+20-130 cm
 13/31
 67.1/147.2km
 26/31
@@ -430,7 +430,7 @@ Accessibility
 © Ötztal Tourismus / Bergbahnen Sölden
 -1.0 °C
 Live
-20-131 cm
+20-130 cm
 13/31
 67.1/147.2km
 26/31
@@ -577,7 +577,7 @@ Accessibility
 © Ötztal Tourismus / Bergbahnen Sölden
 -1.0 °C
 Live
-20-131 cm
+20-130 cm
 13/31
 67.1/147.2km
 26/31
@@ -816,7 +816,7 @@ Accessibility
 © Ötztal Tourismus / Bergbahnen Sölden
 -1.0 °C
 Live
-20-131 cm
+20-130 cm
 13/31
 67.1/147.2km
 26/31
