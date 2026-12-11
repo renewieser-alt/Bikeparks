@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bikeparks">
 <title>Bikeparks</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -67,7 +67,7 @@ footer{color:var(--mut);font-size:12.5px;max-width:980px;margin:0 auto;padding:4
 <main><div class="count" id="count"></div><div id="list"></div>
 <h3>Weitere, noch nicht geprüft</h3><div id="extra" class="extra"></div></main>
 <footer id="foot"></footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="vendor/leaflet/leaflet.js"></script>
 <script>
 const FLAG={CH:'🇨🇭',AT:'🇦🇹',DE:'🇩🇪',IT:'🇮🇹',FR:'🇫🇷'};
 const $=s=>document.querySelector(s);
@@ -123,7 +123,7 @@ function card(p){
   const news=d?.news?.length?`<div class="note">📣 ${d.news.map(esc).join(' · ')}</div>`:'';
   const h=s?.hinweise;const hint=!d&&h&&(h.preise?.length||h.daten?.length)?`<details><summary>Gefundene Preis-/Datumszeilen (automatisch, ungeprüft)</summary><ul class="tr">${[...(h.preise||[]),...(h.daten||[])].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:'';
   const autoPages=(s?.seiten||[]).filter(x=>x.ok).map(x=>x.final||x.url);
-  const links=[...new Set([...p.urls,...autoPages])].slice(0,6).map(u=>{let t;try{const x=new URL(u);t=x.hostname.replace('www.','')+(x.pathname.length>1?x.pathname.slice(0,28):'')}catch{t=u}return`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`}).join('');
+  const links=[...new Set([...p.urls,...autoPages])].filter(u=>/^https?:\/\//i.test(u)).slice(0,6).map(u=>{let t;try{const x=new URL(u);t=x.hostname.replace('www.','')+(x.pathname.length>1?x.pathname.slice(0,28):'')}catch{t=u}return`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`}).join('');
   return `<article class="card" id="c-${p.id}">
   <h2>${FLAG[p.land]||''} ${esc(p.name)} <span class="pill ${st.cls}">${st.txt}${st.src?' · auto':''}</span>${p.gefahren?'<span class="pill p-soon">schon gefahren</span>':''}</h2>
   <div class="meta">${esc(p.region)} · ${hm(p.fahrzeit_min)} ab Wil (Schätzung) · ${p.km} km Luftlinie · ${esc(p.ausflug==='Ja'?'Tagesausflug':p.ausflug==='Lang'?'langer Tagesausflug':'mit Übernachtung')}</div>
@@ -161,7 +161,7 @@ function initMap(home){
   L.circleMarker([home.lat,home.lon],{radius:6,color:'#fff',weight:2,fillColor:'#2563eb',fillOpacity:1}).addTo(map).bindTooltip('Wil');
   for(const p of P){if(p.lat==null)continue;
     markers[p.id]=L.circleMarker([p.lat,p.lon],{radius:7,color:'#fff',weight:1.5,fillOpacity:.9}).addTo(map)
-      .bindTooltip(p.name).on('click',()=>document.getElementById('c-'+p.id)?.scrollIntoView({behavior:'smooth',block:'start'}));}
+      .bindTooltip(esc(p.name)).on('click',()=>document.getElementById('c-'+p.id)?.scrollIntoView({behavior:'smooth',block:'start'}));}
 }
 document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const f=b.dataset.f;const on=b.getAttribute('aria-pressed')!=='true';
   b.setAttribute('aria-pressed',on);on?state.f.add(f):state.f.delete(f);render();});
