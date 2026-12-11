@@ -1,5 +1,5 @@
 ### https://www.crans-montana.ch/en/downhill/
--0.8° C 7/24 Webcams
+-0.8° C 8/24 Webcams
 EN 
 Activities
 Accommodation
@@ -95,7 +95,7 @@ Vous acceptez explicitement l'utilisation de cookies. Vous pouvez révoquer ce c
 Accepter
 
 ### https://www.crans-montana.ch/en/downhill/mapbike
--0.8° C 7/24 Webcams
+-0.8° C 8/24 Webcams
 EN 
 Activities
 Accommodation
@@ -124,6 +124,12 @@ Elevation:
 0m / 6500m
 Active filters
 Duration: 50 HDifficulty: AllLength: 0km / 150kmElevation: 0m / 6500m
+Rhône Route - Stage 3: Brig - Sierre 
+Closed
+ 175 min
+ 42.96 km
+ 10 m
+ 150 m
 Tseuzier Dam 
 Closed Hard
  196 min
@@ -196,12 +202,6 @@ Closed
  15.78 km
  1283 m
  0 m
-Rhône Route - Stage 3: Brig - Sierre 
-Closed
- 175 min
- 42.96 km
- 10 m
- 150 m
 Family Forest Loop 
 Open Easy
  30 min
@@ -322,18 +322,30 @@ Closed
  30.19 km
  976 m
  976 m
-Lacs Bike 
+Coteaux Bike 
+Closed Medium
+ 175 min
+ 19.8 km
+ 857 m
+ 857 m
+Briesses Bike 
 Closed Easy
- 90 min
- 10.84 km
- 424 m
- 423 m
+ 40 min
+ 5.69 km
+ 164 m
+ 164 m
 Hauts de Crans Bike 
 Closed Medium
  65 min
  7.18 km
  291 m
  291 m
+Plateau Bike 
+Closed Medium
+ 150 min
+ 19.68 km
+ 816 m
+ 816 m
 Contrées Bike 
 Closed Medium
  175 min
@@ -346,24 +358,12 @@ Closed Medium
  9.65 km
  69 m
  954 m
-Coteaux Bike 
-Closed Medium
- 175 min
- 19.8 km
- 857 m
- 857 m
-Plateau Bike 
-Closed Medium
- 150 min
- 19.68 km
- 816 m
- 816 m
-Briesses Bike 
+Lacs Bike 
 Closed Easy
- 40 min
- 5.69 km
- 164 m
- 164 m
+ 90 min
+ 10.84 km
+ 424 m
+ 423 m
 Stay in touch
 Crans-Montana Tourisme & Congrès
 Route des Arolles 4
@@ -380,7 +380,7 @@ Vous acceptez explicitement l'utilisation de cookies. Vous pouvez révoquer ce c
 Accepter
 
 ### https://www.crans-montana.ch/en/downhill/transports_bike
--0.8° C 7/24 Webcams
+-0.8° C 8/24 Webcams
 EN 
 Activities
 Accommodation
@@ -401,8 +401,8 @@ From Sierre, the easiest and quickest way to get to Crans-Montana is the SMC fun
 From Sion, you can reach Crans-Montana via PostBus, by loading your bike onto the back of the bus (chargeable).
 Are you planning a long journey and don’t want to be carrying too much with you? Eurotrek and CFF can transport your luggage and your bikes.
 For more details, you’ll find further information below.
-By funicular
 By bus
+By funicular
 By train
 My Explorer Card
 Ski lifts
@@ -423,7 +423,7 @@ Vous acceptez explicitement l'utilisation de cookies. Vous pouvez révoquer ce c
 Accepter
 
 ### https://www.crans-montana.ch/en/downhill/bike_shop
--0.8° C 7/24 Webcams
+-0.8° C 8/24 Webcams
 EN 
 Activities
 Accommodation
@@ -437,9 +437,9 @@ Many sports shops offer the best equipment. Whether you want to buy or rent, you
 Shops: Bike shops
 Specialized
 Shops: Bike shops
-Swiss Mountain Sports
-Shops: Bike shops
 Best Wear
+Shops: Bike shops
+Swiss Mountain Sports
 Shops: Bike shops
 Avalanche Pro Shop
 Shops: Bike shops

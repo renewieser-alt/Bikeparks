@@ -116,7 +116,7 @@ Pisten
 Highlights
 Winterwanderwege
 CORVIGLIA
-Anlagen 10/23
+Anlagen 19/23
 Offen
 Interaktive Karte
 St.Moritz Bad – Signal
@@ -172,7 +172,7 @@ Celerina – Marguns
 Kabinenbahn
 Winterfahrplan
 28.11.26 - 04.04.27
-Geschlossen – Witterung
+Offen
 Suvretta
 Schlepplift
 Winterfahrplan
@@ -191,27 +191,27 @@ Randolins – Munt da San Murezzan
 Sesselbahn 6er
 Winterfahrplan
 04.12.26 - 04.04.27
-Geschlossen – Witterung
+Offen
 Alp Giop – Munt da San Murezzan
 Sesselbahn 4er
 Winterfahrplan
 04.12.26 - 04.04.27
-Geschlossen – Witterung
+Offen
 Salastrains
 Sesselbahn 4er
 Winterfahrplan
 28.11.26 - 04.04.27
-Geschlossen – Witterung
+Offen
 FIS
 Sesselbahn 6er
 Winterfahrplan
 28.11.26 - 04.04.27
-Geschlossen – Witterung
+Offen
 Zauberteppich Runzöl
 Zauberteppich
 Winterfahrplan
 28.11.26 - 04.04.27
-Geschlossen – Witterung
+Offen
 Sass Runzöl
 Schlepplift
 Winterfahrplan
@@ -226,12 +226,12 @@ Plateau Nair
 Sesselbahn 4er
 Winterfahrplan
 28.11.26 - 04.04.27
-Geschlossen – Witterung
+Offen
 Trais Fluors
 Sesselbahn 6er
 Winterfahrplan
 28.11.26 - 04.04.27
-Geschlossen – Witterung
+Offen
 Zauberteppich Marguns
 Zauberteppich
 Winterfahrplan
@@ -241,7 +241,7 @@ Glüna
 Sesselbahn 4er
 Winterfahrplan
 28.11.26 - 04.04.27
-Geschlossen – Witterung
+Offen
 Fuorcla Grischa
 Sesselbahn 3er
 Winterfahrplan

@@ -10,7 +10,7 @@ Alle zulassen
 TMR Resorts
 Gopass E-Shop
 Preisliste
- 1 °C
+ -1 °C
 Webcam
 4 / 5
 Unterkunft
@@ -61,7 +61,7 @@ Bikes Länge
  Bag Jump 50 97 1597 1500
  The Naughty One 534 75 1430 1355
  The Crazy One 489 61 1431 1370
-aktualisiert: 11.12.2026 16:01
+aktualisiert: 11.12.2026 17:45
 Trails
 zu den Trails
 ROOKIE PARK
@@ -132,7 +132,7 @@ Alle zulassen
 TMR Resorts
 Gopass E-Shop
 Preisliste
- 1 °C
+ -1 °C
 Webcam
 4 / 5
 Unterkunft
@@ -235,6 +235,15 @@ Nockspitzbahn inkl. Götzner Abfahrt geschlossen. Rodelbahnen geschlossen.
 FAMILY WINTER DAY auf der Muttereralm! Am Samstag, 12. Dezember 2026, erwartet euch ein abwechslungsreicher Wintertag mit Spiel, Spaß und Mitmachstationen für die ganze Familie. Kommt vorbei und erlebt gemeinsam einen besonderen Tag im Schnee!
 
 ### https://www.muttereralm.at/bikepark/the-jumpline
+TMR Resorts
+Gopass E-Shop
+Preisliste
+ -1 °C
+Webcam
+4 / 5
+Unterkunft
+Karte
+Folge uns
 Zustimmung
 Details
 Über Cookies
@@ -243,15 +252,6 @@ Wir verwenden Cookies, um Inhalte und Anzeigen zu personalisieren, Funktionen f�
 Ablehnen
 Anpassen
 Alle zulassen
-TMR Resorts
-Gopass E-Shop
-Preisliste
- 1 °C
-Webcam
-4 / 5
-Unterkunft
-Karte
-Folge uns
 Muttereralm
 INFORMATIONEN 
 WINTER 
@@ -324,6 +324,15 @@ WEBDESIGN, PPC › NETSUCCESS.SK
 FAMILY WINTER DAY auf der Muttereralm! Am Samstag, 12. Dezember 2026, erwartet euch ein abwechslungsreicher Wintertag mit Spiel, Spaß und Mitmachstationen für die ganze Familie. Kommt vorbei und erlebt gemeinsam einen besonderen Tag im Schnee!
 
 ### https://www.muttereralm.at/bikepark/trails
+TMR Resorts
+Gopass E-Shop
+Preisliste
+ -1 °C
+Webcam
+4 / 5
+Unterkunft
+Karte
+Folge uns
 Zustimmung
 Details
 Über Cookies
@@ -332,15 +341,6 @@ Wir verwenden Cookies, um Inhalte und Anzeigen zu personalisieren, Funktionen f�
 Ablehnen
 Anpassen
 Alle zulassen
-TMR Resorts
-Gopass E-Shop
-Preisliste
- 1 °C
-Webcam
-4 / 5
-Unterkunft
-Karte
-Folge uns
 Muttereralm
 INFORMATIONEN 
 WINTER 
@@ -415,7 +415,7 @@ Alle zulassen
 TMR Resorts
 Gopass E-Shop
 Preisliste
- 1 °C
+ -1 °C
 Webcam
 4 / 5
 Unterkunft

@@ -610,7 +610,7 @@ Tubelfärrich (1725 m.ü.M.)
 Lawinengefahr
 Wiriehorn
 erhebliche Lawinengefahr
-Gefahrenstufe "mässig" (2) an West- über Nord- bis Osthängen unter 1800m.
+Gefahrenstufe "erheblich" (3=) an West- über Nordost- bis Südosthängen über 2000m.
 Anlagen (geschlossen)
 A • Wiriehorn: Riedli–Nüegg
 B • Skilift Skischule (beim Ferienzentrum)
@@ -675,7 +675,7 @@ offen
 in Vorbereitung
 geschlossen
 keine Meldung
-Letzte Änderung: 11.12.2026 16:00 Uhr
+Letzte Änderung: 11.12.2026 17:45 Uhr
 Pistenplan
 Preise Sommer
 Bergbahn
