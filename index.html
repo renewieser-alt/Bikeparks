@@ -6,67 +6,123 @@
 <meta name="theme-color" content="#1f7a4d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Bikeparks">
 <title>Bikeparks</title>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-/* Bikeparks ab Wil: Liste mit Status, Preisen, Strecken. Grün = Signalfarbe, Ampel nur für Prüfstatus. */
-:root{color-scheme:light dark;--bg:light-dark(#f4f6f2,#0f1512);--card:light-dark(#fff,#18211c);--ink:light-dark(#18201b,#ecf2ee);--mut:light-dark(#5f6b63,#97a59c);
---line:light-dark(#dfe6df,#2a362f);--acc:#1f7a4d;--accsoft:light-dark(#e3f2e9,#183326);--ok:#1f9d55;--warn:#d98a00;--err:#d1453b;--me:#2563eb}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.45 Outfit,system-ui,-apple-system,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+/* Mobile first: kompakte Liste, Details per Tipp, Karte als zweiter Tab, Bedienung mit dem Daumen unten. */
+:root{color-scheme:light dark;--bg:light-dark(#f2f5f1,#0e1411);--card:light-dark(#fff,#18211c);--ink:light-dark(#17201a,#ecf2ee);--mut:light-dark(#5d6a62,#98a69d);
+--line:light-dark(#dde5dd,#2a362f);--acc:#1f7a4d;--accsoft:light-dark(#e2f2e8,#183326);--ok:#1f9d55;--warn:#d98a00;--err:#d1453b;--me:#2563eb;--nav:64px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Outfit,system-ui,-apple-system,sans-serif;display:flex;flex-direction:column}
 button,select,input{font:inherit;color:inherit}
 a{color:var(--acc)}
 :focus-visible{outline:3px solid var(--me);outline-offset:2px}
-header{position:sticky;top:0;z-index:1000;background:var(--acc);color:#fff;padding:10px 16px}
-h1{margin:0;font-size:20px;font-weight:800}
-#stand{font-size:12px;opacity:.85}
-#map{height:34vh;min-height:220px;background:var(--line)}
-.bar{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--card)}
-.chip{border:1px solid var(--line);background:transparent;border-radius:16px;padding:4px 11px;font-size:14px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+header{background:var(--acc);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px}
+h1{margin:0;font-size:21px;font-weight:800;line-height:1.15}
+#sub{font-size:13px;opacity:.9}
+.tools{background:var(--card);border-bottom:1px solid var(--line);padding:10px 12px 8px;position:sticky;top:0;z-index:500}
+.search{display:flex;gap:8px}
+.search input{flex:1;border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--bg);font-size:16px}
+.search select{border:1px solid var(--line);border-radius:12px;padding:0 8px;background:var(--bg);font-size:15px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:transparent;border-radius:18px;padding:6px 13px;font-size:15px;cursor:pointer;white-space:nowrap;min-height:36px}
 .chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
-.bar select{border:1px solid var(--line);border-radius:16px;padding:4px 8px;background:transparent;font-size:14px}
-main{max-width:980px;margin:0 auto;padding:12px}
-.count{color:var(--mut);font-size:13px;margin:2px 4px 10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
-.card h2{margin:0;font-size:17px;font-weight:800;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
-.meta{color:var(--mut);font-size:13px}
-.pill{display:inline-block;border-radius:10px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.view{flex:1;overflow-y:auto;padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 12px)}
+#mapview{display:none;position:relative;padding:0}
+#map{position:absolute;inset:0;bottom:calc(var(--nav) + env(safe-area-inset-bottom))}
+body.showmap #listview{display:none}body.showmap #mapview{display:block}body.showmap .tools .search{display:none}
+main{max-width:760px;margin:0 auto;padding:10px 12px}
+.summary{font-size:14px;color:var(--mut);margin:2px 4px 8px}
+.summary b{color:var(--ink)}
+.group{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:16px 6px 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:8px;overflow:hidden}
+.head{display:flex;gap:10px;align-items:center;padding:12px 12px 12px 14px;cursor:pointer;width:100%;border:0;background:transparent;text-align:left}
+.head .t{flex:1}
+.name{font-weight:800;font-size:16.5px;line-height:1.25}
+.line2{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:4px;font-size:14px;color:var(--mut)}
+.pill{display:inline-block;border-radius:10px;padding:1px 8px;font-size:12.5px;font-weight:600;white-space:nowrap}
 .p-open{background:#d6f5e2;color:#0d5c30}.p-pause{background:light-dark(#eceeea,#2a322d);color:var(--mut)}.p-closed{background:#fde1de;color:#8e2219}.p-soon{background:#fff0cc;color:#6b4a00}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 18px;margin-top:10px}
-.k{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
-.v{font-size:14px}
-.price{font-size:18px;font-weight:800}
-.auto{font-size:11px;background:var(--accsoft);color:var(--acc);border-radius:6px;padding:0 6px;margin-left:4px;font-weight:600}
-.chk{margin-top:10px;font-size:12.5px;display:flex;gap:6px;align-items:flex-start;color:var(--mut)}
-.dot{flex:none;width:9px;height:9px;border-radius:50%;margin-top:5px}
-details{margin-top:8px;font-size:13.5px}
-summary{cursor:pointer;color:var(--acc);font-weight:600}
+.pr{color:var(--ink);font-weight:600}
+.star{flex:none;border:0;background:transparent;font-size:22px;line-height:1;padding:8px;margin:-8px -4px -8px 0;cursor:pointer;color:var(--mut)}
+.star[aria-pressed=true]{color:#f2a900}
+.chev{flex:none;color:var(--mut);transition:transform .2s}
+.card.open .chev{transform:rotate(180deg)}
+.body{display:none;padding:0 14px 14px;border-top:1px solid var(--line)}
+.card.open .body{display:block}
+.acts{display:flex;gap:8px;margin:12px 0 4px;flex-wrap:wrap}
+.btn{flex:1;min-width:96px;display:inline-flex;justify-content:center;align-items:center;gap:6px;min-height:42px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;cursor:pointer}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:12px 0 0;font-size:15px}
+dt{color:var(--mut);font-size:13.5px;padding-top:1px}
+dd{margin:0}
+.small{font-size:13px;color:var(--mut)}
+.note{font-size:14.5px;margin-top:10px;background:var(--accsoft);border-radius:10px;padding:8px 10px}
+.warnnote{background:light-dark(#fff4dc,#33290f)}
+details{margin-top:10px;font-size:14px}
+summary{cursor:pointer;color:var(--acc);font-weight:600;min-height:32px;display:flex;align-items:center}
 ul.tr{margin:4px 0 0;padding-left:18px}
-.links{margin-top:8px;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 12px}
-.note{font-size:13.5px;margin-top:8px}
-.extra{color:var(--mut);font-size:13.5px}
-footer{color:var(--mut);font-size:12.5px;max-width:980px;margin:0 auto;padding:4px 16px 30px}
+.chk{margin-top:12px;font-size:13px;display:flex;gap:6px;align-items:flex-start;color:var(--mut)}
+.dot{flex:none;width:9px;height:9px;border-radius:50%;margin-top:5px}
+.auto{font-size:11px;background:var(--accsoft);color:var(--acc);border-radius:6px;padding:0 6px;margin-left:4px;font-weight:600}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}
+.extra{color:var(--mut);font-size:14px;margin:4px 6px}
+footer{color:var(--mut);font-size:12.5px;padding:8px 6px 0}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:1000;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;height:var(--nav);border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12.5px;color:var(--mut);cursor:pointer}
+nav button svg{width:24px;height:24px}
+nav button[aria-current=true]{color:var(--acc);font-weight:600}
+.leaflet-popup-content{font:14px/1.4 Outfit,system-ui,sans-serif;margin:10px 12px}
+.leaflet-popup-content b{font-size:15px}
+.pop-btn{margin-top:8px;width:100%;min-height:36px;border-radius:10px;border:0;background:var(--acc);color:#fff;font-weight:600;cursor:pointer}
+@media(min-width:900px){
+  body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto auto 1fr;height:100vh}
+  header{grid-column:1/3}.tools{grid-column:1}#listview{grid-column:1;grid-row:3;padding-bottom:20px}
+  #mapview,body.showmap #mapview{display:block;grid-column:2;grid-row:2/4}#map{bottom:0}
+  body.showmap #listview{display:block}body.showmap .tools .search{display:flex}nav{display:none}
+}
 </style>
 </head>
 <body>
-<header><h1>Bikeparks ab Wil</h1><span id="stand">lädt …</span></header>
-<div id="map" role="img" aria-label="Karte der Bikeparks"></div>
-<div class="bar" id="bar">
-  <button class="chip" data-f="offen" aria-pressed="false">Jetzt offen</button>
-  <button class="chip" data-f="winter" aria-pressed="false">Winter / Indoor</button>
-  <button class="chip" data-f="ausflug" aria-pressed="false">Tagesausflug</button>
-  <button class="chip" data-f="kids" aria-pressed="false">Kids ++</button>
-  <button class="chip" data-f="gefahren" aria-pressed="false">Schon gefahren</button>
-  <select id="land" aria-label="Land"><option value="">Alle Länder</option><option>CH</option><option>AT</option><option>DE</option><option>IT</option><option>FR</option></select>
-  <select id="sort" aria-label="Sortierung"><option value="zeit">nach Fahrzeit</option><option value="preis">nach Preis</option><option value="name">nach Name</option></select>
+<header><h1>Bikeparks ab Wil</h1><div id="sub">lädt …</div></header>
+<div class="tools">
+  <div class="search">
+    <input id="q" type="search" placeholder="Park oder Ort suchen" aria-label="Park oder Ort suchen" autocomplete="off">
+    <select id="sort" aria-label="Sortierung"><option value="zeit">Fahrzeit</option><option value="preis">Preis</option><option value="name">A–Z</option></select>
+  </div>
+  <div class="chips" id="chips">
+    <button class="chip" data-f="offen" aria-pressed="false">🟢 Jetzt offen</button>
+    <button class="chip" data-f="fav" aria-pressed="false">★ Merkliste</button>
+    <button class="chip" data-f="winter" aria-pressed="false">❄️ Winter / Indoor</button>
+    <button class="chip" data-f="ausflug" aria-pressed="false">🚗 Tagesausflug</button>
+    <button class="chip" data-f="kids" aria-pressed="false">👦 Kids top</button>
+    <button class="chip" data-f="gefahren" aria-pressed="false">✔︎ Schon gefahren</button>
+    <button class="chip" data-l="CH" aria-pressed="false">🇨🇭 CH</button>
+    <button class="chip" data-l="AT" aria-pressed="false">🇦🇹 AT</button>
+    <button class="chip" data-l="DE" aria-pressed="false">🇩🇪 DE</button>
+    <button class="chip" data-l="IT" aria-pressed="false">🇮🇹 IT</button>
+    <button class="chip" data-l="FR" aria-pressed="false">🇫🇷 FR</button>
+  </div>
 </div>
-<main><div class="count" id="count"></div><div id="list"></div>
-<h3>Weitere, noch nicht geprüft</h3><div id="extra" class="extra"></div></main>
-<footer id="foot"></footer>
+<div class="view" id="listview"><main>
+  <div class="summary" id="summary"></div>
+  <div id="list"></div>
+  <div class="group">Weitere, noch nicht geprüft</div><div id="extra" class="extra"></div>
+  <footer id="foot"></footer>
+</main></div>
+<div class="view" id="mapview"><div id="map" role="application" aria-label="Karte der Bikeparks"></div></div>
+<nav>
+  <button id="nav-list" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Liste</button>
+  <button id="nav-map" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Karte</button>
+</nav>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script>
 const FLAG={CH:'🇨🇭',AT:'🇦🇹',DE:'🇩🇪',IT:'🇮🇹',FR:'🇫🇷'};
@@ -74,108 +130,171 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const today=new Date();today.setHours(0,0,0,0);
 const dfmt=iso=>{if(!iso)return'';const d=new Date(iso);return d.toLocaleDateString('de-CH',{day:'2-digit',month:'2-digit',year:'numeric'})};
+const dshort=iso=>{if(!iso)return'';const d=new Date(iso);return d.toLocaleDateString('de-CH',{day:'numeric',month:'numeric'})+'.'};
 const tfmt=iso=>{if(!iso)return'';const d=new Date(iso);return dfmt(iso)+' '+d.toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit'})};
 const hm=m=>m==null?'':`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')} h`;
 const num=x=>x==null?'':(Math.round(x*100)/100).toLocaleString('de-CH',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2});
-let P=[],S={parks:{}},FX=0.93,state={f:new Set(),land:'',sort:'zeit'},map,markers={};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('bp_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('bp_'+k,JSON.stringify(v))}catch{}}};
+let P=[],S={parks:{}},FX=0.93,map,markers={},mapReady=false;
+const state={f:new Set(store.get('f',[])),land:new Set(store.get('land',[])),sort:store.get('sort','zeit'),q:''};
+const fav=new Set(store.get('fav',[]));
+const open=new Set();
 
 function ai(p){const k=S.parks[p.id]?.ki;return k&&k.daten?k:null}
-// Status: KI-Aussage (wenn vorhanden und < 3 Tage alt) > Saisondaten > Typ
+// Status: KI-Aussage (< 3 Tage alt) > Saisondaten > Typ
 function status(p){
   const k=ai(p),d=k?.daten;
   if(d&&d.status&&d.status!=='unklar'&&(Date.now()-new Date(k.am))<3*864e5){
     const m={offen:['p-open','offen'],geschlossen:['p-closed','geschlossen'],saisonpause:['p-pause','Saisonpause']}[d.status];
-    if(m)return{cls:m[0],txt:m[1],open:d.status==='offen',src:'auto'};
+    if(m)return{cls:m[0],txt:m[1],open:d.status==='offen'};
   }
   const von=(d&&d.saison_von)||p.saison_von, bis=(d&&d.saison_bis)||p.saison_bis;
-  if(von){const a=new Date(von),b=bis?new Date(bis):null;
-    if(today<a)return{cls:'p-soon',txt:'Start '+dfmt(von),open:false};
-    if(!b||today<=b)return{cls:'p-open',txt:'in Saison',open:true};
-    return{cls:'p-pause',txt:'Saison '+a.getFullYear()+' vorbei',open:false};}
-  if(p.typ!=='lift')return{cls:'p-open',txt:'ganzjährig*',open:true};
+  // Liftparks ohne Enddatum: Saisonende spätestens 31.10. desselben Jahres annehmen
+  if(von){const a=new Date(von),b=bis?new Date(bis):(p.typ==='lift'?new Date(a.getFullYear(),9,31):null);
+    if(today<a)return{cls:'p-soon',txt:'ab '+dshort(von),open:false};
+    if(!b||today<=b){const w=S.parks[p.id]?.warnung||/⚠/.test(p.hinweis||'');return{cls:w?'p-soon':'p-open',txt:w?'offen?':'offen',open:true};}
+    return{cls:'p-pause',txt:'Winterpause',open:false};}
+  if(p.typ!=='lift')return{cls:'p-open',txt:'ganzjährig',open:true};
   return{cls:'p-pause',txt:'Saison unklar',open:false};
 }
 function price(p){
   const k=ai(p),d=k?.daten;
   const pj=parseInt((p.preis_stand||'').match(/20\d\d/)?.[0])||0;
   if(d&&d.preis_erw_tag!=null&&(p.preis_erw==null||(d.preis_jahr||0)>=pj))
-    return{erw:d.preis_erw_tag,kind:d.preis_kind_tag,cur:d.waehrung||p.waehrung,src:'auto',stand:`${d.preis_jahr||''} · gelesen ${dfmt(k.am)}`,txt:d.preis_text};
+    return{erw:d.preis_erw_tag,kind:d.preis_kind_tag,cur:d.waehrung||p.waehrung,src:'auto',stand:`Stand ${d.preis_jahr||'?'}, von Website gelesen ${dfmt(k.am)}`,txt:d.preis_text};
   return{erw:p.preis_erw,kind:p.preis_kind,cur:p.waehrung,src:'manuell',stand:p.preis_quelle};
 }
 const chf=(x,cur)=>x==null?null:(cur==='CHF'?x:x*FX);
+function kids(p){const k=p.kids||'';if(k.startsWith('++'))return{t:'Kids top',full:k};if(k.startsWith('+'))return{t:'Kids ok',full:k};if(k.startsWith('–'))return{t:'eher für Grosse',full:k};return{t:'',full:k}}
+const tripLabel=a=>a==='Ja'?'Tagesausflug':a==='Lang'?'Langer Tagesausflug':'Mit Übernachtung';
 function check(p){
   const s=S.parks[p.id];
   if(!s)return{c:'var(--mut)',t:'Noch nicht automatisch geprüft.'};
-  if(s.ok){let t=`Offizielle Seite geprüft ${tfmt(s.geprueft)} (${s.seiten.filter(x=>x.ok).length} Seiten).`;
+  if(s.ok){let t=`Website zuletzt geprüft ${tfmt(s.geprueft)}.`;
     if(s.geaendert)t+=` Inhalt zuletzt geändert ${dfmt(s.geaendert)}.`;
     if(s.ki?.fehler)t+=` KI-Fehler: ${esc(s.ki.fehler)}`;
     if(s.warnung)return{c:'var(--warn)',t:t+' ⚠ '+esc(s.warnung)};
     return{c:'var(--ok)',t};}
-  return{c:'var(--err)',t:`Prüfung fehlgeschlagen ${tfmt(s.geprueft)}: ${esc(s.fehler)}. `+(s.letzter_erfolg?`Zuletzt ok ${dfmt(s.letzter_erfolg)} – Angaben können veraltet sein.`:'Noch nie erfolgreich – Link prüfen.')};
+  return{c:'var(--err)',t:`Website nicht erreichbar (${tfmt(s.geprueft)}): ${esc(s.fehler)}. `+(s.letzter_erfolg?`Zuletzt ok ${dfmt(s.letzter_erfolg)}, Angaben können veraltet sein.`:'Angaben unbestätigt.')};
 }
+function priceShort(p){const pr=price(p);if(pr.erw===0)return'gratis';const v=chf(pr.erw,pr.cur);return v==null?'Preis ?':`CHF ${num(Math.round(v))}`}
 function card(p){
-  const st=status(p),pr=price(p),k=ai(p),d=k?.daten,s=S.parks[p.id],ck=check(p);
+  const st=status(p),pr=price(p),k=ai(p),d=k?.daten,s=S.parks[p.id],ck=check(p),kd=kids(p),isOpen=open.has(p.id);
   const pe=chf(pr.erw,pr.cur),pk=chf(pr.kind,pr.cur);
-  const orig=pr.cur!=='CHF'&&pr.erw!=null?` <span class="meta">(${pr.cur} ${num(pr.erw)}${pr.kind!=null?' / '+num(pr.kind):''})</span>`:'';
-  const priceHtml=pr.erw===0?'<span class="price">gratis</span>':pe==null?'<span class="meta">keine belastbare Angabe</span>':
-    `<span class="price">CHF ${num(pe)}</span>${pk!=null?` / Kind ${num(pk)}`:''}${orig}${pr.src==='auto'?'<span class="auto">auto</span>':''}`;
+  const orig=pr.cur!=='CHF'&&pr.erw!=null?` <span class="small">(${pr.cur} ${num(pr.erw)}${pr.kind!=null?' / '+num(pr.kind):''})</span>`:'';
+  const priceHtml=pr.erw===0?'gratis':pe==null?'<span class="small">keine verlässliche Angabe</span>':
+    `<b>CHF ${num(pe)}</b>${pk!=null?` · Kind ${num(pk)}`:''}${orig}${pr.src==='auto'?'<span class="auto">aktuell</span>':''}`;
   const tr=d?.strecken?.length?`<details><summary>Strecken laut Website (${d.strecken.length})</summary><ul class="tr">${d.strecken.map(x=>`<li>${esc(x.name)}${x.level?' – '+esc(x.level):''}${x.status?' · <b>'+esc(x.status)+'</b>':''}</li>`).join('')}</ul></details>`:'';
   const news=d?.news?.length?`<div class="note">📣 ${d.news.map(esc).join(' · ')}</div>`:'';
-  const h=s?.hinweise;const hint=!d&&h&&(h.preise?.length||h.daten?.length)?`<details><summary>Gefundene Preis-/Datumszeilen (automatisch, ungeprüft)</summary><ul class="tr">${[...(h.preise||[]),...(h.daten||[])].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:'';
+  const web=p.urls.find(u=>/^https?:\/\//i.test(u));
+  const route=p.lat!=null?`https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}`:null;
   const autoPages=(s?.seiten||[]).filter(x=>x.ok).map(x=>x.final||x.url);
-  const links=[...new Set([...p.urls,...autoPages])].filter(u=>/^https?:\/\//i.test(u)).slice(0,6).map(u=>{let t;try{const x=new URL(u);t=x.hostname.replace('www.','')+(x.pathname.length>1?x.pathname.slice(0,28):'')}catch{t=u}return`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`}).join('');
-  return `<article class="card" id="c-${p.id}">
-  <h2>${FLAG[p.land]||''} ${esc(p.name)} <span class="pill ${st.cls}">${st.txt}${st.src?' · auto':''}</span>${p.gefahren?'<span class="pill p-soon">schon gefahren</span>':''}</h2>
-  <div class="meta">${esc(p.region)} · ${hm(p.fahrzeit_min)} ab Wil (Schätzung) · ${p.km} km Luftlinie · ${esc(p.ausflug==='Ja'?'Tagesausflug':p.ausflug==='Lang'?'langer Tagesausflug':'mit Übernachtung')}</div>
-  <div class="grid">
-   <div><div class="k">Tageskarte</div><div class="v">${priceHtml}</div><div class="meta">${esc(pr.stand||'')}</div>${pr.txt?`<div class="meta">${esc(pr.txt)}</div>`:''}</div>
-   <div><div class="k">Saison / Zeiten</div><div class="v">${esc(d?.saison_text||p.saison||'–')}</div>${d?.oeffnungszeiten?`<div class="meta">${esc(d.oeffnungszeiten)}</div>`:''}${d?.status_text?`<div class="meta">${esc(d.status_text)}</div>`:''}</div>
-   <div><div class="k">Strecken</div><div class="v">${esc(p.strecken||'–')}</div><div class="meta">${esc(p.level||'')}${p.hm?' · '+p.hm+' Hm':''}</div></div>
-   <div><div class="k">Lift</div><div class="v">${esc(p.lifte||(p.typ==='indoor'?'Halle':'kein Lift'))}</div></div>
-   <div><div class="k">Kids 6–9</div><div class="v">${esc(p.kids||'–')}</div></div>
+  const more=[...new Set([...p.urls,...autoPages])].filter(u=>/^https?:\/\//i.test(u)&&u!==web).slice(0,5)
+    .map(u=>{let t;try{const x=new URL(u);t=x.hostname.replace('www.','')+(x.pathname.length>1?x.pathname.slice(0,30):'')}catch{t=u}return`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`}).join('');
+  const warn=/⚠/.test(p.hinweis||'');
+  return `<article class="card${isOpen?' open':''}" id="c-${p.id}">
+  <div class="head" role="button" tabindex="0" aria-expanded="${isOpen}" data-id="${p.id}">
+   <div class="t"><div class="name">${FLAG[p.land]||''} ${esc(p.name)}${p.gefahren?' <span title="schon gefahren">✔︎</span>':''}</div>
+    <div class="line2"><span class="pill ${st.cls}">${st.txt}</span><span>🚗 ${hm(p.fahrzeit_min)}</span><span class="pr">${priceShort(p)}</span>${kd.t?`<span>${kd.t}</span>`:''}</div></div>
+   <button class="star" aria-label="Merken" aria-pressed="${fav.has(p.id)}" data-fav="${p.id}">${fav.has(p.id)?'★':'☆'}</button>
+   <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
   </div>
-  ${p.hinweis?`<div class="note">${esc(p.hinweis)}</div>`:''}${news}${tr}${hint}
-  ${d?.unsicher?`<div class="meta" style="margin-top:6px">Unsicher: ${esc(d.unsicher)}</div>`:''}
-  <div class="links">${links}</div>
-  <div class="chk"><span class="dot" style="background:${ck.c}"></span><span>${ck.t}</span></div>
+  <div class="body">
+   <div class="acts">${route?`<a class="btn pri" href="${route}" target="_blank" rel="noopener">🧭 Route</a>`:''}${web?`<a class="btn" href="${esc(web)}" target="_blank" rel="noopener">🌐 Website</a>`:''}<button class="btn" data-map="${p.id}">🗺️ Karte</button></div>
+   ${p.hinweis?`<div class="note${warn?' warnnote':''}">${esc(p.hinweis)}</div>`:''}${news}
+   <dl>
+    <dt>Tageskarte</dt><dd>${priceHtml}<div class="small">${esc(pr.stand||'')}</div>${pr.txt?`<div class="small">${esc(pr.txt)}</div>`:''}</dd>
+    <dt>Saison</dt><dd>${esc(d?.saison_text||p.saison||'–')}${d?.oeffnungszeiten?`<div class="small">${esc(d.oeffnungszeiten)}</div>`:''}${d?.status_text?`<div class="small">${esc(d.status_text)}</div>`:''}</dd>
+    <dt>Strecken</dt><dd>${esc(p.strecken||'–')}<div class="small">${esc(p.level||'')}${p.hm?' · '+p.hm+' Hm':''}</div></dd>
+    <dt>Lift</dt><dd>${esc(p.lifte||(p.typ==='indoor'?'Halle':'kein Lift'))}</dd>
+    <dt>Kids 6–9</dt><dd>${esc(kd.full||'–')}</dd>
+    <dt>Anfahrt</dt><dd>${hm(p.fahrzeit_min)} ab Wil (Schätzung) · ${p.km} km Luftlinie<div class="small">${esc(p.region)} · ${tripLabel(p.ausflug)}</div></dd>
+   </dl>
+   ${tr}${d?.unsicher?`<div class="small" style="margin-top:6px">Unsicher: ${esc(d.unsicher)}</div>`:''}
+   ${more?`<details><summary>Weitere Seiten des Parks</summary><ul class="tr">${more}</ul></details>`:''}
+   <div class="chk"><span class="dot" style="background:${ck.c}"></span><span>${ck.t}</span></div>
+  </div>
  </article>`;
 }
-function render(){
-  let L=P.filter(p=>{const f=state.f;
-    if(state.land&&p.land!==state.land)return false;
+function filtered(){
+  const q=state.q.trim().toLowerCase();
+  return P.filter(p=>{const f=state.f;
+    if(state.land.size&&!state.land.has(p.land))return false;
+    if(q&&!(p.name+' '+p.region).toLowerCase().includes(q))return false;
     if(f.has('offen')&&!status(p).open)return false;
+    if(f.has('fav')&&!fav.has(p.id))return false;
     if(f.has('winter')&&p.typ==='lift')return false;
     if(f.has('ausflug')&&p.ausflug!=='Ja')return false;
     if(f.has('kids')&&!(p.kids||'').startsWith('++'))return false;
     if(f.has('gefahren')&&!p.gefahren)return false;return true;});
+}
+function render(){
+  const L=filtered();
   const pv=p=>{const x=price(p);const v=chf(x.erw,x.cur);return v==null?999:v};
   L.sort(state.sort==='preis'?(a,b)=>pv(a)-pv(b):state.sort==='name'?(a,b)=>a.name.localeCompare(b.name):(a,b)=>(a.fahrzeit_min||999)-(b.fahrzeit_min||999));
-  $('#list').innerHTML=L.map(card).join('')||'<p class="meta">Kein Park passt zu diesen Filtern.</p>';
-  $('#count').textContent=`${L.length} von ${P.length} Parks · Preise in CHF (EUR × ${num(FX)})`;
+  let html='';
+  if(state.sort==='zeit'){let g='';for(const p of L){const t=tripLabel(p.ausflug);if(t!==g){g=t;html+=`<div class="group">${t}</div>`}html+=card(p)}}
+  else html=L.map(card).join('');
+  $('#list').innerHTML=html||`<div class="empty">Kein Park passt.<br><button class="btn" id="reset" style="max-width:200px;margin-top:10px">Filter zurücksetzen</button></div>`;
+  const nOpen=P.filter(p=>status(p).open).length;
+  $('#summary').innerHTML=`<b>${L.length}</b> von ${P.length} Parks · <b>${nOpen}</b> jetzt offen · EUR-Preise in CHF (× ${num(FX)})`;
+  document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f?state.f.has(b.dataset.f):state.land.has(b.dataset.l)));
+  if(mapReady)paintMarkers(L);
+  store.set('f',[...state.f]);store.set('land',[...state.land]);store.set('sort',state.sort);
+}
+function paintMarkers(L){
   for(const p of P){const m=markers[p.id];if(!m)continue;const st=status(p);const show=L.includes(p);
-    m.setStyle({fillColor:st.open?'#1f9d55':st.cls==='p-closed'?'#d1453b':'#8a958e',opacity:show?1:.15,fillOpacity:show?.9:.1});}
+    m.setStyle({fillColor:st.open?'#1f9d55':st.cls==='p-closed'?'#d1453b':'#8a958e',opacity:show?1:.2,fillOpacity:show?.95:.15,radius:fav.has(p.id)?10:8});}
 }
 function initMap(home){
-  map=L.map('map',{zoomControl:false}).setView([home.lat,home.lon],7);
+  map=L.map('map',{zoomControl:true}).setView([home.lat,home.lon],7);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:15,attribution:'© OpenStreetMap'}).addTo(map);
-  L.circleMarker([home.lat,home.lon],{radius:6,color:'#fff',weight:2,fillColor:'#2563eb',fillOpacity:1}).addTo(map).bindTooltip('Wil');
+  L.circleMarker([home.lat,home.lon],{radius:7,color:'#fff',weight:2,fillColor:'#2563eb',fillOpacity:1}).addTo(map).bindTooltip('Wil');
   for(const p of P){if(p.lat==null)continue;
-    markers[p.id]=L.circleMarker([p.lat,p.lon],{radius:7,color:'#fff',weight:1.5,fillOpacity:.9}).addTo(map)
-      .bindTooltip(esc(p.name)).on('click',()=>document.getElementById('c-'+p.id)?.scrollIntoView({behavior:'smooth',block:'start'}));}
+    const m=L.circleMarker([p.lat,p.lon],{radius:8,color:'#fff',weight:2,fillOpacity:.95}).addTo(map);
+    m.bindPopup(()=>{const st=status(p);const el=document.createElement('div');
+      el.innerHTML=`<b>${esc(p.name)}</b><br><span class="pill ${st.cls}">${st.txt}</span> 🚗 ${hm(p.fahrzeit_min)} · ${priceShort(p)}<button class="pop-btn">Details</button>`;
+      el.querySelector('button').onclick=()=>showPark(p.id);return el;});
+    markers[p.id]=m;}
+  mapReady=true;paintMarkers(filtered());
 }
-document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const f=b.dataset.f;const on=b.getAttribute('aria-pressed')!=='true';
-  b.setAttribute('aria-pressed',on);on?state.f.add(f):state.f.delete(f);render();});
-$('#land').onchange=e=>{state.land=e.target.value;render()};
-$('#sort').onchange=e=>{state.sort=e.target.value;render()};
+function setView(v){
+  document.body.classList.toggle('showmap',v==='map');
+  $('#nav-list').setAttribute('aria-current',v!=='map');$('#nav-map').setAttribute('aria-current',v==='map');
+  if(v==='map'&&map)setTimeout(()=>map.invalidateSize(),50);
+}
+function showPark(id){
+  open.add(id);
+  if(!filtered().some(p=>p.id===id)){state.q='';$('#q').value='';state.f.clear();state.land.clear();}
+  render();setView('list');
+  setTimeout(()=>document.getElementById('c-'+id)?.scrollIntoView({behavior:'smooth',block:'start'}),60);
+}
+// Events (delegiert)
+$('#list').addEventListener('click',e=>{
+  const f=e.target.closest('[data-fav]');
+  if(f){e.stopPropagation();const id=f.dataset.fav;fav.has(id)?fav.delete(id):fav.add(id);store.set('fav',[...fav]);render();return;}
+  const m=e.target.closest('[data-map]');
+  if(m){const p=P.find(x=>x.id===m.dataset.map);setView('map');setTimeout(()=>{map.setView([p.lat,p.lon],11);markers[p.id]?.openPopup()},80);return;}
+  if(e.target.id==='reset'){state.f.clear();state.land.clear();state.q='';$('#q').value='';render();return;}
+  const h=e.target.closest('.head');
+  if(h){const id=h.dataset.id;open.has(id)?open.delete(id):open.add(id);const c=h.parentElement;c.classList.toggle('open');h.setAttribute('aria-expanded',open.has(id));}
+});
+$('#list').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('head')){e.preventDefault();e.target.click();}});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+  if(b.dataset.f){state.f.has(b.dataset.f)?state.f.delete(b.dataset.f):state.f.add(b.dataset.f)}
+  else{state.land.has(b.dataset.l)?state.land.delete(b.dataset.l):state.land.add(b.dataset.l)}render();});
+$('#q').addEventListener('input',e=>{state.q=e.target.value;render()});
+$('#sort').value=state.sort;$('#sort').onchange=e=>{state.sort=e.target.value;render()};
+$('#nav-list').onclick=()=>setView('list');$('#nav-map').onclick=()=>setView('map');
 (async()=>{
   const cfg=await (await fetch('data/parks.json',{cache:'no-cache'})).json();
   try{S=await (await fetch('data/status.json',{cache:'no-cache'})).json()}catch{S={parks:{}}}
   P=cfg.parks;FX=S.eur_chf||cfg.eur_chf_fallback;
-  const n=Object.values(S.parks).filter(x=>x.ok).length,bad=P.filter(p=>S.parks[p.id]&&!S.parks[p.id].ok).length;
-  $('#stand').textContent=S.geprueft?`Geprüft ${tfmt(S.geprueft)} · ${n} ok${bad?' · '+bad+' mit Fehler':''}${S.ki?' · KI-Auswertung an':''}`:'Noch keine automatische Prüfung';
-  initMap(cfg.home);render();
+  const bad=P.filter(p=>S.parks[p.id]&&!S.parks[p.id].ok).length;
+  $('#sub').textContent=S.geprueft?`${P.length} Parks · Websites geprüft am ${dfmt(S.geprueft)}${bad?` · ${bad} nicht erreichbar`:''}`:'Noch keine automatische Prüfung';
+  render();initMap(cfg.home);
   $('#extra').innerHTML=(cfg.weitere||[]).map(x=>`${FLAG[x.land]||''} ${esc(x.name)} (${esc(x.region)}, ${esc(x.fahrzeit)})`).join(' · ');
-  $('#foot').innerHTML=`Basis: ${esc(cfg.basis)}. «auto» = von der offiziellen Website gelesen (Datum dabei). Ohne «auto» = manuell recherchiert, Quelle steht beim Preis. Fahrzeiten sind Schätzungen. * ganzjährig = laut Betreiber, wetterabhängig.`;
+  $('#foot').innerHTML=`Preise und Saison: manuell recherchiert (Quelle beim Preis) oder «aktuell» = von der offiziellen Website gelesen. Fahrzeiten sind Schätzungen. ${esc(cfg.basis)}.`;
 })();
 </script>
 </body>
