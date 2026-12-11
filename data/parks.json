@@ -276,7 +276,8 @@
    "gefahren": false,
    "urls": [
     "https://www.davosklostersmountains.ch/"
-   ]
+   ],
+   "folgen": "bike|sommer|summer|preis|tarif"
   },
   {
    "id": "bikepark-hindelang-hornbahn",
@@ -305,7 +306,7 @@
    "hinweis": "Steil, eng, «oldschool» (bike-Magazin). Mit Bad Hindelang PLUS Gästekarte Bahn gratis.",
    "gefahren": false,
    "urls": [
-    "https://www.bikepark-hindelang.de"
+    "https://bikepark-hindelang.de/"
    ]
   },
   {
@@ -335,8 +336,9 @@
    "hinweis": "Kein Liftpark – Zwischenstopp für Kinder, kombinierbar mit Klosters.",
    "gefahren": false,
    "urls": [
-    "https://www.davos.ch/"
-   ]
+    "https://www.davos.ch/en/activities/on-the-bike/mountain-bike/pumptracks-and-skills-parks"
+   ],
+   "folgen": ""
   },
   {
    "id": "engelberg-titlis-bike-trails",
@@ -426,7 +428,8 @@
    "gefahren": false,
    "urls": [
     "https://www.bikepark-todtnau.de/"
-   ]
+   ],
+   "folgen": "bikepark"
   },
   {
    "name": "Swiss Bike Park Oberried",
@@ -637,7 +640,8 @@
    "preis_stand": "Winter 26/27",
    "gefahren": false,
    "saison_von": null,
-   "saison_bis": null
+   "saison_bis": null,
+   "folgen": ""
   },
   {
    "id": "bike-republic-solden",
@@ -697,7 +701,8 @@
    "gefahren": false,
    "urls": [
     "https://www.muttereralm.at/de/bikepark/information/102-0.html"
-   ]
+   ],
+   "folgen": "bike|preis|sommer"
   },
   {
    "id": "adventure-bikepark-bad-wildbad",
@@ -726,8 +731,7 @@
    "hinweis": "Nur am Wochenende offen.",
    "gefahren": false,
    "urls": [
-    "https://www.bad-wildbad.de/en/bikepark",
-    "https://www.bikepark-bad-wildbad.de/"
+    "https://www.bad-wildbad.de/en/bikepark"
    ]
   },
   {
@@ -788,7 +792,8 @@
    "gefahren": false,
    "urls": [
     "https://www.lac-blanc.com/bike-park"
-   ]
+   ],
+   "folgen": "bike|tarif|price|horaire|opening"
   },
   {
    "name": "Area 47 Indoor-Bikepark",
@@ -848,8 +853,9 @@
    "hinweis": "Klein: lange Anfahrt für 110 Hm.",
    "gefahren": false,
    "urls": [
-    "https://www.bikepark-lenggries.de/"
-   ]
+    "https://www.lenggries.de/en/active/summer/cycling/bike-park"
+   ],
+   "folgen": ""
   },
   {
    "id": "bikepark-crans-montana",
@@ -879,7 +885,8 @@
    "gefahren": false,
    "urls": [
     "https://www.crans-montana.ch/en/downhill/"
-   ]
+   ],
+   "folgen": "bike|downhill|vtt|price|tarif"
   },
   {
    "id": "verbier-bikepark",
@@ -908,8 +915,10 @@
    "hinweis": "Online ≥10 Tage im Voraus –10 %. Nur mit Übernachtung sinnvoll.",
    "gefahren": false,
    "urls": [
-    "https://verbier4vallees.ch/en/online-shop/tickets/1-day-bike_ticket_1573"
-   ]
+    "https://verbier4vallees.ch/en/online-shop/tickets/day-pass-for-bikers_ticket_1573",
+    "https://www.verbier.ch/en/offers/mountain-lifts-cyclists-verbier-en-2994458"
+   ],
+   "folgen": ""
   },
   {
    "id": "bikepark-region-dents-du-midi-champery-l",
@@ -939,7 +948,8 @@
    "gefahren": false,
    "urls": [
     "https://www.regiondentsdumidi.ch/"
-   ]
+   ],
+   "folgen": "bike|vtt"
   },
   {
    "id": "epic-bikepark-leogang",
@@ -998,8 +1008,7 @@
    "hinweis": "Nur mit Übernachtung.",
    "gefahren": false,
    "urls": [
-    "https://bike.saalbach.com",
-    "https://www.saalbach.com/de/sommer/bike"
+    "https://bike.saalbach.com"
    ]
   },
   {
@@ -1030,7 +1039,8 @@
    "gefahren": false,
    "urls": [
     "https://www.visitvaldisole.it/it/bike-park-val-di-sole"
-   ]
+   ],
+   "folgen": "bike"
   },
   {
    "id": "portes-du-soleil-fr-chatel-les-gets-morz",

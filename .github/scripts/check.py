@@ -84,7 +84,11 @@ async def load(ctx, url):
         await page.close()
 
 
-def pick_links(base, links, have):
+def pick_links(base, links, have, folgen=None):
+    """Relevante Unterseiten derselben Domain. folgen: optionales Regex pro Park ('' = keine Unterseiten)."""
+    if folgen == "":
+        return []
+    extra = re.compile(folgen, re.I) if folgen else None
     host = urlparse(base).netloc.replace("www.", "")
     out = []
     for l in links:
@@ -92,6 +96,8 @@ def pick_links(base, links, have):
         if not u.startswith("http") or u in have or u in out:
             continue
         if host not in urlparse(u).netloc or NOISE.search(u):
+            continue
+        if extra and not (extra.search(u) or extra.search(l["t"])):
             continue
         if KEYWORDS.search(u) or KEYWORDS.search(l["t"]):
             out.append(u)
@@ -170,6 +176,7 @@ async def main():
         ctx = await browser.new_context(locale="de-CH", user_agent=(
             "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36 "
             "Bikeparks-Check (privat, 1x täglich)"))
+        ctx_insecure = await browser.new_context(locale="de-CH", ignore_https_errors=True)
         for park in cfg["parks"]:
             pid = park["id"]
             if ONLY and pid not in ONLY:
@@ -179,20 +186,29 @@ async def main():
             pages = []
             for url in park["urls"]:
                 try:
-                    p = await load(ctx, url)
+                    try:
+                        p = await load(ctx, url)
+                    except Exception as e:
+                        if "ERR_CERT" not in str(e):
+                            raise
+                        p = await load(ctx_insecure, url)      # abgelaufenes Zertifikat: trotzdem lesen, aber melden
+                        p["warnung"] = "SSL-Zertifikat der Website ungültig (oft Zeichen für eine verwaiste Seite)"
                     ok = (p["code"] or 0) < 400 and len(p["text"]) > 200
                     pages.append(p)
                     rec["seiten"].append({"url": url, "final": p["final"], "http": p["code"], "ok": ok,
-                                          "zeichen": len(p["text"])})
+                                          "zeichen": len(p["text"]), "warnung": p.get("warnung")})
+                    if p.get("warnung"):
+                        rec["warnung"] = p["warnung"]
                 except Exception as e:
                     rec["seiten"].append({"url": url, "http": None, "ok": False, "fehler": str(e)[:160]})
             # relevante Unterseiten automatisch dazu
             if pages:
                 have = {s["url"] for s in rec["seiten"]} | {p["final"] for p in pages}
-                for url in pick_links(pages[0]["final"], pages[0]["links"], have):
+                for url in pick_links(pages[0]["final"], pages[0]["links"], have, park.get("folgen")):
                     try:
                         p = await load(ctx, url)
-                        if (p["code"] or 0) < 400 and len(p["text"]) > 200:
+                        if (p["code"] or 0) < 400 and len(p["text"]) > 200 and p["final"] not in have:
+                            have.add(p["final"])
                             pages.append(p)
                             rec["seiten"].append({"url": url, "final": p["final"], "http": p["code"], "ok": True,
                                                   "zeichen": len(p["text"]), "auto": True})

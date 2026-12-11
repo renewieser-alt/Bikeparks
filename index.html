@@ -109,6 +109,7 @@ function check(p){
   if(s.ok){let t=`Offizielle Seite geprüft ${tfmt(s.geprueft)} (${s.seiten.filter(x=>x.ok).length} Seiten).`;
     if(s.geaendert)t+=` Inhalt zuletzt geändert ${dfmt(s.geaendert)}.`;
     if(s.ki?.fehler)t+=` KI-Fehler: ${esc(s.ki.fehler)}`;
+    if(s.warnung)return{c:'var(--warn)',t:t+' ⚠ '+esc(s.warnung)};
     return{c:'var(--ok)',t};}
   return{c:'var(--err)',t:`Prüfung fehlgeschlagen ${tfmt(s.geprueft)}: ${esc(s.fehler)}. `+(s.letzter_erfolg?`Zuletzt ok ${dfmt(s.letzter_erfolg)} – Angaben können veraltet sein.`:'Noch nie erfolgreich – Link prüfen.')};
 }
