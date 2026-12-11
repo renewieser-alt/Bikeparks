@@ -303,11 +303,9 @@
    "saison_von": null,
    "saison_bis": null,
    "kids": "– eher nicht",
-   "hinweis": "Steil, eng, «oldschool» (bike-Magazin). Mit Bad Hindelang PLUS Gästekarte Bahn gratis.",
+   "hinweis": "Steil, eng, «oldschool» (bike-Magazin). Mit Bad Hindelang PLUS Gästekarte Bahn gratis. Keine erreichbare offizielle Website (bikepark-hindelang.de mit SSL-Fehler, Stand 11.12.2026).",
    "gefahren": false,
-   "urls": [
-    "https://bikepark-hindelang.de/"
-   ]
+   "urls": []
   },
   {
    "id": "davos-bikepark-farich",
@@ -915,7 +913,6 @@
    "hinweis": "Online ≥10 Tage im Voraus –10 %. Nur mit Übernachtung sinnvoll.",
    "gefahren": false,
    "urls": [
-    "https://verbier4vallees.ch/en/online-shop/tickets/day-pass-for-bikers_ticket_1573",
     "https://www.verbier.ch/en/offers/mountain-lifts-cyclists-verbier-en-2994458"
    ],
    "folgen": ""
