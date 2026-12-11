@@ -61,7 +61,7 @@ Bikes Länge
  Bag Jump 50 97 1597 1500
  The Naughty One 534 75 1430 1355
  The Crazy One 489 61 1431 1370
-aktualisiert: 11.12.2026 15:30
+aktualisiert: 11.12.2026 15:46
 Trails
 zu den Trails
 ROOKIE PARK
@@ -231,10 +231,10 @@ Datenschutz
 Impressum
 © 2005 - 2026 TATRY MOUNTAIN RESORTS, A.S.
 WEBDESIGN, PPC › NETSUCCESS.SK
-FAMILY WINTER DAY auf der Muttereralm! Am Samstag, 12. Dezember 2026, erwartet euch ein abwechslungsreicher Wintertag mit Spiel, Spaß und Mitmachstationen für die ganze Familie. Kommt vorbei und erlebt gemeinsam einen besonderen Tag im Schnee!
 Nockspitzbahn inkl. Götzner Abfahrt geschlossen. Rodelbahnen geschlossen.
+FAMILY WINTER DAY auf der Muttereralm! Am Samstag, 12. Dezember 2026, erwartet euch ein abwechslungsreicher Wintertag mit Spiel, Spaß und Mitmachstationen für die ganze Familie. Kommt vorbei und erlebt gemeinsam einen besonderen Tag im Schnee!
 
-### https://www.muttereralm.at/informationen/webcams
+### https://www.muttereralm.at/bikepark/the-jumpline
 Zustimmung
 Details
 Über Cookies
@@ -261,19 +261,27 @@ SOMMER 
 BIKEPARK 
 GOPASS 
 ALLE RESORTS
-MUTTERERALMINFORMATIONENWEBCAMS
-Informationen
+MUTTERERALMBIKEPARKTHE JUMPLINE
+Bikepark
+INFORMATION
+GRAVITY CARD
+BIKESCHULEN & GUIDES
+BIKEVERLEIH & REPARATUREN
+VERHALTENSREGELN
+THE JUMPLINE
+ROOKIE PARK
+PUMPTRACK & DUAL SLALOM
+TRAILS
+THE JUMPLINE
+Unser Highlight für Fortgeschrittene. Die Jumpline lässt einen 14x hoch hinausfliegen. Die Tables, Shark Fins, Road Gaps und noch mehr Spielreien lassen die Herzen aller Airtime-Liebhaber höherschlagen.
+Jumpline - 5062
+Gesamte Traillänge: 450 m
+Höhenmeter Start: 1.401 m
+Höhenmeter Ziel: 1.354 m
+Höhenmeter Differenz: 51 m
+Wetter
 Webcams
-Parken
-Anreise
-Öffnungszeiten
-Kontakt
-Services
-Webcams
-Almboden – Blick ins Unterinntal
-Abenteuergarten und Stelzenhaus
-Muttereralm Bergstation
-Speichersee – Blick ins Oberinntal
+Öffnungs­zeiten
 Informationen
 Webcams
 Parken
@@ -315,7 +323,7 @@ Impressum
 WEBDESIGN, PPC › NETSUCCESS.SK
 FAMILY WINTER DAY auf der Muttereralm! Am Samstag, 12. Dezember 2026, erwartet euch ein abwechslungsreicher Wintertag mit Spiel, Spaß und Mitmachstationen für die ganze Familie. Kommt vorbei und erlebt gemeinsam einen besonderen Tag im Schnee!
 
-### https://www.muttereralm.at/winter
+### https://www.muttereralm.at/bikepark/trails
 Zustimmung
 Details
 Über Cookies
@@ -342,66 +350,18 @@ SOMMER 
 BIKEPARK 
 GOPASS 
 ALLE RESORTS
-MUTTERERALMWINTER
-Winter
-Winter auf der Muttereralm
-Preise
-Snowpark
-Skifahren
-Rodeln
-Skitouren
-Winterwandern
-GoX Skitour Club
-Veranstaltungen
-Verleih
-Skischulen
-WINTER AUF DER MUTTERERALM
-Winter auf der Muttereralm ist ein wahres Paradies für alle Schnee- und Wintersportliebhaber. Auf bestens präparierten Pisten in verschiedenen Schwierigkeitsgraden finden sowohl Anfänger als auch erfahrene Skifahrer und Snowboarder ideale Bedingungen für ihr Vergnügen. Besonders familienfreundlich ist die Region, denn das Kinderland bietet den jüngsten Wintersportlern sichere und spaßige Möglichkeiten, ihre ersten Runden zu drehen. Dabei können sich Eltern im Erlebnisrestaurant zurücklehnen und ihre Kleinen immer im Blick behalten.
-Für Skitourengeher wartet die Muttereralm mit einem wunderschönen Terrain, das sowohl Tagsüber, sowie am Mittwoch Abend begeistert. Und wer die winterliche Landschaft gerne auf zwei Kufen erobert, der wird sich auf den Rodelbahnen wohlfühlen: Die Sportrodelbahn, fast 5 km lang, sowie die idyllische Familienrodelbahn sorgen für rasante Abfahrten und unvergessliche Erlebnisse.
-Für Snowboarder und Freeskier bietet die Muttereralm zudem einen Snowpark, der mit kreativen Obstacles und abwechslungsreichen Features für jede Menge Action sorgt. Hier kommen sowohl Anfänger als auch Fortgeschrittene voll auf ihre Kosten.
-SKIFAHREN & KINDERLAND
-WINTERWANDERN
-SKIVERLEIH
-PREISE
-ÖFFNUNGSZEITEN
-ANREISE
-WEBCAMS
-TARIFE
-WETTER
-Interaktive Karte & Anlagenstatus
-Lifte
-Sessellift, Skilift Länge
-(m) Diff.
-(m) Höhe Tal
-(M.ü.d.M.) Höhe Berg
-(M.ü.d.M.) Kapazität
-(p/h.)
- A Muttereralmbahn 2801 652 960 1612 1
- B Nockspitzbahn 3020 907 898 1805 1
- C Pfriemesköpfl 736 217 1588 1805 4
- D Almbodenlift 538 0 1 1 1
- Kinderland Mutters 1 0 1 1 1
-aktualisiert: 11.12.2026 15:30
-Pisten
-Skipisten Schneebedingungen Schnee
-(cm) Länge
-(m) Diff.
-(m) Höhe Berg
-(ü.M.) Höhe Tal
-(ü.M.)
- 1 Familienabfahrt 40 2996 0 1 1
- 1a Familienabfahrt (Tal) 40 1410 0 1 1
- 2 FIS - Skiroute 0 1400 2 2 0
- 3 Pfriemesabfahrt 60 1600 0 1 1
- 3a Umfahrung Primesköpfl 40 435 0 1 1
- 4 Rennstrecke 60 1000 0 1 1
- 5 Götznerabfahrt 10 2820 0 1 1
- 5a Götznerabfahrt (Tal) 10 2820 0 1 1
- 6 Almbodenabfahrt 45 700 90 1690 1600
- 11 Skiweg Axamer Lizum 0 2300 0 1 1
- Sportrodelbahn 0 4850 658 1608 950
- Snowpark 50 1 0 1 1
-aktualisiert: 11.12.2026 15:30
+MUTTERERALMBIKEPARKTRAILS
+TRIALS
+THE FIRST ONE
+THE CHAINLESS ONE
+THE STRAIGHT ONE
+THE WILD ONE
+THE ROUGH ONE
+THE JUMPLINE
+THE CRAZY ONE
+THE NAUGHTY ONE
+THE SHOT ONE I & II
+KARTE UND AKTUELLE INFORMATIONEN
 Informationen
 Webcams
 Parken
@@ -441,10 +401,9 @@ Datenschutz
 Impressum
 © 2005 - 2026 TATRY MOUNTAIN RESORTS, A.S.
 WEBDESIGN, PPC › NETSUCCESS.SK
-Nockspitzbahn inkl. Götzner Abfahrt geschlossen. Rodelbahnen geschlossen.
 FAMILY WINTER DAY auf der Muttereralm! Am Samstag, 12. Dezember 2026, erwartet euch ein abwechslungsreicher Wintertag mit Spiel, Spaß und Mitmachstationen für die ganze Familie. Kommt vorbei und erlebt gemeinsam einen besonderen Tag im Schnee!
 
-### https://www.muttereralm.at/informationen/services/partner
+### https://www.muttereralm.at/bikepark/trails/the-shot-one-i-ii
 Zustimmung
 Details
 Über Cookies
@@ -471,73 +430,39 @@ SOMMER 
 BIKEPARK 
 GOPASS 
 ALLE RESORTS
-MUTTERERALMINFORMATIONENSERVICESPARTNER
-Informationen
-Webcams
-Parken
-Anreise
-Öffnungszeiten
-Kontakt
-Services
-Strecken & Karten
-Partner
-Jobs
-AGBs
-Partner
-Die Zusammenarbeit mit wichtigen Partnern ist für die Muttereralm von großer Bedeutung, um einen reibungslosen Betrieb und ein herausragendes Angebot für Besucher zu gewährleisten. Ein passendes Zitat, das die Bedeutung der Zusammenarbeit unterstreicht, lautet: "Einzeln sind wir Worte, gemeinsam ein Gedicht" (Jean Paul). Diese metaphorische Aussage verdeutlicht, dass die einzelnen Partner der Muttereralm zwar wichtige Akteure für sich allein sind, aber erst durch die Zusammenarbeit und das harmonische Zusammenspiel eine wirklich beeindruckende Landschaft und ein herausragendes Erlebnis für die Besucher entstehen können. Jeder Partner bringt seine individuellen Stärken und Fähigkeiten ein, um gemeinsam etwas Großartiges zu schaffen. Die Zusammenarbeit mit den Partnern der Muttereralm umfasst örtliche Gemeinden, Reha- und Therapie -Zentren,Tourismusverbände, Hoteliers, Gastronomen, Sportgeschäfte ein Autohaus und viele andere, die sich alle darauf konzentrieren, den Gästen ein unvergessliches Erlebnis in den Bergen zu bieten. Durch einen partnerschaftlichen Ansatz können Ressourcen, Wissen und Fachkenntnisse effektiv genutzt werden, um die Qualität der gesamten Region zu steigern und die Attraktivität für Besucher zu erhöhen.
-SLW ELISABETHINUM
-SLW ELISABETHINUM
-DROGENARBEIT Z6
-DROGENARBEIT Z6
-KILPI
-KILPI
-INNHOUSE
-INNHOUSE
-MONSTER
-MONSTER
-SPORTLER
-SPORTLER
-ALFA SPORTS & SPA
-ALFA SPORTS & SPA
-Herzkinder
-Herzkinder
-666 COMPONENTS
-666 COMPONENTS
-DIRTLEJ
-DIRTLEJ
-VISA
-VISA
-Unterkünfte
-ALP ART HOTEL
-Gopass Mitglieder bekommen -10%
-Gopass Mitglieder bekommen -10%
-Mehr erfahren
-HOTEL SONNHOF SMART & GREEN
-Das Garten- und Panoramahotel Sonnhof liegt absolut ruhig nahe dem Dorfzentrum von Mutters
-Das Garten- und Panoramahotel Sonnhof liegt absolut ruhig nahe dem Dorfzentrum von Mutters
-Mehr erfahren
-SPORTHOTEL SCHIEFERLE
-Ihr familiäres Hotel in Mutters
-Ihr familiäres Hotel in Mutters
-Mehr erfahren
-DAS MEI
-Das Hotel dasMEI**** in Mutters nahe Innsbruck setzt mit seinem innovativen Konzept neue Maßstäbe in Tirol.
-Das Hotel dasMEI**** in Mutters nahe Innsbruck setzt mit seinem innovativen Konzept neue Maßstäbe in Tirol.
-Mehr erfahren
-HOTEL SEPPL
-4-STERNE-FERIENHOTEL BEI INNSBRUCK: DER SOMMER, DIE STADT, DIE BERG' UND DU
-4-STERNE-FERIENHOTEL BEI INNSBRUCK: DER SOMMER, DIE STADT, DIE BERG' UND DU
-Mehr erfahren
-Ärzte & Apotheken
-Öffnungszeiten der Ärzte und Apotheken
-Hier finden Sie eine Übersicht der lokalen Ärzte.
-Was bei allgemeinen Beschwerden im Urlaub? Und welches Krankenhaus ist am nächsten? Auch an Wochenenden oder Feiertagen kann etwas passieren, deshalb haben wir hier einen Link zu den aktuellen Notdiensten der Ärzte eingefügt.
-Mehr Erfahren
-Wir wünschen Ihnen einen unfall- und krankheitsfreien Aufenthalt auf der Muttereralm!
-Praxis für Allgemeinmedizin
-Gemeinschaftliche Praxis
-Vellenberg Apotheke Mag Günther Platter
-Apotheke zum Hl. Nikolaus
+MUTTERERALMBIKEPARKTRAILSTHE SHOT ONE I & II
+Bikepark
+INFORMATION
+GRAVITY CARD
+BIKESCHULEN & GUIDES
+BIKEVERLEIH & REPARATUREN
+VERHALTENSREGELN
+THE JUMPLINE
+ROOKIE PARK
+PUMPTRACK & DUAL SLALOM
+TRAILS
+THE SHOT ONE I & II
+THE NAUGHTY ONE
+THE CRAZY ONE
+THE ROUGH ONE
+THE WILD ONE
+THE STRAIGHT ONE
+THE CHAINLESS ONE
+THE FIRST ONE
+THE SHOT ONE I & II
+Diese beiden kurzen Trails verlaufen entlang vom "The Chainless One" und bieten sich als eine schwierigere Alternative an. Beide Singletrails sind naturbelassen, technisch mittelschwerer und aus einem nicht mehr benutzten Wanderweg erweitert worden. Markante Wurzeln sind zu bewältigen.
+The Shot One I - 5090
+Schwierigkeitsgrad: S2 (mittel)
+Gesamte Traillänge: 203 m
+Höhenmeter Start: 1.461 m
+Höhenmeter Ziel: 1.437 m
+Höhenmeter Differenz: 24 m
+The Shot One II
+Schwierigkeitsgrad: S2 (mittel)
+Gesamte Traillänge: 150 m
+Höhenmeter Start: 1.240 m
+Höhenmeter Ziel: 1.221 m
+Höhenmeter Differenz: 19 m
 Informationen
 Webcams
 Parken

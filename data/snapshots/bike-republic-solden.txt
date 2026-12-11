@@ -138,7 +138,7 @@ Job postings
 PR, Media & Influencer
 #HEARTBEATOFTHEALPS
 © Ötztal Tourismus / Bergbahnen Sölden
-0.0 °C
+-1.0 °C
 Live
 20-131 cm
 13/31
@@ -278,7 +278,7 @@ Data privacy
 GTC
 Accessibility
 © Ötztal Tourismus / Bergbahnen Sölden
-0.0 °C
+-1.0 °C
 Live
 20-131 cm
 13/31
@@ -428,7 +428,7 @@ Data privacy
 GTC
 Accessibility
 © Ötztal Tourismus / Bergbahnen Sölden
-0.0 °C
+-1.0 °C
 Live
 20-131 cm
 13/31
@@ -575,7 +575,7 @@ Data privacy
 GTC
 Accessibility
 © Ötztal Tourismus / Bergbahnen Sölden
-0.0 °C
+-1.0 °C
 Live
 20-131 cm
 13/31
@@ -814,7 +814,7 @@ Data privacy
 GTC
 Accessibility
 © Ötztal Tourismus / Bergbahnen Sölden
-0.0 °C
+-1.0 °C
 Live
 20-131 cm
 13/31
