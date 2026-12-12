@@ -3,11 +3,11 @@ Skip to main content
 summer
 winter
 Today
-4° 1°
-Friday
-1° -3°
-Saturday
-1° -3°
+-1° -2°
+Sunday
+4° 2°
+Monday
+3° -1°
 WEBCAM
 WEATHER
 CONTACT
@@ -38,7 +38,7 @@ Important note: wearing a full-face helmet is mandatory, and it is highly recomm
 I download the Bike Park map
 Bike Park Lac Blanc 
 DOWNLOAD THE GPX FILE
-CallSend an email
+CallSend an emailWebsite
 68370Station du Lac Blanc 1200
 Follow us on
 +
@@ -95,8 +95,8 @@ Youtube
 #Lac_Blanc
 Partners
 Discover the partners of the Lac Blanc resort tourist office.
-Bratschall Manala
-At Bratschall Manala, enjoy authentic Alsatian cuisine in a warm bistro atmosphere. In the afternoon, let yourself be tempted by our homemade pastries and tarts flambées.
+Winery Jean-Baptiste Adam
+More than just wine, the bottles contain four hundred years of know-how that has stood the test of time. The whole estate is cultivated in biodynamic way.
 LEARN MORE
 Lac Blanc Station Tourist Office
 - Vosges Massif
@@ -125,11 +125,11 @@ Skip to content
 summer
 winter
 Today
-4° 1°
-Friday
-1° -3°
-Saturday
-1° -3°
+-1° -2°
+Sunday
+4° 2°
+Monday
+3° -1°
 WEBCAM
 WEATHER
 CONTACT
@@ -189,8 +189,8 @@ Youtube
 #Lac_Blanc
 Partners
 Discover the partners of the Lac Blanc resort tourist office.
-Hotel KLE
-Hotel Kle combines the charm of a winegrowers' house with a modern design that respects the soul of the region, its craftsmen and its know-how.
+Lac Blanc Bike Park
+test
 LEARN MORE
 Lac Blanc Station Tourist Office
 - Vosges Massif

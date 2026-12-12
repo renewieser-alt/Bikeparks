@@ -20,8 +20,8 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-0 C°
-weather.symbol.text.29
+-3 C°
+sonnig, dünne hohe Schleierwolken
 100
 40
 Neuschnee
@@ -69,11 +69,6 @@ KAUNERTAL
 NAUDERS
 TIROLER OBERLAND
 Top Event
-Sa. 12.Dez.2026 - 13:00
-Bouldercup
-13.12.2025 BOULDERHALLE QUELLALPIN
-ZUM EVENT
-Top Event
 Sa. 28.Nov.2026 - So. 27.Dez.2026
 Bergweihnacht & Adventmarkt im Kaunertal
 Wenn der Winter Einzug hält und Land & Leute verzaubert, dann verwandelt sich das Kaunertal in ein Winterwundertal.Wenn der Winter Einzug hält und Land & Leute verzaubert, dann verwandelt sich das Kaunertal in ein Winterwundertal.
@@ -84,16 +79,21 @@ Kaunertal Testival & Freeride Days
 Am 30. & 31. Jänner 2027 finden am Kaunertaler Gletscher die "Kaunertal Testival & Freeride Days" statt. Das kostenlose Testival wartet u.a. mit Workshops, einem gratis Pistenbully-Transport sowie musikalischen Highlights auf.
 ZUM EVENT
 Top Event
+Di. 29.Jun.2027 - Sa. 03.Jul.2027
+Terra Raetica Trails
+DAS TRAIL RUNNING EVENT VON 29.06.-03.07.2027
+Terra Raetica Trails / TRT Das Trail Running Event vom 29. Juni - 3. Juli 2027 im 3-Länder-Eck Österreich, Italien, Schweiz Kaunertal – Tiroler Oberland – Samnaun – Nauders - Reschen | 5 Rennen in 5 Tagen durch 5 Erlebnisräume der Terra Raetica!  
+ZUM EVENT
+Top Event
+Sa. 12.Dez.2026 - 13:00
+Bouldercup
+13.12.2025 BOULDERHALLE QUELLALPIN
+ZUM EVENT
+Top Event
 Sa. 03.Apr.2027 - So. 09.Mai.2027
 Spring Classics Kaunertal 2027
 03. APRIL BIS 09. MAI | KAUNERTALER GLETSCHER
 Die beste Zeit des Jahres kommt dann, wenn der Schnee "slushy" wird und Frühling auf Winter trifft. Oder der Tag mit einem Powder Run anfängt und mit "slushy turns" endet. Die Spring Classics am Kaunertaler Gletscher verbinden das Beste aus beiden Welten - warme Temperaturen und weichen Schnee, grüne Täler und weiße Berge.
-ZUM EVENT
-Top Event
-Sa. 17.Apr.2027 - 09:00
-Open faces freeride contests Kaunertal
-17.04.2027 - KAUNERTALER GLETSCHER
-Freeride Action auf höchstem Niveau am 17. April 2027 am Kaunertaler Gletscher.  
 ZUM EVENT
 ALLE TOP-EVENTS ANZEIGEN
 Events & Veranstaltungen
@@ -193,16 +193,16 @@ TÄGLICH
 29.11.2026 - 06.01.2027
 Grüble Weihnacht
 Rieder Weihnachtsweg
-Ried im Oberinntal
-SAMSTAG
-12.12.2026
-Rieder Schlossadvent
-Advent in Ried im Oberinntal
 Pfunds
 SAMSTAG & SONNTAG
 12.12.2026 - 13.12.2026
 Krippenausstellung
 Auf zum Krippa schauga!
+Ried im Oberinntal
+SAMSTAG
+19.12.2026
+Advent im Garten
+im Gartenhotel Linde
 ALLE VERANSTALTUNGEN VOR ORT
 NATUREISLAUFFLÄCHE, TUBINGBAHN, ÜBERDACHTES FÖRDERBAND & VIELES MEHR
 Winter.Wunder.Welt Nauders
@@ -266,8 +266,8 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-0 C°
-weather.symbol.text.29
+-3 C°
+sonnig, dünne hohe Schleierwolken
 100
 40
 Neuschnee
@@ -412,8 +412,8 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-0 C°
-weather.symbol.text.29
+-3 C°
+sonnig, dünne hohe Schleierwolken
 100
 40
 Neuschnee
@@ -582,8 +582,8 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-0 C°
-weather.symbol.text.29
+-3 C°
+sonnig, dünne hohe Schleierwolken
 100
 40
 Neuschnee
@@ -794,8 +794,8 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-0 C°
-weather.symbol.text.29
+-3 C°
+sonnig, dünne hohe Schleierwolken
 100
 40
 Neuschnee
