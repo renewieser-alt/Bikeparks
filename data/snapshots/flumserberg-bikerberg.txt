@@ -13,9 +13,6 @@ Ablehnen
 Hauptinhalt
 sr.skip-to.table-of-contents
 Hauptnavigation
-Am Sonntag, 13. Dezember ist die Langlaufloipe Madils (klassisch) sowie die Rennloipe Madils aufgrund des Langlaufrennens Voralpencup Madils von 09.45 bis ca. 12.15 Uhr gesperrt.
-Bitte beachten: Die Schlittelpiste von Prodalp nach Tannenheim ist aktuell noch nicht geöffnet. Das aktuelle Winterangebot finden Sie unter:
-GEÖFFNETE ANLAGEN
 INFORMATIONEN
 HEADER.MENU.SR-ONLY.CURRENT
 Toggle sub menu
@@ -46,12 +43,12 @@ BikerTransport-Tageskarten
 Saisonkarte inklusive BikerTransport
 13/17
 Betriebs­zeiten
--4 °C
+1 °C
 Webcams
 Karte
 13/17
 Betriebs­zeiten
--4 °C
+1 °C
 Webcams
 Karte
 ÖFFNUNGSZEITEN UND TARIFE
@@ -185,9 +182,6 @@ Ablehnen
 Hauptinhalt
 sr.skip-to.table-of-contents
 Hauptnavigation
-Am Sonntag, 13. Dezember ist die Langlaufloipe Madils (klassisch) sowie die Rennloipe Madils aufgrund des Langlaufrennens Voralpencup Madils von 09.45 bis ca. 12.15 Uhr gesperrt.
-Bitte beachten: Die Schlittelpiste von Prodalp nach Tannenheim ist aktuell noch nicht geöffnet. Das aktuelle Winterangebot finden Sie unter:
-GEÖFFNETE ANLAGEN
 INFORMATIONEN
 HEADER.MENU.SR-ONLY.CURRENT
 Toggle sub menu
@@ -201,17 +195,17 @@ DE
 TICKETS
 Table Of Content
 Alle offenen Anlagen auf einen Blick
-Samstag, 12. Dezember 2026
+Sonntag, 13. Dezember 2026
 Aktuell geöffnete Anlagen
 Noch mehr Informationen zum Flumserberg
 13/17
 Betriebs­zeiten
--4 °C
+1 °C
 Webcams
 Karte
 13/17
 Betriebs­zeiten
--4 °C
+1 °C
 Webcams
 Karte
 Geöffnete Anlagen am Flumserberg
@@ -225,15 +219,15 @@ Welche Bahnen, Pisten, Snowparks, Langlaufloipen, Schlittelbahnen und Winterwand
 Anmelden für «Flumserberg heute» – Wintersportbericht 
 WINTERSPORTBERICHT
 WINTERBERICHT VOM
-Samstag, 12. Dezember 2026
+Sonntag, 13. Dezember 2026
 Maschgenkamm
 Tannenboden
 Schneehöhe:
 100 cm
-50 cm
+55 cm
 Neuschnee:
-40 cm
-20 cm
+0 cm
+0 cm
 Offene Anlagen
 13/17
 Totale Pistenlänge
@@ -251,15 +245,15 @@ präp. Winterwanderwegkilometer 31/35
 Schneeschuhtrails
 offene Schneeschuhtrails 3/3
 Langlauf
-präp. Loipenkilometer 15/20
+präp. Loipenkilometer 19/20
 Snowparks
 offene Snowparks 1/3
 Restaurant
 offene Restaurants 13/25
 Bar
-offene Bars 5/13
+offene Bars 4/11
 INTERSPORT Network Flumserberg
-offene Filialen 3/3
+offene Filialen 2/3
 LVS Avalanche Training Center
 offenes LVS Avalanche Training Center 1/1
 Skitouren-Pisten
@@ -321,9 +315,6 @@ Ablehnen
 Hauptinhalt
 sr.skip-to.table-of-contents
 Hauptnavigation
-Am Sonntag, 13. Dezember ist die Langlaufloipe Madils (klassisch) sowie die Rennloipe Madils aufgrund des Langlaufrennens Voralpencup Madils von 09.45 bis ca. 12.15 Uhr gesperrt.
-Bitte beachten: Die Schlittelpiste von Prodalp nach Tannenheim ist aktuell noch nicht geöffnet. Das aktuelle Winterangebot finden Sie unter:
-GEÖFFNETE ANLAGEN
 INFORMATIONEN
 HEADER.MENU.SR-ONLY.CURRENT
 Toggle sub menu
@@ -341,22 +332,20 @@ Bergbahnen
 Gastronomie & Sportgeschäfte
 Kassen
 Heidiland Infostelle Flumserberg
-Fahrplanperiode 2026
 Fahrplanperiode 2027
 Weitere Informationen
 Aktuelles
 Öffnungszeiten Kassen
 Heidiland Infostelle Flumserberg
-Fahrplanperiode 2026
 Fahrplanperiode 2027
 13/17
 Betriebs­zeiten
--4 °C
+1 °C
 Webcams
 Karte
 13/17
 Betriebs­zeiten
--4 °C
+1 °C
 Webcams
 Karte
 Betriebszeiten
@@ -369,7 +358,6 @@ Wann startet die Wintersaison am Flumserberg? Wie lange sind die jeweiligen Anla
 Der tägliche Winterbetrieb 2026/27 am Flumserberg läuft. Das Angebot wird nach Möglichkeit laufend ausgebaut. 
 Den aktuellen Status finden Sie unter:
 AKTUELL GEÖFFNETE ANLAGEN
-Langlaufen: Madils-Loipe (klassisch) und Rennpiste Madils sind am Sonntag, 13. Dezember 2026 aufgrund des VAC Langlaufrennen von 09.30 bis 13.00 Uhr gesperrt.
 Winterprospekt mit Panorama
 TÄGLICHER SKIBETRIEB WINTERSAISON 2026/27
 Bergbahnen
@@ -411,18 +399,124 @@ Unterterzen 07.30 bis 17.50 Uhr
 Heidiland Infostelle Flumserberg
 Die Heidiland Infostelle Flumserberg ist wie folgt für sie geöffnet:
 Montag bis Sonntag 08.30 bis 12.00 und 13.00 bis 17.00 Uhr
-ÜBERSICHT
-Fahrplanperiode 2026
-Hier finden Sie die geplanten Betriebszeiten der Fahrplanperiode 2026, welche vom Sonntag, 14. Dezember 2025 bis Samstag, 12. Dezember 2026 dauert.
-BETRIEBSZEITEN WÄHREND DER FAHRPLANPERIODE 2026
 Fahrplanperiode 2027
-Hier finden Sie die Betriebszeiten der Fahrplanperiode 2027.
+Hier finden Sie die Betriebszeiten der Fahrplanperiode ab Sonntag, 13. Dezember 2026 bis Samstag, 11. Dezember 2027 im Überblick. 
 Die Wintersaison 2026/27 endet am Ostermontag, 29. März 2027. Bitte beachten Sie, dass die Gondelbahn SeeJet, aufgrund einer Grossrevision vom Dienstag, 30. März 2027 bis zum Freitag, 11. Juni 2027 ausser Betrieb ist.
 BETRIEBSZEITEN WÄHREND DER FAHRPLANPERIODE 2027
 Weitere Informationen
 Weitere Wintererlebnisse
 Sportgeschäfte
 Restaurants
+Newsletter
+Ob anstehende Events, Sonderangebote oder interessante Neuigkeiten - melden Sie sich noch heute für den Flumserberg Newsletter an und seien Sie stets über die aktuellsten Highlights vom Flumserberg informiert. Eine Abmeldung vom Newsletter ist jederzeit wieder möglich.
+Bergbahnen Flumserberg
+Molseralpstrasse 9
+8898 Flumserberg
++41 81 720 15 15
++41 81 720 15 19  
+info@flumserbergbahnen.ch
+Heidiland Tourismus
+Infostelle Flumserberg
+Flumserbergstrasse 196
+8898 Flumserberg
++41 81 720 18 18
+flumserberg@heidiland.com
+Schweizer Ski- und Snowboardschule
+Flumserbergstrasse 196
+8898 Flumserberg
++41 81 733 39 39
+info@sssf.ch
+Wissenswertes
+Bergbahnen Flumserberg
+Kontakt
+Jobs
+Fundservice
+Downloads & Medien
+Gutschein bestellen
+Prospektbestellung
+© 2020 Bergbahnen Flumserberg AG
+Partner
+AGB
+Datenschutz
+Impressum
+
+### https://www.flumserberg.ch/tarife-tickets
+Diese Webseite verwendet Cookies
+Wir verwenden Cookies, um Inhalte und Anzeigen zu personalisieren, Funktionen für soziale Medien anbieten zu können und die Zugriffe auf unsere Webseite zu analysieren. Ausserdem geben wir Informationen zu Ihrer Verwendung unserer Webseite an unsere Partner für soziale Medien, Werbung und Analysen weiter. Unsere Partner führen diese Informationen möglicherweise mit weiteren Daten zusammen, die Sie ihnen bereitgestellt haben oder die sie im Rahmen Ihrer Nutzung der Dienste gesammelt haben.
+Einwilligungsauswahl
+Notwendig
+Präferenzen
+Statistiken
+Marketing
+Details zeigen
+Alle zulassen
+Auswahl erlauben
+Ablehnen
+Hauptinhalt
+sr.skip-to.table-of-contents
+Hauptnavigation
+INFORMATIONEN
+HEADER.MENU.SR-ONLY.CURRENT
+Toggle sub menu
+WINTER ERLEBEN
+Toggle sub menu
+SOMMER ERLEBEN
+Toggle sub menu
+EVENTS
+UNTERKÜNFTE
+DE
+TICKETS
+Table Of Content
+Die Preise am Flumserberg
+Webshop
+Jahreskarte
+Wintertickets
+13/17
+Betriebs­zeiten
+1 °C
+Webcams
+Karte
+13/17
+Betriebs­zeiten
+1 °C
+Webcams
+Karte
+Tarife & Tickets
+ Home
+ Informationen
+ Tarife & Tickets
+FÜR KOSTBARES FERIENGLÜCK
+Die Preise am Flumserberg
+Gönnen Sie sich eine wohlverdiente Auszeit in der einzigartigen Bergwelt zwischen Zürich und Chur! Von Skitickets, über Gruppenpreise und Schultarife für den Winter, bis hin zu abgestimmten Angeboten für sommerliches Vergnügen am BikerBerg Flumserberg auf der Rodelbahn FLOOMZER oder dem Kletterturm CLiiMBER – informieren Sie sich über die verschiedenen Preise.
+Folgende Tarife und Tickets sind Ihre Eintrittskarte für erlebnisreiche Ferientage am Flumserberg:
+JETZT WINTERTICKET SICHERN
+Webshop
+Tarife Jahreskarten
+Sie möchten den Flumserberg gerne das ganze Jahr geniessen? Alle Infos zur Jahreskarte erhalten Sie hier.
+ZU DEN TARIFEN
+FREUDE SCHENKEN
+Geschenkideen
+Sie sind auf der Suche nach einem passenden Präsent? Wie wäre es mit einem Flumserberg-Wertgutschein?
+MEHR ERFAHREN
+12
+Ein- & Mehrtages Skitickets
+Sichern Sie sich Ihr Ein- oder Mehrtages-Skiticket und geniessen Sie perfekte Pistentage, frische Bergluft und jede Menge Wintersport.
+ZU DEN TARIFEN
+Tarife Schlitteltickets
+Mit dem Schlittelticket erleben Sie winterlichen Fahrspass, rasante Abfahrten und unvergessliche Momente inmitten der verschneiten Bergwelt.
+ZU DEN TARIFEN
+Schneeschuhlaufen, Winterwandern & Skitouren
+Ob beim Schneeschuhlaufen, Winterwandern oder auf Skitour – erkunden Sie verschneite Landschaften, geniessen Sie die klare Bergluft und erleben Sie die Natur von ihrer schönsten Seite.
+ZU DEN TARIFEN
+Gruppenpreise Winter
+Ob Skitag, Winterausflug oder gemeinsames Abenteuer in den Bergen – profitieren Sie von attraktiven Gruppenpreisen und geniessen Sie unvergessliche Wintermomente gemeinsam.
+ZU DEN TARIFEN
+Winter-Tarife für Schulklassen
+Planen Sie den nächsten Klassenausflug? Entdecken Sie, warum der Flumserberg zum unvergesslichen Wintererlebnis für Schulen und Gruppen wird.
+ZU DEN TARIFEN
+Busgruppenpreise Winter
+Profitieren Sie von speziellen Konditionen für Busgruppen und machen Sie Ihren Winterausflug in die Berge zu einem rundum gelungenen Erlebnis.
+ZU DEN TARIFEN
 Newsletter
 Ob anstehende Events, Sonderangebote oder interessante Neuigkeiten - melden Sie sich noch heute für den Flumserberg Newsletter an und seien Sie stets über die aktuellsten Highlights vom Flumserberg informiert. Eine Abmeldung vom Newsletter ist jederzeit wieder möglich.
 Bergbahnen Flumserberg
