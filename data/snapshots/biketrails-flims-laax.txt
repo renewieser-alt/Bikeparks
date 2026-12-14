@@ -24,7 +24,7 @@ Day Pass Bike Starter
 Your bike ticket for the summer! Access from Flims to Startgels with the FlemX.
 Biketrails FLIMS LAAX Community
 Biketrails FLIMS LAAX Community Events
-Summer 2026 on the FLIMS LAAX bike trails will once again be full of action and unforgettable events! It all kicks off at the start of the summer season with the SUMMER SENDER, cool tricks and the best vibes guaranteed. Throughout the summer, you can look forward to more Community Ride Outs and, to wrap things up, the now iconic Dual Slalom on October 3rd in the Mini Pipe at Crap Sogn Gion. Stay tuned and follow us on Instagram @biketrails_flimslaax!
+Summer 2026 on the Biketrails FLIMS LAAX will once again be full of action and unforgettable events! It all kicks off at the start of the summer season with the SUMMER SENDER, cool tricks and the best vibes guaranteed. Throughout the summer, more Community Ride Outs await you and to finish, the now iconic Dual Slalom on October 3rd in the Mini Pipe at Crap Sogn Gion. Stay tuned and follow us on Instagram @biketrails_flimslaax!
 Follow us on Instagram
 Bike trails FLIMS LAAX
 Foppa Trail
@@ -37,33 +37,33 @@ Jumps & Flow on the Upper and Lower Runca Trail
 Do you want to ride one of the longest Flow Country Trails in all of Europe? As a rookie, you roll over easy waves, as a pro you jump or surf over doubles, tables, and waves. With its various jumps and berms, the Runca Trail is a playground that guarantees maximum flow. The trail starts at Startgels.
 Distance: 7.6 km
 Total descent: 740 m
-Access: FlemX
+Feeder: FlemX
 Outdoor Active: Upper Runca Trail
 Outdoor Active: Lower Runca Trail
 The Segnestrail: As diverse as mountain biking
 The Segnes Trail is made just for you with its natural character and many elements such as stone slabs, jumps, and berms. The trail can be characterized as a moderately difficult technical enduro singletrail and is aimed at advanced bikers. The Segnestrail merges into the Runca Trail at Startgels.
 Distance: 3.7 km
 Total descent: 486 m
-Access: FlemX from Station Segnes
+Feeder: FlemX from Station Segnes
 Outdoor Active: Segnestrail
 Our Nagens and Greenvalley Trail as enduro trail
 The trail starts in open terrain and, with its flowing lines, offers a perfect warm-up for the rest of the trail. Sprinkled with a few jumps, side-hits, and berms, it continues into more technically rough terrain, surrounded by forest. Last but not least, the new trail leads you into the legendary Green Valley.
 Distance: 5.9 km
 Total descent: 747 m
-Access: FlemX from Station Nagens Sura
+Feeder: FlemX from Station Nagens Sura
 Outdoor Active: Nagens Trail
 Outdoor Active: Greenvalley Trail
 7 kilometers of flow experience on the Never End Trail
-On the 7 km long freeride route from Crap Sogn Gion to Laax, you will have action and fun. The fast and rocky trail with its numerous jumps is technically demanding and aimed at good bikers who ride in the medium to difficult difficulty range. The Never End combines Northshore elements with wild nature.
+On the 7 km long freeride route from Crap Sogn Gion to Laax, you will have action and fun. The fast and rocky trail with its numerous jumps is technically demanding and aimed at good bikers who ride in the medium to difficult range. The Never End combines Northshore elements with wild nature.
 Distance: 7 km
 Total descent: 1150 m
 Access: Cable car Laax – Crap Sogn Gion
 Outdoor Active: Never End Trail
 Vorab Trail
-The high-alpine Vorab Trail with its rocky descents is a unique experience. At 2571m you go up to the mountain station at Vorab, the highest point of the bike route. But it's not just the panorama that impresses, the trail itself is also a unique experience. 100% slickrock! In the lower part you reach the Nagens Trail all the way to Flims.
+The high-alpine Vorab Trail with its rocky descents is a unique experience. At 2571m, you head up to the mountain station at Vorab, the highest point of the bike route. But it's not just the panorama that impresses, the trail itself is also a unique experience. 100% slickrock! In the lower section, you reach the Nagens Trail all the way to Flims.
 Outdoor Active: Vorab Trail
 Crest la Siala
-From the Crap Sogn Gion station to the start of the trail, you only have to conquer a few meters of elevation. Once you arrive, you will be rewarded with a wonderful view from the Vorab Glacier over the Flimserstein all the way down to Flims. Then the real fun begins. From the start of Crest la Siala down to the stream, you follow a rocky single trail with many switchbacks, where fun is guaranteed. Follow this trail until you reach the Plaun plain. From here, you have various options for further trail adventures that will take you back to the valley.
+From the Crap Sogn Gion station to the start of the trail, you only have to conquer a few meters of elevation. Once you arrive, you will be rewarded with a wonderful view from the Vorab Glacier over the Flimserstein all the way down to Flims. Then the real fun begins. From the start of Crest la Siala down to the stream, you follow a rocky single trail with many switchbacks, guaranteeing lots of fun. Follow this trail until you reach the Plaun plain. From here, you have various options for further trail adventures that will take you back to the valley.
 Outdoor Active: Crest la Siala
 Fairtrail Graubünden
 Fairtrail has been promoting respectful coexistence on hiking and biking trails since 2019 and raises awareness for consideration towards fellow people, nature, agriculture, and wildlife.
@@ -80,7 +80,7 @@ Gravity Card
 Visit the 30 best bike parks and the most legendary trails in Europe – with just one ticket: The Gravity Card is your key to an unforgettable bike summer.
 To Gravity Card
 Sendas Alpinas
-After more than 10 successful years with our snowboard series "Crap Show" and the freeski series "Crap Attack", it was time to give bikers a place in our resort as well. At the "Sendas Alpinas", local and invited riders show their skills on the various trails that LAAX has to offer.
+After more than 10 successful years with our snowboard series 'Crap Show' and the freeski series 'Crap Attack', it was time to give bikers a place in our resort as well. At the 'Sendas Alpinas', local and invited riders show their skills on the various trails that LAAX has to offer.
 View now
 Copyright © 2025 - Weisse Arena Gruppe
 PARTNERS
@@ -120,11 +120,11 @@ Winter
 Cash desks
 LAAX Store
 Today
-Sunday 13 December
+Monday 14 December
 View live map
 Mountain railways
 0 open
-16 closed
+17 closed
 Ticket offices
 0 open
 3 closed
@@ -248,15 +248,14 @@ Show 2 more dates
 View on map
 Chairlift Falera
 0 open
-0 closed
+1 closed
 SB 4 Falera - Curnius
-Opening soon
+Closed
 · Opens Friday 08:30
-12 Dec – 13 Dec 2026
-Sat, Sun
-Winter (weekend operation)
+18 Dec 2026 – 21 Mar 2027
+Daily
 08:30 – 16:30
-Show 5 more dates
+Show 4 more dates
 View on map
 Other mountain railways
 0 open
@@ -310,11 +309,11 @@ Falera
 Closed
 Opens Friday 08:00
 OPENING HOURS
-12 Dec – 13 Dec 2026
-Sat, Sun
-Winter Opening II
+18 Dec 2026 – 3 Jan 2027
+Daily
+Winter Peak Season I
 08:00 – 16:30
-Show 6 more dates
+Show 5 more dates
 Phone:
 +41 81 927 71 05
 Email:

@@ -55,7 +55,7 @@ Finden Sie das passende Tickets für Ihren Aufenthalt.
 CORVIGLIA & MUOTTAS MURAGL
 BERGERLEBNISSE IM ENGADIN
 Entdecken Sie die schönsten Seiten von Corviglia und Muottas Muragl: beeindruckende Panoramen, alpine Natur und besondere Momente für die ganze Familie.
-+44
++22
 FREUDE SCHENKEN
 GUTSCHEINE UND SOUVENIRS
 Unsere Auswahl an hochwertigen Artikeln und Gutscheinen ist ideal für alle, die das alpine Lebensgefühl teilen. Ob stilvolle Accessoires, praktische Begleiter für aktive Tage oder ein Wertgutschein für unvergessliche Bergerlebnisse, kulinarische Genüsse oder Übernachtungen in unseren Hotels: Wählen Sie das passende Geschenk, bestellen Sie es bequem von zu Hause aus und lassen Sie es sich direkt per Post liefern.
@@ -132,7 +132,7 @@ Winterfahrplan
 28.11.26 - 04.04.27
 Offen
 St.Moritz Dorf – Chantarella
-07:40 Erste Bergfahrt
+07:45 Erste Bergfahrt
 07:55 Erste Talfahrt
 16:55 Letzte Bergfahrt
 17:10 Letzte Talfahrt
@@ -143,7 +143,7 @@ Winterfahrplan
 28.11.26 - 04.04.27
 Offen
 Chantarella – Corviglia
-07:45 Erste Bergfahrt
+07:50 Erste Bergfahrt
 08:00 Erste Talfahrt
 16:15 Letzte Bergfahrt
 17:00 Letzte Talfahrt

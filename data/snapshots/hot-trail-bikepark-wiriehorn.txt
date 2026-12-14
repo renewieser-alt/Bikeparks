@@ -593,7 +593,7 @@ Temperatur
 Talstation Riedli (984 m.ü.M.)
 2 °C
 Bergstation Nüegg (1418 m.ü.M.)
-1 °C
+2 °C
 Schnee / Lawinengefahr
 Schnee
 Schneehöhe
@@ -609,8 +609,8 @@ Tubelfärrich (1725 m.ü.M.)
 16.02.2026
 Lawinengefahr
 Wiriehorn
-erhebliche Lawinengefahr
-Gefahrenstufe "erheblich" (3-) an West- über Nordost- bis Südosthängen über 2000m.
+mässige Lawinengefahr
+Gefahrenstufe "mässig" (2) an Ost- über Süd- bis Westhängen unter 2400m.
 Anlagen (geschlossen)
 A • Wiriehorn: Riedli–Nüegg
 B • Skilift Skischule (beim Ferienzentrum)
@@ -675,7 +675,7 @@ offen
 in Vorbereitung
 geschlossen
 keine Meldung
-Letzte Änderung: 13.12.2026 20:30 Uhr
+Letzte Änderung: 14.12.2026 22:30 Uhr
 Pistenplan
 Preise Sommer
 Bergbahn

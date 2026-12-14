@@ -20,7 +20,7 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-1 C°
+0 C°
 stark bewölkt, noch einzelne Schneeschauer
 100
 40
@@ -31,7 +31,7 @@ ANLAGEN
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET
-2 /8
+2 /4
 Hütten & Berggastro
 JETZT ONLINE - FRÜHBUCHER - BONUS SICHERN! Bestpreis garantiert.
 Online-Skiticket kaufen und direkt auf die Piste!
@@ -99,10 +99,6 @@ ZUM EVENT
 ALLE TOP-EVENTS ANZEIGEN
 Events & Veranstaltungen
 Kaunertal
-11.12.2026 - 13.12.2026
-ELOOA Opening Camp
-11.12.-13.12.2026
-Kaunertal
 21.12.2026 - 22.03.2027
 Rodelabend
 Jeden Montag
@@ -110,6 +106,10 @@ Kaunertal
 21.12.2026 - 29.03.2027
 Schnuppertag Freeride
 Jeden Montag
+Kaunertal
+22.12.2026 - 23.03.2027
+Langlauf Schnupperkurs - Klassisch
+Jeden Dienstag
 ALLE VERANSTALTUNGEN VOR ORT
 Top Event
 So. 20.Dez.2026 - 15:00
@@ -124,37 +124,37 @@ AUF DER LÄRCHENALM
 LEIDER BEREITS AUSGEBUCHT Genießen Sie im urigen Ambiente der Lärchenalm ein traditionelles Silvester Menü mit Live Musik, Feuerwerk und anschließendem Silvesterrodeln.
 ZUM EVENT
 Top Event
-Mo. 15.Mär.2027 - So. 21.Mär.2027
-Golden Mountain Beats
-COOLE SOUNDS, SONNENSKILAUF AUF PERFEKTEN PISTEN UND KULINARISCHEN HOCHGENUSS.
-GOLDEN MOUNTAIN BEATS IT’S SHOWTIME!  15.03. - 21.03.2027
+Do. 31.Dez.2026 - 21:00
+Silvesterparty
+DER FREIWILLIGEN FEUERWEHR NAUDERS
+Ortszentrum | Herzlplatz
 ZUM EVENT
 Top Event
-Do. 27.Mai.2027 - So. 30.Mai.2027
-Green Days 2027
-Das Opening-Wochenende der 3-Länder Enduro Trails in Nauders am Reschenpass. Die Green Days markieren den Start in die Bikesaison – mit geführten Touren, Techniktrainings und jeder Menge Trail Spaß.  Sei dabei und erlebe ein unvergessliches Wochenende voller Action und guter Stimmung!    
+Di. 05.Jan.2027 - Mo. 01.Feb.2027
+Frozen Lights
+DIE EISLAUFSHOW IN NAUDERS AM RESCHENPASS!
+In der Winter.Wunder.Welt Warm Up & After Show Party mit DJ 
 ZUM EVENT
 Top Event
-Sa. 12.Dez.2026 - So. 13.Dez.2026
-Winteropening
-OPENING PARTY F.A.B.M. & BRONK
-Winteropening Nauders – Skifahren, feiern, gemeinsam den Winter starten! SKITESTIVAL - PARTY - PERFEKTE PISTEN   Der Winter ist zurück in Nauders. Am 12. und 13. Dezember 2026 feiern wir gemeinsam den Start in die neue Skisaison, mit Skitestfestival, Opening Party und den ersten gemeinsamen Tagen auf der Piste.   Opening Party: Samstag 12.12. mit DJ F.A.B.M., Sonntag 13.12. mit DJ Sebastian Bronk.   Beim Skitestfestival, veranstaltet mit h2o-tours & engelhornsports, dreht sich alles ums Testen und Ausprobieren.   Das Skigebiet ist bereits ab 11.12.2026 geöffnet.
+Sa. 09.Jan.2027 - 09:00
+Open Faces
+FREERIDE CONTEST IN NAUDERS
+Freeride-Action und spektakuläre Lines beim ersten OPEN FACES Contest am 09.01.2027 in Nauders!
 ZUM EVENT
 ALLE TOP-EVENTS ANZEIGEN
 Events & Veranstaltungen
 Nauders
-JEDEN MONTAG
-14.12.2026 - 29.03.2027
-Geführte Wanderung Plamort
-Naturerlebnis Plamort
-Nauders
-JEDEN MITTWOCH
-16.12.2026 - 31.03.2027
-Geführte Wanderung Mutzkopf
-Naturerlebnis Mutzkopf
-Nauders
 16.12.2026 - 10.03.2027
 DJ on Ice in der Winter.Wunder.Welt
+Nauders
+JEDEN DONNERSTAG
+17.12.2026 - 01.04.2027
+Rodel- & Fondueabend
+auf der Lärchenalm
+Nauders
+JEDEN FREITAG
+11.12.2026 - 02.04.2027
+Lama Trekking
 ALLE VERANSTALTUNGEN VOR ORT
 Top Event
 Mo. 14.Dez.2026 - Do. 18.Mär.2027
@@ -198,10 +198,11 @@ SAMSTAG
 19.12.2026
 Advent im Garten
 im Gartenhotel Linde
-Prutz
-SONNTAG
-20.12.2026
-Advent im Winkl
+Pfunds
+SAMSTAG & SONNTAG
+19.12.2026 - 20.12.2026
+Pfundser Weihnacht - Weihnachtskonzert
+Pfunds Kerle
 ALLE VERANSTALTUNGEN VOR ORT
 NATUREISLAUFFLÄCHE, TUBINGBAHN, ÜBERDACHTES FÖRDERBAND & VIELES MEHR
 Winter.Wunder.Welt Nauders
@@ -265,7 +266,7 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-1 C°
+0 C°
 stark bewölkt, noch einzelne Schneeschauer
 100
 40
@@ -276,7 +277,7 @@ ANLAGEN
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET
-2 /8
+2 /4
 Hütten & Berggastro
 Reschenstraße ab sofort wieder frei befahrbar
 PREISE & TARIFE
@@ -411,7 +412,7 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-1 C°
+0 C°
 stark bewölkt, noch einzelne Schneeschauer
 100
 40
@@ -422,7 +423,7 @@ ANLAGEN
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET
-2 /8
+2 /4
 Hütten & Berggastro
 Reschenstraße ab sofort wieder frei befahrbar
 TERRA RAETICA TRAILS
@@ -581,7 +582,7 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-1 C°
+0 C°
 stark bewölkt, noch einzelne Schneeschauer
 100
 40
@@ -592,7 +593,7 @@ ANLAGEN
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET
-2 /8
+2 /4
 Hütten & Berggastro
 Reschenstraße ab sofort wieder frei befahrbar
 SKIPASSPREISE
@@ -793,7 +794,7 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-1 C°
+0 C°
 stark bewölkt, noch einzelne Schneeschauer
 100
 40
@@ -804,7 +805,7 @@ ANLAGEN
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET
-2 /8
+2 /4
 Hütten & Berggastro
 Reschenstraße ab sofort wieder frei befahrbar
 SOMMER- & WINTERBERGBAHNEN IN NAUDERS
