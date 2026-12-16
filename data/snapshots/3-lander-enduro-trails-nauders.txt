@@ -20,8 +20,8 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-0 C°
-stark bewölkt, noch einzelne Schneeschauer
+7 C°
+sonnig, dünne hohe Schleierwolken
 100
 40
 Neuschnee
@@ -266,8 +266,8 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-0 C°
-stark bewölkt, noch einzelne Schneeschauer
+7 C°
+sonnig, dünne hohe Schleierwolken
 100
 40
 Neuschnee
@@ -412,8 +412,8 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-0 C°
-stark bewölkt, noch einzelne Schneeschauer
+7 C°
+sonnig, dünne hohe Schleierwolken
 100
 40
 Neuschnee
@@ -582,8 +582,8 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-0 C°
-stark bewölkt, noch einzelne Schneeschauer
+7 C°
+sonnig, dünne hohe Schleierwolken
 100
 40
 Neuschnee
@@ -794,8 +794,8 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-0 C°
-stark bewölkt, noch einzelne Schneeschauer
+7 C°
+sonnig, dünne hohe Schleierwolken
 100
 40
 Neuschnee

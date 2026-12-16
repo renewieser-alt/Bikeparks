@@ -138,12 +138,12 @@ Job postings
 PR, Media & Influencer
 #HEARTBEATOFTHEALPS
 © Ötztal Tourismus / Bergbahnen Sölden
-0.0 °C
+1.0 °C
 Live
-20-130 cm
-15/31
-70.6/147.2km
-24/31
+20-123 cm
+27/31
+126.3/147.2km
+26/31
 
 ### https://www.soelden.com/en/activities/summer/bike-republic-soelden/bikepark-tickets
 This website uses cookies
@@ -278,12 +278,12 @@ Data privacy
 GTC
 Accessibility
 © Ötztal Tourismus / Bergbahnen Sölden
-0.0 °C
+1.0 °C
 Live
-20-130 cm
-15/31
-70.6/147.2km
-24/31
+20-123 cm
+27/31
+126.3/147.2km
+26/31
 
 ### https://www.soelden.com/en/activities/summer/bike-republic-soelden/trails-tours-routes/bikepark-with-lift-assistance
 This website uses cookies
@@ -428,12 +428,12 @@ Data privacy
 GTC
 Accessibility
 © Ötztal Tourismus / Bergbahnen Sölden
-0.0 °C
+1.0 °C
 Live
-20-130 cm
-15/31
-70.6/147.2km
-24/31
+20-123 cm
+27/31
+126.3/147.2km
+26/31
 
 ### https://www.soelden.com/en/activities/summer/bike-republic-soelden/bikepark-tickets/lifts-shuttle-operating-times
 This website uses cookies
@@ -575,12 +575,12 @@ Data privacy
 GTC
 Accessibility
 © Ötztal Tourismus / Bergbahnen Sölden
-0.0 °C
+1.0 °C
 Live
-20-130 cm
-15/31
-70.6/147.2km
-24/31
+20-123 cm
+27/31
+126.3/147.2km
+26/31
 
 ### https://www.soelden.com/en/activities/summer/bike-republic-soelden/bikepark-tickets/bike-ticket-prices
 This website uses cookies
@@ -814,9 +814,9 @@ Data privacy
 GTC
 Accessibility
 © Ötztal Tourismus / Bergbahnen Sölden
-0.0 °C
+1.0 °C
 Live
-20-130 cm
-15/31
-70.6/147.2km
-24/31
+20-123 cm
+27/31
+126.3/147.2km
+26/31

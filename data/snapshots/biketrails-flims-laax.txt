@@ -120,11 +120,11 @@ Winter
 Cash desks
 LAAX Store
 Today
-Monday 14 December
+Wednesday 16 December
 View live map
 Mountain railways
 0 open
-17 closed
+18 closed
 Ticket offices
 0 open
 3 closed
@@ -186,7 +186,7 @@ Arena Express
 0 closed
 GB 8 Flims - Plaun (1.Sektion)
 Opening soon
-· Opens tomorrow 08:30
+· Opens today 08:30
 5 Dec 2026 – 29 Mar 2027
 Daily
 08:30 – 16:15
@@ -196,7 +196,7 @@ Show 1 more date
 View on map
 GB 8 Plaun - Scansinas (2.Sektion)
 Opening soon
-· Opens tomorrow 08:45
+· Opens today 08:45
 12 Dec 2026 – 29 Mar 2027
 Daily
 08:45 – 16:30
@@ -204,7 +204,7 @@ Show 1 more date
 View on map
 GB 8 Scansinas - Nagens (3.Sektion)
 Opening soon
-· Opens tomorrow 08:45
+· Opens today 08:45
 12 Dec 2026 – 29 Mar 2027
 Daily
 08:45 – 16:30
@@ -215,7 +215,7 @@ Aerial cableway LAAX
 0 closed
 LSB 1 Laax Murschetg - Crap Sogn Gion
 Opening soon
-· Opens tomorrow 08:30
+· Opens today 08:30
 5 Dec 2026 – 29 Mar 2027
 Daily
 08:30 – 16:15
@@ -228,7 +228,7 @@ View on map
 0 closed
 GB 12 Laax Murschetg - Larnags (1.Sektion)
 Opening soon
-· Opens tomorrow 08:30
+· Opens today 08:30
 7 Dec 2026 – 29 Mar 2027
 Daily
 08:30 – 16:30
@@ -238,7 +238,7 @@ Show 2 more dates
 View on map
 GB 12 Larnags - Curnius (2.Sektion)
 Opening soon
-· Opens tomorrow 08:30
+· Opens today 08:30
 7 Dec 2026 – 29 Mar 2027
 Daily
 08:30 – 16:30
@@ -259,7 +259,7 @@ Show 4 more dates
 View on map
 Other mountain railways
 0 open
-11 closed
+12 closed
 Show all 19 other lifts
 * Subject to change
 All lifts are displayed live .
@@ -268,7 +268,7 @@ Treetop Trail Winter 2026/27
 View live map
 Treetop Walk
 Opening soon
-· Opens tomorrow 10:00
+· Opens today 10:00
 21 Nov 2026 – 30 Apr 2027
 Daily
 Winter (November - April)
@@ -280,7 +280,7 @@ Summer
 Mountain railway ticket offices
 Flims
 Closed
-Opens tomorrow 08:00
+Opens today 08:00
 OPENING HOURS
 4 Dec 2026 – 15 Apr 2027
 Daily
@@ -293,7 +293,7 @@ Address:
 Base station, 7017 Flims
 Laax
 Closed
-Opens tomorrow 08:00
+Opens today 08:00
 OPENING HOURS
 21 Nov 2026 – 15 Apr 2027
 Daily
