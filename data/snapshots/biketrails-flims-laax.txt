@@ -123,8 +123,8 @@ Today
 Wednesday 16 December
 View live map
 Mountain railways
-0 open
-18 closed
+5 open
+17 closed
 Ticket offices
 0 open
 3 closed
@@ -182,11 +182,10 @@ Descent
 16:00 – 16:30
 View on map
 Arena Express
-0 open
+1 open
 0 closed
 GB 8 Flims - Plaun (1.Sektion)
-Opening soon
-· Opens today 08:30
+Open
 5 Dec 2026 – 29 Mar 2027
 Daily
 08:30 – 16:15
@@ -196,7 +195,7 @@ Show 1 more date
 View on map
 GB 8 Plaun - Scansinas (2.Sektion)
 Opening soon
-· Opens today 08:45
+· Opens tomorrow 08:45
 12 Dec 2026 – 29 Mar 2027
 Daily
 08:45 – 16:30
@@ -204,18 +203,17 @@ Show 1 more date
 View on map
 GB 8 Scansinas - Nagens (3.Sektion)
 Opening soon
-· Opens today 08:45
+· Opens tomorrow 08:45
 12 Dec 2026 – 29 Mar 2027
 Daily
 08:45 – 16:30
 Show 1 more date
 View on map
 Aerial cableway LAAX
-0 open
+1 open
 0 closed
 LSB 1 Laax Murschetg - Crap Sogn Gion
-Opening soon
-· Opens today 08:30
+Open
 5 Dec 2026 – 29 Mar 2027
 Daily
 08:30 – 16:15
@@ -224,11 +222,10 @@ Descent
 Show 2 more dates
 View on map
 12-seater gondola lift Laax - Curnius
-0 open
+2 open
 0 closed
 GB 12 Laax Murschetg - Larnags (1.Sektion)
-Opening soon
-· Opens today 08:30
+Open
 7 Dec 2026 – 29 Mar 2027
 Daily
 08:30 – 16:30
@@ -237,8 +234,7 @@ Descent
 Show 2 more dates
 View on map
 GB 12 Larnags - Curnius (2.Sektion)
-Opening soon
-· Opens today 08:30
+Open
 7 Dec 2026 – 29 Mar 2027
 Daily
 08:30 – 16:30
@@ -258,8 +254,8 @@ Daily
 Show 4 more dates
 View on map
 Other mountain railways
-0 open
-12 closed
+1 open
+11 closed
 Show all 19 other lifts
 * Subject to change
 All lifts are displayed live .
@@ -268,7 +264,7 @@ Treetop Trail Winter 2026/27
 View live map
 Treetop Walk
 Opening soon
-· Opens today 10:00
+· Opens tomorrow 10:00
 21 Nov 2026 – 30 Apr 2027
 Daily
 Winter (November - April)
@@ -280,7 +276,7 @@ Summer
 Mountain railway ticket offices
 Flims
 Closed
-Opens today 08:00
+Opens tomorrow 08:00
 OPENING HOURS
 4 Dec 2026 – 15 Apr 2027
 Daily
@@ -293,7 +289,7 @@ Address:
 Base station, 7017 Flims
 Laax
 Closed
-Opens today 08:00
+Opens tomorrow 08:00
 OPENING HOURS
 21 Nov 2026 – 15 Apr 2027
 Daily

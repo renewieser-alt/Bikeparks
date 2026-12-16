@@ -20,14 +20,14 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-7 C°
+6 C°
 sonnig, dünne hohe Schleierwolken
 100
 40
 Neuschnee
 + 15 cm
 ANLAGEN
-9 /15
+10 /15
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET
@@ -144,9 +144,6 @@ ZUM EVENT
 ALLE TOP-EVENTS ANZEIGEN
 Events & Veranstaltungen
 Nauders
-16.12.2026 - 10.03.2027
-DJ on Ice in der Winter.Wunder.Welt
-Nauders
 JEDEN DONNERSTAG
 17.12.2026 - 01.04.2027
 Rodel- & Fondueabend
@@ -155,6 +152,10 @@ Nauders
 JEDEN FREITAG
 11.12.2026 - 02.04.2027
 Lama Trekking
+Nauders
+18.12.2026 - 01.04.2027
+Bauernmarkt
+VOM BECKAHOF UND BRENNERHOF
 ALLE VERANSTALTUNGEN VOR ORT
 Top Event
 Mo. 14.Dez.2026 - Do. 18.Mär.2027
@@ -266,14 +267,14 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-7 C°
+6 C°
 sonnig, dünne hohe Schleierwolken
 100
 40
 Neuschnee
 + 15 cm
 ANLAGEN
-9 /15
+10 /15
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET
@@ -412,14 +413,14 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-7 C°
+6 C°
 sonnig, dünne hohe Schleierwolken
 100
 40
 Neuschnee
 + 15 cm
 ANLAGEN
-9 /15
+10 /15
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET
@@ -582,14 +583,14 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-7 C°
+6 C°
 sonnig, dünne hohe Schleierwolken
 100
 40
 Neuschnee
 + 15 cm
 ANLAGEN
-9 /15
+10 /15
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET
@@ -794,14 +795,14 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-7 C°
+6 C°
 sonnig, dünne hohe Schleierwolken
 100
 40
 Neuschnee
 + 15 cm
 ANLAGEN
-9 /15
+10 /15
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET

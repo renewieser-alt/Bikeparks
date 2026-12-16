@@ -14,7 +14,7 @@ Search
 Trail status & opening times
 Ticket prices
 Webcams
--1°C/7°C
+-2°C/6°C
 0/8
 0/10
 Home
@@ -83,7 +83,7 @@ Search
 Trail status & opening times
 Ticket prices
 Webcams
--1°C/7°C
+-2°C/6°C
 0/8
 0/10
 Home
@@ -279,7 +279,7 @@ Search
 Trail status & opening times
 Ticket prices
 Webcams
--1°C/7°C
+-2°C/6°C
 0/8
 0/10
 Home
@@ -290,7 +290,7 @@ Which lifts are running today? Which trails are open? And where can you stop for
 Before your first run, check which bike park trails and singletrack trails are open, which cable cars and lifts will take you up the mountain, and which mountain restaurants are open for a break during your session.
 5 of 11
 Lifts open
-7 of 23
+8 of 23
 Mountain restaurants open
 0 of 8
 Single trails open
@@ -393,7 +393,7 @@ Search
 Trail status & opening times
 Ticket prices
 Webcams
--1°C/7°C
+-2°C/6°C
 0/8
 0/10
 Home
@@ -490,7 +490,7 @@ Search
 Trail status & opening times
 Ticket prices
 Webcams
--1°C/7°C
+-2°C/6°C
 0/8
 0/10
 Home
