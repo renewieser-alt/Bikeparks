@@ -120,14 +120,14 @@ Winter
 Cash desks
 LAAX Store
 Today
-Wednesday 16 December
+Thursday 17 December
 View live map
 Mountain railways
-5 open
+13 open
 17 closed
 Ticket offices
-0 open
-3 closed
+2 open
+1 closed
 Shops & rental
 6 locations
 Feeder Winter 2026/27
@@ -137,7 +137,7 @@ FlemX
 5 closed
 FlemX Flims - Foppa
 Closed
-· Opens Friday 08:30
+· Opens tomorrow 08:30
 18 Dec 2026 – 29 Mar 2027
 Daily
 08:30 – 16:30
@@ -147,7 +147,7 @@ Show 4 more dates
 View on map
 FlemX Foppa - Startgels
 Closed
-· Opens Friday 08:45
+· Opens tomorrow 08:45
 18 Dec 2026 – 29 Mar 2027
 Daily
 08:45 – 16:15
@@ -156,7 +156,7 @@ Descent
 View on map
 FlemX Startgels - Segnes
 Closed
-· Opens Friday 08:45
+· Opens tomorrow 08:45
 18 Dec 2026 – 29 Mar 2027
 Daily
 08:45 – 16:15
@@ -165,7 +165,7 @@ Descent
 View on map
 FlemX Segnes - Nagens Sura
 Closed
-· Opens Friday 08:45
+· Opens tomorrow 08:45
 18 Dec 2026 – 29 Mar 2027
 Daily
 08:45 – 16:15
@@ -174,7 +174,7 @@ Descent
 View on map
 FlemX Segnes - Cassons
 Closed
-· Opens Friday 08:45
+· Opens tomorrow 08:45
 18 Dec 2026 – 29 Mar 2027
 Daily
 08:45 – 16:00
@@ -182,7 +182,7 @@ Descent
 16:00 – 16:30
 View on map
 Arena Express
-1 open
+3 open
 0 closed
 GB 8 Flims - Plaun (1.Sektion)
 Open
@@ -194,16 +194,14 @@ Descent
 Show 1 more date
 View on map
 GB 8 Plaun - Scansinas (2.Sektion)
-Opening soon
-· Opens tomorrow 08:45
+Open
 12 Dec 2026 – 29 Mar 2027
 Daily
 08:45 – 16:30
 Show 1 more date
 View on map
 GB 8 Scansinas - Nagens (3.Sektion)
-Opening soon
-· Opens tomorrow 08:45
+Open
 12 Dec 2026 – 29 Mar 2027
 Daily
 08:45 – 16:30
@@ -247,14 +245,14 @@ Chairlift Falera
 1 closed
 SB 4 Falera - Curnius
 Closed
-· Opens Friday 08:30
+· Opens tomorrow 08:30
 18 Dec 2026 – 21 Mar 2027
 Daily
 08:30 – 16:30
 Show 4 more dates
 View on map
 Other mountain railways
-1 open
+7 open
 11 closed
 Show all 19 other lifts
 * Subject to change
@@ -263,8 +261,7 @@ Schedules are subject to weather and operating conditions. Live status describes
 Treetop Trail Winter 2026/27
 View live map
 Treetop Walk
-Opening soon
-· Opens tomorrow 10:00
+Open
 21 Nov 2026 – 30 Apr 2027
 Daily
 Winter (November - April)
@@ -275,8 +272,7 @@ OTHER SEASON
 Summer
 Mountain railway ticket offices
 Flims
-Closed
-Opens tomorrow 08:00
+Open
 OPENING HOURS
 4 Dec 2026 – 15 Apr 2027
 Daily
@@ -288,8 +284,7 @@ liftticket@laax.com
 Address:
 Base station, 7017 Flims
 Laax
-Closed
-Opens tomorrow 08:00
+Open
 OPENING HOURS
 21 Nov 2026 – 15 Apr 2027
 Daily
@@ -303,7 +298,7 @@ Address:
 Base station, 7032 Laax
 Falera
 Closed
-Opens Friday 08:00
+Opens tomorrow 08:00
 OPENING HOURS
 18 Dec 2026 – 3 Jan 2027
 Daily

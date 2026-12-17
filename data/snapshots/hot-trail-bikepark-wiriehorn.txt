@@ -27,7 +27,7 @@ Tickets & Betriebszeiten
 Gutschein
 Webcam
 Karte
-Saisonstart verschoben: Winterbetrieb neu ab Sa 19. Dezember täglich, sobald es die Schneeverhältnisse erlauben.
+Saisonstart verschoben: Winterbetrieb neu ab Do 24. Dezember täglich, sofern es die Schneeverhältnisse bis dann zulassen.
 Bergerlebnisse am Wiriehorn
 Entdecken, erleben und geniessen im Naturpark Diemtigtal.
 Erlebnisse entdecken
@@ -83,7 +83,7 @@ Berghotel entdecken
 Restaurant entdecken
 Aktuell am Wiriehorn
 Betriebsinfo
-Samstag, 19.12.2026 (verschoben)
+Donnerstag, 24.12.2026 (verschoben)
 Saisonstart Winter 2026/27
 Mehr erfahren
 Crowdfunding
@@ -178,7 +178,7 @@ Tickets & Betriebszeiten
 Gutschein
 Webcam
 Karte
-Saisonstart verschoben: Winterbetrieb neu ab Sa 19. Dezember täglich, sobald es die Schneeverhältnisse erlauben.
+Saisonstart verschoben: Winterbetrieb neu ab Do 24. Dezember täglich, sofern es die Schneeverhältnisse bis dann zulassen.
 Bikepark Wiriehorn
 Abwechslungsreiche Trails, jede Menge Flow und Fahrspass für unterschiedliche Könnerstufen.
 Tickets kaufen
@@ -340,7 +340,7 @@ Tickets & Betriebszeiten
 Gutschein
 Webcam
 Karte
-Saisonstart verschoben: Winterbetrieb neu ab Sa 19. Dezember täglich, sobald es die Schneeverhältnisse erlauben.
+Saisonstart verschoben: Winterbetrieb neu ab Do 24. Dezember täglich, sofern es die Schneeverhältnisse bis dann zulassen.
 Planen
 Karte & Übersicht
 Karte & Übersicht
@@ -454,7 +454,7 @@ Tickets & Betriebszeiten
 Gutschein
 Webcam
 Karte
-Saisonstart verschoben: Winterbetrieb neu ab Sa 19. Dezember täglich, sobald es die Schneeverhältnisse erlauben.
+Saisonstart verschoben: Winterbetrieb neu ab Do 24. Dezember täglich, sofern es die Schneeverhältnisse bis dann zulassen.
 Planen
 Wetter & Livecams
 Wetter & Livecams
@@ -553,7 +553,7 @@ Tickets & Betriebszeiten
 Gutschein
 Webcam
 Karte
-Saisonstart verschoben: Winterbetrieb neu ab Sa 19. Dezember täglich, sobald es die Schneeverhältnisse erlauben.
+Saisonstart verschoben: Winterbetrieb neu ab Do 24. Dezember täglich, sofern es die Schneeverhältnisse bis dann zulassen.
 Tickets & Betriebsinfos
 Tickets & Betriebsinfos
 Alle Informationen zu Preisen, Betriebszeiten und aktuellen Bedingungen
@@ -580,10 +580,10 @@ Pistenplan
 Preise
 Was ist heute geöffnet?
 News
-❄️ Saisonstart verschoben auf Sa 19. Dezember
-Leider hat es in den letzten Tagen mehr geregnet als geschneit. Darum können wir auf das Wochenende vom 12. Dezember noch keine Pisten herrichten. Wir verschieben den Saisonstart um eine Woche: Ab Samstag, 19. Dezember ist täglicher Winterbetrieb geplant, sobald es die Schneeverhältnisse erlauben. Das Nachterlebnis vom Freitag, 18. Dezember findet nicht statt.
+❄️ Saisonstart verschoben auf Do 24. Dezember
+Wir hätten dich am Samstag so gerne auf der Piste begrüsst, doch das Wetter spielt noch nicht mit. Die milden Temperaturen und der fehlende Naturschnee lassen noch keine Piste zu, obwohl unsere Schneeanlagen schon fleissig produziert haben. Wir hoffen, dass es ab Sonntagnacht Schnee statt Regen gibt: Der Winterbetrieb ist neu täglich ab Donnerstag, 24. Dezember geplant, sofern es die Schneeverhältnisse bis dann zulassen. Drück uns die Daumen! 🤞
 Saison / Betriebszeiten
-19.12.2026 - 14.03.2027: Wintersaison (Hauptsaison)
+24.12.2026 - 14.03.2027: Wintersaison (Hauptsaison)
 Betriebszeiten:
 Mo, Di, Mi, Do, Fr : 09:00 - 16:30 Uhr
 Sa, So : 08:30 - 16:30 Uhr
@@ -591,9 +591,9 @@ Täglich, sofern es die Schneeverhältnisse erlauben.
 Wetter
 Temperatur
 Talstation Riedli (984 m.ü.M.)
-3 °C
+2 °C
 Bergstation Nüegg (1418 m.ü.M.)
-5 °C
+3 °C
 Schnee / Lawinengefahr
 Schnee
 Schneehöhe
@@ -610,6 +610,7 @@ Tubelfärrich (1725 m.ü.M.)
 Lawinengefahr
 Wiriehorn
 mässige Lawinengefahr
+Gefahrenstufe "mässig" (2) an Ost- über Süd- bis Westhängen unter 2600m.
 Anlagen (geschlossen)
 A • Wiriehorn: Riedli–Nüegg
 B • Skilift Skischule (beim Ferienzentrum)
@@ -674,7 +675,7 @@ offen
 in Vorbereitung
 geschlossen
 keine Meldung
-Letzte Änderung: 16.12.2026 16:31 Uhr
+Letzte Änderung: 17.12.2026 12:15 Uhr
 Pistenplan
 Preise Sommer
 Bergbahn

@@ -14,7 +14,7 @@ Search
 Trail status & opening times
 Ticket prices
 Webcams
--2°C/6°C
+0°C/3°C
 0/8
 0/10
 Home
@@ -83,7 +83,7 @@ Search
 Trail status & opening times
 Ticket prices
 Webcams
--2°C/6°C
+0°C/3°C
 0/8
 0/10
 Home
@@ -279,7 +279,7 @@ Search
 Trail status & opening times
 Ticket prices
 Webcams
--2°C/6°C
+0°C/3°C
 0/8
 0/10
 Home
@@ -393,7 +393,7 @@ Search
 Trail status & opening times
 Ticket prices
 Webcams
--2°C/6°C
+0°C/3°C
 0/8
 0/10
 Home
@@ -490,7 +490,7 @@ Search
 Trail status & opening times
 Ticket prices
 Webcams
--2°C/6°C
+0°C/3°C
 0/8
 0/10
 Home

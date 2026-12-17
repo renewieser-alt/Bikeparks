@@ -20,14 +20,14 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-6 C°
-sonnig, dünne hohe Schleierwolken
+3 C°
+wechselnd bewölkt, größere Auflockerung
 100
 40
 Neuschnee
 + 15 cm
 ANLAGEN
-10 /15
+13 /15
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET
@@ -267,14 +267,14 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-6 C°
-sonnig, dünne hohe Schleierwolken
+3 C°
+wechselnd bewölkt, größere Auflockerung
 100
 40
 Neuschnee
 + 15 cm
 ANLAGEN
-10 /15
+13 /15
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET
@@ -413,14 +413,14 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-6 C°
-sonnig, dünne hohe Schleierwolken
+3 C°
+wechselnd bewölkt, größere Auflockerung
 100
 40
 Neuschnee
 + 15 cm
 ANLAGEN
-10 /15
+13 /15
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET
@@ -583,14 +583,14 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-6 C°
-sonnig, dünne hohe Schleierwolken
+3 C°
+wechselnd bewölkt, größere Auflockerung
 100
 40
 Neuschnee
 + 15 cm
 ANLAGEN
-10 /15
+13 /15
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET
@@ -795,14 +795,14 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-6 C°
-sonnig, dünne hohe Schleierwolken
+3 C°
+wechselnd bewölkt, größere Auflockerung
 100
 40
 Neuschnee
 + 15 cm
 ANLAGEN
-10 /15
+13 /15
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET
