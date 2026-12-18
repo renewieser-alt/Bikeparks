@@ -81,7 +81,7 @@ Twin Bed Rooms
 Triple Rooms
 Lodges
 Double Room Plus
-Comfort and relaxation after an action-packed day.
+After skiing, biking and winter action, your cozy basecamp awaits.
 Kitchen 47
 Lakeside Restaurant
 Beach Bar
@@ -438,7 +438,7 @@ Twin Bed Rooms
 Triple Rooms
 Lodges
 Double Room Plus
-Comfort and relaxation after an action-packed day.
+After skiing, biking and winter action, your cozy basecamp awaits.
 Kitchen 47
 Lakeside Restaurant
 Beach Bar
@@ -1147,7 +1147,7 @@ Twin Bed Rooms
 Triple Rooms
 Lodges
 Double Room Plus
-Comfort and relaxation after an action-packed day.
+After skiing, biking and winter action, your cozy basecamp awaits.
 Kitchen 47
 Lakeside Restaurant
 Beach Bar
@@ -1403,7 +1403,7 @@ Twin Bed Rooms
 Triple Rooms
 Lodges
 Double Room Plus
-Comfort and relaxation after an action-packed day.
+After skiing, biking and winter action, your cozy basecamp awaits.
 Kitchen 47
 Lakeside Restaurant
 Beach Bar

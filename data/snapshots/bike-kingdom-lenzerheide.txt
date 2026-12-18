@@ -41,7 +41,7 @@ Tal
 AROSA WETTER IN DETAIL
 LENZERHEIDE
 2 °C
-5 °C
+6 °C
 Berg
 Tal
 LENZERHEIDE WETTER IN DETAIL
@@ -59,7 +59,7 @@ OFFENE TRAILS
 Urdenbahn
 AROSA 
  LENZERHEIDE
-geöffnet
+geschlossen
 TICKETSHOP
  Total entspannt online buchen. Bergbahntickets für das Bike Kingdom.
 Gültig von
@@ -261,7 +261,7 @@ Tal
 AROSA WETTER IN DETAIL
 LENZERHEIDE
 2 °C
-5 °C
+6 °C
 Berg
 Tal
 LENZERHEIDE WETTER IN DETAIL
@@ -279,7 +279,7 @@ OFFENE TRAILS
 Urdenbahn
 AROSA 
  LENZERHEIDE
-geöffnet
+geschlossen
 TICKETSHOP
  Total entspannt online buchen. Bergbahntickets für das Bike Kingdom.
 Gültig von
@@ -324,7 +324,7 @@ Geöffnete Bikepark Strecken
  SHOREline
  Pumptrack Lenzerheide
  Bike Kingdom Learning Lab
-Letzte Aktualisierung: 17.12.2026, 12:15
+Letzte Aktualisierung: 18.12.2026, 11:42
 Tickets Bike Kingdom
 Kauf dir dein Bike Kingdom Ticket bequem online.
 JETZT TICKET BUCHEN
@@ -411,7 +411,7 @@ Tal
 AROSA WETTER IN DETAIL
 LENZERHEIDE
 2 °C
-5 °C
+6 °C
 Berg
 Tal
 LENZERHEIDE WETTER IN DETAIL
@@ -429,7 +429,7 @@ OFFENE TRAILS
 Urdenbahn
 AROSA 
  LENZERHEIDE
-geöffnet
+geschlossen
 TICKETSHOP
  Total entspannt online buchen. Bergbahntickets für das Bike Kingdom.
 Gültig von
@@ -532,7 +532,7 @@ Mo
 🟡 in Vorbereitung
 ❌ geschlossen
 ℹ️ Hinweis
-Zuletzt aktualisiert 17.12.2026 12:15 Uhr
+Zuletzt aktualisiert 18.12.2026 11:42 Uhr
 BIKE KINGDOM PARK LINES
 Live Status
 Trail Status
@@ -648,7 +648,7 @@ Tal
 AROSA WETTER IN DETAIL
 LENZERHEIDE
 2 °C
-5 °C
+6 °C
 Berg
 Tal
 LENZERHEIDE WETTER IN DETAIL
@@ -666,7 +666,7 @@ OFFENE TRAILS
 Urdenbahn
 AROSA 
  LENZERHEIDE
-geöffnet
+geschlossen
 TICKETSHOP
  Total entspannt online buchen. Bergbahntickets für das Bike Kingdom.
 Gültig von
@@ -815,7 +815,7 @@ Tal
 AROSA WETTER IN DETAIL
 LENZERHEIDE
 2 °C
-5 °C
+6 °C
 Berg
 Tal
 LENZERHEIDE WETTER IN DETAIL
@@ -833,7 +833,7 @@ OFFENE TRAILS
 Urdenbahn
 AROSA 
  LENZERHEIDE
-geöffnet
+geschlossen
 TICKETSHOP
  Total entspannt online buchen. Bergbahntickets für das Bike Kingdom.
 Gültig von
