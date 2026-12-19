@@ -27,7 +27,7 @@ wechselnd bewölkt, größere Auflockerung
 Neuschnee
 + 15 cm
 ANLAGEN
-13 /15
+12 /15
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET
@@ -144,18 +144,18 @@ ZUM EVENT
 ALLE TOP-EVENTS ANZEIGEN
 Events & Veranstaltungen
 Nauders
-JEDEN FREITAG
-11.12.2026 - 02.04.2027
-Lama Trekking
+JEDEN SAMSTAG
+19.12.2026 - 27.03.2027
+Skitouren - Abend
+zum Bergresort Jochelius
+20.12.2026 - 28.03.2027
+DJ Starskie
+Sonntags in der Schirmbar
 Nauders
-18.12.2026 - 01.04.2027
-Bauernmarkt
-VOM BECKAHOF UND BRENNERHOF
-Nauders
-FREITAG
-18.12.2026
-Weihnachtskonzert
-von Tonart
+JEDEN MONTAG
+14.12.2026 - 29.03.2027
+Geführte Wanderung Plamort
+Naturerlebnis Plamort
 ALLE VERANSTALTUNGEN VOR ORT
 Top Event
 Mo. 14.Dez.2026 - Do. 18.Mär.2027
@@ -190,11 +190,6 @@ ZUM EVENT
 ALLE TOP-EVENTS ANZEIGEN
 Events & Veranstaltungen
 Ried im Oberinntal
-TÄGLICH
-29.11.2026 - 06.01.2027
-Grüble Weihnacht
-Rieder Weihnachtsweg
-Ried im Oberinntal
 SAMSTAG
 19.12.2026
 Advent im Garten
@@ -204,6 +199,11 @@ SAMSTAG & SONNTAG
 19.12.2026 - 20.12.2026
 Pfundser Weihnacht - Weihnachtskonzert
 Pfunds Kerle
+Ried im Oberinntal
+TÄGLICH
+29.11.2026 - 06.01.2027
+Grüble Weihnacht
+Rieder Weihnachtsweg
 ALLE VERANSTALTUNGEN VOR ORT
 NATUREISLAUFFLÄCHE, TUBINGBAHN, ÜBERDACHTES FÖRDERBAND & VIELES MEHR
 Winter.Wunder.Welt Nauders
@@ -274,7 +274,7 @@ wechselnd bewölkt, größere Auflockerung
 Neuschnee
 + 15 cm
 ANLAGEN
-13 /15
+12 /15
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET
@@ -420,7 +420,7 @@ wechselnd bewölkt, größere Auflockerung
 Neuschnee
 + 15 cm
 ANLAGEN
-13 /15
+12 /15
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET
@@ -590,7 +590,7 @@ wechselnd bewölkt, größere Auflockerung
 Neuschnee
 + 15 cm
 ANLAGEN
-13 /15
+12 /15
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET
@@ -802,7 +802,7 @@ wechselnd bewölkt, größere Auflockerung
 Neuschnee
 + 15 cm
 ANLAGEN
-13 /15
+12 /15
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET

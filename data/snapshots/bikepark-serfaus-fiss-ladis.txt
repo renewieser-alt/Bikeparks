@@ -14,7 +14,7 @@ Search
 Trail status & opening times
 Ticket prices
 Webcams
-2°C/3°C
+0°C/3°C
 0/8
 0/10
 Home
@@ -83,7 +83,7 @@ Search
 Trail status & opening times
 Ticket prices
 Webcams
-2°C/3°C
+0°C/3°C
 0/8
 0/10
 Home
@@ -279,7 +279,7 @@ Search
 Trail status & opening times
 Ticket prices
 Webcams
-2°C/3°C
+0°C/3°C
 0/8
 0/10
 Home
@@ -288,9 +288,9 @@ Trail status & opening hours
 TRAIL STATUS & OPENING HOURS
 Which lifts are running today? Which trails are open? And where can you stop for a bite to eat during your bike ride? Here you’ll find the latest trail status and all opening times for your day out cycling in Serfaus-Fiss-Ladis.
 Before your first run, check which bike park trails and singletrack trails are open, which cable cars and lifts will take you up the mountain, and which mountain restaurants are open for a break during your session.
-4 of 11
+6 of 11
 Lifts open
-9 of 23
+13 of 23
 Mountain restaurants open
 0 of 8
 Single trails open
@@ -303,6 +303,7 @@ Mountain restaurants
 Status Lifts Type Operating time Additional infos
  Open Alpkopfbahn Cable car 8.30am - 5.00pm open daily from 13 June to 11 October 2026 
  Open Komperdellbahn Cable car 8.30am - 5.00pm open daily from 13 June to 11 October 2026 
+ Open Lazidbahn Cable car 8.30am - 4.30pm open daily from 20 June to 11 October 2026 
  Open Möseralmbahn Cable car 8.30am - 5.00pm Open daily from 13 June to 11 October 2026
 Open from 6.00 pm to 9.30 pm on Fiss Experience Evenings 
  Open Schönjochbahn I Cable car 8.30am - 4.30pm Open daily from 13 June to 11 October 2026 
@@ -311,7 +312,6 @@ Open from 6.00 pm to 9.30 pm on Fiss Experience Evenings
  Open Sunliner Cable car 8.30am - 5.00pm open daily from 13 June to 11 October 2026 
  Open Waldbahn Cable car 8.30am - 5.00pm Open daily from 13 June to 11 October 2026 
  Closed Almbahn Cable car 9.30am - 4.00pm open daily from 20 June to 11 October 2026 
- Closed Lazidbahn Cable car 8.30am - 4.30pm open daily from 20 June to 11 October 2026 
  Closed Schönjochbahn II Cable car 8.30am - 4.30pm Open daily from 13 June to 11 October 2026
 What are you up to today?
 Bike park: Off to the Bike park
@@ -393,7 +393,7 @@ Search
 Trail status & opening times
 Ticket prices
 Webcams
-2°C/3°C
+0°C/3°C
 0/8
 0/10
 Home
@@ -490,7 +490,7 @@ Search
 Trail status & opening times
 Ticket prices
 Webcams
-2°C/3°C
+0°C/3°C
 0/8
 0/10
 Home

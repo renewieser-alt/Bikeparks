@@ -1,7 +1,8 @@
 ### https://www.mountains.ch/de
-Winter-Saisonstart
-Die Corviglia ist geöffnet und am Samstag, 19. Dezember starten Piz Nair und Muottas Muragl in die Wintersaison.
-Hier geht's zu den Öffnungszeiten unserer Restaurants & Bars und hier zu denen unserer Hotels.
+Wichtige Information
+Die Pendelbahn Piz Nair steht zurzeit nur für den Ausflugsbetrieb zur Verfügung. 
+Die Skipisten ab Piz Nair sind noch nicht geöffnet. 
+zu den Anlagen
 Achtung: Phishing 
 Derzeit kommt es vermehrt zu Cyberangriffen auf externe Dienstleister, wie beispielsweise das Tischreservierungssystem Aleno, bei denen Kundendaten missbräuchlich verwendet werden. Betrüger kontaktieren Gäste anschliessend (z.B. per WhatsApp, SMS, E-Mail, Anruf, etc.) und nutzen dabei teilweise korrekte Buchungsdetails, um ihre Nachrichten glaubwürdig erscheinen zu lassen. Ziel dieser Betrugsversuche ist es, Gäste zur Herausgabe persönlicher Daten oder zur Ausführung von Zahlungen zu bewegen. 
 Bitte seien Sie wachsam und öffnen keine Links/Anhänge in vermeintlichen Nachrichten von uns. Wir werden Sie niemals nach Ihrem Passwort oder Zahlungsinformationen fragen.  
@@ -99,9 +100,10 @@ Datenschutz
 Cookie Einstellungen
 
 ### https://www.mountains.ch/de/anlagen
-Winter-Saisonstart
-Die Corviglia ist geöffnet und am Samstag, 19. Dezember starten Piz Nair und Muottas Muragl in die Wintersaison.
-Hier geht's zu den Öffnungszeiten unserer Restaurants & Bars und hier zu denen unserer Hotels.
+Wichtige Information
+Die Pendelbahn Piz Nair steht zurzeit nur für den Ausflugsbetrieb zur Verfügung. 
+Die Skipisten ab Piz Nair sind noch nicht geöffnet. 
+zu den Anlagen
 Achtung: Phishing 
 Derzeit kommt es vermehrt zu Cyberangriffen auf externe Dienstleister, wie beispielsweise das Tischreservierungssystem Aleno, bei denen Kundendaten missbräuchlich verwendet werden. Betrüger kontaktieren Gäste anschliessend (z.B. per WhatsApp, SMS, E-Mail, Anruf, etc.) und nutzen dabei teilweise korrekte Buchungsdetails, um ihre Nachrichten glaubwürdig erscheinen zu lassen. Ziel dieser Betrugsversuche ist es, Gäste zur Herausgabe persönlicher Daten oder zur Ausführung von Zahlungen zu bewegen. 
 Bitte seien Sie wachsam und öffnen keine Links/Anhänge in vermeintlichen Nachrichten von uns. Wir werden Sie niemals nach Ihrem Passwort oder Zahlungsinformationen fragen.  
@@ -122,7 +124,7 @@ Pisten
 Highlights
 Winterwanderwege
 CORVIGLIA
-Anlagen 19/23
+Anlagen 20/23
 Offen
 Interaktive Karte
 – Corviglia
@@ -134,12 +136,6 @@ Winterfahrplan
 08:00 Erste Talfahrt
 16:30 Letzte Bergfahrt
 17:00 Letzte Talfahrt
-Frühlingsfahrplan
-28.03.27 – 04.04.27
-07:50 Erste Bergfahrt
-08:00 Erste Talfahrt
-17:00 Letzte Bergfahrt
-17:30 Letzte Talfahrt
 Abfahrten bis 13.00 Uhr: jeweils x.00, x.10, x.20, x.30, x.40, x.50
 Abfahrten ab 13.00 Uhr: jeweils x.00, x.15, x.30, x.45
 Offen
@@ -151,12 +147,6 @@ Winterfahrplan
 07:55 Erste Talfahrt
 16:55 Letzte Bergfahrt
 17:10 Letzte Talfahrt
-Frühlingsfahrplan
-28.03.27 – 04.04.27
-07:40 Erste Bergfahrt
-07:55 Erste Talfahrt
-17:25 Letzte Bergfahrt
-17:40 Letzte Talfahrt
 Abfahrten jeweils x.10, x.25, x.40, x.55
 Offen
 Chantarella – Corviglia
@@ -167,12 +157,6 @@ Winterfahrplan
 08:00 Erste Talfahrt
 16:15 Letzte Bergfahrt
 17:00 Letzte Talfahrt
-Frühlingsfahrplan
-28.03.27 – 04.04.27
-07:45 Erste Bergfahrt
-08:00 Erste Talfahrt
-16:45 Letzte Bergfahrt
-17:30 Letzte Talfahrt
 Abfahrten jeweils x.00, x.15, x.30, x.45
 Offen
 Corviglia – Piz Nair
@@ -184,7 +168,7 @@ Winterfahrplan
 15:45 Letzte Bergfahrt
 16:30 Letzte Talfahrt
 Abfahrten jeweils x.00, x.15, x.30, x.45
-Ausser Betrieb
+Offen
 Celerina – Marguns
 Kabinenbahn
 Winterfahrplan
@@ -193,12 +177,6 @@ Winterfahrplan
 07:45 Erste Talfahrt
 16:30 Letzte Bergfahrt
 17:00 Letzte Talfahrt
-Frühlingsfahrplan
-28.03.27 – 04.04.27
-07:45 Erste Bergfahrt
-07:45 Erste Talfahrt
-17:00 Letzte Bergfahrt
-17:30 Letzte Talfahrt
 Offen
 Suvretta
 Schlepplift
@@ -213,12 +191,6 @@ Winterfahrplan
 07:45 Erste Talfahrt
 16:00 Letzte Bergfahrt
 17:00 Letzte Talfahrt
-Frühlingsfahrplan
-28.03.27 – 04.04.27
-08:00 Erste Bergfahrt
-08:00 Erste Talfahrt
-16:30 Letzte Bergfahrt
-16:30 Letzte Talfahrt
 Offen
 Randolins – Munt da San Murezzan
 Sesselbahn 6er
@@ -274,7 +246,7 @@ Glüna
 Sesselbahn 4er
 Winterfahrplan
 28.11.26 – 04.04.27
-Offen
+Geschlossen – Witterung
 Fuorcla Grischa
 Sesselbahn 3er
 Winterfahrplan
@@ -294,15 +266,15 @@ Tschainas
 Sesselbahn 4er
 Winterfahrplan
 19.12.26 – 21.03.27
-Ausser Betrieb
+Offen
 Ponylift Paradiso
 Pony-Lift
 Winterfahrplan
 04.12.26 – 04.04.27
 Offen
 MUOTTAS MURAGL
-Anlagen 0/1
-Ausser Betrieb
+Anlagen 1/1
+Offen
 Interaktive Karte
 – Muottas Muragl
 Muottas Muragl
@@ -314,7 +286,7 @@ Winterfahrplan
 23:00 Letzte Bergfahrt
 23:00 Letzte Talfahrt
 Abfahrten jeweils x.15, x.45
-Ausser Betrieb
+Offen
 BARRIEREFREI AUF CORVIGLIA UNTERWEGS
 Auch mobilitätseingeschränkte Gäste können das Bergpanorama auf Corviglia geniessen. Da die Zugänglichkeit je nach Anlage variiert, finden Sie in unserem Abschnitt zur barrierefreien Beförderung alle wichtigen Hinweise und Unterstützungsmöglichkeiten.
 Barrierefreiheit
@@ -368,9 +340,10 @@ Datenschutz
 Cookie Einstellungen
 
 ### https://www.mountains.ch/de/tickets
-Winter-Saisonstart
-Die Corviglia ist geöffnet und am Samstag, 19. Dezember starten Piz Nair und Muottas Muragl in die Wintersaison.
-Hier geht's zu den Öffnungszeiten unserer Restaurants & Bars und hier zu denen unserer Hotels.
+Wichtige Information
+Die Pendelbahn Piz Nair steht zurzeit nur für den Ausflugsbetrieb zur Verfügung. 
+Die Skipisten ab Piz Nair sind noch nicht geöffnet. 
+zu den Anlagen
 Achtung: Phishing 
 Derzeit kommt es vermehrt zu Cyberangriffen auf externe Dienstleister, wie beispielsweise das Tischreservierungssystem Aleno, bei denen Kundendaten missbräuchlich verwendet werden. Betrüger kontaktieren Gäste anschliessend (z.B. per WhatsApp, SMS, E-Mail, Anruf, etc.) und nutzen dabei teilweise korrekte Buchungsdetails, um ihre Nachrichten glaubwürdig erscheinen zu lassen. Ziel dieser Betrugsversuche ist es, Gäste zur Herausgabe persönlicher Daten oder zur Ausführung von Zahlungen zu bewegen. 
 Bitte seien Sie wachsam und öffnen keine Links/Anhänge in vermeintlichen Nachrichten von uns. Wir werden Sie niemals nach Ihrem Passwort oder Zahlungsinformationen fragen.  
