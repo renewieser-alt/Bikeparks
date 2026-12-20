@@ -18,10 +18,11 @@ THE JOY OF SKIING
 What type of pass?
 Espace Liberté (Châtel / La Chapelle / Torgon )
 Season Portes Du Soleil 2026
-Portes du Soleil
 Beginners area
+Portes du Soleil
 Snow Park
 Liberte Saison Fr
+Carpet Lifts / Drag Lifts
 Duration
 1st day of use
 December
@@ -254,6 +255,7 @@ L.12
 L.22
 Departure to Thonon (L.12) and departure to Evian (L.22): next to the parking meter in the car park opposite the cultural and tourist centre
 Map of shuttle bus stops - Church square Christmas market
+📱 Follow free shuttles in real time with Pysae mobile app
 🏔️ ENTER WEBSITE
 
 ### https://www.skipass-chatel.com/en/tarifs-hiver

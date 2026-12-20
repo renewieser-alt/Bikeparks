@@ -20,8 +20,8 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-3 C°
-wechselnd bewölkt, größere Auflockerung
+5 C°
+sonnig, einzelne Schneeregenschauer
 100
 40
 Neuschnee
@@ -143,11 +143,6 @@ Freeride-Action und spektakuläre Lines beim ersten OPEN FACES Contest am 09.01.
 ZUM EVENT
 ALLE TOP-EVENTS ANZEIGEN
 Events & Veranstaltungen
-Nauders
-JEDEN SAMSTAG
-19.12.2026 - 27.03.2027
-Skitouren - Abend
-zum Bergresort Jochelius
 20.12.2026 - 28.03.2027
 DJ Starskie
 Sonntags in der Schirmbar
@@ -156,6 +151,9 @@ JEDEN MONTAG
 14.12.2026 - 29.03.2027
 Geführte Wanderung Plamort
 Naturerlebnis Plamort
+Nauders
+16.12.2026 - 10.03.2027
+DJ on Ice in der Winter.Wunder.Welt
 ALLE VERANSTALTUNGEN VOR ORT
 Top Event
 Mo. 14.Dez.2026 - Do. 18.Mär.2027
@@ -189,21 +187,19 @@ Terra Raetica Trails / TRT Das Trail Running Event vom 29. Juni - 3. Juli 2027 i
 ZUM EVENT
 ALLE TOP-EVENTS ANZEIGEN
 Events & Veranstaltungen
-Ried im Oberinntal
-SAMSTAG
-19.12.2026
-Advent im Garten
-im Gartenhotel Linde
+Tösens
+20.12.2026
+Adventhuangart
+beim Musikpavillon in Tösens
 Pfunds
 SAMSTAG & SONNTAG
 19.12.2026 - 20.12.2026
 Pfundser Weihnacht - Weihnachtskonzert
 Pfunds Kerle
-Ried im Oberinntal
-TÄGLICH
-29.11.2026 - 06.01.2027
-Grüble Weihnacht
-Rieder Weihnachtsweg
+Prutz
+SONNTAG
+20.12.2026
+Advent im Winkl
 ALLE VERANSTALTUNGEN VOR ORT
 NATUREISLAUFFLÄCHE, TUBINGBAHN, ÜBERDACHTES FÖRDERBAND & VIELES MEHR
 Winter.Wunder.Welt Nauders
@@ -267,8 +263,8 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-3 C°
-wechselnd bewölkt, größere Auflockerung
+5 C°
+sonnig, einzelne Schneeregenschauer
 100
 40
 Neuschnee
@@ -413,8 +409,8 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-3 C°
-wechselnd bewölkt, größere Auflockerung
+5 C°
+sonnig, einzelne Schneeregenschauer
 100
 40
 Neuschnee
@@ -583,8 +579,8 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-3 C°
-wechselnd bewölkt, größere Auflockerung
+5 C°
+sonnig, einzelne Schneeregenschauer
 100
 40
 Neuschnee
@@ -795,8 +791,8 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-3 C°
-wechselnd bewölkt, größere Auflockerung
+5 C°
+sonnig, einzelne Schneeregenschauer
 100
 40
 Neuschnee
