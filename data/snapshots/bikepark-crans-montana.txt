@@ -1,5 +1,5 @@
 ### https://www.crans-montana.ch/en/downhill/
-2.6° C 16/24 Webcams
+0.7° C 18/24 Webcams
 EN 
 Activities
 Accommodation
@@ -95,7 +95,7 @@ Vous acceptez explicitement l'utilisation de cookies. Vous pouvez révoquer ce c
 Accepter
 
 ### https://www.crans-montana.ch/en/downhill/mapbike
-2.6° C 16/24 Webcams
+0.7° C 18/24 Webcams
 EN 
 Activities
 Accommodation
@@ -380,7 +380,7 @@ Vous acceptez explicitement l'utilisation de cookies. Vous pouvez révoquer ce c
 Accepter
 
 ### https://www.crans-montana.ch/en/downhill/transports_bike
-2.6° C 16/24 Webcams
+0.7° C 18/24 Webcams
 EN 
 Activities
 Accommodation
@@ -401,9 +401,9 @@ From Sierre, the easiest and quickest way to get to Crans-Montana is the SMC fun
 From Sion, you can reach Crans-Montana via PostBus, by loading your bike onto the back of the bus (chargeable).
 Are you planning a long journey and don’t want to be carrying too much with you? Eurotrek and CFF can transport your luggage and your bikes.
 For more details, you’ll find further information below.
-By train
 By funicular
 By bus
+By train
 My Explorer Card
 Ski lifts
 Luggage transport
@@ -423,7 +423,7 @@ Vous acceptez explicitement l'utilisation de cookies. Vous pouvez révoquer ce c
 Accepter
 
 ### https://www.crans-montana.ch/en/downhill/bike_shop
-2.6° C 16/24 Webcams
+0.7° C 18/24 Webcams
 EN 
 Activities
 Accommodation
@@ -435,11 +435,11 @@ Shop
 Bike shops & Repairs
 Many sports shops offer the best equipment. Whether you want to buy or rent, you will find everything you need and much more.
 Shops: Bike shops
-Best Wear
-Shops: Bike shops
 Specialized
 Shops: Bike shops
 Swiss Mountain Sports
+Shops: Bike shops
+Best Wear
 Shops: Bike shops
 Avalanche Pro Shop
 Shops: Bike shops

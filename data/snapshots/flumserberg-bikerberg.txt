@@ -43,12 +43,12 @@ BikerTransport-Tageskarten
 Saisonkarte inklusive BikerTransport
 16/17
 Betriebs­zeiten
-3 °C
+0 °C
 Webcams
 Karte
 16/17
 Betriebs­zeiten
-3 °C
+0 °C
 Webcams
 Karte
 ÖFFNUNGSZEITEN UND TARIFE
@@ -195,17 +195,17 @@ DE
 TICKETS
 Table Of Content
 Alle offenen Anlagen auf einen Blick
-Sonntag, 20. Dezember 2026
+Montag, 21. Dezember 2026
 Aktuell geöffnete Anlagen
 Noch mehr Informationen zum Flumserberg
 16/17
 Betriebs­zeiten
-3 °C
+0 °C
 Webcams
 Karte
 16/17
 Betriebs­zeiten
-3 °C
+0 °C
 Webcams
 Karte
 Geöffnete Anlagen am Flumserberg
@@ -219,15 +219,15 @@ Welche Bahnen, Pisten, Snowparks, Langlaufloipen, Schlittelbahnen und Winterwand
 Anmelden für «Flumserberg heute» – Wintersportbericht 
 WINTERSPORTBERICHT
 WINTERBERICHT VOM
-Sonntag, 20. Dezember 2026
+Montag, 21. Dezember 2026
 Maschgenkamm
 Tannenboden
 Schneehöhe:
-80 cm
-40 cm
+90 cm
+50 cm
 Neuschnee:
-5 cm
-3 cm
+20 cm
+13 cm
 Offene Anlagen
 16/17
 Totale Pistenlänge
@@ -249,7 +249,7 @@ präp. Loipenkilometer 20/20
 Snowparks
 offene Snowparks 3/3
 Restaurant
-offene Restaurants 18/26
+offene Restaurants 16/26
 Bar
 offene Bars 4/11
 INTERSPORT Network Flumserberg
@@ -340,12 +340,12 @@ Heidiland Infostelle Flumserberg
 Fahrplanperiode 2027
 16/17
 Betriebs­zeiten
-3 °C
+0 °C
 Webcams
 Karte
 16/17
 Betriebs­zeiten
-3 °C
+0 °C
 Webcams
 Karte
 Betriebszeiten
@@ -355,7 +355,7 @@ Betriebszeiten
 BERGBAHNEN FLUMSERBERG, KASSEN UND INFOSTELLE
 Die Öffnungszeiten am Flumserberg
 Wann startet die Wintersaison am Flumserberg? Wie lange sind die jeweiligen Anlagen täglich in Betrieb? Welche Öffnungszeiten gelten für die Kassen Tannenboden, Tannenheim und Unterterzen? Zu welchen Zeiten ist die Infostelle Flumserberg der Heidiland Tourismus AG besetzt? Sie haben die Fragen, wir haben die Antworten!
-Der tägliche Winterbetrieb 2026/27 am Flumserberg läuft. Das Angebot wird nach Möglichkeit laufend ausgebaut. 
+Der tägliche Winterbetrieb 2026/27 am Flumserberg läuft.
 Den aktuellen Status finden Sie unter:
 AKTUELL GEÖFFNETE ANLAGEN
 Winterprospekt mit Panorama
@@ -399,7 +399,9 @@ Unterterzen 07.30 bis 17.50 Uhr
 Heidiland Infostelle Flumserberg
 Die Heidiland Infostelle Flumserberg ist wie folgt für sie geöffnet:
 Montag bis Sonntag 08.30 bis 12.00 und 13.00 bis 17.00 Uhr
-Ausnahme Festtage nur bis 16.00 Uhr geöffnet (24. bis 26. Dezember 2026 und 31. Dezember 2026 bis 1. Januar 2027)
+Spezielle Öffnungszeiten:
+Vom 24. bis 26. Dezember 2026 und 31. Dezember 2026 bis 1. Januar 2027 ist die Infostelle wie folgt für Sie da:
+08.30 bis 12.00 Uhr und 13.00 bis 16.00 Uhr
 Fahrplanperiode 2027
 Hier finden Sie die Betriebszeiten der Fahrplanperiode ab Sonntag, 13. Dezember 2026 bis Samstag, 11. Dezember 2027 im Überblick. 
 Die Wintersaison 2026/27 endet am Ostermontag, 29. März 2027. Bitte beachten Sie, dass die Gondelbahn SeeJet, aufgrund einer Grossrevision vom Dienstag, 30. März 2027 bis zum Freitag, 11. Juni 2027 ausser Betrieb ist.
@@ -474,12 +476,12 @@ Jahreskarte
 Wintertickets
 16/17
 Betriebs­zeiten
-3 °C
+0 °C
 Webcams
 Karte
 16/17
 Betriebs­zeiten
-3 °C
+0 °C
 Webcams
 Karte
 Tarife & Tickets

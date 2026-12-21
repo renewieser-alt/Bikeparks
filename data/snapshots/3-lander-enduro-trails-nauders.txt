@@ -20,12 +20,12 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-5 C°
-sonnig, einzelne Schneeregenschauer
-100
+0 C°
+stark bewölkt, noch einige Schneeflocken
+110
 40
 Neuschnee
-+ 15 cm
++ 10 cm
 ANLAGEN
 12 /15
 geöffnete Anlagen
@@ -99,24 +99,17 @@ ZUM EVENT
 ALLE TOP-EVENTS ANZEIGEN
 Events & Veranstaltungen
 Kaunertal
-21.12.2026 - 22.03.2027
-Rodelabend
-Jeden Montag
-Kaunertal
-21.12.2026 - 29.03.2027
-Schnuppertag Freeride
-Jeden Montag
-Kaunertal
 22.12.2026 - 23.03.2027
 Langlauf Schnupperkurs - Klassisch
 Jeden Dienstag
+22.12.2026 - 23.03.2027
+Fackelwanderung
+Jeden Dienstag
+Kaunertal
+23.12.2026 - 31.03.2027
+Hochalpine Schneeschuhwanderung
+Jeden Mittwoch
 ALLE VERANSTALTUNGEN VOR ORT
-Top Event
-So. 20.Dez.2026 - 15:00
-Nauderer Christkindlmarkt
-IM SCHLOSS NAUDERSBERG
-Sonntag, 20.12.2026 von 15:00 bis ca. 21:00 Uhr 
-ZUM EVENT
 Top Event
 Do. 31.Dez.2026 - 17:30
 Bergsilvester
@@ -141,19 +134,27 @@ Open Faces
 FREERIDE CONTEST IN NAUDERS
 Freeride-Action und spektakuläre Lines beim ersten OPEN FACES Contest am 09.01.2027 in Nauders!
 ZUM EVENT
+Top Event
+Sa. 16.Jan.2027 - So. 17.Jan.2027
+Freeridetestival Nauders
+EIN EINZIGARTIGES TERRAIN FÜR POWDER-LIEBHABER, DIE ABSEITS DER PISTE UNTERWEGS SEIN WOLLEN.
+Erlebe zwei Tage voller Powder, Freeride-Action und neuestem Equipment beim FreerideTestival in Nauders am Reschenpass.
+ZUM EVENT
 ALLE TOP-EVENTS ANZEIGEN
 Events & Veranstaltungen
-20.12.2026 - 28.03.2027
-DJ Starskie
-Sonntags in der Schirmbar
-Nauders
-JEDEN MONTAG
-14.12.2026 - 29.03.2027
-Geführte Wanderung Plamort
-Naturerlebnis Plamort
 Nauders
 16.12.2026 - 10.03.2027
 DJ on Ice in der Winter.Wunder.Welt
+Nauders
+JEDEN DONNERSTAG
+17.12.2026 - 01.04.2027
+Rodel- & Fondueabend
+auf der Lärchenalm
+Nauders
+JEDEN MITTWOCH
+23.12.2026 - 31.03.2027
+Geführte Wanderung Mutzkopf
+Naturerlebnis Mutzkopf
 ALLE VERANSTALTUNGEN VOR ORT
 Top Event
 Mo. 14.Dez.2026 - Do. 18.Mär.2027
@@ -187,19 +188,20 @@ Terra Raetica Trails / TRT Das Trail Running Event vom 29. Juni - 3. Juli 2027 i
 ZUM EVENT
 ALLE TOP-EVENTS ANZEIGEN
 Events & Veranstaltungen
-Tösens
-20.12.2026
-Adventhuangart
-beim Musikpavillon in Tösens
-Pfunds
-SAMSTAG & SONNTAG
-19.12.2026 - 20.12.2026
-Pfundser Weihnacht - Weihnachtskonzert
-Pfunds Kerle
-Prutz
-SONNTAG
-20.12.2026
-Advent im Winkl
+Ried im Oberinntal
+TÄGLICH
+29.11.2026 - 06.01.2027
+Grüble Weihnacht
+Rieder Weihnachtsweg
+Ried im Oberinntal
+25.12.2026 - 05.02.2027
+Eisdisco
+am Eislaufplatz in Ried
+Ried im Oberinntal
+JEDEN MITTWOCH
+30.12.2026 - 24.02.2027
+Eisstockschießen
+am Eislaufplatz in Ried
 ALLE VERANSTALTUNGEN VOR ORT
 NATUREISLAUFFLÄCHE, TUBINGBAHN, ÜBERDACHTES FÖRDERBAND & VIELES MEHR
 Winter.Wunder.Welt Nauders
@@ -263,12 +265,12 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-5 C°
-sonnig, einzelne Schneeregenschauer
-100
+0 C°
+stark bewölkt, noch einige Schneeflocken
+110
 40
 Neuschnee
-+ 15 cm
++ 10 cm
 ANLAGEN
 12 /15
 geöffnete Anlagen
@@ -409,12 +411,12 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-5 C°
-sonnig, einzelne Schneeregenschauer
-100
+0 C°
+stark bewölkt, noch einige Schneeflocken
+110
 40
 Neuschnee
-+ 15 cm
++ 10 cm
 ANLAGEN
 12 /15
 geöffnete Anlagen
@@ -579,12 +581,12 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-5 C°
-sonnig, einzelne Schneeregenschauer
-100
+0 C°
+stark bewölkt, noch einige Schneeflocken
+110
 40
 Neuschnee
-+ 15 cm
++ 10 cm
 ANLAGEN
 12 /15
 geöffnete Anlagen
@@ -791,12 +793,12 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-5 C°
-sonnig, einzelne Schneeregenschauer
-100
+0 C°
+stark bewölkt, noch einige Schneeflocken
+110
 40
 Neuschnee
-+ 15 cm
++ 10 cm
 ANLAGEN
 12 /15
 geöffnete Anlagen
