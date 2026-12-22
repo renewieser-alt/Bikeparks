@@ -33,4 +33,7 @@ Adresse: https://renewieser-alt.github.io/Bikeparks/ski/
 
 - `ski/data/gebiete.json` – Stammdaten, von Hand gepflegt: Preise mit Quelle (`preise_stand`), Kinder, Lage, Abfragequellen. `preis.fam` nur setzen, wenn der Familientarif günstiger ist als die Einzelkarten.
 - `ski/data/status.json` – schreibt die Action **Skikarte aktualisieren** (`.github/scripts/ski.py`) von November bis April dreimal täglich. Quellen: Schweiz Tourismus (`ms:`), schneehoehen.de (`sh:`), ohne API-Key.
+- `fahrt` = Fahrzeit ab Wil in Minuten (OSRM, ohne Verkehr, einmalig gerechnet). Für ein neues Gebiet nachtragen.
+- `preis.mofr` / `preis.sasu` = optionale Preise nur für Montag bis Freitag bzw. Samstag/Sonntag. Sie überschreiben den Grundpreis am passenden Tag.
+- Sonne, Wind und Neuschnee für heute plus 3 Tage lädt der Browser direkt von Open-Meteo (ohne Key, 3 h im Browser zwischengespeichert).
 - Preise vor jeder Saison neu recherchieren.
