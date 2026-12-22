@@ -27,7 +27,7 @@ sonnig, dünne hohe Schleierwolken
 Neuschnee
 + 10 cm
 ANLAGEN
-12 /15
+13 /15
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET
@@ -272,7 +272,7 @@ sonnig, dünne hohe Schleierwolken
 Neuschnee
 + 10 cm
 ANLAGEN
-12 /15
+13 /15
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET
@@ -418,7 +418,7 @@ sonnig, dünne hohe Schleierwolken
 Neuschnee
 + 10 cm
 ANLAGEN
-12 /15
+13 /15
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET
@@ -588,7 +588,7 @@ sonnig, dünne hohe Schleierwolken
 Neuschnee
 + 10 cm
 ANLAGEN
-12 /15
+13 /15
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET
@@ -800,7 +800,7 @@ sonnig, dünne hohe Schleierwolken
 Neuschnee
 + 10 cm
 ANLAGEN
-12 /15
+13 /15
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET

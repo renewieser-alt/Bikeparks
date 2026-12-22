@@ -43,12 +43,12 @@ BikerTransport-Tageskarten
 Saisonkarte inklusive BikerTransport
 16/17
 Betriebs­zeiten
--1 °C
+0 °C
 Webcams
 Karte
 16/17
 Betriebs­zeiten
--1 °C
+0 °C
 Webcams
 Karte
 ÖFFNUNGSZEITEN UND TARIFE
@@ -200,12 +200,12 @@ Aktuell geöffnete Anlagen
 Noch mehr Informationen zum Flumserberg
 16/17
 Betriebs­zeiten
--1 °C
+0 °C
 Webcams
 Karte
 16/17
 Betriebs­zeiten
--1 °C
+0 °C
 Webcams
 Karte
 Geöffnete Anlagen am Flumserberg
@@ -340,12 +340,12 @@ Heidiland Infostelle Flumserberg
 Fahrplanperiode 2027
 16/17
 Betriebs­zeiten
--1 °C
+0 °C
 Webcams
 Karte
 16/17
 Betriebs­zeiten
--1 °C
+0 °C
 Webcams
 Karte
 Betriebszeiten
@@ -476,12 +476,12 @@ Jahreskarte
 Wintertickets
 16/17
 Betriebs­zeiten
--1 °C
+0 °C
 Webcams
 Karte
 16/17
 Betriebs­zeiten
--1 °C
+0 °C
 Webcams
 Karte
 Tarife & Tickets
