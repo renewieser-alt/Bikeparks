@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14507f">
+<title>Skills Park: wann hat es Platz?</title>
+<link rel="icon" href="../icon.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef3f7,#0f161c);--card:light-dark(#fff,#191919);--ink:light-dark(#15222d,#e9f0f5);--mut:light-dark(#566775,#a3b1bc);--line:light-dark(#d5e0e8,#33404a);--acc:light-dark(#257de0,#338ced);--band:light-dark(#cce3fd,#173a63);--kopf:#14507f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+header{background:var(--kopf);color:#fff;padding:calc(env(safe-area-inset-top) + 14px) 16px 14px}
+header>div,main{max-width:760px;margin:auto}
+h1{margin:0;font-size:21px;line-height:1.2}header p{margin:4px 0 0;font-size:14px}header a{color:#fff}
+main{padding:12px 12px 32px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{margin:0;font-size:17px}.mut{color:var(--mut);font-size:14px;margin:3px 0 10px}
+.wahl{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+button{font:inherit;font-size:15px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:20px;min-height:40px;padding:0 13px;cursor:pointer}
+button[aria-pressed=true]{background:var(--kopf);border-color:var(--kopf);color:#fff}
+#tage{flex-wrap:nowrap}#tage button{flex:1;padding:0}
+:focus-visible{outline:3px solid #e07a1f;outline-offset:2px}
+table{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fixed;font-variant-numeric:tabular-nums}
+th{font-weight:600;font-size:13px;color:var(--mut);padding:3px 0}tbody th{font-weight:400;white-space:nowrap}thead th:first-child,tbody th{width:52px}
+td{text-align:center;height:34px;border-radius:4px;font-size:14px;padding:0;cursor:pointer}td.leer{background:none;cursor:default}
+td[aria-selected=true]{outline:3px solid #e07a1f;outline-offset:-1px}
+#detail{min-height:44px;margin:8px 0 0;font-size:15px}
+svg{display:block;width:100%;height:auto;touch-action:pan-y}svg text{fill:var(--mut);font-size:12px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mut);margin-top:6px}.leg i{display:inline-block;width:16px;height:3px;vertical-align:middle;margin-right:6px;background:var(--mut)}
+.leg .a{background:var(--acc)}.leg .b{height:11px;background:var(--band);border-radius:2px}
+#wert{font-size:15px;min-height:23px;margin:4px 0}
+</style>
+</head>
+<body>
+<header><div><h1>Skills Park Winterthur: wann hat es Platz?</h1><p><span id="stand">Daten werden geladen …</span> <a href="https://skillspark.ch/auslastung/">Live-Anzeige</a></p></div></header>
+<main>
+<div class="wahl" id="modus" role="group" aria-label="Zeitraum">
+<button data-m="schule">Schulzeit</button><button data-m="ferien">Schulferien</button><button data-m="alle">Alle Tage</button>
+</div>
+<section><h2 id="tt"></h2><p class="mut" id="tu"></p>
+<div class="wahl" id="tage" role="group" aria-label="Wochentag"></div>
+<div id="wert" aria-live="polite"></div><div id="kurve"></div><div class="leg" id="leg"></div></section>
+<section><h2>Typische Woche</h2><p class="mut">Mittlere Auslastung in Prozent pro Stunde. Tippe auf ein Feld für Details.</p>
+<table id="woche"></table><p id="detail" aria-live="polite"></p></section>
+<section><h2>Verlauf nach Monat</h2><p class="mut">Mittlere Auslastung während der Öffnungszeiten in Prozent, alle Tage.</p><div id="monate"></div></section>
+<section><h2>Zu den Daten</h2><p class="mut" style="margin-bottom:0">Quelle ist die öffentliche Anzeige des Skills Park (100 % = 500 Personen im Sportbereich, ohne Bistro). Der Zähler erfasst nicht jeden Eintritt und steht nach Ladenschluss oft unter null. Diese Abweichung ist hier gleichmässig über den Tag verteilt herausgerechnet, Abendwerte sind deshalb Näherungen. Der laufende Tag ist nicht korrigiert. Tage mit verkürzter Öffnung (24., 25. und 31. Dezember, 1. Januar, 1. August) fehlen in den typischen Werten. Schulferien nach Plan der Stadt Winterthur. Am Sonntag von 10 bis 12 Uhr ist der Park für Kinder bis 6 Jahre reserviert.</p></section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const TAGE = ['Mo','Di','Mi','Do','Fr','Sa','So'], LANG = ['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
+const MON = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+const AUF = 600, zu = wt => wt === 6 ? 1260 : 1320;            // Öffnung in Minuten seit Mitternacht
+const SONDER = new Set(['12-24','12-25','12-31','01-01','08-01']);
+const RAMPE = ['#cce3fd','#b6d5f8','#9dc8f7','#84b9f3','#6aabf1','#519ced','#338ced','#257de0','#2370cd','#1b64be','#1757ac','#0f4a96','#0e3d7e'];
+const dunkel = matchMedia('(prefers-color-scheme: dark)');
+const mittel = a => a.reduce((s, x) => s + x, 0) / a.length;
+const quantil = (a, p) => { const s = [...a].sort((x, y) => x - y); return s[Math.round((s.length - 1) * p)]; };
+const uhr = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+
+// Sommerzeit: letzter Sonntag im März bis letzter Sonntag im Oktober, je 01:00 UTC.
+const letzterSo = (j, m) => { const d = new Date(Date.UTC(j, m + 1, 0, 1)); return d.setUTCDate(d.getUTCDate() - d.getUTCDay()); };
+const grenzen = {};
+function lokal(ms) {
+  const j = new Date(ms).getUTCFullYear(), g = grenzen[j] ??= [letzterSo(j, 2), letzterSo(j, 9)];
+  return new Date(ms + (ms >= g[0] && ms < g[1] ? 2 : 1) * 36e5);   // UTC-Felder = Schweizer Zeit
+}
+
+let tage = [], heute, modus, wtag, gewaehlt = null;
+
+function baueTage(zeilen, ferien) {
+  const map = new Map();
+  for (const [ms, v] of zeilen) {
+    const d = lokal(ms), tag = d.toISOString().slice(0, 10);
+    if (!map.has(tag)) map.set(tag, { tag, wt: (d.getUTCDay() + 6) % 7, roh: new Map() });
+    map.get(tag).roh.set(d.getUTCHours() * 60 + d.getUTCMinutes(), v);
+  }
+  for (const t of map.values()) {
+    const nacht = [1380, 1410].filter(m => t.roh.has(m)).map(m => t.roh.get(m));
+    const rest = nacht.length ? mittel(nacht) : 0, ende = zu(t.wt);
+    t.fertig = nacht.length > 0;
+    t.werte = new Map();
+    for (let m = AUF; m < ende; m += 30) if (t.roh.has(m)) t.werte.set(m, Math.max(0, t.roh.get(m) - rest * (m + 15 - AUF) / (ende - AUF)));
+    t.ferien = ferien.some(([a, b]) => t.tag >= a && t.tag <= b);
+    t.sonder = SONDER.has(t.tag.slice(5));
+  }
+  return [...map.values()];
+}
+const auswahl = wt => tage.filter(t => t.fertig && !t.sonder && t.wt === wt && (modus === 'alle' || t.ferien === (modus === 'ferien')));
+
+function stunde(wt, h) {
+  const a = [];
+  for (const t of auswahl(wt)) { const v = [h * 60, h * 60 + 30].filter(m => t.werte.has(m)).map(m => t.werte.get(m)); if (v.length) a.push(mittel(v)); }
+  return a;
+}
+const mname = { schule: 'Schulzeit', ferien: 'Schulferien', alle: 'alle Tage' };
+
+function zeichneWoche() {
+  const r = dunkel.matches ? [...RAMPE].reverse() : RAMPE;
+  let h = '<thead><tr><th><span aria-hidden="true">Uhr</span></th>' + TAGE.map(t => `<th scope="col">${t}</th>`).join('') + '</tr></thead><tbody>';
+  for (let s = 10; s < 22; s++) {
+    h += `<tr><th scope="row">${s}–${s + 1}</th>`;
+    for (let wt = 0; wt < 7; wt++) {
+      const a = s * 60 < zu(wt) ? stunde(wt, s) : [];
+      if (!a.length) { h += '<td class="leer"></td>'; continue; }
+      const v = mittel(a), i = Math.min(r.length - 1, Math.floor(v / 80 * r.length)), hell = dunkel.matches ? i > 5 : i < 7;
+      h += `<td tabindex="0" data-w="${wt}" data-s="${s}" aria-selected="${gewaehlt === wt + '-' + s}" style="background:${r[i]};color:${hell ? '#0b1a28' : '#fff'}">${Math.round(v)}</td>`;
+    }
+    h += '</tr>';
+  }
+  $('woche').innerHTML = h + '</tbody>';
+  if (gewaehlt) {
+    const [w, s] = gewaehlt.split('-').map(Number), a = stunde(w, s);
+    $('detail').textContent = a.length ? `${LANG[w]}, ${s} bis ${s + 1} Uhr, ${mname[modus]}: im Schnitt ${Math.round(mittel(a))} %, an 8 von 10 Tagen zwischen ${Math.round(quantil(a, .1))} und ${Math.round(quantil(a, .9))} %. Grundlage: ${a.length} Tage.` : '';
+  } else $('detail').textContent = '';
+}
+
+function zeichneTag() {
+  const istHeute = wtag === heute.wt, B = $('kurve').clientWidth, H = 230, L = 34, R = 10, O = 12, U = 26, ende = zu(wtag);
+  $('tage').innerHTML = TAGE.map((t, i) => `<button data-t="${i}" aria-pressed="${i === wtag}" aria-label="${LANG[i]}">${t}</button>`).join('');
+  const typ = [], tg = auswahl(wtag);
+  for (let m = AUF; m < ende; m += 30) { const a = tg.filter(t => t.werte.has(m)).map(t => t.werte.get(m)); if (a.length) typ.push([m, mittel(a), quantil(a, .1), quantil(a, .9)]); }
+  const ist = istHeute ? [...heute.werte].sort((a, b) => a[0] - b[0]) : [];
+  $('tt').textContent = istHeute ? `Heute, ${LANG[wtag]}` : LANG[wtag];
+  $('tu').textContent = `Typischer Verlauf (${mname[modus]}, ${tg.length} Tage)${ist.length ? ' und Messung von heute' : ''}, Auslastung in Prozent.`;
+  const max = Math.max(100, ...typ.map(t => t[3]), ...ist.map(t => t[1])), x = m => L + (m - AUF) / (1320 - AUF) * (B - L - R), y = v => O + (1 - v / max) * (H - O - U);
+  const linie = a => a.map(([m, v], i) => `${i ? 'L' : 'M'}${x(m + 15).toFixed(1)} ${y(v).toFixed(1)}`).join('');
+  let s = `<svg viewBox="0 0 ${B} ${H}" role="img" aria-label="Verlauf ${LANG[wtag]}, die Werte stehen auch in der Tabelle Typische Woche">`;
+  for (const v of [0, 50, 100]) s += `<line x1="${L}" x2="${B - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+  for (let h = 10; h <= 22; h += 2) s += `<text x="${x(h * 60)}" y="${H - 6}" text-anchor="${h === 22 ? 'end' : 'middle'}">${h}</text>`;
+  if (typ.length) s += `<path d="${linie(typ.map(t => [t[0], t[3]]))}${linie(typ.map(t => [t[0], t[2]]).reverse()).replace('M', 'L')}Z" fill="var(--band)"/><path d="${linie(typ)}" fill="none" stroke="var(--mut)" stroke-width="2"/>`;
+  if (ist.length) { const e = ist.at(-1); s += `<path d="${linie(ist)}" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linejoin="round"/><circle cx="${x(e[0] + 15)}" cy="${y(e[1])}" r="5" fill="var(--acc)" stroke="var(--card)" stroke-width="2"/>`; }
+  $('kurve').innerHTML = s + `<line id="faden" y1="${O}" y2="${H - U}" stroke="var(--mut)" visibility="hidden"/></svg>`;
+  $('leg').innerHTML = (ist.length ? '<span><i class="a"></i>heute gemessen</span>' : '') + '<span><i></i>typisch</span><span><i class="b"></i>8 von 10 Tagen</span>';
+  const zeige = m => {
+    const t = typ.find(t => t[0] === m), i = ist.find(t => t[0] === m);
+    $('wert').textContent = `${uhr(m)} Uhr: ` + [i && `heute ${Math.round(i[1])} %`, t && `typisch ${Math.round(t[1])} % (${Math.round(t[2])} bis ${Math.round(t[3])} %)`].filter(Boolean).join(', ');
+  };
+  if (ist.length) zeige(ist.at(-1)[0]); else if (typ.length) { const t = typ.reduce((a, b) => b[1] > a[1] ? b : a); $('wert').textContent = `Am vollsten um ${uhr(t[0])} Uhr mit typisch ${Math.round(t[1])} %`; } else $('wert').textContent = 'Für diese Auswahl gibt es noch keine Daten.';
+  const svg = $('kurve').firstChild;
+  svg.onpointermove = svg.onpointerdown = e => {
+    const b = svg.getBoundingClientRect(), m = Math.floor((AUF + ((e.clientX - b.left) / b.width * B - L) / (B - L - R) * (1320 - AUF)) / 30) * 30;
+    if (m < AUF || m >= ende) return;
+    const f = $('faden'); f.setAttribute('x1', x(m + 15)); f.setAttribute('x2', x(m + 15)); f.setAttribute('visibility', 'visible'); zeige(m);
+  };
+}
+
+function zeichneMonate() {
+  const m = new Map();
+  for (const t of tage) if (t.fertig) { const k = t.tag.slice(0, 7); if (!m.has(k)) m.set(k, []); m.get(k).push(...t.werte.values()); }
+  const a = [...m].slice(-13).map(([k, v]) => [k, mittel(v)]), B = $('monate').clientWidth, H = 190, b = B / a.length, max = Math.max(...a.map(x => x[1]));
+  $('monate').innerHTML = `<svg viewBox="0 0 ${B} ${H}" role="img" aria-label="Mittlere Auslastung pro Monat">` + a.map(([k, v], i) => {
+    const h = v / max * 120, x = i * b + b * .18, w = b * .64, y = 145 - h, n = +k.slice(5) - 1;
+    return `<path d="M${x} 145V${y + 4}q0-4 4-4h${w - 8}q4 0 4 4V145Z" fill="var(--acc)"/><text style="font-size:13px;fill:var(--ink)" x="${x + w / 2}" y="${y - 7}" text-anchor="middle">${Math.round(v)}</text><text x="${x + w / 2}" y="164" text-anchor="middle">${MON[n]}</text>` + (i === 0 || n === 0 ? `<text x="${x + w / 2}" y="183" text-anchor="middle">${k.slice(0, 4)}</text>` : '');
+  }).join('') + `<line x1="0" x2="${B}" y1="145" y2="145" stroke="var(--line)"/></svg>`;
+}
+
+function zeichne() {
+  for (const b of $('modus').children) b.setAttribute('aria-pressed', b.dataset.m === modus);
+  zeichneTag(); zeichneWoche();
+}
+$('modus').onclick = e => { if (e.target.dataset.m) { modus = e.target.dataset.m; zeichne(); } };
+$('tage').onclick = e => { if (e.target.dataset.t) { wtag = +e.target.dataset.t; zeichneTag(); $('tage').children[wtag].focus(); } };
+const feld = e => { const d = e.target.dataset; if (d.s) { gewaehlt = d.w + '-' + d.s; zeichneWoche(); $('woche').querySelector('[aria-selected=true]').focus(); } };
+$('woche').onclick = feld;
+$('woche').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); feld(e); } };
+let breite = innerWidth;
+onresize = () => { if (tage.length && innerWidth !== breite) { breite = innerWidth; zeichneTag(); zeichneMonate(); } };
+dunkel.onchange = () => tage.length && zeichneWoche();
+
+(async () => {
+  const jahre = []; for (let j = 2024; j <= new Date().getFullYear(); j++) jahre.push(j);
+  const [ferien, ...csv] = await Promise.all([
+    fetch('data/ferien.json').then(r => r.json()),
+    ...jahre.map(j => fetch(`data/auslastung-${j}.csv`, { cache: 'no-cache' }).then(r => r.ok ? r.text() : ''))]);
+  const zeilen = csv.flatMap(t => t.trim().split('\n').slice(1)).map(z => { const [a, b] = z.split(','); return [Date.parse(a), +b]; }).filter(z => z[0] && !isNaN(z[1]));
+  tage = baueTage(zeilen, ferien.ferien);
+  const letzte = zeilen.at(-1)[0], jetzt = lokal(Date.now()).toISOString().slice(0, 10), l = lokal(letzte + 18e5);
+  heute = tage.find(t => t.tag === jetzt) ?? { wt: (lokal(Date.now()).getUTCDay() + 6) % 7, werte: new Map(), ferien: ferien.ferien.some(([a, b]) => jetzt >= a && jetzt <= b) };
+  $('stand').textContent = `Letzte Messung ${l.getUTCDate()}.${l.getUTCMonth() + 1}.${l.getUTCFullYear()}, ${uhr(l.getUTCHours() * 60 + l.getUTCMinutes())} Uhr.`;
+  modus = heute.ferien ? 'ferien' : 'schule'; wtag = heute.wt;
+  zeichne(); zeichneMonate();
+})().catch(e => { console.error(e); $('stand').textContent = 'Die Daten konnten nicht geladen werden.'; });
+</script>
+</body>
+</html>
