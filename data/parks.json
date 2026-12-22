@@ -722,11 +722,12 @@
    "preis_kind": null,
    "preis_quelle": "Tageskarte lt. alpen-guide; offiziell «Tickets ab 18 € Erw./12 € Kind» – Ticketart prüfen",
    "preis_stand": "2026",
-   "saison": "nur Sa/So (Ferien zusätzlich Do/Fr)",
+   "zu": "2026-12-22",
+   "saison": "dauerhaft geschlossen (Website des Parks, 22.12.2026)",
    "saison_von": null,
    "saison_bis": null,
    "kids": "+ geeignet",
-   "hinweis": "Nur am Wochenende offen.",
+   "hinweis": "⚠ Dauerhaft geschlossen laut Website des Parks (bad-wildbad.de, gelesen 22.12.2026). Preis und Strecken sind der letzte bekannte Stand.",
    "gefahren": false,
    "urls": [
     "https://www.bad-wildbad.de/en/bikepark"
