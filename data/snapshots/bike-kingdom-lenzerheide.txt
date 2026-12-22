@@ -35,13 +35,13 @@ Endlose Trails für dich und dein Bike
 Wetter aktuell
 AROSA
 -6 °C
--1 °C
+-2 °C
 Berg
 Tal
 AROSA WETTER IN DETAIL
 LENZERHEIDE
 -5 °C
-0 °C
+-1 °C
 Berg
 Tal
 LENZERHEIDE WETTER IN DETAIL
@@ -254,13 +254,13 @@ Endlose Trails für dich und dein Bike
 Wetter aktuell
 AROSA
 -6 °C
--1 °C
+-2 °C
 Berg
 Tal
 AROSA WETTER IN DETAIL
 LENZERHEIDE
 -5 °C
-0 °C
+-1 °C
 Berg
 Tal
 LENZERHEIDE WETTER IN DETAIL
@@ -323,7 +323,7 @@ Geöffnete Bikepark Strecken
  SHOREline
  Pumptrack Lenzerheide
  Bike Kingdom Learning Lab
-Letzte Aktualisierung: 21.12.2026, 13:20
+Letzte Aktualisierung: 22.12.2026, 11:20
 Tickets Bike Kingdom
 Kauf dir dein Bike Kingdom Ticket bequem online.
 JETZT TICKET BUCHEN
@@ -404,13 +404,13 @@ Endlose Trails für dich und dein Bike
 Wetter aktuell
 AROSA
 -6 °C
--1 °C
+-2 °C
 Berg
 Tal
 AROSA WETTER IN DETAIL
 LENZERHEIDE
 -5 °C
-0 °C
+-1 °C
 Berg
 Tal
 LENZERHEIDE WETTER IN DETAIL
@@ -531,7 +531,7 @@ Mo
 🟡 in Vorbereitung
 ❌ geschlossen
 ℹ️ Hinweis
-Zuletzt aktualisiert 21.12.2026 13:20 Uhr
+Zuletzt aktualisiert 22.12.2026 11:20 Uhr
 BIKE KINGDOM PARK LINES
 Live Status
 Trail Status
@@ -641,13 +641,13 @@ Endlose Trails für dich und dein Bike
 Wetter aktuell
 AROSA
 -6 °C
--1 °C
+-2 °C
 Berg
 Tal
 AROSA WETTER IN DETAIL
 LENZERHEIDE
 -5 °C
-0 °C
+-1 °C
 Berg
 Tal
 LENZERHEIDE WETTER IN DETAIL
@@ -808,13 +808,13 @@ Endlose Trails für dich und dein Bike
 Wetter aktuell
 AROSA
 -6 °C
--1 °C
+-2 °C
 Berg
 Tal
 AROSA WETTER IN DETAIL
 LENZERHEIDE
 -5 °C
-0 °C
+-1 °C
 Berg
 Tal
 LENZERHEIDE WETTER IN DETAIL

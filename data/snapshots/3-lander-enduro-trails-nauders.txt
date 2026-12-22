@@ -20,8 +20,8 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-0 C°
-stark bewölkt, noch einige Schneeflocken
+-1 C°
+sonnig, dünne hohe Schleierwolken
 110
 40
 Neuschnee
@@ -40,7 +40,7 @@ ZUM ONLINE TICKETSHOP
 Reschenstraße ab sofort wieder frei befahrbar
 So weit. So gut. So hoch.
 1.400 bis 2.750 Meter
-WINTERSTART - 11. DEZEMBER 2026
+NAUDERS ERLEBEN!
 Deine Sport & Aktiv Area
 Home for friends
 Grenzenlos frei
@@ -59,6 +59,7 @@ Spaß auf einer der längsten Rodelbahnen Tirols. 
 DIE ERSTEN SCHWÜNGE IM SCHNEE. EIN LÄCHELN, DAS BLEIBT. UND DIE FREUDE AM SKIFAHREN, DIE GERADE ERST BEGINNT.
 Bereit für die ersten Schwünge?
 JETZT KIDS ON SKI ENTDECKEN!
+TICKETS UND INFOS
 Nauders auf Social Media
 Previous social posts
 Next social posts
@@ -98,10 +99,6 @@ Terra Raetica Trails / TRT Das Trail Running Event vom 29. Juni - 3. Juli 2027 i
 ZUM EVENT
 ALLE TOP-EVENTS ANZEIGEN
 Events & Veranstaltungen
-Kaunertal
-22.12.2026 - 23.03.2027
-Langlauf Schnupperkurs - Klassisch
-Jeden Dienstag
 22.12.2026 - 23.03.2027
 Fackelwanderung
 Jeden Dienstag
@@ -109,6 +106,9 @@ Kaunertal
 23.12.2026 - 31.03.2027
 Hochalpine Schneeschuhwanderung
 Jeden Mittwoch
+Fendels
+23.12.2026 - 24.03.2027
+Wildbeobachtung im Freigehege in Fendels
 ALLE VERANSTALTUNGEN VOR ORT
 Top Event
 Do. 31.Dez.2026 - 17:30
@@ -157,16 +157,16 @@ Geführte Wanderung Mutzkopf
 Naturerlebnis Mutzkopf
 ALLE VERANSTALTUNGEN VOR ORT
 Top Event
-Mo. 14.Dez.2026 - Do. 18.Mär.2027
-Mondschein - Picknick
-MEINE WINTERMOMENTE UNTER DEM STERNENHIMMEL
-Genieße unvergessliche Himmelsereignisse wie Sternschnuppennächte, Meteorschauer, Neumonde und vieles mehr in der Pfundser Tschey unter fachkundiger Anleitung. Mondschein-Picknick unter dem Sternenhimmel in der Pfundser Tschey Das unberührte Hochtal liegt fernab von hellbeleuchteten Städten und Lichtquellen. Dadurch bietet es perfekte Bedingungen, um den klaren Sternenhimmel in seiner vollen Pracht zu erleben und unter fachkundiger Anleitung tausende funkelnde Sternbilder zu entdecken. Nach einer gemütlichen, etwa halbstündigen Wanderung erwartet die Teilnehmenden heißer Punsch oder Glühwein sowie eine kleine Verköstigung, um den Abend stimmungsvoll ausklingen zu lassen. Die...
-ZUM EVENT
-Top Event
 Sa. 26.Dez.2026 - Sa. 13.Mär.2027
 Wintr Pop-Up.
 PFUNDS
 Samstag, ab 16:00 Uhr  im Garten vom Infobüro  Gemütliche Atmosphäre mit Live Musik Regionale Dinks und Snacks
+ZUM EVENT
+Top Event
+Mo. 14.Dez.2026 - Do. 18.Mär.2027
+Mondschein - Picknick
+MEINE WINTERMOMENTE UNTER DEM STERNENHIMMEL
+Genieße unvergessliche Himmelsereignisse wie Sternschnuppennächte, Meteorschauer, Neumonde und vieles mehr in der Pfundser Tschey unter fachkundiger Anleitung. Mondschein-Picknick unter dem Sternenhimmel in der Pfundser Tschey Das unberührte Hochtal liegt fernab von hellbeleuchteten Städten und Lichtquellen. Dadurch bietet es perfekte Bedingungen, um den klaren Sternenhimmel in seiner vollen Pracht zu erleben und unter fachkundiger Anleitung tausende funkelnde Sternbilder zu entdecken. Nach einer gemütlichen, etwa halbstündigen Wanderung erwartet die Teilnehmenden heißer Punsch oder Glühwein sowie eine kleine Verköstigung, um den Abend stimmungsvoll ausklingen zu lassen. Die...
 ZUM EVENT
 Top Event
 Fr. 18.Jun.2027 - So. 20.Jun.2027
@@ -265,8 +265,8 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-0 C°
-stark bewölkt, noch einige Schneeflocken
+-1 C°
+sonnig, dünne hohe Schleierwolken
 110
 40
 Neuschnee
@@ -411,8 +411,8 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-0 C°
-stark bewölkt, noch einige Schneeflocken
+-1 C°
+sonnig, dünne hohe Schleierwolken
 110
 40
 Neuschnee
@@ -581,8 +581,8 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-0 C°
-stark bewölkt, noch einige Schneeflocken
+-1 C°
+sonnig, dünne hohe Schleierwolken
 110
 40
 Neuschnee
@@ -793,8 +793,8 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-0 C°
-stark bewölkt, noch einige Schneeflocken
+-1 C°
+sonnig, dünne hohe Schleierwolken
 110
 40
 Neuschnee

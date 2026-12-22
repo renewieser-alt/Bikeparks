@@ -272,10 +272,6 @@ Indoor Bikepark
 01. May – October 3, 2027
 28. October – October 31, 2026
 05. November – December 22, 2026
-Thu–Fri
-13:00–19:00
-Sat–Sun
-10:00–17:00
 27. December – December 30, 2026
 02. January – January 10, 2027
 14. January – February 14, 2027
@@ -538,10 +534,6 @@ Indoor Bikepark
 01. May – October 3, 2027
 28. October – October 31, 2026
 05. November – December 22, 2026
-Thu–Fri
-13:00–19:00
-Sat–Sun
-10:00–17:00
 27. December – December 30, 2026
 02. January – January 10, 2027
 14. January – February 14, 2027

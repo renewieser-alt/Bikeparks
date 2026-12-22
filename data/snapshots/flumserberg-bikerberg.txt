@@ -43,12 +43,12 @@ BikerTransport-Tageskarten
 Saisonkarte inklusive BikerTransport
 16/17
 Betriebs­zeiten
-0 °C
+-1 °C
 Webcams
 Karte
 16/17
 Betriebs­zeiten
-0 °C
+-1 °C
 Webcams
 Karte
 ÖFFNUNGSZEITEN UND TARIFE
@@ -195,17 +195,17 @@ DE
 TICKETS
 Table Of Content
 Alle offenen Anlagen auf einen Blick
-Montag, 21. Dezember 2026
+Dienstag, 22. Dezember 2026
 Aktuell geöffnete Anlagen
 Noch mehr Informationen zum Flumserberg
 16/17
 Betriebs­zeiten
-0 °C
+-1 °C
 Webcams
 Karte
 16/17
 Betriebs­zeiten
-0 °C
+-1 °C
 Webcams
 Karte
 Geöffnete Anlagen am Flumserberg
@@ -219,25 +219,25 @@ Welche Bahnen, Pisten, Snowparks, Langlaufloipen, Schlittelbahnen und Winterwand
 Anmelden für «Flumserberg heute» – Wintersportbericht 
 WINTERSPORTBERICHT
 WINTERBERICHT VOM
-Montag, 21. Dezember 2026
+Dienstag, 22. Dezember 2026
 Maschgenkamm
 Tannenboden
 Schneehöhe:
 90 cm
 50 cm
 Neuschnee:
-20 cm
-13 cm
+5 cm
+2 cm
 Offene Anlagen
 16/17
 Totale Pistenlänge
-57/65 km
+58/65 km
 LIVE-INFO
 Aktuell geöffnete Anlagen
 Anlagen
 offene Anlagen 16/17
 Pisten
-verfügbare Pistenkilometer 57/65
+verfügbare Pistenkilometer 58/65
 Schlitteln
 offene Schlittelangebote 3/3
 Winterwandern
@@ -249,7 +249,7 @@ präp. Loipenkilometer 20/20
 Snowparks
 offene Snowparks 3/3
 Restaurant
-offene Restaurants 16/26
+offene Restaurants 14/26
 Bar
 offene Bars 4/11
 INTERSPORT Network Flumserberg
@@ -340,12 +340,12 @@ Heidiland Infostelle Flumserberg
 Fahrplanperiode 2027
 16/17
 Betriebs­zeiten
-0 °C
+-1 °C
 Webcams
 Karte
 16/17
 Betriebs­zeiten
-0 °C
+-1 °C
 Webcams
 Karte
 Betriebszeiten
@@ -476,12 +476,12 @@ Jahreskarte
 Wintertickets
 16/17
 Betriebs­zeiten
-0 °C
+-1 °C
 Webcams
 Karte
 16/17
 Betriebs­zeiten
-0 °C
+-1 °C
 Webcams
 Karte
 Tarife & Tickets

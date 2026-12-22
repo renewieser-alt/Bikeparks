@@ -27,7 +27,7 @@ Tickets & Betriebszeiten
 Gutschein
 Webcam
 Karte
-Ab Do 24. Dezember täglich geöffnet: Sesselbahn Riedli–Nüegg und Berghotel Nüegg. Skibetrieb, sobald es die Schneeverhältnisse zulassen.
+Ab Do 24. Dezember täglich geöffnet: Sesselbahn Riedli–Nüegg, Berghotel Nüegg, Skilift Röschteschwend mit Familienpiste und Figurenweg «Wiriespatz findet Freunde».
 Bergerlebnisse am Wiriehorn
 Entdecken, erleben und geniessen im Naturpark Diemtigtal.
 Erlebnisse entdecken
@@ -84,7 +84,7 @@ Restaurant entdecken
 Aktuell am Wiriehorn
 Betriebsinfo
 Donnerstag, 24.12.2026 (verschoben)
-Sesselbahn und Berghotel täglich offen
+Saisonstart am 24. Dezember
 Mehr erfahren
 Crowdfunding
 Rettet den Homad
@@ -178,7 +178,7 @@ Tickets & Betriebszeiten
 Gutschein
 Webcam
 Karte
-Ab Do 24. Dezember täglich geöffnet: Sesselbahn Riedli–Nüegg und Berghotel Nüegg. Skibetrieb, sobald es die Schneeverhältnisse zulassen.
+Ab Do 24. Dezember täglich geöffnet: Sesselbahn Riedli–Nüegg, Berghotel Nüegg, Skilift Röschteschwend mit Familienpiste und Figurenweg «Wiriespatz findet Freunde».
 Bikepark Wiriehorn
 Abwechslungsreiche Trails, jede Menge Flow und Fahrspass für unterschiedliche Könnerstufen.
 Tickets kaufen
@@ -340,7 +340,7 @@ Tickets & Betriebszeiten
 Gutschein
 Webcam
 Karte
-Ab Do 24. Dezember täglich geöffnet: Sesselbahn Riedli–Nüegg und Berghotel Nüegg. Skibetrieb, sobald es die Schneeverhältnisse zulassen.
+Ab Do 24. Dezember täglich geöffnet: Sesselbahn Riedli–Nüegg, Berghotel Nüegg, Skilift Röschteschwend mit Familienpiste und Figurenweg «Wiriespatz findet Freunde».
 Planen
 Karte & Übersicht
 Karte & Übersicht
@@ -454,7 +454,7 @@ Tickets & Betriebszeiten
 Gutschein
 Webcam
 Karte
-Ab Do 24. Dezember täglich geöffnet: Sesselbahn Riedli–Nüegg und Berghotel Nüegg. Skibetrieb, sobald es die Schneeverhältnisse zulassen.
+Ab Do 24. Dezember täglich geöffnet: Sesselbahn Riedli–Nüegg, Berghotel Nüegg, Skilift Röschteschwend mit Familienpiste und Figurenweg «Wiriespatz findet Freunde».
 Planen
 Wetter & Livecams
 Wetter & Livecams
@@ -553,7 +553,7 @@ Tickets & Betriebszeiten
 Gutschein
 Webcam
 Karte
-Ab Do 24. Dezember täglich geöffnet: Sesselbahn Riedli–Nüegg und Berghotel Nüegg. Skibetrieb, sobald es die Schneeverhältnisse zulassen.
+Ab Do 24. Dezember täglich geöffnet: Sesselbahn Riedli–Nüegg, Berghotel Nüegg, Skilift Röschteschwend mit Familienpiste und Figurenweg «Wiriespatz findet Freunde».
 Tickets & Betriebsinfos
 Tickets & Betriebsinfos
 Alle Informationen zu Preisen, Betriebszeiten und aktuellen Bedingungen
@@ -580,8 +580,8 @@ Pistenplan
 Preise
 Was ist heute geöffnet?
 News
-❄️ Ab Do 24. Dezember täglich geöffnet
-Die Sesselbahn Riedli–Nüegg und das Berghotel Nüegg sind ab Donnerstag, 24. Dezember, fix täglich in Betrieb. Die milden Temperaturen und der fehlende Naturschnee lassen noch keine Piste zu, obwohl unsere Schneeanlagen schon fleissig produziert haben. Wir setzen alles daran, ab dann auch Skibetrieb anzubieten, und warten dafür das Wetter am Wochenende ab. Falls noch kein Skibetrieb möglich ist, haben wir trotzdem geöffnet und informieren dich rechtzeitig über alle Angebote am Berg. Drück uns die Daumen! 🤞
+❄️ Juhui, ab Do 24. Dezember gehts los!
+Ab Donnerstag, 24. Dezember, sind wir täglich für dich da: mit der Sesselbahn Riedli–Nüegg, dem Berghotel Nüegg, dem Skilift Röschteschwend mit der Familienpiste und dem neuen Figurenweg «Wiriespatz findet Freunde». Dank kühleren Nächten konnte unser Team wieder beschneien und den technischen Schnee auf der Familienpiste verteilen. Naturschnee ist noch wenig in Sicht, dafür sind sonnige Tage angesagt. Wir freuen uns auf dich! ☀️
 Saison / Betriebszeiten
 19.12.2026 - 14.03.2027: Wintersaison (Hauptsaison)
 Betriebszeiten:
@@ -591,9 +591,9 @@ Täglich, sofern es die Schneeverhältnisse erlauben.
 Wetter
 Temperatur
 Talstation Riedli (984 m.ü.M.)
-3 °C
+0 °C
 Bergstation Nüegg (1418 m.ü.M.)
-2 °C
+0 °C
 Schnee / Lawinengefahr
 Schnee
 Schneehöhe
@@ -675,7 +675,7 @@ offen
 in Vorbereitung
 geschlossen
 keine Meldung
-Letzte Änderung: 21.12.2026 13:15 Uhr
+Letzte Änderung: 22.12.2026 11:16 Uhr
 Pistenplan
 Preise Sommer
 Bergbahn
