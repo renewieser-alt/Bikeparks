@@ -189,6 +189,7 @@ const open=new Set();
 function ai(p){const k=S.parks[p.id]?.ki;return k&&k.daten?k:null}
 // Status: KI-Aussage (< 3 Tage alt) > Saisondaten > Typ
 function status(p){
+  if(p.zu)return{cls:'p-closed',txt:'dauerhaft zu',open:false}; // zu = Datum, an dem die Schliessung festgestellt wurde
   const k=ai(p),d=k?.daten;
   if(d&&d.status&&d.status!=='unklar'&&(Date.now()-new Date(k.am))<3*864e5){
     const m={offen:['p-open','offen'],geschlossen:['p-closed','geschlossen'],saisonpause:['p-pause','Saisonpause']}[d.status];
