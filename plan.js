@@ -2,7 +2,7 @@
    Daten: data/lines/index.json (Übersicht) und data/lines/<park-id>.json (erzeugt von .github/scripts/lines.py). */
 const FARBEN={gruen:{t:'Grün',c:'#1f9d55'},blau:{t:'Blau',c:'#2563eb'},rot:{t:'Rot',c:'#dc2626'},schwarz:{t:'Schwarz',c:'#111827'},unbekannt:{t:'Ohne Farbe',c:'#8b5cf6'}};
 const PLAN={idx:{},cache:{},id:null,map:null,layer:null,lines:[],sel:null,me:null,
-  lifte:[],biker:null,modus:'panorama',sat:false,
+  lifte:[],biker:null,modus:'panorama',stil:'comic',
   an:new Set(store.get('farben',['gruen','blau','rot']))};
 
 function planKnopf(p){

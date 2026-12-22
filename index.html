@@ -112,7 +112,8 @@ nav button[aria-current=true]{color:var(--acc);font-weight:600}
 #plan-knoepfe{position:absolute;top:10px;left:10px;z-index:1000;display:grid;gap:8px}
 #plan-knoepfe div{display:grid;background:var(--card);border-radius:12px;box-shadow:0 1px 6px #0005;overflow:hidden}
 #plan-knoepfe button{width:40px;height:40px;border:0;background:transparent;color:var(--ink);font:600 15px Outfit,system-ui,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}
-#plan-knoepfe button[hidden]{display:none}#plan-knoepfe button+button{border-top:1px solid var(--line)}
+#plan-knoepfe #k3-stile{position:absolute;left:48px;bottom:0;display:flex}#plan-knoepfe #k3-stile[hidden]{display:none}#plan-knoepfe #k3-stile button{width:auto;padding:0 13px;font-size:14px}#plan-knoepfe #k3-stile button+button{border-top:0;border-left:1px solid var(--line)}
+#planmap3.comic::after{content:"";position:absolute;inset:0;pointer-events:none;border:3px solid #1f1d2b;background:radial-gradient(#1f1d2b12 1.1px,transparent 1.3px) 0 0/7px 7px}#plan-knoepfe button+button{border-top:1px solid var(--line)}
 #plan-knoepfe button[aria-pressed=true]{background:var(--acc);color:#fff}#plan-knoepfe svg{width:26px;height:26px}
 .maplibregl-ctrl-attrib{font-size:11px;color:#333}
 #plan-detail{position:absolute;left:8px;right:8px;bottom:22px;z-index:1000;max-width:420px;background:var(--card);border-radius:12px;padding:9px 12px;font-size:14px;box-shadow:0 2px 12px #0005;pointer-events:none}
@@ -168,7 +169,7 @@ nav button[aria-current=true]{color:var(--acc);font-weight:600}
   <div class="phead"><button id="plan-zu" aria-label="Streckenplan schliessen">←</button><h2 id="plan-titel"></h2><button id="plan-ort" aria-label="Meinen Standort zeigen">📍</button></div>
   <div class="pfilter"><div class="chips" id="plan-farben" role="group" aria-label="Lines nach Farbe filtern"></div><div class="small" id="plan-info" aria-live="polite"></div></div>
   <div class="pmap"><div id="planmap" role="application" aria-label="Panorama der Lines"></div><div id="planmap3" role="application" aria-label="Karte der Lines" hidden></div>
-  <div id="plan-knoepfe" hidden><div><button id="k3-plus" aria-label="Vergrössern">+</button><button id="k3-minus" aria-label="Verkleinern">−</button></div><div><button id="k3-nord" title="Berg oben / Norden oben" aria-label="Zwischen Berg oben und Norden oben wechseln"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2l5 13H10z" fill="#dc2626"/><path d="M15 28l5-13H10z" fill="#9ca3af"/></svg></button><button id="k3-3d" aria-pressed="true" aria-label="Gelände in 3D">3D</button><button id="k3-stil" aria-pressed="false" title="Luftbild" aria-label="Luftbild">🛰️</button></div></div><div id="plan-modus" role="group" aria-label="Ansicht"><button data-modus="panorama" aria-pressed="true">Panorama</button><button data-modus="karte" aria-pressed="false">Karte</button></div><div id="plan-detail" hidden></div></div>
+  <div id="plan-knoepfe" hidden><div><button id="k3-plus" aria-label="Vergrössern">+</button><button id="k3-minus" aria-label="Verkleinern">−</button></div><div><button id="k3-nord" title="Berg oben / Norden oben" aria-label="Zwischen Berg oben und Norden oben wechseln"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2l5 13H10z" fill="#dc2626"/><path d="M15 28l5-13H10z" fill="#9ca3af"/></svg></button><button id="k3-3d" aria-pressed="true" aria-label="Gelände in 3D">3D</button><button id="k3-stil" aria-expanded="false" aria-controls="k3-stile" title="Kartenstil" aria-label="Kartenstil wählen">🎨</button></div><div id="k3-stile" role="group" aria-label="Kartenstil" hidden></div></div><div id="plan-modus" role="group" aria-label="Ansicht"><button data-modus="panorama" aria-pressed="true">Panorama</button><button data-modus="karte" aria-pressed="false">Karte</button></div><div id="plan-detail" hidden></div></div>
   <div id="plan-liste"></div>
 </section>
 <script src="vendor/leaflet/leaflet.js"></script>
@@ -338,6 +339,7 @@ $('#q').addEventListener('input',e=>{state.q=e.target.value;render()});
 $('#sort').value=state.sort;$('#sort').onchange=e=>{state.sort=e.target.value;render()};
 $('#nav-list').onclick=()=>setView('list');$('#nav-map').onclick=()=>setView('map');
 </script>
+<script src="comic.js"></script>
 <script src="plan3d.js"></script>
 <script src="plan.js"></script>
 <script>
