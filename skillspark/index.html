@@ -151,7 +151,7 @@ function zeichneMonate() {
   const a = [...m].slice(-13).map(([k, v]) => [k, mittel(v)]), B = $('monate').clientWidth, H = 190, b = B / a.length, max = Math.max(...a.map(x => x[1]));
   $('monate').innerHTML = `<svg viewBox="0 0 ${B} ${H}" role="img" aria-label="Mittlere Auslastung pro Monat">` + a.map(([k, v], i) => {
     const h = v / max * 120, x = i * b + b * .18, w = b * .64, y = 145 - h, n = +k.slice(5) - 1;
-    return `<path d="M${x} 145V${y + 4}q0-4 4-4h${w - 8}q4 0 4 4V145Z" fill="var(--acc)"/><text style="font-size:13px;fill:var(--ink)" x="${x + w / 2}" y="${y - 7}" text-anchor="middle">${Math.round(v)}</text><text x="${x + w / 2}" y="164" text-anchor="middle">${MON[n]}</text>` + (i === 0 || n === 0 ? `<text x="${x + w / 2}" y="183" text-anchor="middle">${k.slice(0, 4)}</text>` : '');
+    return `<path d="M${x} 145V${y + 4}q0-4 4-4h${w - 8}q4 0 4 4V145Z" fill="var(--acc)"/><text style="font-size:13px;fill:var(--ink)" x="${x + w / 2}" y="${y - 7}" text-anchor="middle">${Math.round(v)}</text><text x="${x + w / 2}" y="164" text-anchor="middle">${MON[n]}</text>` + (n === 0 || (i === 0 && n < 11) ? `<text x="${x + w / 2}" y="183" text-anchor="middle">${k.slice(0, 4)}</text>` : '');
   }).join('') + `<line x1="0" x2="${B}" y1="145" y2="145" stroke="var(--line)"/></svg>`;
 }
 
