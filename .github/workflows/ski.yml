@@ -1,0 +1,28 @@
+name: Skikarte aktualisieren
+# Liest im Winter dreimal täglich Schneehöhe, Lifte und Pisten und schreibt ski/data/status.json.
+on:
+  schedule:
+    - cron: '40 5,7,16 * 11,12,1-4 *'   # UTC, in der Schweiz im Winter 06:40, 08:40 und 17:40
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['ski/data/gebiete.json', '.github/scripts/ski.py', '.github/workflows/ski.yml']
+permissions:
+  contents: write
+concurrency:
+  group: ski
+  cancel-in-progress: false
+jobs:
+  ski:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Schneeberichte lesen
+        run: python3 .github/scripts/ski.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ski/data/status.json
+          if git diff --cached --quiet; then echo "Keine Änderung"; else git commit -m "Skikarte aktualisiert" && git pull --rebase && git push; fi
