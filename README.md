@@ -8,6 +8,7 @@ Web-App mit Bikeparks in CH/AT/DE (plus IT/FR): Preise, Saison, Strecken, Status
 
 ## Streckenpläne
 Pro Park ein gezeichnetes Bergpanorama mit allen Lines, filterbar nach Farbe (`plan.js`).
+Panorama und Karte sind so gedreht, dass der Berg oben liegt (`panorama.nord` = Himmelsrichtung, die nach oben zeigt). Kompass-Knopf auf der Karte: Norden oben.
 
 - `data/lines/quellen.json` – offizielle Angaben der Parks (Farbe/Stufe, Länge, Nummer, Schreibweisen). Von Hand gepflegt, geht OSM immer vor.
 - `data/lines/<park-id>.json` und `.webp` – erzeugt, nicht von Hand ändern.
