@@ -26,6 +26,12 @@ h1{margin:0;font-size:20px;font-weight:800;line-height:1.2}#sub{font-size:13px;o
 .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1px solid var(--line);background:transparent;border-radius:20px;padding:0 13px;min-height:40px;font-size:15px;cursor:pointer;white-space:nowrap}
 .chipsel{flex:none;border-radius:20px;min-height:40px}.chipsel.an{background:var(--kopf);border-color:var(--kopf);color:#fff}
+.tage{display:flex;gap:6px;margin-bottom:7px;max-width:560px}.tag{flex:1;border:1px solid var(--line);background:transparent;border-radius:12px;min-height:38px;font-size:14.5px;cursor:pointer;line-height:1.15}
+.tag[aria-pressed=true]{background:var(--soft);border-color:var(--acc);color:var(--acc);font-weight:600}.tag small{display:block;font-size:11.5px;color:var(--mut);font-weight:400}
+.tipp{background:var(--soft);border-radius:14px;padding:10px 12px 4px;margin-bottom:10px}.tipp h3{margin:0 0 6px;font-size:15px}.tipp h3 small{font-weight:400;color:var(--mut)}
+.tipp button{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 11px;margin-bottom:6px;cursor:pointer}
+.wetter{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.wetter div{background:var(--bg);border-radius:12px;padding:6px 8px;text-align:center;font-size:13px;line-height:1.35}
+.wetter div.an{outline:2px solid var(--acc)}.wetter b{display:block;font-size:20px}
 .chip[aria-pressed=true]{background:var(--kopf);border-color:var(--kopf);color:#fff}
 #buehne{flex:1;position:relative;min-height:0}
 #kartenteil,#liste{position:absolute;inset:0 0 calc(var(--nav) + env(safe-area-inset-bottom)) 0}
@@ -68,21 +74,21 @@ footer{font-size:12.5px;color:var(--mut);padding:8px 4px 20px}
 </head>
 <body>
 <header><h1>Skikarte ab Wil</h1><div id="sub">lädt …</div></header>
-<div class="tools"><div class="chips" id="chips" role="group" aria-label="Filter">
+<div class="tools"><div class="tage" id="tage" role="group" aria-label="Tag"></div><div class="chips" id="chips" role="group" aria-label="Filter">
   <button class="chip" data-f="offen">Heute offen</button>
   <select id="kmmin" class="chipsel" aria-label="Offene Pistenkilometer"><option value="0">Pisten: alle</option><option value="5">ab 5 km offen</option><option value="10">ab 10 km offen</option><option value="20">ab 20 km offen</option><option value="40">ab 40 km offen</option></select>
   <button class="chip" data-f="kinder">Kinder top</button>
   <button class="chip" data-f="p150">Familie bis CHF 150</button>
-  <button class="chip" data-f="nah">bis 60 km</button>
+  <button class="chip" data-f="nah">bis 1 h Fahrt</button>
   <button class="chip" data-f="gross">ohne Kleinlifte</button>
   <button class="chip" data-f="fav">★ Merkliste</button>
 </div></div>
 <div id="buehne">
   <div id="liste"><div class="kopfzeile"><span id="anzahl" aria-live="polite"></span>
-    <select id="sort" aria-label="Sortierung"><option value="km">Distanz</option><option value="preis">Familienpreis</option><option value="pisten">Offene Pisten</option><option value="schnee">Schneehöhe</option></select></div>
+    <select id="sort" aria-label="Sortierung"><option value="km">Fahrzeit</option><option value="preis">Familienpreis</option><option value="pisten">Offene Pisten</option><option value="schnee">Schneehöhe</option></select></div>
     <div id="zeilen"></div><footer id="fuss"></footer></div>
   <div id="kartenteil"><div id="map" role="application" aria-label="Karte der Skigebiete"></div>
-    <div id="legende"><div><i class="punkt" style="--c:var(--voll)"></i>grösstenteils offen</div><div><i class="punkt" style="--c:var(--teil)"></i>teilweise offen</div><div><i class="punkt" style="--c:var(--zu)"></i>geschlossen</div><div><i class="punkt" style="--c:var(--leer)"></i>keine Meldung</div><div>Zahl = Tageskarten Familie, CHF</div></div></div>
+    <div id="legende"><div><i class="punkt" style="--c:var(--voll)"></i>grösstenteils offen</div><div><i class="punkt" style="--c:var(--teil)"></i>teilweise offen</div><div><i class="punkt" style="--c:var(--zu)"></i>geschlossen</div><div><i class="punkt" style="--c:var(--leer)"></i>keine Meldung</div><div>Zahl = Familie CHF · Grösse = offene Pisten-km</div></div></div>
   <section id="blatt" aria-label="Details zum Skigebiet" hidden></section>
   <nav><button id="nav-karte">Karte</button><button id="nav-liste">Liste</button></nav>
 </div>
@@ -114,38 +120,68 @@ function lage(s){
   const teil=s.km?s.km_offen/s.km:s.lifte?s.lifte_offen/s.lifte:0;
   return teil>=.6?{k:'voll',t:'Grösstenteils offen'}:{k:'teil',t:'Teilweise offen'};
 }
-G=daten.gebiete.map(g=>{const p=g.preis,f=p.cur==='EUR'?FX:1,s=status.gebiete[g.id]||{};
-  return{...g,s,l:lage(s),fam:Math.round((p.fam??2*p.erw+p.k6+p.k9)*f)}});
-const art=g=>g.preis.art?g.preis.art+' ':'';
+/* Tage: heute + 3. Wetter von Open-Meteo, Preise je nach Wochentag (mofr/sasu überschreiben den Grundpreis) */
+const TAGE=[0,1,2,3].map(i=>{const d=new Date(heute+'T12:00:00');d.setDate(d.getDate()+i);const w=d.getDay();
+  return{i,iso:d.toLocaleDateString('sv-SE'),we:w===0||w===6,kurz:i===0?'Heute':d.toLocaleDateString('de-CH',{weekday:'short'}).replace('.',''),dat:`${d.getDate()}.${d.getMonth()+1}.`}});
+let T=0,W={};
+function preisTag(p,we){const o=we?p.sasu:p.mofr;if(!o)return p;const q={...p,...o};if(o.erw!=null&&o.fam==null)delete q.fam;if(!('art' in o))delete q.art;return q}
+function rechne(){for(const g of G){const p=preisTag(g.preis,TAGE[T].we),f=p.cur==='EUR'?FX:1;g.pt=p;g.fam=Math.round((p.fam??2*p.erw+p.k6+p.k9)*f)}}
+G=daten.gebiete.map(g=>{const s=status.gebiete[g.id]||{};return{...g,s,l:lage(s)}});rechne();
+const hm=m=>m==null?'':m<60?`${m} min`:`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')} h`;
+const WICON=c=>c==null?'':c<=1?'☀️':c<=2?'🌤️':c===3?'☁️':c<=48?'🌫️':c<=67||c>=80&&c<=82?'🌧️':c<=77||c>=85&&c<=86?'🌨️':'⛈️';
+const wtag=(g,t=T)=>W[g.id]?.[t];
+const wtxt=w=>!w?'':`${WICON(w.code)} ${zahl(w.sonne)} h Sonne`+(w.boe>=50?` · 💨 ${w.boe} km/h`:'');
+async function wetter(){
+  const L=daten.gebiete,u=`https://api.open-meteo.com/v1/forecast?latitude=${L.map(g=>g.lat).join(',')}&longitude=${L.map(g=>g.lon).join(',')}`+
+    '&daily=weather_code,sunshine_duration,wind_gusts_10m_max,temperature_2m_max,snowfall_sum&forecast_days=4&timezone=Europe%2FZurich';
+  const key='wetter',alt=store.get(key,null);
+  let r=alt&&Date.now()-alt.t<3*3600e3&&alt.tag===heute?alt.r:null;
+  if(!r){r=await fetch(u).then(x=>x.ok?x.json():null).catch(()=>null);if(Array.isArray(r))store.set(key,{t:Date.now(),tag:heute,r});else if(r&&!Array.isArray(r))r=[r]}
+  if(!Array.isArray(r))return;
+  L.forEach((g,i)=>{const d=r[i]?.daily;if(!d)return;W[g.id]=d.time.map((_,k)=>({code:d.weather_code[k],sonne:Math.round((d.sunshine_duration[k]||0)/360)/10,boe:Math.round(d.wind_gusts_10m_max[k]||0),tmax:Math.round(d.temperature_2m_max[k]),schnee:Math.round(d.snowfall_sum[k]||0)}))});
+  zeichne();if(gewaehlt)zeige(gewaehlt);
+}
+function tageLeiste(){$('#tage').innerHTML=TAGE.map(t=>`<button class="tag" data-t="${t.i}" aria-pressed="${t.i===T}">${t.kurz}<small>${t.i?t.dat:''}${t.i>=2?' Tendenz':''}</small></button>`).join('')}
+/* Tagestipp: offen, genug Pisten, Kinder, Sonne, kurze Fahrt, günstig */
+function tipp(L){
+  const k={top:3,gut:2,mittel:1};
+  const c=L.filter(g=>frisch(g)&&(g.l.k==='voll'||g.l.k==='teil')&&(g.s.km_offen??0)>=3).map(g=>{const w=wtag(g);
+    return{g,p:(k[g.kinder.stufe]||0)+Math.min(g.s.km_offen,40)/20+(w?w.sonne/2-(w.boe>=60?3:0)-(w.code>=61?1.5:0):0)-g.fahrt/25-g.fam/60}}).sort((a,b)=>b.p-a.p).slice(0,3);
+  if(!c.length)return'';
+  return`<div class="tipp"><h3>Tipp für ${TAGE[T].i?TAGE[T].kurz+' '+TAGE[T].dat:'heute'} <small>offen, kinderfreundlich, Wetter, Fahrt, Preis</small></h3>${c.map(({g})=>`<button data-id="${g.id}"><span class="name">${esc(g.name)}</span><span class="unter" style="display:block">${esc([hm(g.fahrt),`${zahl(g.s.km_offen)} km offen`,wtxt(wtag(g)),`${art(g)}CHF ${g.fam}`].filter(Boolean).join(' · '))}</span></button>`).join('')}</div>`;
+}
+const art=g=>g.pt.art?g.pt.art+' ':'';
 const kmMin=()=>+$('#kmmin').value||0;
-const passt=g=>(!kmMin()||frisch(g)&&(g.s.km_offen??-1)>=kmMin())&&(!filter.has('offen')||g.l.k==='voll'||g.l.k==='teil')&&(!filter.has('kinder')||g.kinder.stufe==='top')&&(!filter.has('p150')||g.fam<=150)&&(!filter.has('nah')||g.km<=60)&&(!filter.has('gross')||!g.klein)&&(!filter.has('fav')||fav.has(g.id));
+const passt=g=>(!kmMin()||frisch(g)&&(g.s.km_offen??-1)>=kmMin())&&(!filter.has('offen')||g.l.k==='voll'||g.l.k==='teil')&&(!filter.has('kinder')||g.kinder.stufe==='top')&&(!filter.has('p150')||g.fam<=150)&&(!filter.has('nah')||g.fahrt<=60)&&(!filter.has('gross')||!g.klein)&&(!filter.has('fav')||fav.has(g.id));
 const frisch=g=>g.l.k!=='leer';
-const kurz=g=>[`${g.km} km`,frisch(g)&&g.s.km_offen!=null&&g.s.km?`Pisten ${zahl(g.s.km_offen)}/${zahl(g.s.km)} km`:g.l.t,frisch(g)&&g.s.berg!=null?`Schnee ${g.s.berg} cm`:'',KINDER[g.kinder.stufe]].filter(Boolean).join(' · ');
+const kurz=g=>[hm(g.fahrt),wtxt(wtag(g)),frisch(g)&&g.s.km_offen!=null&&g.s.km?`Pisten ${zahl(g.s.km_offen)}/${zahl(g.s.km)} km`:g.l.t,frisch(g)&&g.s.berg!=null?`Schnee ${g.s.berg} cm`:'',KINDER[g.kinder.stufe]].filter(Boolean).join(' · ');
 
 function zeichne(){
   const sort=$('#sort').value,L=G.filter(passt);
-  const wert={km:g=>g.km,preis:g=>g.fam,pisten:g=>-(frisch(g)?g.s.km_offen??-1:-2),schnee:g=>-(frisch(g)?g.s.berg??-1:-2)}[sort];
-  L.sort((a,b)=>wert(a)-wert(b)||a.km-b.km);
+  const wert={km:g=>g.fahrt,preis:g=>g.fam,pisten:g=>-(frisch(g)?g.s.km_offen??-1:-2),schnee:g=>-(frisch(g)?g.s.berg??-1:-2)}[sort];
+  L.sort((a,b)=>wert(a)-wert(b)||a.fahrt-b.fahrt);
   $('#anzahl').textContent=`${L.length} von ${G.length} Gebieten`;
-  $('#zeilen').innerHTML=L.map(g=>`<button class="zeile" data-id="${g.id}"><i class="punkt" style="--c:${FARBE[g.l.k]}"></i><span class="t"><span class="name">${esc(g.name)}</span><span class="unter" style="display:block">${esc(kurz(g))}</span></span><span class="preis">${art(g)}${g.fam}<small>CHF Familie</small></span></button>`).join('')||'<div class="leer">Kein Gebiet passt zu diesen Filtern.</div>';
+  $('#zeilen').innerHTML=tipp(L)+L.map(g=>`<button class="zeile" data-id="${g.id}"><i class="punkt" style="--c:${FARBE[g.l.k]}"></i><span class="t"><span class="name">${esc(g.name)}</span><span class="unter" style="display:block">${esc(kurz(g))}</span></span><span class="preis">${art(g)}${g.fam}<small>CHF Familie</small></span></button>`).join('')||'<div class="leer">Kein Gebiet passt zu diesen Filtern.</div>';
+  tageLeiste();
   document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',filter.has(b.dataset.f)));
   store.set('f',[...filter]);store.set('sort',sort);store.set('kmmin',$('#kmmin').value);$('#kmmin').classList.toggle('an',kmMin()>0);
   map?.getSource('ski')?.setData(geo());
 }
 function details(g){
-  const s=g.s,p=g.preis,k=g.kinder,da=s.lifte_offen!=null||s.km_offen!=null,eur=p.cur==='EUR';
+  const s=g.s,p=g.pt,k=g.kinder,da=s.lifte_offen!=null||s.km_offen!=null,eur=p.cur==='EUR';
   const paar=(a,b,e='')=>a==null?'–':`${zahl(a,Number.isInteger(a)?0:1)}${b!=null?' / '+zahl(b,Number.isInteger(b)?0:1):''}${e}`;
   const kind=p.k6===0&&p.k9===0?'Kinder gratis':p.k6===p.k9?`Kind ${geld(p.k6)}`:`Kinder ${geld(p.k6)} und ${geld(p.k9)}`;
   const n=k.pisten,summe=n&&n[0]+n[1]+n[2];
   const plus=[k.sterne&&`${k.sterne} von 5 Sternen für Familien (skiresort.com)`,k.label&&'Region mit Label «Family Destination»',k.kinderland&&'Kinderland',k.rodeln&&'Schlittelweg'].filter(Boolean);
   const [q,key]=(s.quelle||g.quellen[0]).split(':'),bericht=q==='ms'?`https://snow.myswitzerland.com/detail?id=${key}`:`https://www.schneehoehen.de/skigebiete/schneebericht/${key}`;
   const zustand=s.zustand&&!/Meldung|Saisonschluss|geschlossen/.test(s.zustand)?', Pisten '+s.zustand:'';
-  return `<div class="btop"><h2 tabindex="-1">${esc(g.name)}<small>${esc(g.region)}${LAND[g.land]&&g.land!=='LI'?' ('+LAND[g.land]+')':''} · ${g.km} km Luftlinie</small></h2>
+  return `<div class="btop"><h2 tabindex="-1">${esc(g.name)}<small>${esc(g.region)}${LAND[g.land]&&g.land!=='LI'?' ('+LAND[g.land]+')':''} · ${hm(g.fahrt)} Fahrt ohne Stau, ${g.km} km Luftlinie</small></h2>
    <button class="ik" id="b-fav" aria-label="Merken" aria-pressed="${fav.has(g.id)}">${fav.has(g.id)?'★':'☆'}</button><button class="ik" id="b-zu" aria-label="Schliessen">✕</button></div>
   <div class="lage"><i class="punkt" style="--c:${FARBE[g.l.k]}"></i>${esc(g.l.t)}${frisch(g)?esc(zustand):''}</div>
   ${da?`<div class="werte"><div><b>${s.berg==null?'–':s.berg+' cm'}</b><span>Schnee oben${s.tal!=null?`, unten ${s.tal}`:''}</span></div><div><b>${paar(s.lifte_offen,s.lifte)}</b><span>Lifte offen</span></div><div><b>${paar(s.km_offen,s.km)}</b><span>Pisten-km offen</span></div></div>
   <div class="small" style="margin-top:6px">${s.neu?`Neuschnee ${s.neu} cm. `:''}Gemeldet ${s.gemeldet?zeit(s.gemeldet):'ohne Datum'}, ${q==='ms'?'Schweiz Tourismus':'schneehoehen.de'}.${s.fehler?' Letzte Abfrage gescheitert, Werte können veraltet sein.':''}</div>`:'<div class="small">Das Gebiet meldet zurzeit keine Schnee- und Liftdaten. Vor der Fahrt anrufen oder auf der Website nachsehen.</div>'}
-  <dl><dt>Familie</dt><dd><big>${art(g)}CHF ${g.fam}</big> <span class="small">pro Tag</span><div>${eur?'EUR':'CHF'}: Erwachsene ${geld(p.erw)}, ${kind}${p.fam?`. Familientarif ${geld(p.fam)}`:''}</div>${p.info?`<div class="small">${esc(p.info)}</div>`:''}<div class="small">Quelle: ${esc(p.quelle)}</div></dd>
+  ${W[g.id]?`<div class="wetter">${W[g.id].map((w,i)=>`<div class="${i===T?'an':''}">${TAGE[i].kurz}<b>${WICON(w.code)}</b>${zahl(w.sonne)} h Sonne<br>${w.tmax}°${w.schnee?` · ${w.schnee} cm Neuschnee`:''}${w.boe>=50?`<br>💨 ${w.boe} km/h`:''}</div>`).join('')}</div><div class="small" style="margin-top:4px">Wetter im Ort, Open-Meteo. Ab übermorgen nur Tendenz.</div>`:''}
+  <dl><dt>Familie</dt><dd><big>${art(g)}CHF ${g.fam}</big> <span class="small">pro Tag</span>${g.preis.mofr||g.preis.sasu?`<div class="small">Preis für ${TAGE[T].we?'Samstag/Sonntag':'Montag bis Freitag'} (${TAGE[T].kurz})</div>`:''}<div>${eur?'EUR':'CHF'}: Erwachsene ${geld(p.erw)}, ${kind}${p.fam?`. Familientarif ${geld(p.fam)}`:''}</div>${p.info?`<div class="small">${esc(p.info)}</div>`:''}<div class="small">Quelle: ${esc(p.quelle)}</div></dd>
   <dt>Kinder</dt><dd><b>${{top:'Sehr geeignet',gut:'Gut geeignet',mittel:'Teilweise geeignet',unbekannt:'Keine Bewertung gefunden'}[k.stufe]}</b>${k.text?`<div>${esc(k.text)}</div>`:''}${plus.length?`<div class="small">${plus.map(esc).join(' · ')}</div>`:''}
   ${n?`<div class="balken" aria-hidden="true"><i style="--n:${n[0]};background:#2f7fd0"></i><i style="--n:${n[1]};background:#cf3f3a"></i><i style="--n:${n[2]};background:#4a4f57"></i></div><div class="small">${Math.round(n[0]/summe*100)} % leicht (${geld(n[0])} km), ${geld(n[1])} km mittel, ${geld(n[2])} km schwer</div>`:''}</dd>
   ${g.hinweis?`<dt>Hinweis</dt><dd>${esc(g.hinweis)}</dd>`:''}</dl>
@@ -163,7 +199,7 @@ function schliesse(){$('#blatt').hidden=true;gewaehlt=null;map?.getLayer('wahl')
 function ansicht(v){document.body.classList.toggle('liste',v==='liste');$('#nav-karte').setAttribute('aria-pressed',v!=='liste');$('#nav-liste').setAttribute('aria-pressed',v==='liste')}
 
 const geo=()=>({type:'FeatureCollection',features:G.filter(passt).map(g=>({type:'Feature',geometry:{type:'Point',coordinates:[g.lon,g.lat]},
-  properties:{id:g.id,name:g.name,preis:(g.preis.art?g.preis.art+' ':'')+g.fam,farbe:FARBE[g.l.k],r:g.klein?6:(g.s.km||0)>60?11:8.5,rang:({voll:0,teil:1000,zu:3000,leer:4000})[g.l.k]-(g.s.km_offen||0)}}))});
+  properties:{id:g.id,name:g.name,preis:art(g)+g.fam,farbe:FARBE[g.l.k],r:frisch(g)&&g.s.km_offen>0?Math.min(15,5.5+Math.sqrt(g.s.km_offen)*1.25):5,rang:({voll:0,teil:1000,zu:3000,leer:4000})[g.l.k]-(g.s.km_offen||0)}}))});
 /* Umkreis als Linie */
 function kreis(h,km){const P=[];for(let i=0;i<=120;i++){const w=i/60*Math.PI;P.push([h.lon+km/(111.32*Math.cos(h.lat*Math.PI/180))*Math.sin(w),h.lat+km/110.9*Math.cos(w)])}return{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:P}}}
 async function karte(){
@@ -203,13 +239,14 @@ async function karte(){
 $('#chips').onclick=e=>{const f=e.target.closest('.chip')?.dataset.f;if(!f)return;filter.has(f)?filter.delete(f):filter.add(f);zeichne()};
 $('#sort').value=store.get('sort','km');$('#sort').onchange=zeichne;
 $('#kmmin').value=store.get('kmmin','0');$('#kmmin').onchange=zeichne;
-$('#zeilen').onclick=e=>{const z=e.target.closest('.zeile');if(z)zeige(z.dataset.id,true)};
+$('#tage').onclick=e=>{const b=e.target.closest('.tag');if(!b)return;T=+b.dataset.t;rechne();zeichne();if(gewaehlt)zeige(gewaehlt)};
+$('#zeilen').onclick=e=>{const z=e.target.closest('[data-id]');if(z)zeige(z.dataset.id,true)};
 $('#nav-karte').onclick=()=>ansicht('karte');$('#nav-liste').onclick=()=>ansicht('liste');
 addEventListener('keydown',e=>{if(e.key==='Escape')schliesse()});
 const offen=G.filter(g=>g.l.k==='voll'||g.l.k==='teil').length;
 $('#sub').textContent=`${offen} von ${G.length} Gebieten offen, Stand ${zeit(status.stand)}`;
 $('#fuss').innerHTML=`Familie = 2 Erwachsene, 2 Kinder im Primarschulalter, günstigster gefundener Tarif. «ab» = dynamischer Mindestpreis, «ca.» = Beispielpreis. EUR zum Kurs ${daten.eur_chf.toString()}. Preise recherchiert am ${datum(daten.preise_stand)}. Schnee und Anlagen: Meldungen der Bergbahnen via <a href="https://snow.myswitzerland.com/schneebericht/">Schweiz Tourismus</a> und <a href="https://www.schneehoehen.de/">schneehoehen.de</a>, ohne Gewähr. Kinder: Familienbewertung von skiresort.com, sonst Anteil leichter Pisten, Kinderland und Label.`;
-ansicht('karte');zeichne();
+ansicht('karte');zeichne();wetter();
 karte().catch(()=>{ansicht('liste');$('#map').innerHTML='<p style="padding:90px 20px;color:#15222d">Die Karte konnte nicht geladen werden. Die Liste funktioniert trotzdem.</p>'});
 </script>
 </body>
