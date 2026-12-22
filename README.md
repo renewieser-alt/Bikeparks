@@ -8,7 +8,10 @@ Web-App mit Bikeparks in CH/AT/DE (plus IT/FR): Preise, Saison, Strecken, Status
 
 ## Streckenpläne
 Pro Park ein gezeichnetes Bergpanorama mit allen Lines, filterbar nach Farbe (`plan.js`).
-Panorama und Karte sind so gedreht, dass der Berg oben liegt (`panorama.nord` = Himmelsrichtung, die nach oben zeigt). Kompass-Knopf auf der Karte: Norden oben.
+Panorama und Karte zeigen den Berg oben (`panorama.nord` = Himmelsrichtung, die nach oben zeigt).
+
+Die Karte daneben (`plan3d.js`) zeichnet MapLibre im Browser: 3D-Gelände, Höhenlinien, Pfeile in Fahrtrichtung, in CH/AT auch Luftbild. Alles ohne API-Key:
+OpenFreeMap (Vektorkarte), Terrain Tiles (Höhen), swisstopo und basemap.at (Luftbild). MapLibre liegt in `vendor/maplibre` und lädt erst beim Öffnen der Karte.
 
 - `data/lines/quellen.json` – offizielle Angaben der Parks (Farbe/Stufe, Länge, Nummer, Schreibweisen). Von Hand gepflegt, geht OSM immer vor.
 - `data/lines/<park-id>.json` und `.webp` – erzeugt, nicht von Hand ändern.

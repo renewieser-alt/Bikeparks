@@ -2,7 +2,7 @@
    Daten: data/lines/index.json (Übersicht) und data/lines/<park-id>.json (erzeugt von .github/scripts/lines.py). */
 const FARBEN={gruen:{t:'Grün',c:'#1f9d55'},blau:{t:'Blau',c:'#2563eb'},rot:{t:'Rot',c:'#dc2626'},schwarz:{t:'Schwarz',c:'#111827'},unbekannt:{t:'Ohne Farbe',c:'#8b5cf6'}};
 const PLAN={idx:{},cache:{},id:null,map:null,layer:null,lines:[],sel:null,me:null,
-  lifte:[],biker:null,modus:'panorama',winkel:0,
+  lifte:[],biker:null,modus:'panorama',sat:false,
   an:new Set(store.get('farben',['gruen','blau','rot']))};
 
 function planKnopf(p){
@@ -14,9 +14,8 @@ const kmTxt=l=>[l.km!=null?l.km.toLocaleString('de-CH',{maximumFractionDigits:1}
 const farbTxt=l=>l.farbe_text||FARBEN[l.farbe].t;
 const herkunft=l=>l.farbe_quelle==='park'?'Farbe laut Park':l.farbe_quelle==='stufe'?'Farbe aus Schwierigkeitsangabe des Parks abgeleitet':l.farbe_quelle==='region'?'Farbe aus Schwierigkeitsangabe der Tourismusregion abgeleitet':l.farbe_quelle==='osm'?'Farbe aus OpenStreetMap, nicht vom Park':'keine Schwierigkeitsangabe gefunden';
 
-// Bildkoordinaten (y nach unten) bzw. Geokoordinaten in Leaflet-Punkte übersetzen
+// Bildkoordinaten (y nach unten) in Leaflet-Punkte übersetzen
 const bildLL=([x,y])=>[-y,x];
-const verlauf=l=>PLAN.modus==='panorama'?l.bild?.map(z=>z.map(bildLL)):l.geo;
 const ruhig=matchMedia('(prefers-reduced-motion:reduce)');
 
 async function planOeffnen(id){
@@ -33,39 +32,21 @@ async function planOeffnen(id){
   let n=0;PLAN.cache[id].lines.forEach(l=>{if(l.geo)l.nr=l.ref||String(++n)});
   planModus(store.get('modus','panorama'));
 }
-function planKarteWeg(){cancelAnimationFrame(PLAN.raf);if(PLAN.map){PLAN.map._animatingZoom=false;PLAN.map.remove()}/* sonst stolpert Leaflet über eine laufende Zoom-Animation */PLAN.map=null;PLAN.lines=[];PLAN.lifte=[];PLAN.me=null}
-// x/y um a Grad drehen (y nach unten, im Uhrzeigersinn)
-const dreh=(p,a)=>{const c=Math.cos(a*Math.PI/180),s=Math.sin(a*Math.PI/180);return L.point(p.x*c-p.y*s,p.x*s+p.y*c)};
-/* Leaflet kann keine Drehung. Darum liegt die Kartenebene in einem gedrehten Element («rotor»), und Leaflet rechnet
-   mit einer grösseren Fläche, die den sichtbaren Ausschnitt auch gedreht füllt. Himmelsrichtung a zeigt danach nach oben. */
-function planDrehen(map,a){
-  const c=map.getContainer(),rotor=L.DomUtil.create('div','rotor',c);rotor.append(map.getPane('mapPane'));
-  const mitte=()=>L.point(c.clientWidth,c.clientHeight).divideBy(2);
-  map.getSize=()=>{const w=c.clientWidth,h=c.clientHeight,co=Math.abs(Math.cos(a*Math.PI/180)),si=Math.abs(Math.sin(a*Math.PI/180));
-    return L.point(w*co+h*si,w*si+h*co).ceil()};
-  const lage=()=>{const g=map.getSize(),m=mitte();rotor.style.cssText=`left:${m.x}px;top:${m.y}px;transform:rotate(${-a}deg) translate(${-g.x/2}px,${-g.y/2}px);--auf:${a}deg`};
-  lage();map.on('resize',lage);map.on('unload',()=>rotor.remove());
-  map.mouseEventToContainerPoint=e=>{const k=c.getBoundingClientRect();
-    return dreh(L.point(e.clientX-k.left-c.clientLeft,e.clientY-k.top-c.clientTop).subtract(mitte()),a).add(map.getSize().divideBy(2))};
-  const zug=map.dragging._draggable;
-  zug.on('predrag',()=>{zug._newPos=zug._startPos.add(dreh(zug._newPos.subtract(zug._startPos),a))});
-  const tasten=map.keyboard._panKeys;for(const k in tasten){const p=dreh(L.point(tasten[k]),a);tasten[k]=[p.x,p.y]}
-}
-// Ausschnitt auf Punkte legen; bei gedrehter Karte zählt die Ausdehnung auf dem Bildschirm, nicht die nach Norden
-function planPassen(punkte,o){
-  const m=PLAN.map,a=PLAN.winkel;if(!a)return m.fitBounds(L.latLngBounds(punkte),o);
-  const b=L.bounds(punkte.map(p=>dreh(m.project(p,0),-a))),g=b.getSize(),c=m.getContainer(),[px,py]=o.padding;
-  const z=Math.log2(Math.min((c.clientWidth-2*px)/g.x,(c.clientHeight-2*py)/g.y));
-  m.setView(m.unproject(dreh(b.getCenter(),a),0),Math.min(Math.floor(z*2)/2,o.maxZoom??17),{animate:o.animate});
-}
-const tipp=t=>PLAN.winkel?[`<span>${t}</span>`,{direction:'center'}]:[t,{sticky:true}];
+function planKarteWeg(){cancelAnimationFrame(PLAN.raf);if(PLAN.map){PLAN.map._animatingZoom=false;PLAN.map.remove()}/* sonst stolpert Leaflet über eine laufende Zoom-Animation */k3Weg();PLAN.map=null;PLAN.lines=[];PLAN.lifte=[];PLAN.me=null}
 function planModus(m){
   const d=PLAN.cache[PLAN.id],p=P.find(x=>x.id===PLAN.id);
   if(m==='panorama'&&!d.panorama)m='karte';
-  planKarteWeg();PLAN.modus=m;PLAN.winkel=m==='karte'&&!store.get('norden',false)?d.panorama?.nord||0:0;
+  planKarteWeg();PLAN.modus=m;
   document.querySelectorAll('#plan-modus button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.modus===m));
-  $('#plan-modus').hidden=!d.panorama;$('#plan-ort').hidden=m==='panorama';$('#planmap').classList.toggle('pano',m==='panorama');
-  if(m==='panorama'){
+  $('#plan-modus').hidden=!d.panorama;$('#plan-ort').hidden=m==='panorama';
+  $('#planmap').hidden=m!=='panorama';
+  if(m==='karte'){
+    planZeichnen();
+    k3Start(d,p).catch(e=>{console.warn(e);if(PLAN.id!==d.park||PLAN.modus!=='karte')return;
+      if(d.panorama)planModus('panorama');$('#plan-info').textContent='Die Karte läuft auf diesem Gerät nicht (WebGL oder Netz fehlt).'});
+    return;
+  }
+  {
     const {breite:b,hoehe:h}=d.panorama,rand=[[-h,0],[0,b]];
     PLAN.map=L.map('planmap',{crs:L.CRS.Simple,zoomSnap:.25,zoomDelta:.5,minZoom:-4,maxZoom:1.5,maxBounds:L.latLngBounds(rand).pad(.15),attributionControl:false});
     L.imageOverlay(`data/lines/${PLAN.id}.webp?${d.stand}`,rand,{alt:'Gezeichnetes Bergpanorama '+p.name}).addTo(PLAN.map);
@@ -74,48 +55,35 @@ function planModus(m){
     const z=d.lines.filter(l=>l.bild),an=z.filter(l=>PLAN.an.has(l.farbe));
     PLAN.map.fitBounds(L.latLngBounds((an.length?an:z).flatMap(l=>l.bild.flat().map(bildLL))).pad(.12),{padding:[14,14],animate:false});
     for(const o of d.orte||[])L.marker(bildLL(o.bild),{keyboard:false,icon:L.divIcon({className:'port',iconSize:[24,24],iconAnchor:[12,40],html:'🍴'})}).bindTooltip(esc(o.name),{direction:'top',offset:[0,-34]}).addTo(PLAN.map);
-  }else{
-    PLAN.map=L.map('planmap',{zoomSnap:.5,boxZoom:false});
-    if(PLAN.winkel)planDrehen(PLAN.map,PLAN.winkel);
-    PLAN.map.setView([p.lat,p.lon],13);
-    if(d.panorama){const k=L.control({position:'topleft'});k.onAdd=()=>{const e=L.DomUtil.create('div','leaflet-bar'),t=PLAN.winkel?'Karte nach Norden ausrichten':'Karte drehen, Berg nach oben';
-      e.innerHTML=`<button id="plan-nord" title="${t}" aria-label="${t}"><svg viewBox="0 0 30 30" style="transform:rotate(${-PLAN.winkel}deg)" aria-hidden="true"><path d="M15 2l5 11H10z" fill="#dc2626"/><path d="M15 28l5-11H10z" fill="#9ca3af"/></svg></button>`;
-      L.DomEvent.disableClickPropagation(e);e.firstChild.onclick=()=>{store.set('norden',!!PLAN.winkel);planModus('karte');$('#plan-nord').focus()};return e};k.addTo(PLAN.map)}
-    const osm=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap-Mitwirkende'}).addTo(PLAN.map);
-    const topo=L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'© OpenStreetMap-Mitwirkende, SRTM · © OpenTopoMap (CC-BY-SA)'});
-    L.control.layers({'Karte':osm,'Relief':topo},null,{position:'topright'}).addTo(PLAN.map);
-    PLAN.map.on('locationfound',e=>{PLAN.me?.remove();PLAN.me=L.circleMarker(e.latlng,{radius:8,color:'#fff',weight:3,fillColor:'#2563eb',fillOpacity:1}).addTo(PLAN.map).bindTooltip(...tipp('Du bist hier'));PLAN.map.setView(e.latlng,Math.max(PLAN.map.getZoom(),15))});
-    PLAN.map.on('locationerror',()=>{$('#plan-info').textContent='Standort nicht verfügbar. Bitte Freigabe im Browser prüfen.'});
   }
   PLAN.layer=L.layerGroup().addTo(PLAN.map);PLAN.schilder=L.layerGroup().addTo(PLAN.map);
   PLAN.map.on('click',()=>planWahl(null));
   PLAN.map.on('zoomend',()=>{planStaerke();planSchilder()});
-  planZeichnen(m==='karte');planBewegung();
+  planZeichnen();planBewegung();
 }
-function planZeichnen(einpassen){
-  const d=PLAN.cache[PLAN.id];if(!d||!PLAN.map)return;
+function planPanorama(d){
   PLAN.layer.clearLayers();PLAN.lines=[];PLAN.lifte=[];
-  const zahl={};d.lines.forEach(l=>zahl[l.farbe]=(zahl[l.farbe]||0)+1);
-  $('#plan-farben').innerHTML=Object.keys(FARBEN).filter(f=>zahl[f]).map(f=>
-    `<button class="chip fchip" data-farbe="${f}" aria-pressed="${PLAN.an.has(f)}" style="--f:${FARBEN[f].c}"><i></i>${FARBEN[f].t} ${zahl[f]}</button>`).join('');
   d.lines.forEach((l,i)=>{
-    const g=verlauf(l);if(!g||!PLAN.an.has(l.farbe))return;
+    const g=l.bild?.map(z=>z.map(bildLL));if(!g||!PLAN.an.has(l.farbe))return;
     const strich=(o,w)=>L.polyline(g,{lineCap:'round',lineJoin:'round',interactive:false,smoothFactor:.6,...o}).addTo(PLAN.layer);
-    const x={i,g,rand:strich({color:PLAN.modus==='panorama'?'#14201c':'#fff'}),strich:strich({color:FARBEN[l.farbe].c})};
+    const x={i,g,rand:strich({color:'#14201c'}),strich:strich({color:FARBEN[l.farbe].c})};
     // Breite unsichtbare Fläche, damit sich die Linie mit dem Finger treffen lässt
     L.polyline(g,{color:'#000',weight:26,opacity:0}).addTo(PLAN.layer).on('click',e=>{L.DomEvent.stop(e);planWahl(PLAN.sel===i?null:i,true)});
     PLAN.lines.push(x);
   });
   for(const x of d.lifte||[]){
-    const g=PLAN.modus==='panorama'?x.bild?.map(bildLL):x.geo;if(!g)continue;
-    L.polyline(g,{color:'#1c2622',weight:1.8,opacity:.95}).bindTooltip(...tipp('🚡 '+esc(x.name||'Lift'))).addTo(PLAN.layer);
+    const g=x.bild?.map(bildLL);if(!g)continue;
+    L.polyline(g,{color:'#1c2622',weight:1.8,opacity:.95}).bindTooltip('🚡 '+esc(x.name||'Lift'),{sticky:true}).addTo(PLAN.layer);
     for(const e of [g[0],g[g.length-1]])L.circleMarker(e,{radius:4.5,color:'#1c2622',weight:2,fillColor:'#fff',fillOpacity:1,interactive:false}).addTo(PLAN.layer);
     if(!/drag|bar|platter|carpet|tow/.test(x.art))PLAN.lifte.push({g,k:[0,.5].map(()=>L.marker(g[0],{interactive:false,keyboard:false,icon:L.divIcon({className:'kabine',iconSize:[13,15],iconAnchor:[6,-1],html:'<i></i>'})}).addTo(PLAN.layer))});
   }
-  if(einpassen){
-    const b=(PLAN.lines.length?PLAN.lines.map(x=>x.g):d.lines.filter(l=>l.geo).map(verlauf)).flat(2);
-    if(b.length)planPassen(b,{padding:[24,24],animate:false});
-  }
+}
+function planZeichnen(){
+  const d=PLAN.cache[PLAN.id];if(!d)return;
+  if(PLAN.map)planPanorama(d);else k3Zeichnen(d);
+  const zahl={};d.lines.forEach(l=>zahl[l.farbe]=(zahl[l.farbe]||0)+1);
+  $('#plan-farben').innerHTML=Object.keys(FARBEN).filter(f=>zahl[f]).map(f=>
+    `<button class="chip fchip" data-farbe="${f}" aria-pressed="${PLAN.an.has(f)}" style="--f:${FARBEN[f].c}"><i></i>${FARBEN[f].t} ${zahl[f]}</button>`).join('');
   const sicht=d.lines.map((l,i)=>[l,i]).filter(([l])=>PLAN.an.has(l.farbe));
   const zeile=([l,i])=>`<button class="lz" data-line="${i}"><span class="schild" style="--f:${FARBEN[l.farbe].c}">${esc(l.nr||'–')}</span><span class="ln"><b>${esc(l.name)}</b><span class="small">${[farbTxt(l),kmTxt(l)].filter(Boolean).map(esc).join(' · ')}</span></span></button>`;
   const mit=sicht.filter(([l])=>l.geo),ohne=sicht.filter(([l])=>!l.geo),weg=d.lines.length-sicht.length;
@@ -128,8 +96,8 @@ function planZeichnen(einpassen){
 }
 // Strichstärke folgt dem Zoom, damit sich Kehren auf dem Handy nicht zuschmieren
 function planStaerke(){
-  if(!PLAN.map)return;const z=PLAN.map.getZoom();$('#planmap').classList.toggle('fern',PLAN.modus==='panorama'&&z<-1.3);
-  const w=PLAN.modus==='panorama'?Math.max(2.6,Math.min(7,5.6+z*1.3)):4.5;
+  if(!PLAN.map)return;const z=PLAN.map.getZoom();$('#planmap').classList.toggle('fern',z<-1.3);
+  const w=Math.max(2.6,Math.min(7,5.6+z*1.3));
   for(const x of PLAN.lines){const an=PLAN.sel==null||x.i===PLAN.sel,s=x.i===PLAN.sel;
     x.strich.setStyle({opacity:an?1:.3,weight:s?w+2.5:w});x.rand.setStyle({opacity:an?.95:.15,weight:(s?w+2.5:w)+Math.max(2,w*.6)});
     if(s){x.rand.bringToFront();x.strich.bringToFront()}}
@@ -140,7 +108,7 @@ function planSchilder(){
   for(const x of [...PLAN.lines].sort((a,b)=>(b.i===PLAN.sel)-(a.i===PLAN.sel))){
     const l=d.lines[x.i],z=x.g.reduce((a,b)=>b.length>a.length?b:a),b=l.nr.length*7.2+14;
     for(const t of [.35,.5,.2,.65,.8,.08,.93]){
-      const ll=z[Math.floor((z.length-1)*t)],q=dreh(PLAN.map.latLngToLayerPoint(ll),-PLAN.winkel);
+      const ll=z[Math.floor((z.length-1)*t)],q=PLAN.map.latLngToLayerPoint(ll);
       if(belegt.some(r=>Math.abs(r.x-q.x)<(r.b+b)/2+3&&Math.abs(r.y-q.y)<23))continue;
       belegt.push({x:q.x,y:q.y,b});
       L.marker(ll,{keyboard:false,icon:L.divIcon({className:'',iconSize:[b,20],html:`<span class="schild" style="--f:${FARBEN[l.farbe].c}">${esc(l.nr)}</span>`})}).on('click',()=>planWahl(PLAN.sel===x.i?null:x.i,true)).addTo(PLAN.schilder);
@@ -164,11 +132,11 @@ function planBewegung(){
   PLAN.raf=requestAnimationFrame(tick);
 }
 function planWahl(i,ausKarte){
-  const d=PLAN.cache[PLAN.id];if(!d||!PLAN.map)return;const neu=PLAN.sel!==i;PLAN.sel=i;planStaerke();if(neu)planSchilder();
+  const d=PLAN.cache[PLAN.id];if(!d)return;const neu=PLAN.sel!==i;PLAN.sel=i;if(!PLAN.map)k3Wahl(i);planStaerke();if(neu)planSchilder();
   PLAN.biker?.m.remove();PLAN.biker=null;
   const x=PLAN.lines.find(x=>x.i===i);
   if(x&&!ruhig.matches){const z=x.g.reduce((a,b)=>b.length>a.length?b:a);
-    PLAN.biker={z,t0:performance.now(),dauer:Math.max(6000,Math.min(18000,z.length*45)),m:L.marker(z[0],{interactive:false,keyboard:false,zIndexOffset:1000,icon:L.divIcon({className:'biker',iconSize:[32,32],html:'<span>🚵</span>'})}).addTo(PLAN.map)}}
+    PLAN.biker={z,t0:performance.now(),dauer:Math.max(6000,Math.min(18000,z.length*45)),m:L.marker(z[0],{interactive:false,keyboard:false,zIndexOffset:1000,icon:L.divIcon({className:'biker',iconSize:[32,32],html:'🚵'})}).addTo(PLAN.map)}}
   document.querySelectorAll('#plan-liste .lz').forEach(b=>{const an=+b.dataset.line===i;b.classList.toggle('an',an);b.setAttribute('aria-pressed',an);if(an&&ausKarte)b.scrollIntoView({block:'nearest'})});
   const l=i==null?null:d.lines[i],k=$('#plan-detail');k.hidden=!l;
   if(l)k.innerHTML=`<b><span class="schild" style="--f:${FARBEN[l.farbe].c}">${esc(l.nr||'–')}</span> ${esc(l.name)}</b><div>${[farbTxt(l),kmTxt(l)].filter(Boolean).map(esc).join(' · ')}</div>${l.text?`<div>${esc(l.text)}</div>`:''}${l.teil?'<div>⚠️ Auf dem Plan ist nur ein Teil der Line eingezeichnet.</div>':''}<div class="small">${herkunft(l)}${l.km_quelle||l.hm_quelle?'. '+[l.km_quelle&&'Länge',l.hm_quelle&&'Höhenmeter'].filter(Boolean).join(' und ')+' aus Kartendaten berechnet':''}</div>`;
@@ -181,13 +149,14 @@ function planAusHash(){
   if(id&&PLAN.idx[id]){if(PLAN.id!==id)planOeffnen(id)}else if(PLAN.id)planSchliessen();
 }
 $('#plan-zu').onclick=()=>{if(history.state?.plan)history.back();else{history.replaceState(null,'',location.pathname+location.search);planSchliessen()}};
-$('#plan-ort').onclick=()=>PLAN.map?.locate({enableHighAccuracy:true,timeout:15000});
+$('#plan-ort').onclick=k3Ort;
 $('#plan-farben').addEventListener('click',e=>{const b=e.target.closest('[data-farbe]');if(!b)return;const f=b.dataset.farbe;
-  PLAN.an.has(f)?PLAN.an.delete(f):PLAN.an.add(f);store.set('farben',[...PLAN.an]);planZeichnen(false);
+  PLAN.an.has(f)?PLAN.an.delete(f):PLAN.an.add(f);store.set('farben',[...PLAN.an]);planZeichnen();
   $(`#plan-farben [data-farbe="${f}"]`)?.focus()});
 $('#plan-liste').addEventListener('click',e=>{const b=e.target.closest('[data-line]');if(!b)return;const i=+b.dataset.line;
   if(PLAN.sel===i)return planWahl(null);planWahl(i);
-  const x=PLAN.lines.find(x=>x.i===i);if(x)planPassen(x.g.flat(),{padding:[40,40],maxZoom:PLAN.modus==='panorama'?-.4:16})});
+  const x=PLAN.lines.find(x=>x.i===i),l=PLAN.cache[PLAN.id].lines[i];
+  if(x)PLAN.map.fitBounds(x.strich.getBounds(),{padding:[40,40],maxZoom:-.4});else if(K3.map&&l.geo)k3Passen(l.geo.flat())});
 $('#plan-modus').addEventListener('click',e=>{const m=e.target.closest('[data-modus]')?.dataset.modus;if(m&&m!==PLAN.modus){store.set('modus',m);planModus(m)}});
 addEventListener('popstate',planAusHash);addEventListener('hashchange',planAusHash);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&PLAN.id)$('#plan-zu').click()});
