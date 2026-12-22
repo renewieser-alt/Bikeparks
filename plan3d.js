@@ -15,14 +15,17 @@ K3.laden=()=>K3.ladung??=(async()=>{
   K3.dem=new mlcontour.DemSource({url:HOEHEN,encoding:'terrarium',maxzoom:13,worker:true});K3.dem.setupMaplibre(K3.ml);
 })().catch(e=>{K3.ladung=null;throw e});
 
-function k3Stil(land,sat){
+const STILE={comic:'Comic',relief:'Relief',luftbild:'Luftbild'};
+function k3Stil(land,stil){
+  const sat=stil==='luftbild',comic=stil==='comic';
   const t=(id,layer,filter,paint,mehr={})=>({id,type:paint['fill-color']?'fill':'line',source:'omt','source-layer':layer,...(filter?{filter}:{}),paint,...mehr});
   const k=(...w)=>['in',['get','class'],['literal',w]],rund={layout:{'line-cap':'round','line-join':'round'}};
   const breite=(...z)=>['interpolate',['exponential',1.5],['zoom'],...z];
   const schrift=(farbe=sat?'#fff':'#33443d',rand=sat?'#10201acc':'#fffd')=>({'text-color':farbe,'text-halo-color':rand,'text-halo-width':1.5});
   const name=['coalesce',['get','name:de'],['get','name']];
   const text=(id,layer,filter,groesse,mehr={},paint=schrift())=>({id,type:'symbol',source:'omt','source-layer':layer,...(filter?{filter}:{}),layout:{'text-field':name,'text-font':['Noto Sans Regular'],'text-size':groesse,'text-max-width':8,...mehr},paint});
-  const flaechen=sat?[{id:'luftbild',type:'raster',source:'luft',paint:{'raster-saturation':-.12,'raster-brightness-max':.94}}]:[
+  const leer={type:'geojson',data:{type:'FeatureCollection',features:[]}};
+  const flaechen=comic?[]:sat?[{id:'luftbild',type:'raster',source:'luft',paint:{'raster-saturation':-.12,'raster-brightness-max':.94}}]:[
     t('wiese','landcover',k('grass','farmland'),{'fill-color':'#eaf0d2'}),
     t('siedlung','landuse',k('residential','commercial','industrial','retail'),{'fill-color':'#ebe6dc'}),
     t('wald','landcover',k('wood'),{'fill-color':'#a3c78e'}),
@@ -38,16 +41,19 @@ function k3Stil(land,sat){
     t('strasse-rand','transportation',k('motorway','trunk','primary','secondary','tertiary','minor'),{'line-color':'#c3b59d','line-width':breite(9,.8,16,10)},rund),
     t('strasse','transportation',k('motorway','trunk','primary','secondary','tertiary','minor'),{'line-color':['match',['get','class'],['motorway','trunk','primary'],'#ffe3a0','#fff'],'line-width':breite(9,.4,16,7.5)},rund),
   ];
-  return{version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+  return{version:8,
+    ...(comic?{'font-faces':{'Patrick Hand':[{url:new URL('vendor/patrick-hand/patrick-hand-latin-400-normal.woff2',document.baseURI).href},{url:new URL('vendor/patrick-hand/patrick-hand-latin-ext-400-normal.woff2',document.baseURI).href,'unicode-range':['U+0100-024F']}]}}:{}),
+    glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
     sources:{
+      ...(comic?{baeume:leer,haeuser:leer}:{}),
       omt:{type:'vector',url:'https://tiles.openfreemap.org/planet'},
       gelaende:{type:'raster-dem',tiles:[HOEHEN],encoding:'terrarium',tileSize:256,maxzoom:13,attribution:'Höhen: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank">Terrain Tiles</a>'},
       ...(sat?{luft:{type:'raster',tileSize:256,maxzoom:19,...LUFTBILD[land]}}:{
         relief:{type:'raster-dem',tiles:[HOEHEN],encoding:'terrarium',tileSize:256,maxzoom:13},
         linien:{type:'vector',tiles:[K3.dem.contourProtocolUrl({thresholds:{12:[100,500],13:[50,250],14:[20,100]},elevationKey:'hoehe',levelKey:'level',contourLayer:'contours'})],maxzoom:15}}),
     },
-    sky:{'sky-color':'#a9d0e6','horizon-color':'#eef5f4','fog-color':'#e9f1ee','sky-horizon-blend':.6,'horizon-fog-blend':.6,'fog-ground-blend':.75},
-    layers:[{id:'grund',type:'background',paint:{'background-color':sat?'#5c6b58':'#eceddd'}},...flaechen,
+    sky:comic?{'sky-color':'#45b4f0','horizon-color':'#dff5ff','fog-color':'#dff3e6','sky-horizon-blend':.5,'horizon-fog-blend':.5,'fog-ground-blend':.85}:{'sky-color':'#a9d0e6','horizon-color':'#eef5f4','fog-color':'#e9f1ee','sky-horizon-blend':.6,'horizon-fog-blend':.6,'fog-ground-blend':.75},
+    layers:comic?[{id:'grund',type:'background',paint:{'background-color':'#c3e07a'}},...comicEbenen({t,k,rund,breite,text,name})]:[{id:'grund',type:'background',paint:{'background-color':sat?'#5c6b58':'#eceddd'}},...flaechen,
       ...(sat?[]:[{id:'hoehenzahl',type:'symbol',source:'linien','source-layer':'contours',minzoom:13.5,filter:['==',['get','level'],1],layout:{'symbol-placement':'line','symbol-spacing':380,'text-field':['concat',['get','hoehe'],' m'],'text-font':['Noto Sans Regular'],'text-size':10},paint:schrift('#7c6c48','#f4f3e6cc')}]),
       text('bachname','waterway',null,10.5,{'symbol-placement':'line','symbol-spacing':420},schrift(sat?'#d8f1ff':'#3f7fa3')),
       text('huette','poi',k('alpine_hut','restaurant','lodging'),10.5,{'text-field':['concat','⌂ ',name],'text-font':['Noto Sans Regular']},schrift(sat?'#fff':'#7a4b2a')),
@@ -58,8 +64,10 @@ function k3Stil(land,sat){
 
 // Kleine Bilder für Nummernschilder und Fahrtrichtung, passend zu den Farben der Lines
 function k3Bilder(map){
+  const comic=PLAN.stil==='comic';
   const mal=(w,h,f)=>{const c=document.createElement('canvas');c.width=w*2;c.height=h*2;const x=c.getContext('2d');x.scale(2,2);f(x);return x.getImageData(0,0,w*2,h*2)};
-  for(const[f,{c}]of Object.entries(FARBEN))map.addImage('schild-'+f,mal(26,22,x=>{x.beginPath();x.roundRect(1,1,24,20,10);x.fillStyle=c;x.fill();x.lineWidth=1.8;x.strokeStyle='#fff';x.stroke()}),{pixelRatio:2,stretchX:[[22,30]],stretchY:[[21,23]],content:[14,6,38,38]});
+  if(comic)comicBilder(map,mal);
+  for(const[f,{c}]of Object.entries(FARBEN))map.addImage('schild-'+f,mal(26,22,x=>{x.beginPath();x.roundRect(1,1,24,20,10);x.fillStyle=c;x.fill();x.lineWidth=comic?2.2:1.8;x.strokeStyle=comic&&f!=='schwarz'?TUSCHE:'#fff';x.stroke()}),{pixelRatio:2,stretchX:[[22,30]],stretchY:[[21,23]],content:[14,6,38,38]});
   map.addImage('pfeil',mal(10,10,x=>{x.beginPath();x.moveTo(3,1.5);x.lineTo(7.5,5);x.lineTo(3,8.5);x.lineWidth=2;x.lineCap=x.lineJoin='round';x.strokeStyle='#fff';x.stroke()}),{pixelRatio:2});
 }
 const k3Text=(geo)=>geo.reduce((a,b)=>b.length>a.length?b:a);
@@ -76,44 +84,51 @@ function k3Daten(d){
   return{lines:k3Sammlung(l),nummern:k3Sammlung(n),lifte:k3Sammlung(lift),stationen:k3Sammlung(stat)};
 }
 function k3Ebenen(map,d){
+  const sat=PLAN.stil==='luftbild',comic=PLAN.stil==='comic',strichFarbe=sat?'#fff':comic?TUSCHE:'#33403b';
+  // Tuscherand im Comic; schwarze Lines brauchen einen hellen
+  const rand=comic?['match',['get','farbe'],'schwarz','#fff',TUSCHE]:'#fff',fett=comic?['Patrick Hand']:['Noto Sans Bold'],normal=comic?['Patrick Hand']:['Noto Sans Regular'];
   const daten=k3Daten(d),farbe=['match',['get','farbe'],...Object.entries(FARBEN).flatMap(([f,{c}])=>[f,c]),'#888'];
   for(const k in daten)map.addSource(k,{type:'geojson',data:daten[k]});
   const rund={'line-cap':'round','line-join':'round'},vor=map.getStyle().layers.find(l=>l.type==='symbol')?.id;
   // Strichstärke folgt dem Zoom, damit sich Kehren nicht zuschmieren
   const dick=m=>['interpolate',['linear'],['zoom'],11,2.4+m,14,4+m,17,6.5+m];
   const e=(x,v=vor)=>map.addLayer(x,v);
-  e({id:'lift',type:'line',source:'lifte',paint:{'line-color':PLAN.sat?'#fff':'#33403b','line-width':1.6,'line-opacity':.85}});
-  e({id:'line-rand',type:'line',source:'lines',layout:rund,paint:{'line-color':'#fff','line-width':dick(2.2)}});
-  e({id:'line',type:'line',source:'lines',layout:rund,paint:{'line-color':farbe,'line-width':dick(0)}});
-  e({id:'line-wahl-rand',type:'line',source:'lines',layout:rund,filter:['==',['get','i'],-1],paint:{'line-color':'#fff','line-width':dick(6.5)}});
+  e({id:'lift',type:'line',source:'lifte',paint:{'line-color':strichFarbe,'line-width':comic?2.4:1.6,'line-opacity':.85}});
+  e({id:'line-rand',type:'line',source:'lines',layout:rund,paint:{'line-color':rand,'line-width':dick(comic?3.4:2.2)}});
+  e({id:'line',type:'line',source:'lines',layout:rund,paint:{'line-color':farbe,'line-width':dick(comic?.6:0)}});
+  e({id:'line-wahl-rand',type:'line',source:'lines',layout:rund,filter:['==',['get','i'],-1],paint:{'line-color':comic?'#ffe14d':'#fff','line-width':dick(comic?8.5:6.5)}});
   e({id:'line-wahl',type:'line',source:'lines',layout:rund,filter:['==',['get','i'],-1],paint:{'line-color':farbe,'line-width':dick(3)}});
   e({id:'richtung',type:'symbol',source:'lines',minzoom:13.5,layout:{'symbol-placement':'line','symbol-spacing':70,'icon-image':'pfeil','icon-size':.8,'icon-allow-overlap':true,'icon-ignore-placement':true}},undefined);
-  e({id:'station',type:'circle',source:'stationen',paint:{'circle-radius':4,'circle-color':'#fff','circle-stroke-color':'#33403b','circle-stroke-width':1.8}});
-  e({id:'liftname',type:'symbol',source:'lifte',minzoom:13,layout:{'symbol-placement':'line-center','text-field':['get','name'],'text-font':['Noto Sans Regular'],'text-size':11,'text-offset':[0,-.9]},paint:{'text-color':PLAN.sat?'#fff':'#33403b','text-halo-color':PLAN.sat?'#10201a':'#fff','text-halo-width':1.4}},undefined);
-  e({id:'nummer',type:'symbol',source:'nummern',layout:{'icon-image':['concat','schild-',['get','farbe']],'icon-text-fit':'both','text-field':['get','nr'],'text-font':['Noto Sans Bold'],'text-size':12,'symbol-sort-key':['get','i'],'icon-padding':1,'text-padding':1},paint:{'text-color':'#fff'}},undefined);
+  e({id:'station',type:'circle',source:'stationen',paint:{'circle-radius':comic?5:4,'circle-color':comic?'#ffe14d':'#fff','circle-stroke-color':comic?TUSCHE:'#33403b','circle-stroke-width':comic?2.4:1.8}});
+  if(comic)e({id:'gondel',type:'symbol',source:'lifte',layout:{'symbol-placement':'line','symbol-spacing':130,'icon-image':'gondel','icon-size':['interpolate',['linear'],['zoom'],10,.5,14,.95,17,1.4],'icon-rotation-alignment':'viewport','icon-pitch-alignment':'viewport','icon-anchor':'top','icon-allow-overlap':true,'icon-ignore-placement':true}},undefined);
+  e({id:'liftname',type:'symbol',source:'lifte',minzoom:13,layout:{'symbol-placement':'line-center','text-field':['get','name'],'text-font':normal,'text-size':comic?14:11,'text-offset':[0,-.9]},paint:{'text-color':strichFarbe,'text-halo-color':sat?'#10201a':'#fff','text-halo-width':1.4}},undefined);
+  e({id:'nummer',type:'symbol',source:'nummern',layout:{'icon-image':['concat','schild-',['get','farbe']],'icon-text-fit':'both','text-field':['get','nr'],'text-font':fett,'text-size':comic?15:12,'symbol-sort-key':['get','i'],'icon-padding':1,'text-padding':1},paint:{'text-color':'#fff'}},undefined);
   // Breite unsichtbare Fläche, damit sich die Linie mit dem Finger treffen lässt
   e({id:'treffer',type:'line',source:'lines',paint:{'line-color':'#000','line-width':26,'line-opacity':0}},undefined);
 }
 
 async function k3Start(d,p){
   const lauf=++K3.lauf,box=$('#planmap3');box.hidden=false;$('#plan-knoepfe').hidden=false;
-  PLAN.sat=!!LUFTBILD[p.land]&&store.get('stil','relief')==='luftbild';
+  PLAN.stil=store.get('kartenstil','comic');if(!STILE[PLAN.stil]||PLAN.stil==='luftbild'&&!LUFTBILD[p.land])PLAN.stil='comic';
   await K3.laden();if(lauf!==K3.lauf)return;
   const ml=K3.ml,flach=store.get('flach',false);
-  const map=K3.map=new ml.Map({container:box,style:k3Stil(p.land,PLAN.sat),center:[p.lon,p.lat],zoom:12,minZoom:8,maxZoom:18,maxPitch:75,bearing:store.get('norden',false)?0:d.panorama?.nord||0,pitch:flach?0:55,attributionControl:false,
+  const map=K3.map=new ml.Map({container:box,style:k3Stil(p.land,PLAN.stil),center:[p.lon,p.lat],zoom:12,minZoom:8,maxZoom:18,maxPitch:75,bearing:store.get('norden',false)?0:d.panorama?.nord||0,pitch:flach?0:55,attributionControl:false,
     locale:{'AttributionControl.ToggleAttribution':'Quellen anzeigen'}});
   map.addControl(new ml.AttributionControl({compact:true}),'bottom-right');
-  map.on('style.load',()=>{k3Bilder(map);k3Ebenen(map,d);k3Gelaende();k3Wahl(PLAN.sel)});
+  map.on('style.load',()=>{box.classList.toggle('comic',PLAN.stil==='comic');K3.gestreut='';k3Bilder(map);k3Ebenen(map,d);k3Gelaende();k3Wahl(PLAN.sel)});
   map.on('click',e=>{const f=map.queryRenderedFeatures(e.point,{layers:['nummer','treffer'].filter(l=>map.getLayer(l))});
     // Bei mehreren Lines unter dem Finger gewinnt das Schild, sonst die nächste
     const i=(f.find(x=>x.layer.id==='nummer')??f[0])?.properties.i;planWahl(i==null||PLAN.sel===i?null:i,true)});
   map.on('mousemove','treffer',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','treffer',()=>map.getCanvas().style.cursor='');
   map.on('rotate',k3Kompass);
+  // Bäume und Häuser nach jeder Bewegung neu streuen, aber nur einmal pro Ausschnitt
+  map.on('idle',()=>{if(PLAN.stil!=='comic'||map.isMoving())return;const c=map.getCenter(),k=[c.lng.toFixed(4),c.lat.toFixed(4),map.getZoom().toFixed(2),map.getBearing().toFixed(0),map.getPitch().toFixed(0),[...PLAN.an]].join();
+    if(k===K3.gestreut)return;K3.gestreut=k;comicStreuen(map,d.lines.filter(l=>l.geo&&PLAN.an.has(l.farbe)).map(l=>l.geo))});
   // Auf dem Handy die Quellen einklappen, ein Tipp auf ⓘ zeigt sie
   if(box.clientWidth<600)map.once('load',()=>{const q=box.querySelector('.maplibregl-ctrl-attrib');q?.classList.remove('maplibregl-compact-show');q?.removeAttribute('open')});
   k3Passen(k3Alle(d),{dauer:0});k3Kompass();k3Knoepfe(p,d);
 }
-function k3Gelaende(){const flach=store.get('flach',false);K3.map.setTerrain(flach?null:{source:'gelaende',exaggeration:1.25})}
+function k3Gelaende(){const flach=store.get('flach',false);K3.map.setTerrain(flach?null:{source:'gelaende',exaggeration:PLAN.stil==='comic'?1.45:1.25})}
 const k3Alle=d=>{const z=d.lines.filter(l=>l.geo),an=z.filter(l=>PLAN.an.has(l.farbe));return(an.length?an:z).flatMap(l=>l.geo.flat())};
 /* Ausschnitt für gedrehte und gekippte Ansicht. fitBounds rechnet mit dem Rechteck nach Norden und lässt darum viel Rand. */
 function k3Passen(punkte,{dauer=900,max=16}={}){
@@ -155,9 +170,12 @@ function k3Wahl(i){
 }
 function k3Kompass(){if(K3.map)$('#k3-nord svg').style.transform=`rotate(${-K3.map.getBearing()}deg)`}
 function k3Knoepfe(p,d){
-  $('#k3-stil').hidden=!LUFTBILD[p.land];
-  const an=(id,x)=>$(id).setAttribute('aria-pressed',x);an('#k3-stil',PLAN.sat);an('#k3-3d',!store.get('flach',false));
-  $('#k3-stil').onclick=()=>{store.set('stil',PLAN.sat?'relief':'luftbild');PLAN.sat=!PLAN.sat;an('#k3-stil',PLAN.sat);K3.map.setStyle(k3Stil(p.land,PLAN.sat),{diff:false})};
+  const an=(id,x)=>$(id).setAttribute('aria-pressed',x);an('#k3-3d',!store.get('flach',false));
+const wahl=$('#k3-stile'),zeigen=x=>{wahl.hidden=!x;$('#k3-stil').setAttribute('aria-expanded',x)};zeigen(false);
+  wahl.innerHTML=Object.entries(STILE).filter(([k])=>k!=='luftbild'||LUFTBILD[p.land]).map(([k,t])=>`<button data-stil="${k}" aria-pressed="${k===PLAN.stil}">${t}</button>`).join('');
+  $('#k3-stil').onclick=()=>zeigen(wahl.hidden);
+  wahl.onclick=e=>{const k=e.target.dataset.stil;if(!k)return;zeigen(false);if(k===PLAN.stil)return;PLAN.stil=k;store.set('kartenstil',k);
+    wahl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.stil===k));K3.map.setStyle(k3Stil(p.land,k),{diff:false})};
   $('#k3-3d').onclick=()=>{K3.passt=null;const flach=!store.get('flach',false);store.set('flach',flach);an('#k3-3d',!flach);k3Gelaende();K3.map.easeTo({pitch:flach?0:55,duration:600})};
   // Kompass: zwischen «Berg oben» und «Norden oben» wechseln
   $('#k3-nord').onclick=()=>{K3.passt=null;const berg=d.panorama?.nord||0,nord=Math.abs(K3.map.getBearing())>1;store.set('norden',nord);K3.map.easeTo({bearing:nord?0:berg,duration:600})};
