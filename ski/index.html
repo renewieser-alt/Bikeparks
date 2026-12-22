@@ -25,6 +25,7 @@ h1{margin:0;font-size:20px;font-weight:800;line-height:1.2}#sub{font-size:13px;o
 .tools{background:var(--card);border-bottom:1px solid var(--line);padding:8px 12px}
 .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1px solid var(--line);background:transparent;border-radius:20px;padding:0 13px;min-height:40px;font-size:15px;cursor:pointer;white-space:nowrap}
+.chipsel{flex:none;border-radius:20px;min-height:40px}.chipsel.an{background:var(--kopf);border-color:var(--kopf);color:#fff}
 .chip[aria-pressed=true]{background:var(--kopf);border-color:var(--kopf);color:#fff}
 #buehne{flex:1;position:relative;min-height:0}
 #kartenteil,#liste{position:absolute;inset:0 0 calc(var(--nav) + env(safe-area-inset-bottom)) 0}
@@ -69,6 +70,7 @@ footer{font-size:12.5px;color:var(--mut);padding:8px 4px 20px}
 <header><h1>Skikarte ab Wil</h1><div id="sub">lädt …</div></header>
 <div class="tools"><div class="chips" id="chips" role="group" aria-label="Filter">
   <button class="chip" data-f="offen">Heute offen</button>
+  <select id="kmmin" class="chipsel" aria-label="Offene Pistenkilometer"><option value="0">Pisten: alle</option><option value="5">ab 5 km offen</option><option value="10">ab 10 km offen</option><option value="20">ab 20 km offen</option><option value="40">ab 40 km offen</option></select>
   <button class="chip" data-f="kinder">Kinder top</button>
   <button class="chip" data-f="p150">Familie bis CHF 150</button>
   <button class="chip" data-f="nah">bis 60 km</button>
@@ -115,7 +117,8 @@ function lage(s){
 G=daten.gebiete.map(g=>{const p=g.preis,f=p.cur==='EUR'?FX:1,s=status.gebiete[g.id]||{};
   return{...g,s,l:lage(s),fam:Math.round((p.fam??2*p.erw+p.k6+p.k9)*f)}});
 const art=g=>g.preis.art?g.preis.art+' ':'';
-const passt=g=>(!filter.has('offen')||g.l.k==='voll'||g.l.k==='teil')&&(!filter.has('kinder')||g.kinder.stufe==='top')&&(!filter.has('p150')||g.fam<=150)&&(!filter.has('nah')||g.km<=60)&&(!filter.has('gross')||!g.klein)&&(!filter.has('fav')||fav.has(g.id));
+const kmMin=()=>+$('#kmmin').value||0;
+const passt=g=>(!kmMin()||frisch(g)&&(g.s.km_offen??-1)>=kmMin())&&(!filter.has('offen')||g.l.k==='voll'||g.l.k==='teil')&&(!filter.has('kinder')||g.kinder.stufe==='top')&&(!filter.has('p150')||g.fam<=150)&&(!filter.has('nah')||g.km<=60)&&(!filter.has('gross')||!g.klein)&&(!filter.has('fav')||fav.has(g.id));
 const frisch=g=>g.l.k!=='leer';
 const kurz=g=>[`${g.km} km`,frisch(g)&&g.s.km_offen!=null&&g.s.km?`Pisten ${zahl(g.s.km_offen)}/${zahl(g.s.km)} km`:g.l.t,frisch(g)&&g.s.berg!=null?`Schnee ${g.s.berg} cm`:'',KINDER[g.kinder.stufe]].filter(Boolean).join(' · ');
 
@@ -126,7 +129,7 @@ function zeichne(){
   $('#anzahl').textContent=`${L.length} von ${G.length} Gebieten`;
   $('#zeilen').innerHTML=L.map(g=>`<button class="zeile" data-id="${g.id}"><i class="punkt" style="--c:${FARBE[g.l.k]}"></i><span class="t"><span class="name">${esc(g.name)}</span><span class="unter" style="display:block">${esc(kurz(g))}</span></span><span class="preis">${art(g)}${g.fam}<small>CHF Familie</small></span></button>`).join('')||'<div class="leer">Kein Gebiet passt zu diesen Filtern.</div>';
   document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',filter.has(b.dataset.f)));
-  store.set('f',[...filter]);store.set('sort',sort);
+  store.set('f',[...filter]);store.set('sort',sort);store.set('kmmin',$('#kmmin').value);$('#kmmin').classList.toggle('an',kmMin()>0);
   map?.getSource('ski')?.setData(geo());
 }
 function details(g){
@@ -199,6 +202,7 @@ async function karte(){
 }
 $('#chips').onclick=e=>{const f=e.target.closest('.chip')?.dataset.f;if(!f)return;filter.has(f)?filter.delete(f):filter.add(f);zeichne()};
 $('#sort').value=store.get('sort','km');$('#sort').onchange=zeichne;
+$('#kmmin').value=store.get('kmmin','0');$('#kmmin').onchange=zeichne;
 $('#zeilen').onclick=e=>{const z=e.target.closest('.zeile');if(z)zeige(z.dataset.id,true)};
 $('#nav-karte').onclick=()=>ansicht('karte');$('#nav-liste').onclick=()=>ansicht('liste');
 addEventListener('keydown',e=>{if(e.key==='Escape')schliesse()});
