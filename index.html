@@ -83,7 +83,38 @@ nav button[aria-current=true]{color:var(--acc);font-weight:600}
 .leaflet-popup-content{font:14px/1.4 Outfit,system-ui,sans-serif;margin:10px 12px}
 .leaflet-popup-content b{font-size:15px}
 .pop-btn{margin-top:8px;width:100%;min-height:36px;border-radius:10px;border:0;background:var(--acc);color:#fff;font-weight:600;cursor:pointer}
+#plan{position:fixed;inset:0;z-index:2000;background:var(--bg);display:grid;grid-template-rows:auto auto minmax(0,1.5fr) minmax(0,1fr)}
+#plan[hidden]{display:none}
+.phead{display:flex;align-items:center;gap:8px;background:var(--acc);color:#fff;padding:calc(env(safe-area-inset-top) + 8px) 8px 8px}
+.phead h2{flex:1;margin:0;font-size:17px;line-height:1.2}
+.phead button{flex:none;border:0;background:transparent;color:#fff;min-width:44px;height:44px;font-size:22px;cursor:pointer}
+.pfilter{background:var(--card);border-bottom:1px solid var(--line);padding:0 12px 6px}
+.fchip i,.lz i,.fz i,#plan-detail i{display:inline-block;flex:none;width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 1.5px light-dark(#fff,#cbd5d0)}
+.fchip{display:inline-flex;align-items:center;gap:7px;opacity:.6}
+.fchip i{background:var(--f)}
+.fchip[aria-pressed=true]{background:var(--accsoft);color:var(--ink);border-color:var(--ink);opacity:1;font-weight:600}
+.schild{display:inline-block;flex:none;background:var(--f);color:#fff;border:1.5px solid #fff;border-radius:10px;padding:0 6px;font:600 11.5px/17px Outfit,system-ui,sans-serif;white-space:nowrap;box-shadow:0 1px 3px #0007;text-align:center}
+.lz .schild{min-width:50px;border-color:transparent;box-shadow:none;line-height:20px;font-size:12.5px}
+#planmap.pano{background:light-dark(linear-gradient(#cfe3ee,#eef4f1 70%),linear-gradient(#1b2a35,#121a17 70%))}
+.port{display:grid;place-items:center;font-size:12px;border-radius:50%;background:#5f7f75;border:1.5px solid #fff;box-shadow:0 1px 3px #0006}
+.kabine i{display:block;width:11px;height:10px;margin-top:4px;border-radius:3px;background:linear-gradient(#dff0f7 45%,#d8393f 45%);border:1.5px solid #1c2622}
+.fern .port{display:none}
+.biker{font-size:18px;line-height:28px;text-align:center;border-radius:50%;background:#fff;border:2px solid #14201c;box-shadow:0 2px 6px #0007}
+.fchip{padding:6px 10px}
+#plan-modus{position:absolute;top:10px;right:10px;z-index:1000;display:flex;background:var(--card);border-radius:12px;box-shadow:0 1px 6px #0005;overflow:hidden}
+#plan-modus[hidden]{display:none}#plan-modus button{border:0;background:transparent;padding:0 13px;min-height:40px;font-size:14px;cursor:pointer}
+#plan-modus button[aria-pressed=true]{background:var(--acc);color:#fff;font-weight:600}#planmap:not(.pano) .leaflet-top.leaflet-right{top:50px}
+.pmap{position:relative;isolation:isolate}#planmap{position:absolute;inset:0}
+#plan-detail{position:absolute;left:8px;right:8px;bottom:22px;z-index:1000;max-width:420px;background:var(--card);border-radius:12px;padding:9px 12px;font-size:14px;box-shadow:0 2px 12px #0005;pointer-events:none}
+#plan-detail i{margin-right:7px}
+#plan-liste{overflow-y:auto;padding:8px 12px calc(env(safe-area-inset-bottom) + 12px)}
+.lz{display:flex;align-items:center;gap:11px;width:100%;min-height:50px;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:6px 12px;margin-bottom:6px;cursor:pointer}
+.lz.an{border-color:var(--ink);background:var(--accsoft)}.ln span{display:block}
+.planfuss p{font-size:12.5px;color:var(--mut);margin:10px 4px}
+.planbtn{flex-basis:100%}.fzs{display:inline-flex;gap:9px;font-size:13.5px}.fz{display:inline-flex;align-items:center;gap:4px}.fz i{width:10px;height:10px}
 @media(min-width:900px){
+  #plan{grid-template-columns:360px minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
+  .phead{grid-column:1/3}.pmap{grid-column:2;grid-row:2/4}#plan-liste{grid-row:3}
   body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto auto 1fr;height:100vh}
   header{grid-column:1/3}.tools{grid-column:1}#listview{grid-column:1;grid-row:3;padding-bottom:20px}
   #mapview,body.showmap #mapview{display:block;grid-column:2;grid-row:2/4}#map{bottom:0}
@@ -123,6 +154,12 @@ nav button[aria-current=true]{color:var(--acc);font-weight:600}
   <button id="nav-list" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Liste</button>
   <button id="nav-map" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Karte</button>
 </nav>
+<section id="plan" role="dialog" aria-modal="true" aria-labelledby="plan-titel" hidden>
+  <div class="phead"><button id="plan-zu" aria-label="Streckenplan schliessen">←</button><h2 id="plan-titel"></h2><button id="plan-ort" aria-label="Meinen Standort zeigen">📍</button></div>
+  <div class="pfilter"><div class="chips" id="plan-farben" role="group" aria-label="Lines nach Farbe filtern"></div><div class="small" id="plan-info" aria-live="polite"></div></div>
+  <div class="pmap"><div id="planmap" role="application" aria-label="Karte der Lines"></div><div id="plan-modus" role="group" aria-label="Ansicht"><button data-modus="panorama" aria-pressed="true">Panorama</button><button data-modus="karte" aria-pressed="false">Karte</button></div><div id="plan-detail" hidden></div></div>
+  <div id="plan-liste"></div>
+</section>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script>
 const FLAG={CH:'🇨🇭',AT:'🇦🇹',DE:'🇩🇪',IT:'🇮🇹',FR:'🇫🇷'};
@@ -200,7 +237,7 @@ function card(p){
    <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
   </div>
   <div class="body">
-   <div class="acts">${route?`<a class="btn pri" href="${route}" target="_blank" rel="noopener">🧭 Route</a>`:''}${web?`<a class="btn" href="${esc(web)}" target="_blank" rel="noopener">🌐 Website</a>`:''}<button class="btn" data-map="${p.id}">🗺️ Karte</button></div>
+   <div class="acts">${route?`<a class="btn pri" href="${route}" target="_blank" rel="noopener">🧭 Route</a>`:''}${web?`<a class="btn" href="${esc(web)}" target="_blank" rel="noopener">🌐 Website</a>`:''}<button class="btn" data-map="${p.id}">🗺️ Karte</button>${planKnopf(p)}</div>
    ${p.hinweis?`<div class="note${warn?' warnnote':''}">${esc(p.hinweis)}</div>`:''}${news}
    <dl>
     <dt>Tageskarte</dt><dd>${priceHtml}<div class="small">${esc(pr.stand||'')}</div>${pr.txt?`<div class="small">${esc(pr.txt)}</div>`:''}</dd>
@@ -273,6 +310,8 @@ function showPark(id){
 $('#list').addEventListener('click',e=>{
   const f=e.target.closest('[data-fav]');
   if(f){e.stopPropagation();const id=f.dataset.fav;fav.has(id)?fav.delete(id):fav.add(id);store.set('fav',[...fav]);render();return;}
+  const pl=e.target.closest('[data-plan]');
+  if(pl){planOeffnen(pl.dataset.plan);return;}
   const m=e.target.closest('[data-map]');
   if(m){const p=P.find(x=>x.id===m.dataset.map);setView('map');setTimeout(()=>{map.setView([p.lat,p.lon],11);markers[p.id]?.openPopup()},80);return;}
   if(e.target.id==='reset'){state.f.clear();state.land.clear();state.q='';$('#q').value='';render();return;}
@@ -286,13 +325,17 @@ $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b
 $('#q').addEventListener('input',e=>{state.q=e.target.value;render()});
 $('#sort').value=state.sort;$('#sort').onchange=e=>{state.sort=e.target.value;render()};
 $('#nav-list').onclick=()=>setView('list');$('#nav-map').onclick=()=>setView('map');
+</script>
+<script src="plan.js"></script>
+<script>
 (async()=>{
   const cfg=await (await fetch('data/parks.json',{cache:'no-cache'})).json();
   try{S=await (await fetch('data/status.json',{cache:'no-cache'})).json()}catch{S={parks:{}}}
+  try{PLAN.idx=await (await fetch('data/lines/index.json',{cache:'no-cache'})).json()}catch{PLAN.idx={}}
   P=cfg.parks;FX=S.eur_chf||cfg.eur_chf_fallback;
   const bad=P.filter(p=>S.parks[p.id]&&!S.parks[p.id].ok).length;
   $('#sub').textContent=S.geprueft?`${P.length} Parks · Websites geprüft am ${dfmt(S.geprueft)}${bad?` · ${bad} nicht erreichbar`:''}`:'Noch keine automatische Prüfung';
-  render();initMap(cfg.home);
+  render();initMap(cfg.home);planAusHash();
   $('#extra').innerHTML=(cfg.weitere||[]).map(x=>`${FLAG[x.land]||''} ${esc(x.name)} (${esc(x.region)}, ${esc(x.fahrzeit)})`).join(' · ');
   $('#foot').innerHTML=`Preise und Saison: manuell recherchiert (Quelle beim Preis) oder «aktuell» = von der offiziellen Website gelesen. Fahrzeiten sind Schätzungen. ${esc(cfg.basis)}.`;
 })();

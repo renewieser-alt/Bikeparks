@@ -1,0 +1,1620 @@
+{
+ "bikepark-brandnertal": {
+  "quelle": "https://www.bikepark-brandnertal.at/strecken/",
+  "plan": "https://www.bikepark-brandnertal.at/strecken/",
+  "lines": [
+   {
+    "ref": "ST-01",
+    "name": "Tschengla Unchained",
+    "stufe": "leicht"
+   },
+   {
+    "ref": "ST-02",
+    "name": "Tschäck the Ripper",
+    "stufe": "mittel"
+   },
+   {
+    "ref": "ST-03",
+    "name": "Tschack Norris",
+    "stufe": "schwer"
+   },
+   {
+    "ref": "ST-04",
+    "name": "Tscharlie Tschäplin",
+    "stufe": "mittel",
+    "text": "Bis 15. Juni gesperrt (Auerhuhn-Schutz)."
+   },
+   {
+    "ref": "ST-05",
+    "name": "Tschonny Noxwil",
+    "stufe": "schwer",
+    "farbe_text": "Mittel bis schwierig",
+    "text": "Bis 15. Juni gesperrt (Auerhuhn-Schutz)."
+   },
+   {
+    "ref": "ST-06",
+    "name": "Tschäckie Tschan",
+    "stufe": "schwer"
+   },
+   {
+    "ref": "ST-07",
+    "name": "Burtscha Trail",
+    "stufe": "mittel"
+   },
+   {
+    "ref": "ST-08",
+    "name": "Alte Statt Trail",
+    "stufe": "mittel"
+   },
+   {
+    "ref": "ST-09",
+    "name": "Schmalzbödile Trail",
+    "stufe": "leicht"
+   },
+   {
+    "ref": "ST-10",
+    "name": "Parpfienz Trail",
+    "stufe": "leicht"
+   },
+   {
+    "ref": "ST-11",
+    "name": "Upper Tschoy Ride",
+    "stufe": "leicht"
+   },
+   {
+    "ref": "ST-12",
+    "name": "Lower Tschoy Ride",
+    "stufe": "mittel",
+    "farbe_text": "Leicht bis mittel"
+   },
+   {
+    "name": "Kids Zone",
+    "alias": [
+     "Bikepark Brandolin"
+    ],
+    "stufe": "sehr leicht"
+   }
+  ]
+ },
+ "flumserberg-bikerberg": {
+  "quelle": "https://www.flumserberg.ch/en/Experience-summer/Biking-on-Flumserberg/BikerTrails",
+  "plan": "https://www.flumserberg.ch/en/Experience-summer/Biking-on-Flumserberg/BikerTrails",
+  "nur_offiziell": true,
+  "lines": [
+   {
+    "name": "BlueSalamander",
+    "farbe": "blau",
+    "km": 3.8,
+    "hm": 356
+   },
+   {
+    "name": "BlueBunny",
+    "farbe": "blau",
+    "km": 1.8,
+    "hm": 70,
+    "alias": [
+     "BunnyHopp"
+    ]
+   },
+   {
+    "name": "RedFox",
+    "farbe": "rot",
+    "km": 3.5,
+    "hm": 363
+   },
+   {
+    "name": "RedRock",
+    "farbe": "rot",
+    "km": 3.7,
+    "hm": 320
+   }
+  ]
+ },
+ "alpenbikepark-chur": {
+  "quelle": "https://www.graubuenden.ch/de/ausflugsziele/alpenbikepark-chur",
+  "plan": "https://www.graubuenden.ch/de/ausflugsziele/alpenbikepark-chur",
+  "nur_offiziell": true,
+  "lines": [
+   {
+    "name": "Brambi Flow",
+    "farbe": "blau",
+    "ref": "701"
+   },
+   {
+    "name": "Alpen Ride",
+    "farbe": "rot",
+    "ref": "702"
+   },
+   {
+    "name": "Rock'n'Roll",
+    "farbe": "schwarz",
+    "ref": "703"
+   },
+   {
+    "name": "Chur Flow",
+    "farbe": "blau",
+    "ref": "707"
+   },
+   {
+    "name": "Vertigo",
+    "farbe": "schwarz",
+    "ref": "708"
+   }
+  ]
+ },
+ "trailpark-hochjoch-silvretta-montafon": {
+  "quelle": "https://www.silvretta-montafon.at/en/activities/mountain-biking/trailpark-hochjoch",
+  "plan": "https://www.silvretta-montafon.at/en/activities/mountain-biking/trailpark-hochjoch",
+  "lines": [
+   {
+    "name": "Hubertus Trail",
+    "stufe": "leicht",
+    "km": 4.1
+   },
+   {
+    "name": "Kilka Wald Trail",
+    "stufe": "mittel",
+    "km": 2.5
+   },
+   {
+    "name": "Wolfsgruaba Trail",
+    "stufe": "mittel",
+    "km": 0.2
+   }
+  ]
+ },
+ "bike-kingdom-lenzerheide": {
+  "quelle": "https://www.bikekingdom.ch/de/Bikeparks/Bike-Kingdom-Park/Strecken",
+  "plan": "https://www.bikekingdom.ch/de/Bikeparks/Bike-Kingdom-Park/Strecken",
+  "nur_offiziell": true,
+  "lines": [
+   {
+    "name": "FLOWline",
+    "stufe": "leicht"
+   },
+   {
+    "name": "PRIMEline",
+    "stufe": "mittel"
+   },
+   {
+    "name": "SHOREline",
+    "stufe": "mittel"
+   },
+   {
+    "name": "STYLEline",
+    "stufe": "schwer"
+   },
+   {
+    "name": "STRAIGHTline",
+    "farbe": "schwarz"
+   }
+  ]
+ },
+ "biketrails-flims-laax": {
+  "quelle": "https://www.laax.com/en/biking",
+  "plan": "https://www.laax.com/en/biking",
+  "nur_offiziell": true,
+  "lines": [
+   {
+    "name": "Foppa Trail",
+    "farbe": "gruen",
+    "km": 3.5,
+    "hm": 330
+   },
+   {
+    "name": "Runca Trail",
+    "alias": [
+     "Upper Runca Trail",
+     "Lower Runca Trail"
+    ],
+    "km": 7.6,
+    "hm": 740
+   },
+   {
+    "name": "Segnes Trail",
+    "stufe": "mittel",
+    "alias": [
+     "Segnestrail"
+    ],
+    "km": 3.7,
+    "hm": 486
+   },
+   {
+    "name": "Nagens Trail"
+   },
+   {
+    "name": "Greenvalley Trail"
+   },
+   {
+    "name": "Never End Trail",
+    "stufe": "schwer",
+    "farbe_text": "Mittel bis schwierig",
+    "km": 7,
+    "hm": 1150
+   },
+   {
+    "name": "Vorab Trail"
+   },
+   {
+    "name": "Gronda Trail"
+   }
+  ]
+ },
+ "gotschna-freeride-klosters": {
+  "quelle": "https://www.graubuenden.ch/de/ausflugsziele/gotschna-freeride-piste",
+  "plan": "https://www.graubuenden.ch/de/ausflugsziele/gotschna-freeride-piste",
+  "nur_offiziell": true,
+  "lines": [
+   {
+    "name": "Gotschna Freeride",
+    "stufe": "schwer",
+    "ref": "691",
+    "farbe_text": "Nur für erfahrene Freerider",
+    "km": 5.8,
+    "hm": 590
+   }
+  ]
+ },
+ "davos-bikepark-farich": {
+  "quelle": "https://www.davos.ch/en/activities/on-the-bike/mountain-bike",
+  "plan": "https://www.davos.ch/en/activities/on-the-bike/mountain-bike",
+  "weg": "Etappe|Epic",
+  "lines": []
+ },
+ "engelberg-titlis-bike-trails": {
+  "quelle": "https://www.engelberg.ch/sommer/bike/bikerouten/bike-only-trails/",
+  "plan": "https://www.engelberg.ch/sommer/bike/bikerouten/bike-only-trails/",
+  "nur_offiziell": true,
+  "lines": [
+   {
+    "name": "Jochpass Trail",
+    "stufe": "mittel",
+    "km": 4.5,
+    "hm": 440
+   },
+   {
+    "name": "Hells Bells Trail",
+    "stufe": "mittel",
+    "alias": [
+     "Hell Bells Trail",
+     "Hells Bells",
+     "Hell Bells"
+    ],
+    "km": 2,
+    "hm": 285
+   },
+   {
+    "name": "Trudy Trail",
+    "stufe": "schwer",
+    "km": 1,
+    "hm": 210
+   },
+   {
+    "name": "Gerschni-Trail"
+   }
+  ]
+ },
+ "bikepark-albstadt": {
+  "quelle": "https://bikepark-albstadt.de/strecken/",
+  "plan": "https://bikepark-albstadt.de/strecken/",
+  "nur_offiziell": true,
+  "lines": [
+   {
+    "name": "Jump Line",
+    "stufe": "schwer"
+   },
+   {
+    "name": "Flow Line",
+    "stufe": "leicht"
+   },
+   {
+    "name": "Mini DH",
+    "stufe": "mittel",
+    "farbe_text": "Sprünge umfahrbar",
+    "alias": [
+     "The Mini DH"
+    ]
+   },
+   {
+    "name": "Loam Line",
+    "stufe": "mittel"
+   },
+   {
+    "name": "Nordschleife",
+    "stufe": "leicht"
+   },
+   {
+    "name": "Rookie Run",
+    "stufe": "leicht"
+   },
+   {
+    "name": "Castle Trail",
+    "stufe": "schwer"
+   }
+  ]
+ },
+ "bikepark-todtnau": {
+  "quelle": "https://2-cycle.de/pages/bikepark-todtnau-strecken",
+  "plan": "https://2-cycle.de/pages/bikepark-todtnau-strecken",
+  "lines": [
+   {
+    "name": "Downhill",
+    "stufe": "schwer",
+    "km": 2.7,
+    "hm": 450,
+    "alias": [
+     "Downhillstrecke"
+    ]
+   },
+   {
+    "name": "Wildride",
+    "stufe": "mittel",
+    "km": 2.6,
+    "hm": 450
+   },
+   {
+    "name": "Downhill Flow",
+    "stufe": "leicht",
+    "km": 2.6,
+    "hm": 450
+   }
+  ]
+ },
+ "bikepark-serfaus-fiss-ladis": {
+  "quelle": "https://www.bike-sfl.at/en/bikepark/bikeparktrails",
+  "plan": "https://www.bike-sfl.at/en/bikepark/bikeparktrails",
+  "nur_offiziell": true,
+  "lines": [
+   {
+    "name": "Milky Way",
+    "stufe": "leicht",
+    "km": 2.9
+   },
+   {
+    "name": "Vuelta",
+    "stufe": "leicht",
+    "km": 0.3,
+    "hm": 20
+   },
+   {
+    "name": "Morning Glory",
+    "stufe": "leicht",
+    "km": 0.7,
+    "hm": 30
+   },
+   {
+    "name": "Strada del Sole",
+    "stufe": "mittel",
+    "alias": [
+     "Strada del Sol"
+    ],
+    "km": 2.8
+   },
+   {
+    "name": "Supernatural",
+    "stufe": "mittel",
+    "km": 0.6,
+    "hm": 60
+   },
+   {
+    "name": "Supernatural 2.0",
+    "stufe": "mittel",
+    "km": 1.9,
+    "hm": 284
+   },
+   {
+    "name": "Freeride Trail",
+    "stufe": "mittel",
+    "alias": [
+     "Freeride"
+    ],
+    "km": 0.4
+   },
+   {
+    "name": "Hill Bill",
+    "stufe": "schwer",
+    "km": 2.5,
+    "hm": 369
+   },
+   {
+    "name": "Downhill",
+    "stufe": "schwer",
+    "alias": [
+     "DownhillStrecke"
+    ],
+    "km": 1.5,
+    "hm": 345
+   },
+   {
+    "name": "Alpkopftrail",
+    "alias": [
+     "Alpkopftrail 7110"
+    ],
+    "km": 2.6,
+    "hm": 182,
+    "stufe": "sehr leicht"
+   },
+   {
+    "name": "Bifitrail",
+    "km": 6.9,
+    "hm": 390,
+    "stufe": "sehr leicht"
+   },
+   {
+    "name": "Högtrail",
+    "stufe": "leicht",
+    "alias": [
+     "Högtrail 7081"
+    ],
+    "km": 3.8,
+    "hm": 355
+   },
+   {
+    "name": "Leithetrail",
+    "stufe": "leicht",
+    "km": 4.3,
+    "hm": 310
+   },
+   {
+    "name": "Zirbentrail",
+    "stufe": "leicht",
+    "alias": [
+     "Zirbentrail 7083"
+    ],
+    "km": 9.1,
+    "hm": 790
+   },
+   {
+    "name": "Scheidtrail",
+    "stufe": "mittel",
+    "alias": [
+     "Scheidtrail 7082"
+    ],
+    "km": 2.3,
+    "hm": 212
+   },
+   {
+    "name": "Jochtrail",
+    "stufe": "mittel",
+    "alias": [
+     "Jochtrail 7115"
+    ],
+    "km": 5.8,
+    "hm": 463
+   },
+   {
+    "name": "Frommestrail",
+    "stufe": "mittel",
+    "alias": [
+     "Frommes Trail",
+     "Frommestrail / 5"
+    ],
+    "km": 9.6,
+    "hm": 871
+   }
+  ]
+ },
+ "corviglia-flow-trails-st-moritz": {
+  "quelle": "https://engadin.ch/en/flow-trails/",
+  "plan": "https://engadin.ch/en/flow-trails/",
+  "nur_offiziell": true,
+  "lines": [
+   {
+    "name": "Olympia Flow Trail"
+   },
+   {
+    "name": "Foppettas Trail",
+    "alias": [
+     "2 Foppetas Trail",
+     "Foppettas Flow Trail"
+    ]
+   },
+   {
+    "name": "Marmotta Flow Trail"
+   },
+   {
+    "name": "WM Flow Trail",
+    "alias": [
+     "WM Trail"
+    ]
+   }
+  ]
+ },
+ "hot-trail-bikepark-wiriehorn": {
+  "quelle": "https://www.wiriehorn.ch/de/erleben/bikepark-diemtigtal/",
+  "plan": "https://www.wiriehorn.ch/de/erleben/bikepark-diemtigtal/",
+  "weg": "^Weryhorny$",
+  "lines": [
+   {
+    "name": "Tom & Jerrys",
+    "farbe": "blau",
+    "alias": [
+     "Alptrail"
+    ],
+    "km": 3.6,
+    "text": "Früher Alptrail."
+   },
+   {
+    "name": "Creekslide",
+    "farbe": "blau",
+    "wege": [
+     1065034795
+    ],
+    "text": "Früher Slalom. Verlauf nach Lage und Länge zugeordnet.",
+    "km": 0.8
+   },
+   {
+    "name": "Old T-Bar",
+    "farbe": "rot",
+    "km": 2.1
+   },
+   {
+    "name": "Homestretch",
+    "farbe": "rot",
+    "wege": [
+     736521621
+    ],
+    "text": "Verlauf nach Lage und Länge zugeordnet.",
+    "km": 0.6
+   },
+   {
+    "name": "Der Mutz",
+    "farbe": "schwarz",
+    "wege": [
+     1065030471,
+     1149421095,
+     1065030475,
+     574808827,
+     736521620,
+     472423577,
+     1065030474
+    ],
+    "text": "Verlauf nach Lage und Länge zugeordnet.",
+    "km": 2.4
+   },
+   {
+    "name": "Wolftrail",
+    "farbe": "schwarz",
+    "farbe_text": "Violett (sehr schwer)",
+    "km": 0.2
+   }
+  ]
+ },
+ "3-lander-enduro-trails-nauders": {
+  "quelle": "https://www.nauders.com/de",
+  "plan": "https://www.nauders.com/de",
+  "weg": "runde$|tour$|Etappe|Variante|^Durch|^Zu[mr] |Bassa|Bike & Hike|parcous|Pump|Bag Jump|Naturlehr|^Via ",
+  "lines": []
+ },
+ "scott-bikepark-oberammergau": {
+  "quelle": "https://www.bikepark-oberammergau.de/trails/",
+  "plan": "https://www.bikepark-oberammergau.de/trails/",
+  "nur_offiziell": true,
+  "lines": [
+   {
+    "name": "Flowtrail",
+    "farbe": "rot",
+    "farbe_text": "Oben blau/rot, unten blau",
+    "alias": [
+     "Flow Trail Teil 1",
+     "Flow Trail Teil 2"
+    ],
+    "km": 2,
+    "hm": 190
+   },
+   {
+    "name": "Wurzelsepp",
+    "farbe": "schwarz",
+    "farbe_text": "Oben rot/schwarz, unten blau/rot",
+    "km": 1,
+    "hm": 160
+   },
+   {
+    "name": "Switchbacker",
+    "farbe": "schwarz",
+    "alias": [
+     "Switchback"
+    ],
+    "km": 0.5,
+    "hm": 100
+   },
+   {
+    "name": "Kleiner Hobbit",
+    "farbe": "rot",
+    "alias": [
+     "Hobbit",
+     "Hobbit Trail"
+    ],
+    "km": 1.3,
+    "hm": 220
+   },
+   {
+    "name": "Jumpline",
+    "farbe": "rot",
+    "km": 0.4,
+    "hm": 90
+   },
+   {
+    "name": "Fichtenschreck",
+    "farbe": "schwarz",
+    "km": 1.1,
+    "hm": 200
+   },
+   {
+    "name": "Holzwurm",
+    "farbe": "rot",
+    "km": 0.3,
+    "hm": 70
+   }
+  ]
+ },
+ "trail-arena-tesserete": {
+  "quelle": "https://www.ticino.ch/en/facility/area-trail-tesserete-pump-track/6d7daf6b-2668-4964-ae8e-249c29944689",
+  "plan": "https://www.ticino.ch/en/facility/area-trail-tesserete-pump-track/6d7daf6b-2668-4964-ae8e-249c29944689",
+  "nur_offiziell": true,
+  "lines": [
+   {
+    "name": "Easyway",
+    "stufe": "leicht"
+   },
+   {
+    "name": "Nduro",
+    "stufe": "leicht"
+   },
+   {
+    "name": "Playful",
+    "stufe": "mittel"
+   },
+   {
+    "name": "Jumpline",
+    "stufe": "mittel"
+   },
+   {
+    "name": "Toboga",
+    "stufe": "schwer",
+    "farbe_text": "Mittel bis schwierig"
+   }
+  ]
+ },
+ "bike-republic-solden": {
+  "quelle": "https://ext.soelden.com/prospekte/pdf/de_trail_map.pdf",
+  "plan": "https://ext.soelden.com/prospekte/pdf/de_trail_map.pdf",
+  "nur_offiziell": true,
+  "hinweis": "Fernar Trail (schwarz, per Shuttle) und Kaiser Trail liegen abseits und sind nicht eingezeichnet.",
+  "lines": [
+   {
+    "name": "Broate Line",
+    "ref": "6027",
+    "km": 1.6,
+    "hm": 181
+   },
+   {
+    "name": "Lettn Line",
+    "ref": "6009",
+    "km": 1.5,
+    "hm": 127
+   },
+   {
+    "name": "Eebme Line",
+    "ref": "6005",
+    "km": 2.1,
+    "hm": 191
+   },
+   {
+    "name": "Ohn Line",
+    "ref": "6007",
+    "km": 3.6,
+    "hm": 377
+   },
+   {
+    "name": "Harbe Line",
+    "ref": "6008",
+    "km": 2.2,
+    "hm": 177
+   },
+   {
+    "name": "Teäre Line",
+    "ref": "6003",
+    "km": 5.2,
+    "hm": 575
+   },
+   {
+    "name": "Ollweite Line",
+    "ref": "6010",
+    "km": 7,
+    "hm": 712
+   },
+   {
+    "name": "Zaahe Line",
+    "ref": "6004",
+    "km": 0.7,
+    "hm": 78
+   },
+   {
+    "name": "Gahe Line",
+    "ref": "6028",
+    "km": 7.5,
+    "hm": 623
+   },
+   {
+    "name": "Troaln Line",
+    "ref": "6034",
+    "km": 1.9,
+    "hm": 73
+   },
+   {
+    "name": "Olm Volle Line",
+    "ref": "6040",
+    "km": 1.4,
+    "hm": 363
+   },
+   {
+    "name": "Schteckler Trail",
+    "stufe": "mittel",
+    "km": 1,
+    "hm": 112
+   },
+   {
+    "name": "Kleble Alm Trail",
+    "stufe": "mittel",
+    "km": 2.2,
+    "hm": 517
+   },
+   {
+    "name": "Leiterberg Trail",
+    "stufe": "mittel",
+    "km": 4.7,
+    "hm": 605
+   },
+   {
+    "name": "Bodenegg Trail",
+    "stufe": "schwer",
+    "km": 5.3,
+    "hm": 487
+   },
+   {
+    "name": "Nene Trail",
+    "stufe": "schwer",
+    "km": 3.9,
+    "hm": 631
+   },
+   {
+    "name": "Jägers Notweg Trail",
+    "stufe": "schwer",
+    "km": 1.7,
+    "hm": 199
+   },
+   {
+    "name": "Rettenbach Trail",
+    "stufe": "leicht",
+    "km": 2.7,
+    "hm": 58
+   },
+   {
+    "name": "Bartigs Bödele Trail",
+    "stufe": "leicht",
+    "km": 1.1,
+    "hm": 42
+   },
+   {
+    "name": "Löple Trail",
+    "stufe": "mittel",
+    "km": 1.3,
+    "hm": 20
+   },
+   {
+    "name": "Gampe Trail",
+    "stufe": "mittel",
+    "km": 1.1,
+    "hm": 153
+   },
+   {
+    "name": "Windach Trail",
+    "stufe": "mittel",
+    "km": 1,
+    "hm": 174
+   },
+   {
+    "name": "Lochle Alm Trail",
+    "stufe": "mittel",
+    "km": 1,
+    "hm": 75
+   },
+   {
+    "name": "Stallwies Trail",
+    "stufe": "mittel",
+    "km": 0.7,
+    "hm": 64
+   }
+  ]
+ },
+ "bikepark-innsbruck-muttereralm": {
+  "quelle": "https://www.muttereralm.at/bikepark/trails",
+  "plan": "https://www.muttereralm.at/bikepark/trails",
+  "lines": [
+   {
+    "name": "The First One",
+    "farbe": "rot",
+    "km": 2.4,
+    "hm": 257
+   },
+   {
+    "name": "The Straight One",
+    "km": 2.8,
+    "hm": 341
+   },
+   {
+    "name": "The Shot One I & II",
+    "alias": [
+     "The Shot One",
+     "The Shot One 1",
+     "The Shot One 2",
+     "The Shot One I",
+     "The Shot One II"
+    ],
+    "km": 0.4,
+    "hm": 43
+   },
+   {
+    "name": "The Chainless One",
+    "farbe": "blau",
+    "km": 7.6,
+    "hm": 630
+   },
+   {
+    "name": "The Wild One",
+    "km": 2.1,
+    "hm": 407
+   },
+   {
+    "name": "The Rough One",
+    "km": 2.4,
+    "hm": 500
+   },
+   {
+    "name": "The Jumpline"
+   },
+   {
+    "name": "The Naughty One",
+    "km": 0.5,
+    "hm": 75
+   },
+   {
+    "name": "The Crazy One",
+    "km": 0.5,
+    "hm": 61
+   }
+  ]
+ },
+ "adventure-bikepark-bad-wildbad": {
+  "quelle": "https://www.bad-wildbad.de/en/bikepark/",
+  "plan": "https://www.bad-wildbad.de/en/bikepark/",
+  "weg": "^Downhill 2$",
+  "lines": [
+   {
+    "name": "One Family Fun",
+    "stufe": "leicht"
+   },
+   {
+    "name": "Wackenhut Fun"
+   },
+   {
+    "name": "Rocksolid Freeride"
+   },
+   {
+    "name": "Adventure Enduro",
+    "alias": [
+     "Enduro Trail"
+    ]
+   },
+   {
+    "name": "EPIC Downhill",
+    "stufe": "schwer"
+   }
+  ]
+ },
+ "livigno-mottolino-bikepark-carosello-300": {
+  "quelle": "https://www.mottolino.com/en/summer/bikepark/tutti-i-sentieri",
+  "plan": "https://www.mottolino.com/en/summer/bikepark/tutti-i-sentieri",
+  "lines": [
+   {
+    "name": "Flow Line",
+    "farbe": "blau",
+    "ref": "1",
+    "km": 2.5
+   },
+   {
+    "name": "First Ever",
+    "ref": "2",
+    "km": 1.7
+   },
+   {
+    "name": "D.H. 2005",
+    "stufe": "schwer",
+    "ref": "3",
+    "alias": [
+     "DH 2005",
+     "DH Championship 2005",
+     "Downhill World Championships 2005",
+     "Downhill World Championships 2005 New Option"
+    ],
+    "km": 2.2,
+    "farbe_text": "Für Profis"
+   },
+   {
+    "name": "Black Eye",
+    "ref": "4",
+    "km": 0.3
+   },
+   {
+    "name": "B.B.",
+    "ref": "5",
+    "km": 0.2
+   },
+   {
+    "name": "Chemical Water",
+    "ref": "6",
+    "km": 0.5
+   },
+   {
+    "name": "Wild Sheep",
+    "ref": "7",
+    "km": 0.5
+   },
+   {
+    "name": "23",
+    "ref": "8",
+    "km": 0.3
+   },
+   {
+    "name": "Stoner",
+    "ref": "9",
+    "km": 2
+   },
+   {
+    "name": "Panet",
+    "ref": "10",
+    "km": 0.6
+   },
+   {
+    "name": "Take It Easy",
+    "farbe": "blau",
+    "ref": "11",
+    "km": 4.4
+   },
+   {
+    "name": "EAS23",
+    "farbe": "blau",
+    "ref": "12",
+    "km": 4.2
+   },
+   {
+    "name": "SIC58",
+    "ref": "13",
+    "km": 3.1
+   },
+   {
+    "name": "Enduro Natural Trail",
+    "farbe": "blau",
+    "ref": "14",
+    "km": 5.6
+   }
+  ]
+ },
+ "bike-park-du-lac-blanc": {
+  "quelle": "https://www.lac-blanc.com/en/summer/cycling-mountain-bike-mtb-vosges/bike-park-dh/",
+  "plan": "https://www.lac-blanc.com/en/summer/cycling-mountain-bike-mtb-vosges/bike-park-dh/",
+  "lines": [
+   {
+    "name": "La Cool",
+    "farbe": "blau",
+    "farbe_text": "Blau, mit roter Variante",
+    "alias": [
+     "Cool"
+    ]
+   },
+   {
+    "name": "La Smooth",
+    "farbe": "gruen",
+    "km": 2.7,
+    "alias": [
+     "Smooth"
+    ]
+   },
+   {
+    "name": "La Easy",
+    "farbe": "gruen",
+    "alias": [
+     "Easy"
+    ]
+   },
+   {
+    "name": "La Flow",
+    "farbe": "rot",
+    "alias": [
+     "Flow"
+    ]
+   },
+   {
+    "name": "La Nuts",
+    "farbe": "schwarz",
+    "alias": [
+     "Nuts"
+    ]
+   },
+   {
+    "name": "La Roots",
+    "farbe": "rot",
+    "farbe_text": "Rot, mit blauer Variante",
+    "alias": [
+     "Roots"
+    ]
+   },
+   {
+    "name": "La Fat",
+    "farbe": "schwarz",
+    "farbe_text": "Rot/schwarz",
+    "km": 1.5,
+    "alias": [
+     "Fat"
+    ]
+   }
+  ]
+ },
+ "bikepark-lenggries": {
+  "quelle": "https://www.lenggries.de/en/active/summer/cycling/bike-park",
+  "plan": "https://www.lenggries.de/en/active/summer/cycling/bike-park",
+  "hinweis": "Der Park hat rund 5 Strecken. In OpenStreetMap ist bisher nur eine mit Namen erfasst.",
+  "lines": []
+ },
+ "bikepark-crans-montana": {
+  "quelle": "https://www.crans-montana.ch/en/downhill/mapbike",
+  "plan": "https://www.crans-montana.ch/en/downhill/mapbike",
+  "nur_offiziell": true,
+  "lines": [
+   {
+    "name": "Flowtrail Arnouva",
+    "stufe": "leicht",
+    "km": 2.5,
+    "hm": 221
+   },
+   {
+    "name": "Flowtrail Chetseron",
+    "stufe": "leicht",
+    "km": 1.7,
+    "hm": 153
+   },
+   {
+    "name": "Merbé Downhill",
+    "stufe": "leicht",
+    "km": 2.2,
+    "hm": 621
+   },
+   {
+    "name": "Cry d'Er Downhill",
+    "stufe": "mittel",
+    "alias": [
+     "mtb_red_freeride"
+    ],
+    "text": "Verlauf nach Farbe und Länge zugeordnet.",
+    "km": 3.1,
+    "hm": 766
+   },
+   {
+    "name": "Chetseron Downhill",
+    "stufe": "schwer"
+   }
+  ]
+ },
+ "verbier-bikepark": {
+  "quelle": "https://seeverbier.com/biking/trails/downhill-mtb-trails-verbier-region-684221",
+  "plan": "https://seeverbier.com/biking/trails/downhill-mtb-trails-verbier-region-684221",
+  "nur_offiziell": true,
+  "lines": [
+   {
+    "name": "Tire's Fire",
+    "farbe": "schwarz",
+    "ref": "1",
+    "farbe_text": "Gelb (Wettkampf)",
+    "km": 2.3,
+    "hm": 573
+   },
+   {
+    "name": "Tsopu",
+    "farbe": "blau",
+    "ref": "2",
+    "alias": [
+     "La Tsopu"
+    ],
+    "km": 2.4,
+    "hm": 389
+   },
+   {
+    "name": "Tû çuci",
+    "farbe": "rot",
+    "ref": "3",
+    "km": 1.1,
+    "hm": 527
+   },
+   {
+    "name": "Wouaiy",
+    "farbe": "rot",
+    "ref": "4",
+    "km": 2.2,
+    "hm": 529
+   },
+   {
+    "name": "Woooohhh",
+    "farbe": "schwarz",
+    "ref": "5",
+    "alias": [
+     "Wooohhh",
+     "Wooohh",
+     "Woooohh"
+    ],
+    "km": 0.6,
+    "hm": 130
+   },
+   {
+    "name": "Bortabitche",
+    "farbe": "rot",
+    "ref": "6",
+    "alias": [
+     "Bortabiche"
+    ],
+    "km": 1.3,
+    "hm": 227
+   },
+   {
+    "name": "Rôdze",
+    "farbe": "rot",
+    "ref": "7",
+    "km": 2.1,
+    "hm": 307
+   },
+   {
+    "name": "Chôtatai",
+    "farbe": "blau",
+    "ref": "8",
+    "km": 5,
+    "hm": 680
+   },
+   {
+    "name": "Tsenelle",
+    "farbe": "gruen",
+    "ref": "9",
+    "alias": [
+     "La Tsenelle"
+    ],
+    "km": 1.9,
+    "hm": 187
+   }
+  ]
+ },
+ "bikepark-region-dents-du-midi-champery-l": {
+  "quelle": "https://www.regiondentsdumidi.ch/",
+  "plan": "https://www.regiondentsdumidi.ch/",
+  "weg": "^Chemin",
+  "hinweis": "Der Park hat rund 10 Strecken. In OpenStreetMap sind bisher nur drei erfasst.",
+  "lines": []
+ },
+ "epic-bikepark-leogang": {
+  "quelle": "https://bikepark.saalfelden-leogang.com/Trail-status-en",
+  "plan": "https://bikepark.saalfelden-leogang.com/Trail-status-en",
+  "nur_offiziell": true,
+  "lines": [
+   {
+    "name": "Steinberg Line",
+    "stufe": "leicht",
+    "ref": "L01",
+    "alias": [
+     "Steinberg Line by GoPro",
+     "Steinberg-Line"
+    ]
+   },
+   {
+    "name": "Hangman I",
+    "stufe": "mittel",
+    "ref": "L02",
+    "alias": [
+     "Hangman 1",
+     "Hangman"
+    ]
+   },
+   {
+    "name": "Hot Shots",
+    "stufe": "schwer",
+    "ref": "L03",
+    "alias": [
+     "Hot Shots fired by GoPro",
+     "Hot Shots - fired by GoPro"
+    ]
+   },
+   {
+    "name": "Antonius Trail",
+    "stufe": "schwer",
+    "ref": "L04"
+   },
+   {
+    "name": "Flow Link by FOX",
+    "stufe": "mittel",
+    "ref": "L05",
+    "alias": [
+     "Flow Link"
+    ]
+   },
+   {
+    "name": "Hangman II",
+    "stufe": "leicht",
+    "ref": "L06",
+    "alias": [
+     "Hangman 2"
+    ]
+   },
+   {
+    "name": "Flying Gangster",
+    "stufe": "mittel",
+    "ref": "L07",
+    "alias": [
+     "Flying Ganster"
+    ]
+   },
+   {
+    "name": "Speedster",
+    "stufe": "schwer",
+    "ref": "L08",
+    "alias": [
+     "Speedster Downhill"
+    ]
+   },
+   {
+    "name": "Steinberg Link",
+    "stufe": "leicht",
+    "ref": "L09"
+   },
+   {
+    "name": "Vali's Hölle",
+    "stufe": "schwer",
+    "ref": "L10",
+    "alias": [
+     "Vali`s Hölle",
+     "Valis Hölle"
+    ]
+   },
+   {
+    "name": "Bongo Bongo",
+    "stufe": "schwer",
+    "ref": "L11"
+   },
+   {
+    "name": "Hangover",
+    "stufe": "schwer",
+    "ref": "L12"
+   },
+   {
+    "name": "Gateway",
+    "stufe": "leicht",
+    "ref": "L13"
+   },
+   {
+    "name": "Back to the Roots",
+    "stufe": "schwer",
+    "ref": "L14"
+   },
+   {
+    "name": "T-LINE",
+    "stufe": "mittel",
+    "ref": "L15",
+    "alias": [
+     "T-LINE by GoPro"
+    ]
+   },
+   {
+    "name": "Greenhorn Line",
+    "stufe": "leicht",
+    "ref": "LR01"
+   },
+   {
+    "name": "Maxxis Line",
+    "stufe": "mittel",
+    "ref": "LR02"
+   },
+   {
+    "name": "Lumberjack Line",
+    "stufe": "schwer",
+    "ref": "LR03"
+   },
+   {
+    "name": "Maxi Jump Line",
+    "stufe": "leicht",
+    "ref": "LR04"
+   },
+   {
+    "name": "Voltage Line",
+    "stufe": "sehr leicht",
+    "ref": "LR05"
+   },
+   {
+    "name": "Contessa Line",
+    "stufe": "leicht",
+    "ref": "LR06"
+   },
+   {
+    "name": "Rookie Line",
+    "stufe": "sehr leicht",
+    "ref": "LR07"
+   },
+   {
+    "name": "Mini Speedster",
+    "stufe": "leicht",
+    "ref": "LR08"
+   },
+   {
+    "name": "Mini Shred Line",
+    "stufe": "sehr leicht",
+    "ref": "LR09"
+   },
+   {
+    "name": "Matzalm Trail",
+    "stufe": "schwer",
+    "ref": "LE10",
+    "alias": [
+     "Matzalmtrail"
+    ]
+   },
+   {
+    "name": "Schwarzleo Trail",
+    "stufe": "mittel",
+    "ref": "LE13",
+    "alias": [
+     "Schwarzleotrail"
+    ]
+   },
+   {
+    "name": "Forsthof Trail",
+    "stufe": "schwer",
+    "ref": "LE14",
+    "alias": [
+     "Forsthoftrail"
+    ]
+   },
+   {
+    "name": "Knappentrail",
+    "stufe": "mittel",
+    "ref": "LE15",
+    "alias": [
+     "Knappen Trail"
+    ]
+   },
+   {
+    "name": "Alte Schmiede Trail",
+    "stufe": "mittel",
+    "ref": "LE17",
+    "alias": [
+     "AlteSchmiede Trail"
+    ]
+   },
+   {
+    "name": "Asitz-Trail",
+    "stufe": "mittel",
+    "ref": "SH36"
+   }
+  ]
+ },
+ "bikecircus-saalbach-hinterglemm": {
+  "quelle": "https://www.saalbach.com/en/summer/mountain-biking/interactive-trail-map",
+  "plan": "https://www.saalbach.com/en/summer/mountain-biking/interactive-trail-map",
+  "box": [
+   47.33,
+   47.46,
+   12.5,
+   12.7
+  ],
+  "weg": "^Drop Area$|^Steinberg",
+  "lines": [
+   {
+    "name": "Blue Line",
+    "stufe": "leicht"
+   },
+   {
+    "name": "Monti Trail",
+    "stufe": "leicht",
+    "alias": [
+     "Milka Line",
+     "Monti-Trail",
+     "Monti-Line"
+    ]
+   }
+  ]
+ },
+ "bike-park-val-di-sole-daolasa": {
+  "quelle": "https://www.visitvaldisole.it/it/bike-park-val-di-sole",
+  "plan": "https://www.visitvaldisole.it/it/bike-park-val-di-sole",
+  "nur_offiziell": true,
+  "lines": [
+   {
+    "name": "White Wolf",
+    "stufe": "mittel"
+   },
+   {
+    "name": "Wild Grizzly",
+    "stufe": "mittel"
+   },
+   {
+    "name": "Golden Eagle"
+   },
+   {
+    "name": "Black Snake",
+    "stufe": "schwer"
+   }
+  ]
+ },
+ "portes-du-soleil-fr-chatel-les-gets-morz": {
+  "quelle": "https://www.chatel.com/en/hiking-mountainbiking/mountainbiking/chatel-bike-park/",
+  "plan": "https://www.chatel.com/en/hiking-mountainbiking/mountainbiking/chatel-bike-park/",
+  "hinweis": "Stufen für Châtel vom Park, für Les Gets, Morzine und Avoriaz aus OpenStreetMap.",
+  "weg": "^(Ancien )?Chemin|Bords de|^Route|^Up Hill",
+  "lines": [
+   {
+    "name": "Vink Bas",
+    "stufe": "sehr leicht",
+    "alias": [
+     "Vink Line (lower)"
+    ]
+   },
+   {
+    "name": "Fluid",
+    "stufe": "leicht",
+    "alias": [
+     "Fluid"
+    ]
+   },
+   {
+    "name": "Panoramic",
+    "stufe": "leicht",
+    "alias": [
+     "Panoramic"
+    ]
+   },
+   {
+    "name": "People",
+    "stufe": "leicht",
+    "alias": [
+     "People"
+    ]
+   },
+   {
+    "name": "Serpentine",
+    "stufe": "leicht",
+    "alias": [
+     "Serpentine"
+    ]
+   },
+   {
+    "name": "Vink Inter",
+    "stufe": "leicht",
+    "alias": [
+     "Vink Line (middle)"
+    ]
+   },
+   {
+    "name": "Eterlou",
+    "stufe": "mittel",
+    "alias": [
+     "Eterlou"
+    ]
+   },
+   {
+    "name": "Flash",
+    "stufe": "mittel",
+    "alias": [
+     "Flash"
+    ]
+   },
+   {
+    "name": "Haute tension",
+    "stufe": "mittel",
+    "alias": [
+     "Haute tension"
+    ]
+   },
+   {
+    "name": "Ric & Rac",
+    "stufe": "mittel",
+    "alias": [
+     "Ric et Rac"
+    ]
+   },
+   {
+    "name": "Vink Haut",
+    "stufe": "mittel",
+    "alias": [
+     "Vink Line (upper)"
+    ]
+   },
+   {
+    "name": "Vorachatak",
+    "stufe": "mittel",
+    "alias": [
+     "Vorachatak"
+    ]
+   },
+   {
+    "name": "Air Voltage",
+    "stufe": "schwer",
+    "alias": [
+     "Air Voltage"
+    ]
+   },
+   {
+    "name": "Bike Patrol",
+    "stufe": "schwer",
+    "alias": [
+     "Bike Patrol"
+    ]
+   },
+   {
+    "name": "Black shore",
+    "stufe": "schwer",
+    "alias": [
+     "Black shore"
+    ]
+   },
+   {
+    "name": "Chanada",
+    "stufe": "schwer",
+    "alias": [
+     "Chanada"
+    ]
+   },
+   {
+    "name": "Coup d'fouet",
+    "stufe": "schwer",
+    "alias": [
+     "Coup d'fouet"
+    ]
+   },
+   {
+    "name": "Dré dans l'pentu",
+    "stufe": "schwer",
+    "alias": [
+     "Dré dans l'pentu"
+    ]
+   },
+   {
+    "name": "Gueps",
+    "stufe": "schwer",
+    "alias": [
+     "Gueps"
+    ]
+   },
+   {
+    "name": "Komatrautrail",
+    "stufe": "schwer",
+    "alias": [
+     "Komatrautrail"
+    ]
+   },
+   {
+    "name": "Zougouloukata",
+    "stufe": "schwer",
+    "alias": [
+     "Zougouloukata"
+    ]
+   },
+   {
+    "name": "Vinny Line",
+    "stufe": "schwer",
+    "alias": [
+     "Vinny Line"
+    ]
+   }
+  ]
+ },
+ "bikepark-hindelang-hornbahn": {
+  "quelle": "https://www.hornbahn-hindelang.de/",
+  "plan": "https://www.hornbahn-hindelang.de/",
+  "dazu": "^Black Course$",
+  "lines": []
+ }
+}

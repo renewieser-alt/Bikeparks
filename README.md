@@ -6,6 +6,17 @@ Web-App mit Bikeparks in CH/AT/DE (plus IT/FR): Preise, Saison, Strecken, Status
 - `data/status.json` – wird täglich von der Action **Bikeparks prüfen** geschrieben: Prüfdatum, Fehler, letzter Erfolg, Hinweise.
 - `data/snapshots/` – Textabbild der offiziellen Seiten (zum Nachvollziehen von Änderungen).
 
+## Streckenpläne
+Pro Park ein gezeichnetes Bergpanorama mit allen Lines, filterbar nach Farbe (`plan.js`).
+
+- `data/lines/quellen.json` – offizielle Angaben der Parks (Farbe/Stufe, Länge, Nummer, Schreibweisen). Von Hand gepflegt, geht OSM immer vor.
+- `data/lines/<park-id>.json` und `.webp` – erzeugt, nicht von Hand ändern.
+- Neu erzeugen: `pip install numpy scipy pillow rasterio`, dann in `tools/`:
+  `python3 lines.py <park-id>` → `python3 panorama.py <park-id>` → `python3 index.py`
+
+Quellen: Verläufe © OpenStreetMap-Mitwirkende (ODbL), Höhen Terrain Tiles (AWS/Tilezen), Landbedeckung © ESA WorldCover 2021 (CC BY 4.0).
+Die Pläne der Parks sind nicht kopiert, nur verlinkt.
+
 ## KI-Auswertung (optional)
 Secret `ANTHROPIC_API_KEY` unter *Settings → Secrets and variables → Actions* anlegen. Dann liest Claude
 die Seitentexte und liefert Saison, Status, Tagespreise und Strecken. Nur bei geänderten Seiten und max. 1× pro Woche je Park.
