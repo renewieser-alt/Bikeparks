@@ -131,6 +131,11 @@ function planBewegung(){
     if(PLAN.biker){const z=PLAN.biker.z,a=((t-PLAN.biker.t0)/PLAN.biker.dauer)%1.12;PLAN.biker.m.setLatLng(amWeg(z,Math.min(1,a)))}};
   PLAN.raf=requestAnimationFrame(tick);
 }
+// Teile, die mehr als 150 m vom nächsten Teil entfernt sind: dort fehlt die Verbindung in den Kartendaten
+function luecke(g){
+  if(!g||g.length<2)return false;const k=Math.cos(g[0][0][0]*Math.PI/180),m=(a,b)=>Math.hypot(a[0]-b[0],(a[1]-b[1])*k)*111320;
+  return g.some((a,i)=>!g.some((b,j)=>i!==j&&a.some(p=>b.some(q=>m(p,q)<150))));
+}
 function planWahl(i,ausKarte){
   const d=PLAN.cache[PLAN.id];if(!d)return;const neu=PLAN.sel!==i;PLAN.sel=i;if(!PLAN.map)k3Wahl(i);planStaerke();if(neu)planSchilder();
   PLAN.biker?.m.remove();PLAN.biker=null;
@@ -139,7 +144,7 @@ function planWahl(i,ausKarte){
     PLAN.biker={z,t0:performance.now(),dauer:Math.max(6000,Math.min(18000,z.length*45)),m:L.marker(z[0],{interactive:false,keyboard:false,zIndexOffset:1000,icon:L.divIcon({className:'biker',iconSize:[32,32],html:'🚵'})}).addTo(PLAN.map)}}
   document.querySelectorAll('#plan-liste .lz').forEach(b=>{const an=+b.dataset.line===i;b.classList.toggle('an',an);b.setAttribute('aria-pressed',an);if(an&&ausKarte)b.scrollIntoView({block:'nearest'})});
   const l=i==null?null:d.lines[i],k=$('#plan-detail');k.hidden=!l;
-  if(l)k.innerHTML=`<b><span class="schild" style="--f:${FARBEN[l.farbe].c}">${esc(l.nr||'–')}</span> ${esc(l.name)}</b><div>${[farbTxt(l),kmTxt(l)].filter(Boolean).map(esc).join(' · ')}</div>${l.text?`<div>${esc(l.text)}</div>`:''}${l.teil?'<div>⚠️ Auf dem Plan ist nur ein Teil der Line eingezeichnet.</div>':''}<div class="small">${herkunft(l)}${l.km_quelle||l.hm_quelle?'. '+[l.km_quelle&&'Länge',l.hm_quelle&&'Höhenmeter'].filter(Boolean).join(' und ')+' aus Kartendaten berechnet':''}</div>`;
+  if(l)k.innerHTML=`<b><span class="schild" style="--f:${FARBEN[l.farbe].c}">${esc(l.nr||'–')}</span> ${esc(l.name)}</b><div>${[farbTxt(l),kmTxt(l)].filter(Boolean).map(esc).join(' · ')}</div>${l.text?`<div>${esc(l.text)}</div>`:''}${l.teil?'<div>⚠️ Auf dem Plan ist nur ein Teil der Line eingezeichnet.</div>':luecke(l.geo)?'<div>⚠️ Die Line besteht aus getrennten Teilen. Die Verbindung dazwischen fehlt in den Kartendaten.</div>':''}<div class="small">${herkunft(l)}${l.km_quelle||l.hm_quelle?'. '+[l.km_quelle&&'Länge',l.hm_quelle&&'Höhenmeter'].filter(Boolean).join(' und ')+' aus Kartendaten berechnet':''}</div>`;
 }
 function planSchliessen(){
   planKarteWeg();PLAN.id=null;$('#plan').hidden=true;document.body.classList.remove('planauf');

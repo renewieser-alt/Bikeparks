@@ -56,6 +56,19 @@ class Osm:
             for e in json.loads(f.read_text())["elements"]:
                 {"node": self.nodes, "way": self.ways, "relation": self.rels}[e["type"]][e["id"]] = e
 
+    def ergaenze(self, rel):
+        """Teile einer Route nachladen, die ausserhalb des Suchgebiets liegen. Sonst hört die Line mittendrin auf."""
+        if all(m["ref"] in self.ways for m in rel["members"] if m["type"] == "way"):
+            return
+        f = CACHE / f"rel_{rel['id']}.json"
+        if not f.exists():
+            time.sleep(1.2)
+            if hole(f"https://api.openstreetmap.org/api/0.6/relation/{rel['id']}/full.json", f) != "200":
+                raise RuntimeError(f"OSM-Route {rel['id']} fehlt")
+        for e in json.loads(f.read_text())["elements"]:
+            if e["type"] != "relation":
+                {"node": self.nodes, "way": self.ways}[e["type"]].setdefault(e["id"], e)
+
     def geo(self, way):
         return [(self.nodes[n]["lat"], self.nodes[n]["lon"]) for n in way["nodes"] if n in self.nodes]
 
