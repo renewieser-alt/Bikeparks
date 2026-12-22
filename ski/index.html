@@ -27,7 +27,7 @@ h1{margin:0;font-size:20px;font-weight:800;line-height:1.2}#sub{font-size:13px;o
 .chip{flex:none;border:1px solid var(--line);background:transparent;border-radius:20px;padding:0 13px;min-height:40px;font-size:15px;cursor:pointer;white-space:nowrap}
 .chipsel{flex:none;border-radius:20px;min-height:40px}.chipsel.an{background:var(--kopf);border-color:var(--kopf);color:#fff}
 .tage{display:flex;gap:6px;margin-bottom:7px;max-width:560px}.tag{flex:1;border:1px solid var(--line);background:transparent;border-radius:12px;min-height:38px;font-size:14.5px;cursor:pointer;line-height:1.15}
-.tag[aria-pressed=true]{background:var(--soft);border-color:var(--acc);color:var(--acc);font-weight:600}.tag small{display:block;font-size:11.5px;color:var(--mut);font-weight:400}
+.tag[aria-pressed=true]{background:var(--soft);border-color:var(--acc);color:var(--acc);font-weight:600}.tag .dm{display:none}.tag small{display:block;font-size:11.5px;color:var(--mut);font-weight:400}
 .wetter{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.wetter div{background:var(--bg);border-radius:12px;padding:6px 8px;text-align:center;font-size:13px;line-height:1.35}
 .wetter div.an{outline:2px solid var(--acc)}.wetter.tal div{padding:4px 6px;font-size:12.5px}.wetter.tal div.an{outline-width:1px}.wetter b{display:block;font-size:20px}
 .chip[aria-pressed=true]{background:var(--kopf);border-color:var(--kopf);color:#fff}
@@ -46,7 +46,8 @@ select{border:1px solid var(--line);border-radius:12px;background:var(--card);mi
 #blatt[hidden]{display:none}
 .btop{display:flex;gap:4px;align-items:flex-start}.btop h2{flex:1;margin:0;font-size:20px;line-height:1.2}.btop h2 small{display:block;font-size:14px;font-weight:400;color:var(--mut);margin-top:3px}
 .ik{flex:none;border:0;background:transparent;width:44px;height:44px;margin:-8px -6px 0 0;font-size:22px;cursor:pointer;color:var(--mut)}.ik[aria-pressed=true]{color:#e0a100}
-.lage{display:flex;align-items:center;gap:8px;font-weight:600;margin:8px 0 10px}
+.lage{display:flex;align-items:center;gap:8px;font-weight:600;margin:8px 0 10px}.lage .lp{margin-left:auto;white-space:nowrap;font-weight:800}.lage .lp small{font-weight:400;color:var(--mut);font-size:12px}
+.griff{display:none;width:100%;height:22px;border:0;background:transparent;cursor:pointer;padding:0;margin:0 0 2px}.griff::before{content:'';display:block;width:40px;height:5px;border-radius:3px;background:var(--line);margin:8px auto 0}
 .werte{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.werte div{background:var(--bg);border-radius:12px;padding:8px 10px}
 .werte b{display:block;font-size:18px;line-height:1.25;white-space:nowrap}.werte span{font-size:12.5px;color:var(--mut)}
 dl{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;margin:14px 0 0;font-size:15px}dt{color:var(--mut);font-size:14px;padding-top:1px}dd{margin:0}dd big{font-size:20px;font-weight:800}
@@ -62,7 +63,15 @@ nav button{flex:1;height:var(--nav);border:0;background:transparent;color:var(--
 .leer{text-align:center;color:var(--mut);padding:30px 10px}
 footer{font-size:12.5px;color:var(--mut);padding:8px 4px 20px}
 .maplibregl-ctrl-attrib{font-size:11px;color:#333}
-@media(max-width:899px){#legende{top:auto;bottom:10px;display:grid;grid-template-columns:auto auto;gap:0 12px;font-size:12px;right:52px;padding:5px 10px}#legende div:last-child{grid-column:1/3}}
+@media(max-width:899px){
+ header{padding:calc(env(safe-area-inset-top) + 6px) 14px 6px}h1{font-size:17px}#sub{font-size:12px}
+ .tools{padding:6px 10px}.tage{gap:5px;margin-bottom:6px}.tag{min-height:32px;font-size:13.5px;white-space:nowrap}.tag small{display:none}.tag .dm{display:inline}.tag.tend{border-style:dashed}
+ .chip,.chipsel{min-height:34px;font-size:14px}.chip{padding:0 11px}
+ #blatt{max-height:50%;padding:4px 14px 14px;transition:max-height .2s}#blatt.gross{max-height:calc(100% - 6px)}
+ .griff{display:block}.btop h2{font-size:18px}.btop h2 small{font-size:13px}.lage{margin:6px 0 8px;font-size:15px}
+ .werte{gap:6px}.werte div{padding:6px 8px}.werte b{font-size:16px}.werte span{font-size:11.5px}
+ .wetter{gap:5px}.wetter div{padding:4px 4px;font-size:12px;line-height:1.3}.wetter b{font-size:17px}
+ #legende{top:auto;bottom:8px;left:8px;display:flex;flex-wrap:wrap;gap:0 10px;font-size:11.5px;right:44px;padding:4px 9px;line-height:1.5}#legende .lk{display:none}#legende div:last-child{flex-basis:100%}}
 @media(min-width:900px){
  nav{display:none}#liste,body.liste #liste{display:block;right:auto;width:410px;bottom:0;border-right:1px solid var(--line)}
  #kartenteil,body.liste #kartenteil{visibility:visible;left:410px;bottom:0}
@@ -86,7 +95,7 @@ footer{font-size:12.5px;color:var(--mut);padding:8px 4px 20px}
     <select id="sort" aria-label="Sortierung"><option value="km">Fahrzeit</option><option value="preis">Familienpreis</option><option value="pisten">Offene Pisten</option><option value="schnee">Schneehöhe</option></select></div>
     <div id="zeilen"></div><footer id="fuss"></footer></div>
   <div id="kartenteil"><div id="map" role="application" aria-label="Karte der Skigebiete"></div>
-    <div id="legende"><div><i class="punkt" style="--c:var(--voll)"></i>grösstenteils offen</div><div><i class="punkt" style="--c:var(--teil)"></i>teilweise offen</div><div><i class="punkt" style="--c:var(--zu)"></i>geschlossen</div><div><i class="punkt" style="--c:var(--leer)"></i>keine Meldung</div><div>Zahl = Familie CHF · Grösse = offene Pisten-km</div></div></div>
+    <div id="legende"><div><i class="punkt" style="--c:var(--voll)"></i><span class="lk">grösstenteils </span>offen</div><div><i class="punkt" style="--c:var(--teil)"></i>teilweise<span class="lk"> offen</span></div><div><i class="punkt" style="--c:var(--zu)"></i>zu</div><div><i class="punkt" style="--c:var(--leer)"></i><span class="lk">keine </span>Meldung</div><div>Zahl = Familie CHF · Grösse = offene Pisten-km</div></div></div>
   <section id="blatt" aria-label="Details zum Skigebiet" hidden></section>
   <nav><button id="nav-karte">Karte</button><button id="nav-liste">Liste</button></nav>
 </div>
@@ -143,7 +152,7 @@ async function wetter(){
   for(const[id,x]of Object.entries(T2)){W[id]=x.berg||x.tal;if(x.berg&&x.tal)WT[id]=x.tal}
   zeichne();if(gewaehlt)zeige(gewaehlt);
 }
-function tageLeiste(){$('#tage').innerHTML=TAGE.map(t=>`<button class="tag" data-t="${t.i}" aria-pressed="${t.i===T}">${t.kurz}<small>${t.i?t.dat:''}${t.i>=2?' Tendenz':''}</small></button>`).join('')}
+function tageLeiste(){$('#tage').innerHTML=TAGE.map(t=>`<button class="tag${t.i>=2?' tend':''}" data-t="${t.i}" aria-pressed="${t.i===T}"${t.i>=2?' title="Tendenz"':''}>${t.kurz}${t.i?`<span class="dm"> ${t.dat.replace(/\d+\.$/,'')}</span>`:''}<small>${t.i?t.dat:''}${t.i>=2?' Tendenz':''}</small></button>`).join('')}
 const art=g=>g.pt.art?g.pt.art+' ':'';
 const kmMin=()=>+$('#kmmin').value||0;
 const passt=g=>(!kmMin()||frisch(g)&&(g.s.km_offen??-1)>=kmMin())&&(!filter.has('offen')||g.l.k==='voll'||g.l.k==='teil')&&(!filter.has('kinder')||g.kinder.stufe==='top')&&(!filter.has('p150')||g.fam<=150)&&(!filter.has('nah')||g.fahrt<=60)&&(!filter.has('gross')||!g.klein)&&(!filter.has('fav')||fav.has(g.id));
@@ -169,9 +178,9 @@ function details(g){
   const plus=[k.sterne&&`${k.sterne} von 5 Sternen für Familien (skiresort.com)`,k.label&&'Region mit Label «Family Destination»',k.kinderland&&'Kinderland',k.rodeln&&'Schlittelweg'].filter(Boolean);
   const [q,key]=(s.quelle||g.quellen[0]).split(':'),bericht=q==='ms'?`https://snow.myswitzerland.com/detail?id=${key}`:`https://www.schneehoehen.de/skigebiete/schneebericht/${key}`;
   const zustand=s.zustand&&!/Meldung|Saisonschluss|geschlossen/.test(s.zustand)?', Pisten '+s.zustand:'';
-  return `<div class="btop"><h2 tabindex="-1">${esc(g.name)}<small>${esc(g.region)}${LAND[g.land]&&g.land!=='LI'?' ('+LAND[g.land]+')':''} · ${hm(g.fahrt)} Fahrt ohne Stau, ${g.km} km Luftlinie</small></h2>
+  return `<button class="griff" id="b-griff" aria-label="Details vergrössern"></button><div class="btop"><h2 tabindex="-1">${esc(g.name)}<small>${esc(g.region)}${LAND[g.land]&&g.land!=='LI'?' ('+LAND[g.land]+')':''} · ${hm(g.fahrt)} Fahrt ohne Stau, ${g.km} km Luftlinie</small></h2>
    <button class="ik" id="b-fav" aria-label="Merken" aria-pressed="${fav.has(g.id)}">${fav.has(g.id)?'★':'☆'}</button><button class="ik" id="b-zu" aria-label="Schliessen">✕</button></div>
-  <div class="lage"><i class="punkt" style="--c:${FARBE[g.l.k]}"></i>${esc(g.l.t)}${frisch(g)?esc(zustand):''}</div>
+  <div class="lage"><i class="punkt" style="--c:${FARBE[g.l.k]}"></i><span>${esc(g.l.t)}${frisch(g)?esc(zustand):''}</span><span class="lp">${art(g)}CHF ${g.fam}<small> Familie</small></span></div>
   ${da?`<div class="werte"><div><b>${s.berg==null?'–':s.berg+' cm'}</b><span>Schnee oben${s.tal!=null?`, unten ${s.tal}`:''}</span></div><div><b>${paar(s.lifte_offen,s.lifte)}</b><span>Lifte offen</span></div><div><b>${paar(s.km_offen,s.km)}</b><span>Pisten-km offen</span></div></div>
   <div class="small" style="margin-top:6px">${s.neu?`Neuschnee ${s.neu} cm. `:''}Gemeldet ${s.gemeldet?zeit(s.gemeldet):'ohne Datum'}, ${q==='ms'?'Schweiz Tourismus':'schneehoehen.de'}.${s.fehler?' Letzte Abfrage gescheitert, Werte können veraltet sein.':''}</div>`:'<div class="small">Das Gebiet meldet zurzeit keine Schnee- und Liftdaten. Vor der Fahrt anrufen oder auf der Website nachsehen.</div>'}
   ${W[g.id]?`${g.berg&&WT[g.id]?`<div class="small" style="margin-top:10px"><b>Am Berg</b>, ${zahl(g.berg.ele)} m ü. M.</div>`:''}<div class="wetter">${W[g.id].map((w,i)=>`<div class="${i===T?'an':''}">${TAGE[i].kurz}<b>${WICON(w.code)}</b>${zahl(w.sonne)} h Sonne<br>${w.tmax}°${w.schnee?` · ${w.schnee} cm Neuschnee`:''}${w.boe>=50?`<br>💨 ${w.boe} km/h`:''}</div>`).join('')}</div>${WT[g.id]?`<div class="small" style="margin-top:8px"><b>Im Tal</b> (Ort)</div><div class="wetter tal">${WT[g.id].map((w,i)=>`<div class="${i===T?'an':''}">${WICON(w.code)} ${zahl(w.sonne)} h<br>${w.tmax}°</div>`).join('')}</div>`:''}<div class="small" style="margin-top:4px">Open-Meteo${g.berg?', Berg = Bergstation des höchsten Lifts':', Wetter im Ort'}. Ab übermorgen nur Tendenz.</div>`:''}
@@ -185,12 +194,19 @@ function zeige(id,flug){
   const g=G.find(x=>x.id===id);if(!g)return;gewaehlt=id;
   const b=$('#blatt');b.innerHTML=details(g);b.hidden=false;b.scrollTop=0;b.querySelector('h2').focus({preventScroll:true});
   $('#b-zu').onclick=schliesse;
+  b.classList.remove('gross');$('#b-griff').onclick=()=>{b.classList.toggle('gross');b.scrollTop=0};
   $('#b-fav').onclick=()=>{fav.has(id)?fav.delete(id):fav.add(id);store.set('fav',[...fav]);const f=$('#b-fav');f.setAttribute('aria-pressed',fav.has(id));f.textContent=fav.has(id)?'★':'☆';zeichne()};
   if(map?.getLayer('wahl')){map.setFilter('wahl',['==',['get','id'],id]);
-    if(flug)map.easeTo({center:[g.lon,g.lat],zoom:Math.max(map.getZoom(),9),offset:innerWidth<900?[0,-innerHeight*.2]:[-150,0]})}
+    sichtbar(g,flug)}
+}
+/* Gewähltes Gebiet über dem Detailblatt zeigen (Handy) bzw. links davon (Desktop) */
+function sichtbar(g,flug){
+  const mob=innerWidth<900,c=map.getContainer(),H=c.clientHeight,h=mob?$('#blatt').offsetHeight:0,pt=map.project([g.lon,g.lat]);
+  const frei=mob?pt.y>16&&pt.y<H-h-24&&pt.x>16&&pt.x<c.clientWidth-16:pt.x<c.clientWidth-430&&pt.x>16&&pt.y>16&&pt.y<H-16;
+  if(flug||!frei)map.easeTo({center:[g.lon,g.lat],zoom:flug?Math.max(map.getZoom(),9):map.getZoom(),offset:mob?[0,-h/2]:[-215,0],duration:500});
 }
 function schliesse(){$('#blatt').hidden=true;gewaehlt=null;map?.getLayer('wahl')&&map.setFilter('wahl',['==',['get','id'],''])}
-function ansicht(v){document.body.classList.toggle('liste',v==='liste');$('#nav-karte').setAttribute('aria-pressed',v!=='liste');$('#nav-liste').setAttribute('aria-pressed',v==='liste')}
+function ansicht(v){document.body.classList.toggle('liste',v==='liste');if(v!=='liste')requestAnimationFrame(()=>{map?.resize();map?.triggerRepaint()});$('#nav-karte').setAttribute('aria-pressed',v!=='liste');$('#nav-liste').setAttribute('aria-pressed',v==='liste')}
 
 const geo=()=>({type:'FeatureCollection',features:G.filter(passt).map(g=>({type:'Feature',geometry:{type:'Point',coordinates:[g.lon,g.lat]},
   properties:{id:g.id,name:g.name,preis:art(g)+g.fam,farbe:FARBE[g.l.k],r:frisch(g)&&g.s.km_offen>0?Math.min(15,5.5+Math.sqrt(g.s.km_offen)*1.25):5,rang:({voll:0,teil:1000,zu:3000,leer:4000})[g.l.k]-(g.s.km_offen||0)}}))});
@@ -216,11 +232,11 @@ async function karte(){
      {id:'punkte',type:'circle',source:'ski',layout:{'circle-sort-key':['-',0,['get','rang']]},paint:{'circle-radius':['interpolate',['linear'],['zoom'],7,['*',.75,['get','r']],10,['get','r']],'circle-color':['get','farbe'],'circle-stroke-color':'#fff','circle-stroke-width':1.8}},
      {id:'wahl',type:'circle',source:'ski',filter:['==',['get','id'],''],paint:{'circle-radius':15,'circle-color':'transparent','circle-stroke-color':'#14507f','circle-stroke-width':3.5}},
      {id:'orte',type:'symbol',source:om,'source-layer':'place',filter:['in',['get','class'],['literal',['city','town']]],layout:{'text-field':name,'text-font':['Noto Sans Regular'],'text-size':11.5},paint:text('#6b7884')},
-     {id:'preise',type:'symbol',source:'ski',layout:{'symbol-sort-key':['get','rang'],'text-field':['step',['zoom'],['get','preis'],8.6,['format',['get','preis'],{'font-scale':1.08},'\n',{},['get','name'],{'font-scale':.84}]],'text-font':['Noto Sans Bold'],'text-size':13,'text-variable-anchor':['top','bottom','left','right'],'text-radial-offset':.85,'text-justify':'auto','text-line-height':1.1,'text-padding':1},paint:text('#15222d')},
+     {id:'preise',type:'symbol',source:'ski',layout:{'symbol-sort-key':['get','rang'],'text-field':['step',['zoom'],['get','preis'],8.6,['format',['get','preis'],{'font-scale':1.08},'\n',{},['get','name'],{'font-scale':.84}]],'text-font':['Noto Sans Bold'],'text-size':13,'text-variable-anchor':['top','bottom','left','right'],'text-radial-offset':.85,'text-justify':'auto','text-line-height':1.1,'text-padding':3},paint:text('#15222d')},
      {id:'wil-p',type:'circle',source:'wil',paint:{'circle-radius':6,'circle-color':'#14507f','circle-stroke-color':'#fff','circle-stroke-width':2}},
      {id:'wil-t',type:'symbol',source:'wil',layout:{'text-field':'Wil','text-font':['Noto Sans Bold'],'text-size':14,'text-offset':[0,-1.2],'text-allow-overlap':true},paint:text('#14507f')}]}});
   m.touchZoomRotate.disableRotation();
-  m.addControl(new ml.NavigationControl({showCompass:false}),'top-right');
+  if(innerWidth>=900)m.addControl(new ml.NavigationControl({showCompass:false}),'top-right');
   m.addControl(new ml.GeolocateControl({positionOptions:{enableHighAccuracy:true}}),'top-right');
   m.on('click',e=>{const r=14,f=m.queryRenderedFeatures([[e.point.x-r,e.point.y-r],[e.point.x+r,e.point.y+r]],{layers:['punkte','preise']});
     if(!f.length)return schliesse();
