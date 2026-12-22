@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-22T13:30+01:00",
+ "stand": "2026-12-22T13:44+01:00",
  "gebiete": {
   "degersheim": {
    "saison_von": "2026-11-20",
@@ -655,6 +655,17 @@
    "quelle": "sh:walmendingerhorn-ifen-heuberg",
    "geprueft": "2026-12-22T13:29+01:00"
   },
+  "menzenschwand": {
+   "lifte_offen": 0,
+   "lifte": 3,
+   "km_offen": 0,
+   "km": 6.1,
+   "neu": 0,
+   "zustand": "geschlossen",
+   "gemeldet": "2026-12-22",
+   "quelle": "sh:st-blasien-menzenschwand",
+   "geprueft": "2026-12-22T13:43+01:00"
+  },
   "gargellen": {
    "lifte_offen": 8,
    "lifte": 8,
@@ -954,6 +965,19 @@
    "quelle": "ms:24",
    "geprueft": "2026-12-22T13:29+01:00"
   },
+  "todtnauberg": {
+   "lifte_offen": 0,
+   "lifte": 6,
+   "km_offen": 0,
+   "km": 12.7,
+   "berg": 5,
+   "tal": 1,
+   "neu": 0,
+   "zustand": "geschlossen",
+   "gemeldet": "2026-12-22",
+   "quelle": "sh:todtnauer-ferienland",
+   "geprueft": "2026-12-22T13:43+01:00"
+  },
   "parsenn": {
    "saison_von": "2026-11-13",
    "saison_bis": "2027-04-04",
@@ -1026,6 +1050,19 @@
    "quelle": "sh:nebelhorn",
    "geprueft": "2026-12-22T13:30+01:00"
   },
+  "muggenbrunn": {
+   "lifte_offen": 0,
+   "lifte": 5,
+   "km_offen": 0,
+   "km": 8,
+   "berg": 4,
+   "tal": 1,
+   "neu": 0,
+   "zustand": "geschlossen",
+   "gemeldet": "2026-12-22",
+   "quelle": "sh:muggenbrunn",
+   "geprueft": "2026-12-22T13:43+01:00"
+  },
   "rinerhorn": {
    "saison_von": "2026-12-18",
    "saison_bis": "2027-03-29",
@@ -1041,6 +1078,18 @@
    "quelle": "ms:375",
    "geprueft": "2026-12-22T13:30+01:00"
   },
+  "belchen": {
+   "lifte_offen": 0,
+   "lifte": 1,
+   "km_offen": 0,
+   "km": 7,
+   "berg": 2,
+   "tal": 0,
+   "zustand": "geschlossen",
+   "gemeldet": "2026-12-22",
+   "quelle": "sh:belchen",
+   "geprueft": "2026-12-22T13:43+01:00"
+  },
   "moerlialp": {
    "saison_von": "2026-12-19",
    "saison_bis": "2027-03-14",
@@ -1054,6 +1103,168 @@
    "gemeldet": "2026-12-22T04:02",
    "quelle": "ms:23",
    "geprueft": "2026-12-22T13:30+01:00"
+  },
+  "hasliberg": {
+   "saison_von": "2026-12-12",
+   "saison_bis": "2027-03-28",
+   "lifte_offen": 15,
+   "lifte": 16,
+   "km_offen": 33,
+   "km": 60,
+   "berg": 114,
+   "tal": 0,
+   "neu": 0,
+   "zustand": "gut",
+   "gemeldet": "2026-12-22T06:54",
+   "quelle": "ms:225",
+   "geprueft": "2026-12-22T13:43+01:00"
+  },
+  "spluegen": {
+   "saison_von": "2026-12-05",
+   "saison_bis": "2027-03-29",
+   "lifte_offen": 6,
+   "lifte": 7,
+   "km_offen": 8.3,
+   "km": 27.4,
+   "berg": 76,
+   "tal": 0,
+   "neu": 43,
+   "zustand": "gut",
+   "gemeldet": "2026-12-22T07:06",
+   "quelle": "ms:84",
+   "geprueft": "2026-12-22T13:43+01:00"
+  },
+  "oberjoch": {
+   "lifte_offen": 4,
+   "lifte": 9,
+   "km_offen": 5,
+   "km": 15,
+   "berg": 70,
+   "tal": 50,
+   "neu": 0,
+   "gemeldet": "2026-12-22",
+   "quelle": "sh:oberjoch",
+   "geprueft": "2026-12-22T13:43+01:00"
+  },
+  "unterjoch": {
+   "lifte_offen": 0,
+   "lifte": 4,
+   "km_offen": 0,
+   "km": 9,
+   "berg": 40,
+   "tal": 30,
+   "neu": 0,
+   "zustand": "geschlossen",
+   "gemeldet": "2026-12-22",
+   "quelle": "sh:spieserlifte-unterjoch",
+   "geprueft": "2026-12-22T13:43+01:00"
+  },
+  "savognin": {
+   "saison_von": "2026-12-05",
+   "saison_bis": "2027-03-29",
+   "lifte_offen": 6,
+   "lifte": 12,
+   "km_offen": 40,
+   "km": 73.5,
+   "berg": 73,
+   "tal": 42,
+   "neu": 27,
+   "zustand": "gut",
+   "gemeldet": "2026-12-22T11:19",
+   "quelle": "ms:129",
+   "geprueft": "2026-12-22T13:43+01:00"
+  },
+  "soerenberg": {
+   "saison_von": "2026-12-19",
+   "saison_bis": "2027-03-28",
+   "lifte_offen": 7,
+   "lifte": 12,
+   "km_offen": 24.6,
+   "km": 42,
+   "berg": 120,
+   "tal": 40,
+   "neu": 0,
+   "zustand": "gut",
+   "gemeldet": "2026-12-22T08:42",
+   "quelle": "ms:107",
+   "geprueft": "2026-12-22T13:43+01:00"
+  },
+  "berguen": {
+   "saison_von": "2026-12-19",
+   "saison_bis": "2027-03-14",
+   "lifte_offen": 2,
+   "lifte": 5,
+   "km_offen": 1,
+   "km": 25,
+   "berg": 50,
+   "tal": 25,
+   "neu": 5,
+   "zustand": "gut",
+   "gemeldet": "2026-12-22T08:15",
+   "quelle": "ms:299",
+   "geprueft": "2026-12-22T13:43+01:00"
+  },
+  "wertach": {
+   "lifte_offen": 0,
+   "lifte": 4,
+   "km_offen": 0,
+   "km": 8,
+   "berg": 0,
+   "tal": 0,
+   "neu": 0,
+   "zustand": "geschlossen",
+   "gemeldet": "2026-12-22",
+   "quelle": "sh:buron-lifte-wertach",
+   "geprueft": "2026-12-22T13:43+01:00"
+  },
+  "cari": {
+   "saison_von": "2025-12-06",
+   "saison_bis": "2026-03-22",
+   "geprueft": "2026-12-22T13:44+01:00",
+   "keine_daten": true
+  },
+  "marbachegg": {
+   "saison_von": "2026-12-19",
+   "saison_bis": "2027-03-21",
+   "lifte_offen": 1,
+   "lifte": 4,
+   "km_offen": 0,
+   "km": 10,
+   "berg": 40,
+   "tal": 0,
+   "neu": 0,
+   "zustand": "geschlossen",
+   "gemeldet": "2026-12-22",
+   "quelle": "sh:marbachegg",
+   "geprueft": "2026-12-22T13:43+01:00"
+  },
+  "airolo": {
+   "saison_von": "2026-12-19",
+   "saison_bis": "2027-04-04",
+   "lifte_offen": 4,
+   "lifte": 8,
+   "km_offen": 6.9,
+   "km": 29.9,
+   "berg": 102,
+   "tal": 102,
+   "neu": 0,
+   "zustand": "fahrbar",
+   "gemeldet": "2026-12-22T09:06",
+   "quelle": "ms:162",
+   "geprueft": "2026-12-22T13:43+01:00"
+  },
+  "nesselwang": {
+   "lifte_offen": 4,
+   "lifte": 8,
+   "km_offen": 3,
+   "km": 9.9,
+   "berg": 30,
+   "tal": 50,
+   "neu": 0,
+   "zustand": "sehr gut",
+   "gemeldet": "2026-12-22",
+   "quelle": "sh:alpspitzbahn-nesselwang",
+   "geprueft": "2026-12-22T13:43+01:00"
   }
  }
 }

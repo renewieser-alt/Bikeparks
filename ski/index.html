@@ -161,17 +161,17 @@ function ansicht(v){document.body.classList.toggle('liste',v==='liste');$('#nav-
 
 const geo=()=>({type:'FeatureCollection',features:G.filter(passt).map(g=>({type:'Feature',geometry:{type:'Point',coordinates:[g.lon,g.lat]},
   properties:{id:g.id,name:g.name,preis:(g.preis.art?g.preis.art+' ':'')+g.fam,farbe:FARBE[g.l.k],r:g.klein?6:(g.s.km||0)>60?11:8.5,rang:({voll:0,teil:1000,zu:3000,leer:4000})[g.l.k]-(g.s.km_offen||0)}}))});
-/* Umkreis von 100 km als Linie */
+/* Umkreis als Linie */
 function kreis(h,km){const P=[];for(let i=0;i<=120;i++){const w=i/60*Math.PI;P.push([h.lon+km/(111.32*Math.cos(h.lat*Math.PI/180))*Math.sin(w),h.lat+km/110.9*Math.cos(w)])}return{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:P}}}
 async function karte(){
   const ml=await import('../vendor/maplibre/maplibre-gl.mjs'),h=daten.home,om='openmaptiles';
   const text=(farbe)=>({'text-color':farbe,'text-halo-color':'#fff','text-halo-width':1.6});
   const name=['coalesce',['get','name:de'],['get','name']];
-  const m=new ml.Map({container:'map',bounds:innerWidth<900?[[8.4,46.6],[10.0,47.62]]:[[7.75,46.5],[10.35,48.0]],minZoom:6,maxZoom:14,dragRotate:false,pitchWithRotate:false,attributionControl:{compact:true},
+  const m=new ml.Map({container:'map',bounds:innerWidth<900?[[8.4,46.6],[10.0,47.62]]:[[7.7,46.42],[10.55,48.0]],minZoom:6,maxZoom:14,dragRotate:false,pitchWithRotate:false,attributionControl:{compact:true},
    style:{version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
     sources:{[om]:{type:'vector',url:'https://tiles.openfreemap.org/planet'},
       hoehe:{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:11,attribution:'Höhen: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a>'},
-      kreis:{type:'geojson',data:kreis(h,100)},wil:{type:'geojson',data:{type:'Feature',properties:{},geometry:{type:'Point',coordinates:[h.lon,h.lat]}}},ski:{type:'geojson',data:geo()}},
+      kreis:{type:'geojson',data:kreis(h,daten.radius_km)},wil:{type:'geojson',data:{type:'Feature',properties:{},geometry:{type:'Point',coordinates:[h.lon,h.lat]}}},ski:{type:'geojson',data:geo()}},
     layers:[{id:'grund',type:'background',paint:{'background-color':'#f3f6f8'}},
      {id:'wald',type:'fill',source:om,'source-layer':'landcover',filter:['==',['get','class'],'wood'],paint:{'fill-color':'#d5e3dd','fill-opacity':.7}},
      {id:'relief',type:'hillshade',source:'hoehe',paint:{'hillshade-exaggeration':.45,'hillshade-shadow-color':'#54718a','hillshade-highlight-color':'#ffffff','hillshade-accent-color':'#8ea6b8'}},
