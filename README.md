@@ -26,3 +26,11 @@ Die Pläne der Parks sind nicht kopiert, nur verlinkt.
 Secret `ANTHROPIC_API_KEY` unter *Settings → Secrets and variables → Actions* anlegen. Dann liest Claude
 die Seitentexte und liefert Saison, Status, Tagespreise und Strecken. Nur bei geänderten Seiten und max. 1× pro Woche je Park.
 Modell über Variable `CLAUDE_MODEL` wählbar (Standard `claude-opus-5-5`, günstiger: `claude-haiku-5-5`).
+
+## Skikarte (`ski/`)
+Skigebiete bis 100 km Luftlinie um Wil: Familienpreis (2 Erwachsene, Kinder 6 und 9), Kindereignung, Schneehöhe, offene Lifte und Pisten.
+Adresse: https://renewieser-alt.github.io/Bikeparks/ski/
+
+- `ski/data/gebiete.json` – Stammdaten, von Hand gepflegt: Preise mit Quelle (`preise_stand`), Kinder, Lage, Abfragequellen. `preis.fam` nur setzen, wenn der Familientarif günstiger ist als die Einzelkarten.
+- `ski/data/status.json` – schreibt die Action **Skikarte aktualisieren** (`.github/scripts/ski.py`) von November bis April dreimal täglich. Quellen: Schweiz Tourismus (`ms:`), schneehoehen.de (`sh:`), ohne API-Key.
+- Preise vor jeder Saison neu recherchieren.

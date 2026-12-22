@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14507f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Skikarte">
+<title>Skikarte ab Wil</title>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="../vendor/maplibre/maplibre-gl.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef3f7,#0f161c);--card:light-dark(#fff,#18222b);--ink:light-dark(#15222d,#e9f0f5);--mut:light-dark(#566775,#9aabb8);
+--line:light-dark(#d5e0e8,#2b3944);--acc:light-dark(#14507f,#8cc4ef);--kopf:#14507f;--soft:light-dark(#e1edf6,#1c3344);--voll:#1b8a5a;--teil:#d99a00;--zu:#c2453d;--leer:#8391a0;--nav:60px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Outfit,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,select{font:inherit;color:inherit}a{color:var(--acc)}
+:focus-visible{outline:3px solid #e07a1f;outline-offset:2px}
+header{background:var(--kopf);color:#fff;padding:calc(env(safe-area-inset-top) + 9px) 16px 9px}
+h1{margin:0;font-size:20px;font-weight:800;line-height:1.2}#sub{font-size:13px;opacity:.92}
+.tools{background:var(--card);border-bottom:1px solid var(--line);padding:8px 12px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:transparent;border-radius:20px;padding:0 13px;min-height:40px;font-size:15px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--kopf);border-color:var(--kopf);color:#fff}
+#buehne{flex:1;position:relative;min-height:0}
+#kartenteil,#liste{position:absolute;inset:0 0 calc(var(--nav) + env(safe-area-inset-bottom)) 0}
+#map{position:absolute;inset:0;background:#edf2f6}
+#liste{overflow-y:auto;padding:10px 12px;display:none}
+body.liste #liste{display:block}body.liste #kartenteil{visibility:hidden}
+.kopfzeile{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut);margin:0 2px 8px}.kopfzeile span{flex:1}
+select{border:1px solid var(--line);border-radius:12px;background:var(--card);min-height:40px;padding:0 8px;font-size:15px}
+.zeile{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:8px;cursor:pointer}
+.zeile .t{flex:1}.name{font-weight:600;font-size:16.5px;line-height:1.25}.unter{font-size:14px;color:var(--mut);margin-top:3px}
+.preis{text-align:right;font-weight:800;font-size:17px;white-space:nowrap}.preis small{display:block;font-weight:400;font-size:12.5px;color:var(--mut)}
+.punkt{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c)}
+#blatt{position:absolute;z-index:5;left:0;right:0;bottom:calc(var(--nav) + env(safe-area-inset-bottom));max-height:72%;overflow-y:auto;background:var(--card);border-radius:18px 18px 0 0;box-shadow:0 -4px 24px #0004;padding:14px 16px 18px}
+#blatt[hidden]{display:none}
+.btop{display:flex;gap:4px;align-items:flex-start}.btop h2{flex:1;margin:0;font-size:20px;line-height:1.2}.btop h2 small{display:block;font-size:14px;font-weight:400;color:var(--mut);margin-top:3px}
+.ik{flex:none;border:0;background:transparent;width:44px;height:44px;margin:-8px -6px 0 0;font-size:22px;cursor:pointer;color:var(--mut)}.ik[aria-pressed=true]{color:#e0a100}
+.lage{display:flex;align-items:center;gap:8px;font-weight:600;margin:8px 0 10px}
+.werte{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.werte div{background:var(--bg);border-radius:12px;padding:8px 10px}
+.werte b{display:block;font-size:18px;line-height:1.25;white-space:nowrap}.werte span{font-size:12.5px;color:var(--mut)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;margin:14px 0 0;font-size:15px}dt{color:var(--mut);font-size:14px;padding-top:1px}dd{margin:0}dd big{font-size:20px;font-weight:800}
+.small{font-size:13px;color:var(--mut)}
+.balken{display:flex;height:9px;border-radius:5px;overflow:hidden;margin:7px 0 4px;gap:2px}.balken i{flex:var(--n) 0 0}
+.acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn{flex:1 1 100px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;cursor:pointer}
+.btn.pri{background:var(--kopf);border-color:var(--kopf);color:#fff}
+#legende{position:absolute;left:8px;top:8px;background:#fffffff0;color:#15222d;border-radius:12px;padding:7px 11px;font-size:13px;line-height:1.55;box-shadow:0 1px 5px #0003}
+#legende div{display:flex;align-items:center;gap:7px}#legende .punkt{width:10px;height:10px}
+nav{position:absolute;z-index:6;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;height:var(--nav);border:0;background:transparent;color:var(--mut);cursor:pointer;font-size:15px}nav button[aria-pressed=true]{color:var(--acc);font-weight:600;box-shadow:inset 0 3px var(--acc)}
+.leer{text-align:center;color:var(--mut);padding:30px 10px}
+footer{font-size:12.5px;color:var(--mut);padding:8px 4px 20px}
+.maplibregl-ctrl-attrib{font-size:11px;color:#333}
+@media(max-width:899px){#legende{top:auto;bottom:10px;display:grid;grid-template-columns:auto auto;gap:0 12px;font-size:12px;right:52px;padding:5px 10px}#legende div:last-child{grid-column:1/3}}
+@media(min-width:900px){
+ nav{display:none}#liste,body.liste #liste{display:block;right:auto;width:410px;bottom:0;border-right:1px solid var(--line)}
+ #kartenteil,body.liste #kartenteil{visibility:visible;left:410px;bottom:0}
+ #blatt{left:auto;right:14px;bottom:30px;width:400px;max-height:calc(100% - 44px);border-radius:18px}
+}
+</style>
+</head>
+<body>
+<header><h1>Skikarte ab Wil</h1><div id="sub">lädt …</div></header>
+<div class="tools"><div class="chips" id="chips" role="group" aria-label="Filter">
+  <button class="chip" data-f="offen">Heute offen</button>
+  <button class="chip" data-f="kinder">Kinder top</button>
+  <button class="chip" data-f="p150">Familie bis CHF 150</button>
+  <button class="chip" data-f="nah">bis 60 km</button>
+  <button class="chip" data-f="gross">ohne Kleinlifte</button>
+  <button class="chip" data-f="fav">★ Merkliste</button>
+</div></div>
+<div id="buehne">
+  <div id="liste"><div class="kopfzeile"><span id="anzahl" aria-live="polite"></span>
+    <select id="sort" aria-label="Sortierung"><option value="km">Distanz</option><option value="preis">Familienpreis</option><option value="pisten">Offene Pisten</option><option value="schnee">Schneehöhe</option></select></div>
+    <div id="zeilen"></div><footer id="fuss"></footer></div>
+  <div id="kartenteil"><div id="map" role="application" aria-label="Karte der Skigebiete"></div>
+    <div id="legende"><div><i class="punkt" style="--c:var(--voll)"></i>grösstenteils offen</div><div><i class="punkt" style="--c:var(--teil)"></i>teilweise offen</div><div><i class="punkt" style="--c:var(--zu)"></i>geschlossen</div><div><i class="punkt" style="--c:var(--leer)"></i>keine Meldung</div><div>Zahl = Tageskarten Familie, CHF</div></div></div>
+  <section id="blatt" aria-label="Details zum Skigebiet" hidden></section>
+  <nav><button id="nav-karte">Karte</button><button id="nav-liste">Liste</button></nav>
+</div>
+<script type="module">
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const zahl=(x,d=0)=>x.toLocaleString('de-CH',{minimumFractionDigits:d,maximumFractionDigits:d});
+const geld=x=>zahl(x,Number.isInteger(x)?0:2);
+const datum=s=>{const[j,m,t]=s.slice(0,10).split('-');return`${+t}.${+m}.${j}`};
+const zeit=s=>datum(s)+(s.length>10?', '+s.slice(11,16):'');
+const heute=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'});
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('ski_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('ski_'+k,JSON.stringify(v))}catch{}}};
+const FARBE={voll:'#1b8a5a',teil:'#d99a00',zu:'#c2453d',leer:'#8391a0'};
+const KINDER={top:'Kinder top',gut:'Kinder gut',mittel:'Kinder mittel',unbekannt:''};
+const LAND={CH:'',LI:'FL',AT:'AT',DE:'DE'};
+const filter=new Set(store.get('f',[])),fav=new Set(store.get('fav',[]));
+let G=[],FX=1,map=null,gewaehlt=null;
+const [daten,status]=await Promise.all(['gebiete','status'].map(f=>fetch(`data/${f}.json`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}))).catch(e=>{$('#sub').textContent='Daten konnten nicht geladen werden. Bitte neu laden.';throw e});
+FX=daten.eur_chf;
+
+/* Tagesstatus: Anteil offener Pisten-km, ohne km-Angabe Anteil offener Lifte */
+function lage(s){
+  if(s.saison_von&&heute<s.saison_von)return{k:'zu',t:'Saisonstart '+datum(s.saison_von)};
+  if(s.saison_bis&&heute>s.saison_bis)return{k:'zu',t:'Saison beendet'};
+  const alt=!s.gemeldet||(new Date(heute)-new Date(s.gemeldet.slice(0,10)))/864e5>3;
+  if(s.keine_daten||(s.lifte_offen==null&&s.km_offen==null))return{k:'leer',t:'Keine aktuelle Meldung'};
+  if(alt)return{k:'leer',t:'Letzte Meldung '+(s.gemeldet?datum(s.gemeldet):'unbekannt')};
+  if(s.lifte_offen===0||(!s.km_offen&&/geschlossen/.test(s.zustand||'')))return{k:'zu',t:'Skibetrieb geschlossen'};
+  const teil=s.km?s.km_offen/s.km:s.lifte?s.lifte_offen/s.lifte:0;
+  return teil>=.6?{k:'voll',t:'Grösstenteils offen'}:{k:'teil',t:'Teilweise offen'};
+}
+G=daten.gebiete.map(g=>{const p=g.preis,f=p.cur==='EUR'?FX:1,s=status.gebiete[g.id]||{};
+  return{...g,s,l:lage(s),fam:Math.round((p.fam??2*p.erw+p.k6+p.k9)*f)}});
+const art=g=>g.preis.art?g.preis.art+' ':'';
+const passt=g=>(!filter.has('offen')||g.l.k==='voll'||g.l.k==='teil')&&(!filter.has('kinder')||g.kinder.stufe==='top')&&(!filter.has('p150')||g.fam<=150)&&(!filter.has('nah')||g.km<=60)&&(!filter.has('gross')||!g.klein)&&(!filter.has('fav')||fav.has(g.id));
+const frisch=g=>g.l.k!=='leer';
+const kurz=g=>[`${g.km} km`,frisch(g)&&g.s.km_offen!=null&&g.s.km?`Pisten ${zahl(g.s.km_offen)}/${zahl(g.s.km)} km`:g.l.t,frisch(g)&&g.s.berg!=null?`Schnee ${g.s.berg} cm`:'',KINDER[g.kinder.stufe]].filter(Boolean).join(' · ');
+
+function zeichne(){
+  const sort=$('#sort').value,L=G.filter(passt);
+  const wert={km:g=>g.km,preis:g=>g.fam,pisten:g=>-(frisch(g)?g.s.km_offen??-1:-2),schnee:g=>-(frisch(g)?g.s.berg??-1:-2)}[sort];
+  L.sort((a,b)=>wert(a)-wert(b)||a.km-b.km);
+  $('#anzahl').textContent=`${L.length} von ${G.length} Gebieten`;
+  $('#zeilen').innerHTML=L.map(g=>`<button class="zeile" data-id="${g.id}"><i class="punkt" style="--c:${FARBE[g.l.k]}"></i><span class="t"><span class="name">${esc(g.name)}</span><span class="unter" style="display:block">${esc(kurz(g))}</span></span><span class="preis">${art(g)}${g.fam}<small>CHF Familie</small></span></button>`).join('')||'<div class="leer">Kein Gebiet passt zu diesen Filtern.</div>';
+  document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',filter.has(b.dataset.f)));
+  store.set('f',[...filter]);store.set('sort',sort);
+  map?.getSource('ski')?.setData(geo());
+}
+function details(g){
+  const s=g.s,p=g.preis,k=g.kinder,da=s.lifte_offen!=null||s.km_offen!=null,eur=p.cur==='EUR';
+  const paar=(a,b,e='')=>a==null?'–':`${zahl(a,Number.isInteger(a)?0:1)}${b!=null?' / '+zahl(b,Number.isInteger(b)?0:1):''}${e}`;
+  const kind=p.k6===0&&p.k9===0?'Kinder gratis':p.k6===p.k9?`Kind ${geld(p.k6)}`:`Kind 6 J. ${geld(p.k6)}, 9 J. ${geld(p.k9)}`;
+  const n=k.pisten,summe=n&&n[0]+n[1]+n[2];
+  const plus=[k.sterne&&`${k.sterne} von 5 Sternen für Familien (skiresort.com)`,k.label&&'Region mit Label «Family Destination»',k.kinderland&&'Kinderland',k.rodeln&&'Schlittelweg'].filter(Boolean);
+  const [q,key]=(s.quelle||g.quellen[0]).split(':'),bericht=q==='ms'?`https://snow.myswitzerland.com/detail?id=${key}`:`https://www.schneehoehen.de/skigebiete/schneebericht/${key}`;
+  const zustand=s.zustand&&!/Meldung|Saisonschluss|geschlossen/.test(s.zustand)?', Pisten '+s.zustand:'';
+  return `<div class="btop"><h2 tabindex="-1">${esc(g.name)}<small>${esc(g.region)}${LAND[g.land]&&g.land!=='LI'?' ('+LAND[g.land]+')':''} · ${g.km} km Luftlinie</small></h2>
+   <button class="ik" id="b-fav" aria-label="Merken" aria-pressed="${fav.has(g.id)}">${fav.has(g.id)?'★':'☆'}</button><button class="ik" id="b-zu" aria-label="Schliessen">✕</button></div>
+  <div class="lage"><i class="punkt" style="--c:${FARBE[g.l.k]}"></i>${esc(g.l.t)}${frisch(g)?esc(zustand):''}</div>
+  ${da?`<div class="werte"><div><b>${s.berg==null?'–':s.berg+' cm'}</b><span>Schnee oben${s.tal!=null?`, unten ${s.tal}`:''}</span></div><div><b>${paar(s.lifte_offen,s.lifte)}</b><span>Lifte offen</span></div><div><b>${paar(s.km_offen,s.km)}</b><span>Pisten-km offen</span></div></div>
+  <div class="small" style="margin-top:6px">${s.neu?`Neuschnee ${s.neu} cm. `:''}Gemeldet ${s.gemeldet?zeit(s.gemeldet):'ohne Datum'}, ${q==='ms'?'Schweiz Tourismus':'schneehoehen.de'}.${s.fehler?' Letzte Abfrage gescheitert, Werte können veraltet sein.':''}</div>`:'<div class="small">Das Gebiet meldet zurzeit keine Schnee- und Liftdaten. Vor der Fahrt anrufen oder auf der Website nachsehen.</div>'}
+  <dl><dt>Familie</dt><dd><big>${art(g)}CHF ${g.fam}</big> <span class="small">pro Tag</span><div>${eur?'EUR':'CHF'}: Erwachsene ${geld(p.erw)}, ${kind}${p.fam?`. Familientarif ${geld(p.fam)}`:''}</div>${p.info?`<div class="small">${esc(p.info)}</div>`:''}<div class="small">Quelle: ${esc(p.quelle)}</div></dd>
+  <dt>Kinder</dt><dd><b>${{top:'Sehr geeignet',gut:'Gut geeignet',mittel:'Teilweise geeignet',unbekannt:'Keine Bewertung gefunden'}[k.stufe]}</b>${k.text?`<div>${esc(k.text)}</div>`:''}${plus.length?`<div class="small">${plus.map(esc).join(' · ')}</div>`:''}
+  ${n?`<div class="balken" aria-hidden="true"><i style="--n:${n[0]};background:#2f7fd0"></i><i style="--n:${n[1]};background:#cf3f3a"></i><i style="--n:${n[2]};background:#4a4f57"></i></div><div class="small">${Math.round(n[0]/summe*100)} % leicht (${geld(n[0])} km), ${geld(n[1])} km mittel, ${geld(n[2])} km schwer</div>`:''}</dd>
+  ${g.hinweis?`<dt>Hinweis</dt><dd>${esc(g.hinweis)}</dd>`:''}</dl>
+  <div class="acts"><a class="btn pri" href="https://www.google.com/maps/dir/?api=1&destination=${g.lat},${g.lon}" target="_blank" rel="noopener">Route</a>${g.web?`<a class="btn" href="${esc(g.web)}" target="_blank" rel="noopener">Website</a>`:''}<a class="btn" href="${bericht}" target="_blank" rel="noopener">Schneebericht</a></div>`;
+}
+function zeige(id,flug){
+  const g=G.find(x=>x.id===id);if(!g)return;gewaehlt=id;
+  const b=$('#blatt');b.innerHTML=details(g);b.hidden=false;b.scrollTop=0;b.querySelector('h2').focus({preventScroll:true});
+  $('#b-zu').onclick=schliesse;
+  $('#b-fav').onclick=()=>{fav.has(id)?fav.delete(id):fav.add(id);store.set('fav',[...fav]);const f=$('#b-fav');f.setAttribute('aria-pressed',fav.has(id));f.textContent=fav.has(id)?'★':'☆';zeichne()};
+  if(map?.getLayer('wahl')){map.setFilter('wahl',['==',['get','id'],id]);
+    if(flug)map.easeTo({center:[g.lon,g.lat],zoom:Math.max(map.getZoom(),9),offset:innerWidth<900?[0,-innerHeight*.2]:[-150,0]})}
+}
+function schliesse(){$('#blatt').hidden=true;gewaehlt=null;map?.getLayer('wahl')&&map.setFilter('wahl',['==',['get','id'],''])}
+function ansicht(v){document.body.classList.toggle('liste',v==='liste');$('#nav-karte').setAttribute('aria-pressed',v!=='liste');$('#nav-liste').setAttribute('aria-pressed',v==='liste')}
+
+const geo=()=>({type:'FeatureCollection',features:G.filter(passt).map(g=>({type:'Feature',geometry:{type:'Point',coordinates:[g.lon,g.lat]},
+  properties:{id:g.id,name:g.name,preis:(g.preis.art?g.preis.art+' ':'')+g.fam,farbe:FARBE[g.l.k],r:g.klein?6:(g.s.km||0)>60?11:8.5,rang:({voll:0,teil:1000,zu:3000,leer:4000})[g.l.k]-(g.s.km_offen||0)}}))});
+/* Umkreis von 100 km als Linie */
+function kreis(h,km){const P=[];for(let i=0;i<=120;i++){const w=i/60*Math.PI;P.push([h.lon+km/(111.32*Math.cos(h.lat*Math.PI/180))*Math.sin(w),h.lat+km/110.9*Math.cos(w)])}return{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:P}}}
+async function karte(){
+  const ml=await import('../vendor/maplibre/maplibre-gl.mjs'),h=daten.home,om='openmaptiles';
+  const text=(farbe)=>({'text-color':farbe,'text-halo-color':'#fff','text-halo-width':1.6});
+  const name=['coalesce',['get','name:de'],['get','name']];
+  const m=new ml.Map({container:'map',bounds:innerWidth<900?[[8.4,46.6],[10.0,47.62]]:[[7.75,46.5],[10.35,48.0]],minZoom:6,maxZoom:14,dragRotate:false,pitchWithRotate:false,attributionControl:{compact:true},
+   style:{version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+    sources:{[om]:{type:'vector',url:'https://tiles.openfreemap.org/planet'},
+      hoehe:{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:11,attribution:'Höhen: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a>'},
+      kreis:{type:'geojson',data:kreis(h,100)},wil:{type:'geojson',data:{type:'Feature',properties:{},geometry:{type:'Point',coordinates:[h.lon,h.lat]}}},ski:{type:'geojson',data:geo()}},
+    layers:[{id:'grund',type:'background',paint:{'background-color':'#f3f6f8'}},
+     {id:'wald',type:'fill',source:om,'source-layer':'landcover',filter:['==',['get','class'],'wood'],paint:{'fill-color':'#d5e3dd','fill-opacity':.7}},
+     {id:'relief',type:'hillshade',source:'hoehe',paint:{'hillshade-exaggeration':.45,'hillshade-shadow-color':'#54718a','hillshade-highlight-color':'#ffffff','hillshade-accent-color':'#8ea6b8'}},
+     {id:'wasser',type:'fill',source:om,'source-layer':'water',paint:{'fill-color':'#a9cde6'}},
+     {id:'autobahn',type:'line',source:om,'source-layer':'transportation',filter:['==',['get','class'],'motorway'],paint:{'line-color':'#c3a77d','line-width':['interpolate',['linear'],['zoom'],7,.8,12,3]}},
+     {id:'strasse',type:'line',source:om,'source-layer':'transportation',minzoom:9,filter:['in',['get','class'],['literal',['trunk','primary','secondary']]],paint:{'line-color':'#c9d0d6','line-width':['interpolate',['linear'],['zoom'],9,.6,13,2.5]}},
+     {id:'grenze',type:'line',source:om,'source-layer':'boundary',filter:['all',['==',['get','admin_level'],2],['!=',['get','maritime'],1]],paint:{'line-color':'#7b8794','line-width':1.3,'line-dasharray':[4,2]}},
+     {id:'kreis',type:'line',source:'kreis',paint:{'line-color':'#14507f','line-width':1.2,'line-dasharray':[2,3],'line-opacity':.6}},
+     {id:'punkte',type:'circle',source:'ski',layout:{'circle-sort-key':['-',0,['get','rang']]},paint:{'circle-radius':['interpolate',['linear'],['zoom'],7,['*',.75,['get','r']],10,['get','r']],'circle-color':['get','farbe'],'circle-stroke-color':'#fff','circle-stroke-width':1.8}},
+     {id:'wahl',type:'circle',source:'ski',filter:['==',['get','id'],''],paint:{'circle-radius':15,'circle-color':'transparent','circle-stroke-color':'#14507f','circle-stroke-width':3.5}},
+     {id:'orte',type:'symbol',source:om,'source-layer':'place',filter:['in',['get','class'],['literal',['city','town']]],layout:{'text-field':name,'text-font':['Noto Sans Regular'],'text-size':11.5},paint:text('#6b7884')},
+     {id:'preise',type:'symbol',source:'ski',layout:{'symbol-sort-key':['get','rang'],'text-field':['step',['zoom'],['get','preis'],8.6,['format',['get','preis'],{'font-scale':1.08},'\n',{},['get','name'],{'font-scale':.84}]],'text-font':['Noto Sans Bold'],'text-size':13,'text-variable-anchor':['top','bottom','left','right'],'text-radial-offset':.85,'text-justify':'auto','text-line-height':1.1,'text-padding':1},paint:text('#15222d')},
+     {id:'wil-p',type:'circle',source:'wil',paint:{'circle-radius':6,'circle-color':'#14507f','circle-stroke-color':'#fff','circle-stroke-width':2}},
+     {id:'wil-t',type:'symbol',source:'wil',layout:{'text-field':'Wil','text-font':['Noto Sans Bold'],'text-size':14,'text-offset':[0,-1.2],'text-allow-overlap':true},paint:text('#14507f')}]}});
+  m.touchZoomRotate.disableRotation();
+  m.addControl(new ml.NavigationControl({showCompass:false}),'top-right');
+  m.addControl(new ml.GeolocateControl({positionOptions:{enableHighAccuracy:true}}),'top-right');
+  m.on('click',e=>{const r=14,f=m.queryRenderedFeatures([[e.point.x-r,e.point.y-r],[e.point.x+r,e.point.y+r]],{layers:['punkte','preise']});
+    if(!f.length)return schliesse();
+    const d=x=>{const q=m.project(x.geometry.coordinates);return Math.hypot(q.x-e.point.x,q.y-e.point.y)};
+    zeige(f.sort((a,b)=>d(a)-d(b))[0].properties.id)});
+  for(const l of['punkte','preise']){m.on('mouseenter',l,()=>m.getCanvas().style.cursor='pointer');m.on('mouseleave',l,()=>m.getCanvas().style.cursor='')}
+  m.once('load',()=>{const a=document.querySelector('.maplibregl-ctrl-attrib');a?.classList.remove('maplibregl-compact-show');a?.removeAttribute('open')});
+  map=m;if(gewaehlt)m.once('load',()=>gewaehlt&&zeige(gewaehlt));
+}
+$('#chips').onclick=e=>{const f=e.target.closest('.chip')?.dataset.f;if(!f)return;filter.has(f)?filter.delete(f):filter.add(f);zeichne()};
+$('#sort').value=store.get('sort','km');$('#sort').onchange=zeichne;
+$('#zeilen').onclick=e=>{const z=e.target.closest('.zeile');if(z)zeige(z.dataset.id,true)};
+$('#nav-karte').onclick=()=>ansicht('karte');$('#nav-liste').onclick=()=>ansicht('liste');
+addEventListener('keydown',e=>{if(e.key==='Escape')schliesse()});
+const offen=G.filter(g=>g.l.k==='voll'||g.l.k==='teil').length;
+$('#sub').textContent=`${offen} von ${G.length} Gebieten offen, Stand ${zeit(status.stand)}`;
+$('#fuss').innerHTML=`Familie = 2 Erwachsene, Kinder 6 und 9 Jahre, günstigster gefundener Tarif. «ab» = dynamischer Mindestpreis, «ca.» = Beispielpreis. EUR zum Kurs ${daten.eur_chf.toString()}. Preise recherchiert am ${datum(daten.preise_stand)}. Schnee und Anlagen: Meldungen der Bergbahnen via <a href="https://snow.myswitzerland.com/schneebericht/">Schweiz Tourismus</a> und <a href="https://www.schneehoehen.de/">schneehoehen.de</a>, ohne Gewähr. Kinder: Familienbewertung von skiresort.com, sonst Anteil leichter Pisten, Kinderland und Label.`;
+ansicht('karte');zeichne();
+karte().catch(()=>{ansicht('liste');$('#map').innerHTML='<p style="padding:90px 20px;color:#15222d">Die Karte konnte nicht geladen werden. Die Liste funktioniert trotzdem.</p>'});
+</script>
+</body>
+</html>
