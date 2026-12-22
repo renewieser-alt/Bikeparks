@@ -88,6 +88,7 @@ def kandidaten(o, q):
         if t.get("route") == "mtb" and t.get("name") and t.get("roundtrip") != "yes":
             if norm(t["name"]) in offiziell or (dazu and dazu.search(t["name"])) or (
                     not q.get("nur_offiziell") and (t.get("mtb:type") or t.get("mtb:scale:imba"))):
+                o.ergaenze(r)
                 add(t["name"], t.get("ref"), t, [m["ref"] for m in r["members"] if m["type"] == "way" and m["ref"] in o.ways and drin(o.ways[m["ref"]])])
     for w in o.ways.values():
         t = w.get("tags", {})

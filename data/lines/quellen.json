@@ -507,7 +507,7 @@
  "corviglia-flow-trails-st-moritz": {
   "quelle": "https://engadin.ch/en/flow-trails/",
   "plan": "https://engadin.ch/en/flow-trails/",
-  "nur_offiziell": true,
+  "weg": "^Via Corviglia$",
   "lines": [
    {
     "name": "Olympia Flow Trail"
