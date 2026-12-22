@@ -38,3 +38,11 @@ Adresse: https://renewieser-alt.github.io/Bikeparks/ski/
 - `preis.mofr` / `preis.sasu` = optionale Preise nur für Montag bis Freitag bzw. Samstag/Sonntag. Sie überschreiben den Grundpreis am passenden Tag.
 - Sonne, Wind und Neuschnee für heute plus 3 Tage lädt der Browser direkt von Open-Meteo (ohne Key, 3 h im Browser zwischengespeichert).
 - Preise vor jeder Saison neu recherchieren.
+
+## Skills Park Auslastung (`skillspark/`)
+Wann der Skills Park Winterthur leer oder voll ist: typische Woche, heutiger Verlauf, Monate, getrennt nach Schulzeit und Schulferien.
+Adresse: https://renewieser-alt.github.io/Bikeparks/skillspark/
+
+- `skillspark/data/auslastung-JJJJ.csv` – 30-Minuten-Mittelwerte in Prozent (Zeit in UTC, Rohwerte ohne Korrektur), schreibt die Action **Skills Park Auslastung** (`.github/scripts/skillspark.py`) fünfmal täglich. Quelle ist die öffentliche Anzeige auf skillspark.ch; sie liefert auch vergangene Werte, darum holt jeder Lauf Verpasstes nach.
+- `skillspark/data/ferien.json` – Schulferien Winterthur, von Hand gepflegt, reicht bis August 2029.
+- Der Zähler verpasst Eintritte und steht abends oft unter null. Die Seite verteilt diese Abweichung gleichmässig über den Tag.
