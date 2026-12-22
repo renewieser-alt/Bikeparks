@@ -257,7 +257,7 @@ function card(p){
     <dt>Saison</dt><dd>${esc(d?.saison_text||p.saison||'–')}${d?.oeffnungszeiten?`<div class="small">${esc(d.oeffnungszeiten)}</div>`:''}${d?.status_text?`<div class="small">${esc(d.status_text)}</div>`:''}</dd>
     <dt>Strecken</dt><dd>${esc(p.strecken||'–')}<div class="small">${esc(p.level||'')}${p.hm?' · '+p.hm+' Hm':''}</div></dd>
     <dt>Lift</dt><dd>${esc(p.lifte||(p.typ==='indoor'?'Halle':'kein Lift'))}</dd>
-    <dt>Kids 6–9</dt><dd>${esc(kd.full||'–')}</dd>
+    <dt>Kids</dt><dd>${esc(kd.full||'–')}</dd>
     <dt>Anfahrt</dt><dd>${hm(p.fahrzeit_min)} ab Wil (Schätzung) · ${p.km} km Luftlinie<div class="small">${esc(p.region)} · ${tripLabel(p.ausflug)}</div></dd>
    </dl>
    ${tr}${d?.unsicher?`<div class="small" style="margin-top:6px">Unsicher: ${esc(d.unsicher)}</div>`:''}

@@ -132,7 +132,7 @@ function zeichne(){
 function details(g){
   const s=g.s,p=g.preis,k=g.kinder,da=s.lifte_offen!=null||s.km_offen!=null,eur=p.cur==='EUR';
   const paar=(a,b,e='')=>a==null?'–':`${zahl(a,Number.isInteger(a)?0:1)}${b!=null?' / '+zahl(b,Number.isInteger(b)?0:1):''}${e}`;
-  const kind=p.k6===0&&p.k9===0?'Kinder gratis':p.k6===p.k9?`Kind ${geld(p.k6)}`:`Kind 6 J. ${geld(p.k6)}, 9 J. ${geld(p.k9)}`;
+  const kind=p.k6===0&&p.k9===0?'Kinder gratis':p.k6===p.k9?`Kind ${geld(p.k6)}`:`Kinder ${geld(p.k6)} und ${geld(p.k9)}`;
   const n=k.pisten,summe=n&&n[0]+n[1]+n[2];
   const plus=[k.sterne&&`${k.sterne} von 5 Sternen für Familien (skiresort.com)`,k.label&&'Region mit Label «Family Destination»',k.kinderland&&'Kinderland',k.rodeln&&'Schlittelweg'].filter(Boolean);
   const [q,key]=(s.quelle||g.quellen[0]).split(':'),bericht=q==='ms'?`https://snow.myswitzerland.com/detail?id=${key}`:`https://www.schneehoehen.de/skigebiete/schneebericht/${key}`;
@@ -204,7 +204,7 @@ $('#nav-karte').onclick=()=>ansicht('karte');$('#nav-liste').onclick=()=>ansicht
 addEventListener('keydown',e=>{if(e.key==='Escape')schliesse()});
 const offen=G.filter(g=>g.l.k==='voll'||g.l.k==='teil').length;
 $('#sub').textContent=`${offen} von ${G.length} Gebieten offen, Stand ${zeit(status.stand)}`;
-$('#fuss').innerHTML=`Familie = 2 Erwachsene, Kinder 6 und 9 Jahre, günstigster gefundener Tarif. «ab» = dynamischer Mindestpreis, «ca.» = Beispielpreis. EUR zum Kurs ${daten.eur_chf.toString()}. Preise recherchiert am ${datum(daten.preise_stand)}. Schnee und Anlagen: Meldungen der Bergbahnen via <a href="https://snow.myswitzerland.com/schneebericht/">Schweiz Tourismus</a> und <a href="https://www.schneehoehen.de/">schneehoehen.de</a>, ohne Gewähr. Kinder: Familienbewertung von skiresort.com, sonst Anteil leichter Pisten, Kinderland und Label.`;
+$('#fuss').innerHTML=`Familie = 2 Erwachsene, 2 Kinder im Primarschulalter, günstigster gefundener Tarif. «ab» = dynamischer Mindestpreis, «ca.» = Beispielpreis. EUR zum Kurs ${daten.eur_chf.toString()}. Preise recherchiert am ${datum(daten.preise_stand)}. Schnee und Anlagen: Meldungen der Bergbahnen via <a href="https://snow.myswitzerland.com/schneebericht/">Schweiz Tourismus</a> und <a href="https://www.schneehoehen.de/">schneehoehen.de</a>, ohne Gewähr. Kinder: Familienbewertung von skiresort.com, sonst Anteil leichter Pisten, Kinderland und Label.`;
 ansicht('karte');zeichne();
 karte().catch(()=>{ansicht('liste');$('#map').innerHTML='<p style="padding:90px 20px;color:#15222d">Die Karte konnte nicht geladen werden. Die Liste funktioniert trotzdem.</p>'});
 </script>
