@@ -28,8 +28,6 @@ h1{margin:0;font-size:20px;font-weight:800;line-height:1.2}#sub{font-size:13px;o
 .chipsel{flex:none;border-radius:20px;min-height:40px}.chipsel.an{background:var(--kopf);border-color:var(--kopf);color:#fff}
 .tage{display:flex;gap:6px;margin-bottom:7px;max-width:560px}.tag{flex:1;border:1px solid var(--line);background:transparent;border-radius:12px;min-height:38px;font-size:14.5px;cursor:pointer;line-height:1.15}
 .tag[aria-pressed=true]{background:var(--soft);border-color:var(--acc);color:var(--acc);font-weight:600}.tag small{display:block;font-size:11.5px;color:var(--mut);font-weight:400}
-.tipp{background:var(--soft);border-radius:14px;padding:10px 12px 4px;margin-bottom:10px}.tipp h3{margin:0 0 6px;font-size:15px}.tipp h3 small{font-weight:400;color:var(--mut)}
-.tipp button{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 11px;margin-bottom:6px;cursor:pointer}
 .wetter{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.wetter div{background:var(--bg);border-radius:12px;padding:6px 8px;text-align:center;font-size:13px;line-height:1.35}
 .wetter div.an{outline:2px solid var(--acc)}.wetter.tal div{padding:4px 6px;font-size:12.5px}.wetter.tal div.an{outline-width:1px}.wetter b{display:block;font-size:20px}
 .chip[aria-pressed=true]{background:var(--kopf);border-color:var(--kopf);color:#fff}
@@ -132,7 +130,7 @@ const WICON=c=>c==null?'':c<=1?'☀️':c<=2?'🌤️':c===3?'☁️':c<=48?'�
 const wtag=(g,t=T)=>W[g.id]?.[t];
 const wtxt=w=>!w?'':`${WICON(w.code)} ${zahl(w.sonne)} h Sonne`+(w.boe>=50?` · 💨 ${w.boe} km/h`:'');
 async function wetter(){
-  /* Pro Gebiet der Ort und, falls bekannt, die Bergstation. In Liste und Tipp zählt der Berg (dort fährt man Ski). */
+  /* Pro Gebiet der Ort und, falls bekannt, die Bergstation. In der Liste zählt der Berg (dort fährt man Ski). */
   const P=[];for(const g of daten.gebiete){P.push([g.id,'tal',g.lat,g.lon]);if(g.berg)P.push([g.id,'berg',g.berg.lat,g.berg.lon])}
   const u=`https://api.open-meteo.com/v1/forecast?latitude=${P.map(p=>p[2]).join(',')}&longitude=${P.map(p=>p[3]).join(',')}`+
     '&daily=weather_code,sunshine_duration,wind_gusts_10m_max,temperature_2m_max,snowfall_sum&forecast_days=4&timezone=Europe%2FZurich';
@@ -146,14 +144,6 @@ async function wetter(){
   zeichne();if(gewaehlt)zeige(gewaehlt);
 }
 function tageLeiste(){$('#tage').innerHTML=TAGE.map(t=>`<button class="tag" data-t="${t.i}" aria-pressed="${t.i===T}">${t.kurz}<small>${t.i?t.dat:''}${t.i>=2?' Tendenz':''}</small></button>`).join('')}
-/* Tagestipp: offen, genug Pisten, Kinder, Sonne, kurze Fahrt, günstig */
-function tipp(L){
-  const k={top:3,gut:2,mittel:1};
-  const c=L.filter(g=>frisch(g)&&(g.l.k==='voll'||g.l.k==='teil')&&(g.s.km_offen??0)>=3).map(g=>{const w=wtag(g);
-    return{g,p:(k[g.kinder.stufe]||0)+Math.min(g.s.km_offen,40)/20+(w?w.sonne/2-(w.boe>=60?3:0)-(w.code>=61?1.5:0):0)-g.fahrt/25-g.fam/60}}).sort((a,b)=>b.p-a.p).slice(0,3);
-  if(!c.length)return'';
-  return`<div class="tipp"><h3>Tipp für ${TAGE[T].i?TAGE[T].kurz+' '+TAGE[T].dat:'heute'} <small>offen, kinderfreundlich, Wetter, Fahrt, Preis</small></h3>${c.map(({g})=>`<button data-id="${g.id}"><span class="name">${esc(g.name)}</span><span class="unter" style="display:block">${esc([hm(g.fahrt),`${zahl(g.s.km_offen)} km offen`,wtxt(wtag(g)),`${art(g)}CHF ${g.fam}`].filter(Boolean).join(' · '))}</span></button>`).join('')}</div>`;
-}
 const art=g=>g.pt.art?g.pt.art+' ':'';
 const kmMin=()=>+$('#kmmin').value||0;
 const passt=g=>(!kmMin()||frisch(g)&&(g.s.km_offen??-1)>=kmMin())&&(!filter.has('offen')||g.l.k==='voll'||g.l.k==='teil')&&(!filter.has('kinder')||g.kinder.stufe==='top')&&(!filter.has('p150')||g.fam<=150)&&(!filter.has('nah')||g.fahrt<=60)&&(!filter.has('gross')||!g.klein)&&(!filter.has('fav')||fav.has(g.id));
@@ -165,7 +155,7 @@ function zeichne(){
   const wert={km:g=>g.fahrt,preis:g=>g.fam,pisten:g=>-(frisch(g)?g.s.km_offen??-1:-2),schnee:g=>-(frisch(g)?g.s.berg??-1:-2)}[sort];
   L.sort((a,b)=>wert(a)-wert(b)||a.fahrt-b.fahrt);
   $('#anzahl').textContent=`${L.length} von ${G.length} Gebieten`;
-  $('#zeilen').innerHTML=tipp(L)+L.map(g=>`<button class="zeile" data-id="${g.id}"><i class="punkt" style="--c:${FARBE[g.l.k]}"></i><span class="t"><span class="name">${esc(g.name)}</span><span class="unter" style="display:block">${esc(kurz(g))}</span></span><span class="preis">${art(g)}${g.fam}<small>CHF Familie</small></span></button>`).join('')||'<div class="leer">Kein Gebiet passt zu diesen Filtern.</div>';
+  $('#zeilen').innerHTML=L.map(g=>`<button class="zeile" data-id="${g.id}"><i class="punkt" style="--c:${FARBE[g.l.k]}"></i><span class="t"><span class="name">${esc(g.name)}</span><span class="unter" style="display:block">${esc(kurz(g))}</span></span><span class="preis">${art(g)}${g.fam}<small>CHF Familie</small></span></button>`).join('')||'<div class="leer">Kein Gebiet passt zu diesen Filtern.</div>';
   tageLeiste();
   document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',filter.has(b.dataset.f)));
   store.set('f',[...filter]);store.set('sort',sort);store.set('kmmin',$('#kmmin').value);$('#kmmin').classList.toggle('an',kmMin()>0);
