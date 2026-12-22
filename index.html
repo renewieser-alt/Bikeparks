@@ -100,7 +100,8 @@ nav button[aria-current=true]{color:var(--acc);font-weight:600}
 .kabine i{display:block;width:11px;height:10px;margin-top:4px;border-radius:3px;background:linear-gradient(#dff0f7 45%,#d8393f 45%);border:1.5px solid #1c2622}
 .fern .port{display:none}
 .biker{font-size:18px;line-height:28px;text-align:center;border-radius:50%;background:#fff;border:2px solid #14201c;box-shadow:0 2px 6px #0007}
-.fchip{padding:6px 10px}
+.fchip{padding:6px 10px}#plan-farben{flex-wrap:wrap}
+@media(max-width:480px){.fchip{padding:6px 8px;gap:5px;font-size:14px}#plan-farben{gap:5px}}
 #plan-modus{position:absolute;top:10px;right:10px;z-index:1000;display:flex;background:var(--card);border-radius:12px;box-shadow:0 1px 6px #0005;overflow:hidden}
 #plan-modus[hidden]{display:none}#plan-modus button{border:0;background:transparent;padding:0 13px;min-height:40px;font-size:14px;cursor:pointer}
 #plan-modus button[aria-pressed=true]{background:var(--acc);color:#fff;font-weight:600}#planmap:not(.pano) .leaflet-top.leaflet-right{top:50px}

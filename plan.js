@@ -12,7 +12,7 @@ function planKnopf(p){
 }
 const kmTxt=l=>[l.km!=null?l.km.toLocaleString('de-CH',{maximumFractionDigits:1})+' km':'',l.hm?num(l.hm)+' Hm':''].filter(Boolean).join(' · ');
 const farbTxt=l=>l.farbe_text||FARBEN[l.farbe].t;
-const herkunft=l=>l.farbe_quelle==='park'?'Farbe laut Park':l.farbe_quelle==='stufe'?'Farbe aus Schwierigkeitsangabe des Parks abgeleitet':l.farbe_quelle==='osm'?'Farbe aus OpenStreetMap, nicht vom Park':'keine Schwierigkeitsangabe gefunden';
+const herkunft=l=>l.farbe_quelle==='park'?'Farbe laut Park':l.farbe_quelle==='stufe'?'Farbe aus Schwierigkeitsangabe des Parks abgeleitet':l.farbe_quelle==='region'?'Farbe aus Schwierigkeitsangabe der Tourismusregion abgeleitet':l.farbe_quelle==='osm'?'Farbe aus OpenStreetMap, nicht vom Park':'keine Schwierigkeitsangabe gefunden';
 
 // Bildkoordinaten (y nach unten) bzw. Geokoordinaten in Leaflet-Punkte übersetzen
 const bildLL=([x,y])=>[-y,x];

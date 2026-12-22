@@ -223,7 +223,11 @@
     "name": "Nagens Trail"
    },
    {
-    "name": "Greenvalley Trail"
+    "name": "Greenvalley Trail",
+    "stufe": "mittel",
+    "km": 2.1,
+    "hm": 248,
+    "stufe_quelle": "https://www.graubuenden.ch/de/touren/green-valley-trail"
    },
    {
     "name": "Never End Trail",
@@ -233,7 +237,11 @@
     "hm": 1150
    },
    {
-    "name": "Vorab Trail"
+    "name": "Vorab Trail",
+    "stufe": "schwer",
+    "km": 2.2,
+    "hm": 294,
+    "stufe_quelle": "https://www.graubuenden.ch/en/tours/vorab-trail-0"
    },
    {
     "name": "Gronda Trail"
@@ -290,7 +298,9 @@
     "hm": 210
    },
    {
-    "name": "Gerschni-Trail"
+    "name": "Gerschni-Trail",
+    "stufe": "mittel",
+    "stufe_quelle": "https://www.luzern.com/de/tour/gerschni-trail"
    }
   ]
  },
@@ -868,6 +878,8 @@
    },
    {
     "name": "The Rough One",
+    "stufe": "schwer",
+    "stufe_quelle": "https://www.innsbruck.info/radsport/m/the-rough-one.html",
     "km": 2.4,
     "hm": 500
    },

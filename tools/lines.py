@@ -125,7 +125,7 @@ def baue(pid, hoehe):
             l["ref"] = l.get("ref") or e["ref"]
         if not l.get("farbe"):
             if l.get("stufe"):
-                l["farbe"], l["farbe_quelle"] = STUFE[l["stufe"]], "stufe"
+                l["farbe"], l["farbe_quelle"] = STUFE[l["stufe"]], "region" if l.get("stufe_quelle") else "stufe"
             else:
                 l["farbe"] = osm_farbe(e["tags"]) if e else None
                 l["farbe_quelle"] = "osm" if l["farbe"] else None
@@ -133,7 +133,7 @@ def baue(pid, hoehe):
         else:
             l["farbe_quelle"] = "park"
         l["farbe_quelle"] = l["farbe_quelle"] or "keine"
-        for k in ("stufe", "alias", "wege"):
+        for k in ("stufe", "stufe_quelle", "alias", "wege"):
             l.pop(k, None)
         lines.append({k: v for k, v in l.items() if v is not None})
 
