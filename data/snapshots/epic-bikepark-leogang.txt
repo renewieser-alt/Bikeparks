@@ -13,7 +13,7 @@ Panorama TV LiveStream Saalfelden Leogang - "Licensed by AKM and AUSTRO MECHANA"
 EN
 LIVE
 Cams
-2°C
+0°C
 0
 Social
 Share
@@ -107,7 +107,7 @@ Panorama TV LiveStream Saalfelden Leogang - "Licensed by AKM and AUSTRO MECHANA"
 EN
 LIVE
 Cams
-2°C
+0°C
 0
 Social
 Share
@@ -181,7 +181,7 @@ Panorama TV LiveStream Saalfelden Leogang - "Licensed by AKM and AUSTRO MECHANA"
 EN
 LIVE
 Cams
-2°C
+0°C
 0
 Social
 Share
@@ -292,7 +292,7 @@ Panorama TV LiveStream Saalfelden Leogang - "Licensed by AKM and AUSTRO MECHANA"
 EN
 LIVE
 Cams
-2°C
+0°C
 0
 Social
 Share
@@ -339,7 +339,7 @@ Panorama TV LiveStream Saalfelden Leogang - "Licensed by AKM and AUSTRO MECHANA"
 EN
 LIVE
 Cams
-2°C
+0°C
 0
 Social
 Share

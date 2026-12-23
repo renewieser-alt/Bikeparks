@@ -43,12 +43,12 @@ BikerTransport-Tageskarten
 Saisonkarte inklusive BikerTransport
 16/17
 Betriebs­zeiten
-0 °C
+-1 °C
 Webcams
 Karte
 16/17
 Betriebs­zeiten
-0 °C
+-1 °C
 Webcams
 Karte
 ÖFFNUNGSZEITEN UND TARIFE
@@ -195,17 +195,17 @@ DE
 TICKETS
 Table Of Content
 Alle offenen Anlagen auf einen Blick
-Dienstag, 22. Dezember 2026
+Mittwoch, 23. Dezember 2026
 Aktuell geöffnete Anlagen
 Noch mehr Informationen zum Flumserberg
 16/17
 Betriebs­zeiten
-0 °C
+-1 °C
 Webcams
 Karte
 16/17
 Betriebs­zeiten
-0 °C
+-1 °C
 Webcams
 Karte
 Geöffnete Anlagen am Flumserberg
@@ -219,7 +219,7 @@ Welche Bahnen, Pisten, Snowparks, Langlaufloipen, Schlittelbahnen und Winterwand
 Anmelden für «Flumserberg heute» – Wintersportbericht 
 WINTERSPORTBERICHT
 WINTERBERICHT VOM
-Dienstag, 22. Dezember 2026
+Mittwoch, 23. Dezember 2026
 Maschgenkamm
 Tannenboden
 Schneehöhe:
@@ -227,7 +227,7 @@ Schneehöhe:
 50 cm
 Neuschnee:
 5 cm
-2 cm
+0 cm
 Offene Anlagen
 16/17
 Totale Pistenlänge
@@ -249,7 +249,7 @@ präp. Loipenkilometer 20/20
 Snowparks
 offene Snowparks 3/3
 Restaurant
-offene Restaurants 14/26
+offene Restaurants 15/26
 Bar
 offene Bars 4/11
 INTERSPORT Network Flumserberg
@@ -340,12 +340,12 @@ Heidiland Infostelle Flumserberg
 Fahrplanperiode 2027
 16/17
 Betriebs­zeiten
-0 °C
+-1 °C
 Webcams
 Karte
 16/17
 Betriebs­zeiten
-0 °C
+-1 °C
 Webcams
 Karte
 Betriebszeiten
@@ -362,6 +362,7 @@ Winterprospekt mit Panorama
 TÄGLICHER SKIBETRIEB WINTERSAISON 2026/27
 Bergbahnen
 Aktuelle Informationen zu den geöffneten Anlagen.
+Damit unsere Mitarbeitenden mit Ihren Liebsten Weihnachten feiern können, schliessen am Donnerstag, 24. Dezember alle Anlagen, ausser die Gondelbahn SeeJet, eine Stunde früher.
 A1 + A2 - 8er-Gondelbahn SeeJet Sektionen 1 & 2 von 07.30 bis 17.50 Uhr
 B1 - 8er-Gondelbahn BergJet von 08.00 bis 16.15 Uhr
 B2 - 4er-Sesselbahn Chrüz von 08.00 bis 16.30 Uhr
@@ -399,9 +400,7 @@ Unterterzen 07.30 bis 17.50 Uhr
 Heidiland Infostelle Flumserberg
 Die Heidiland Infostelle Flumserberg ist wie folgt für sie geöffnet:
 Montag bis Sonntag 08.30 bis 12.00 und 13.00 bis 17.00 Uhr
-Spezielle Öffnungszeiten:
-Vom 24. bis 26. Dezember 2026 und 31. Dezember 2026 bis 1. Januar 2027 ist die Infostelle wie folgt für Sie da:
-08.30 bis 12.00 Uhr und 13.00 bis 16.00 Uhr
+Spezielle Öffnungszeiten: 24. - 26.12.2026 und 31.12.2026 - 01.01.2027 08.30 bis 12.00 und 13.00 bis 16.00 Uhr
 Fahrplanperiode 2027
 Hier finden Sie die Betriebszeiten der Fahrplanperiode ab Sonntag, 13. Dezember 2026 bis Samstag, 11. Dezember 2027 im Überblick. 
 Die Wintersaison 2026/27 endet am Ostermontag, 29. März 2027. Bitte beachten Sie, dass die Gondelbahn SeeJet, aufgrund einer Grossrevision vom Dienstag, 30. März 2027 bis zum Freitag, 11. Juni 2027 ausser Betrieb ist.
@@ -476,12 +475,12 @@ Jahreskarte
 Wintertickets
 16/17
 Betriebs­zeiten
-0 °C
+-1 °C
 Webcams
 Karte
 16/17
 Betriebs­zeiten
-0 °C
+-1 °C
 Webcams
 Karte
 Tarife & Tickets

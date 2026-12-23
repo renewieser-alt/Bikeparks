@@ -305,11 +305,11 @@ Search for activities
 Looking for inspiration for your next adventure at AREA 47? Or do you have something specific in mind? Check it out!
 by Motivation
 Groups
-40
+41
 Families
-28
+30
 Couples
-28
+29
 Best Agers
 16
 School Classes
@@ -318,23 +318,23 @@ Company Outings
 20
 by Theme Worlds
 In the Water
-29
+31
 On the Ground
-23
+24
 In the Air
-18
+19
 by Age
 6 – 9 Years
 10
 10 – 16 Years
-31
+33
 From 16 Years
 39
 by Difficulty Level
 Beginners
-31
+33
 Advanced
-25
+26
 Experts
 20
 Recommendations
@@ -530,6 +530,7 @@ Mon–Thu:
 09:00–12:00 & 13:00–17:00
 Fri:
 09:00–12:00
+24. December – January 3, 2027
 Indoor Bikepark
 01. May – October 3, 2027
 28. October – October 31, 2026
@@ -584,11 +585,11 @@ Search for activities
 Looking for inspiration for your next adventure at AREA 47? Or do you have something specific in mind? Check it out!
 by Motivation
 Groups
-40
+41
 Families
-28
+30
 Couples
-28
+29
 Best Agers
 16
 School Classes
@@ -597,23 +598,23 @@ Company Outings
 20
 by Theme Worlds
 In the Water
-29
+31
 On the Ground
-23
+24
 In the Air
-18
+19
 by Age
 6 – 9 Years
 10
 10 – 16 Years
-31
+33
 From 16 Years
 39
 by Difficulty Level
 Beginners
-31
+33
 Advanced
-25
+26
 Experts
 20
 Recommendations
@@ -768,11 +769,11 @@ Search for activities
 Looking for inspiration for your next adventure at AREA 47? Or do you have something specific in mind? Check it out!
 by Motivation
 Groups
-40
+41
 Families
-28
+30
 Couples
-28
+29
 Best Agers
 16
 School Classes
@@ -781,23 +782,23 @@ Company Outings
 20
 by Theme Worlds
 In the Water
-29
+31
 On the Ground
-23
+24
 In the Air
-18
+19
 by Age
 6 – 9 Years
 10
 10 – 16 Years
-31
+33
 From 16 Years
 39
 by Difficulty Level
 Beginners
-31
+33
 Advanced
-25
+26
 Experts
 20
 Recommendations
@@ -1010,11 +1011,11 @@ Search for activities
 Looking for inspiration for your next adventure at AREA 47? Or do you have something specific in mind? Check it out!
 by Motivation
 Groups
-40
+41
 Families
-28
+30
 Couples
-28
+29
 Best Agers
 16
 School Classes
@@ -1023,23 +1024,23 @@ Company Outings
 20
 by Theme Worlds
 In the Water
-29
+31
 On the Ground
-23
+24
 In the Air
-18
+19
 by Age
 6 – 9 Years
 10
 10 – 16 Years
-31
+33
 From 16 Years
 39
 by Difficulty Level
 Beginners
-31
+33
 Advanced
-25
+26
 Experts
 20
 Recommendations
@@ -1266,11 +1267,11 @@ Search for activities
 Looking for inspiration for your next adventure at AREA 47? Or do you have something specific in mind? Check it out!
 by Motivation
 Groups
-40
+41
 Families
-28
+30
 Couples
-28
+29
 Best Agers
 16
 School Classes
@@ -1279,23 +1280,23 @@ Company Outings
 20
 by Theme Worlds
 In the Water
-29
+31
 On the Ground
-23
+24
 In the Air
-18
+19
 by Age
 6 – 9 Years
 10
 10 – 16 Years
-31
+33
 From 16 Years
 39
 by Difficulty Level
 Beginners
-31
+33
 Advanced
-25
+26
 Experts
 20
 Recommendations
@@ -1575,11 +1576,11 @@ Search for activities
 Looking for inspiration for your next adventure at AREA 47? Or do you have something specific in mind? Check it out!
 by Motivation
 Groups
-40
+41
 Families
-28
+30
 Couples
-28
+29
 Best Agers
 16
 School Classes
@@ -1588,23 +1589,23 @@ Company Outings
 20
 by Theme Worlds
 In the Water
-29
+31
 On the Ground
-23
+24
 In the Air
-18
+19
 by Age
 6 – 9 Years
 10
 10 – 16 Years
-31
+33
 From 16 Years
 39
 by Difficulty Level
 Beginners
-31
+33
 Advanced
-25
+26
 Experts
 20
 Recommendations

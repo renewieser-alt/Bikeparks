@@ -20,14 +20,14 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
--1 C°
-sonnig, dünne hohe Schleierwolken
+0 C°
+stark bewölkt bis bedeckt
 110
 40
 Neuschnee
 + 10 cm
 ANLAGEN
-13 /15
+14 /15
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET
@@ -99,16 +99,17 @@ Terra Raetica Trails / TRT Das Trail Running Event vom 29. Juni - 3. Juli 2027 i
 ZUM EVENT
 ALLE TOP-EVENTS ANZEIGEN
 Events & Veranstaltungen
-22.12.2026 - 23.03.2027
-Fackelwanderung
-Jeden Dienstag
-Kaunertal
-23.12.2026 - 31.03.2027
-Hochalpine Schneeschuhwanderung
-Jeden Mittwoch
 Fendels
 23.12.2026 - 24.03.2027
 Wildbeobachtung im Freigehege in Fendels
+Kaunertal
+23.12.2026 - 24.03.2027
+Nachtskilauf
+Nachtskilauf - jeden Mittwoch am Dorflift Feichten von 20:00-22:00 Uhr
+Fendels
+23.12.2026 - 24.03.2027
+Nacht-Schneeschuhwanderung in Fendels
+Jeden Mittwoch
 ALLE VERANSTALTUNGEN VOR ORT
 Top Event
 Do. 31.Dez.2026 - 17:30
@@ -143,18 +144,16 @@ ZUM EVENT
 ALLE TOP-EVENTS ANZEIGEN
 Events & Veranstaltungen
 Nauders
-16.12.2026 - 10.03.2027
-DJ on Ice in der Winter.Wunder.Welt
+18.12.2026 - 01.04.2027
+Bauernmarkt
+VOM BECKAHOF UND BRENNERHOF
 Nauders
-JEDEN DONNERSTAG
-17.12.2026 - 01.04.2027
-Rodel- & Fondueabend
-auf der Lärchenalm
+23.12.2026 - 02.03.2027
+Kinder Rock Musik Show in der Winter.Wunder.Welt
 Nauders
-JEDEN MITTWOCH
-23.12.2026 - 31.03.2027
-Geführte Wanderung Mutzkopf
-Naturerlebnis Mutzkopf
+JEDEN FREITAG
+11.12.2026 - 02.04.2027
+Lama Trekking
 ALLE VERANSTALTUNGEN VOR ORT
 Top Event
 Sa. 26.Dez.2026 - Sa. 13.Mär.2027
@@ -175,16 +174,16 @@ Natur.Zeit.Retreat.
 Finde Ruhe & Kraft in der unberührten Natur des Tiroler Oberlandes! 
 ZUM EVENT
 Top Event
+So. 20.Jun.2027 - Mo. 21.Jun.2027
+MYTRANSALP 2027
+ETAPPENORT RIED IM OBERINNTAL
+Wenn sich die internationale Rennradszene auf den Weg über die Alpen macht, wird das Tiroler Oberland zum Schauplatz eines ganz besonderen Sportereignisses: Die MYTRANSALP 2027 führt die Teilnehmerinnen und Teilnehmer direkt ins Herz des Tiroler Oberlandes. Mit Ried im Oberinntal als Zielort der ersten und Startort der zweiten Etappe kommt der internationale Radsport für zwei Tage in unsere Region.
+ZUM EVENT
+Top Event
 Fr. 25.Jun.2027 - So. 27.Jun.2027
 Natur.Zeit.Retreat.
 3 TAGES RETREAT
 Finde Ruhe & Kraft in der unberührten Natur des Tiroler Oberlandes! 
-ZUM EVENT
-Top Event
-Di. 29.Jun.2027 - Sa. 03.Jul.2027
-Terra Raetica Trails
-DAS TRAIL RUNNING EVENT VON 29.06.-03.07.2027
-Terra Raetica Trails / TRT Das Trail Running Event vom 29. Juni - 3. Juli 2027 im 3-Länder-Eck Österreich, Italien, Schweiz Kaunertal – Tiroler Oberland – Samnaun – Nauders - Reschen | 5 Rennen in 5 Tagen durch 5 Erlebnisräume der Terra Raetica!  
 ZUM EVENT
 ALLE TOP-EVENTS ANZEIGEN
 Events & Veranstaltungen
@@ -194,14 +193,14 @@ TÄGLICH
 Grüble Weihnacht
 Rieder Weihnachtsweg
 Ried im Oberinntal
-25.12.2026 - 05.02.2027
-Eisdisco
-am Eislaufplatz in Ried
-Ried im Oberinntal
 JEDEN MITTWOCH
 30.12.2026 - 24.02.2027
 Eisstockschießen
 am Eislaufplatz in Ried
+Prutz
+31.12.2026
+Silvesterparty
+Countdown zu 1000 Jahre Prutz
 ALLE VERANSTALTUNGEN VOR ORT
 NATUREISLAUFFLÄCHE, TUBINGBAHN, ÜBERDACHTES FÖRDERBAND & VIELES MEHR
 Winter.Wunder.Welt Nauders
@@ -265,14 +264,14 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
--1 C°
-sonnig, dünne hohe Schleierwolken
+0 C°
+stark bewölkt bis bedeckt
 110
 40
 Neuschnee
 + 10 cm
 ANLAGEN
-13 /15
+14 /15
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET
@@ -411,14 +410,14 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
--1 C°
-sonnig, dünne hohe Schleierwolken
+0 C°
+stark bewölkt bis bedeckt
 110
 40
 Neuschnee
 + 10 cm
 ANLAGEN
-13 /15
+14 /15
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET
@@ -581,14 +580,14 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
--1 C°
-sonnig, dünne hohe Schleierwolken
+0 C°
+stark bewölkt bis bedeckt
 110
 40
 Neuschnee
 + 10 cm
 ANLAGEN
-13 /15
+14 /15
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET
@@ -793,14 +792,14 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
--1 C°
-sonnig, dünne hohe Schleierwolken
+0 C°
+stark bewölkt bis bedeckt
 110
 40
 Neuschnee
 + 10 cm
 ANLAGEN
-13 /15
+14 /15
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET
