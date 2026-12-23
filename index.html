@@ -173,13 +173,13 @@ nav button[aria-current=true]{color:var(--acc);font-weight:600}
   <div id="plan-liste"></div>
 </section>
 <script src="vendor/leaflet/leaflet.js"></script>
+<script src="status.js"></script>
 <script>
 const FLAG={CH:'🇨🇭',AT:'🇦🇹',DE:'🇩🇪',IT:'🇮🇹',FR:'🇫🇷'};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const today=new Date();today.setHours(0,0,0,0);
 const dfmt=iso=>{if(!iso)return'';const d=new Date(iso);return d.toLocaleDateString('de-CH',{day:'2-digit',month:'2-digit',year:'numeric'})};
-const dshort=iso=>{if(!iso)return'';const d=new Date(iso);return d.toLocaleDateString('de-CH',{day:'numeric',month:'numeric'})+'.'};
 const tfmt=iso=>{if(!iso)return'';const d=new Date(iso);return dfmt(iso)+' '+d.toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit'})};
 const hm=m=>m==null?'':`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')} h`;
 const num=x=>x==null?'':(Math.round(x*100)/100).toLocaleString('de-CH',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2});
@@ -190,23 +190,7 @@ const fav=new Set(store.get('fav',[]));
 const open=new Set();
 
 function ai(p){const k=S.parks[p.id]?.ki;return k&&k.daten?k:null}
-// Status: KI-Aussage (< 3 Tage alt) > Saisondaten > Typ
-function status(p){
-  if(p.zu)return{cls:'p-closed',txt:'dauerhaft zu',open:false}; // zu = Datum, an dem die Schliessung festgestellt wurde
-  const k=ai(p),d=k?.daten;
-  if(d&&d.status&&d.status!=='unklar'&&(Date.now()-new Date(k.am))<3*864e5){
-    const m={offen:['p-open','offen'],geschlossen:['p-closed','geschlossen'],saisonpause:['p-pause','Saisonpause']}[d.status];
-    if(m)return{cls:m[0],txt:m[1],open:d.status==='offen'};
-  }
-  const von=(d&&d.saison_von)||p.saison_von, bis=(d&&d.saison_bis)||p.saison_bis;
-  // Liftparks ohne Enddatum: Saisonende spätestens 31.10. desselben Jahres annehmen
-  if(von){const a=new Date(von),b=bis?new Date(bis):(p.typ==='lift'?new Date(a.getFullYear(),9,31):null);
-    if(today<a)return{cls:'p-soon',txt:'ab '+dshort(von),open:false};
-    if(!b||today<=b){const w=S.parks[p.id]?.warnung||/⚠/.test(p.hinweis||'');return{cls:w?'p-soon':'p-open',txt:w?'offen?':'offen',open:true};}
-    return{cls:'p-pause',txt:'Winterpause',open:false};}
-  if(p.typ!=='lift')return{cls:'p-open',txt:'ganzjährig',open:true};
-  return{cls:'p-pause',txt:'Saison unklar',open:false};
-}
+const status=p=>parkStatus(p,S.parks[p.id],today);
 function price(p){
   const k=ai(p),d=k?.daten;
   const pj=parseInt((p.preis_stand||'').match(/20\d\d/)?.[0])||0;

@@ -46,3 +46,13 @@ Adresse: https://renewieser-alt.github.io/Bikeparks/skillspark/
 - `skillspark/data/auslastung-JJJJ.csv` – 30-Minuten-Mittelwerte in Prozent (Zeit in UTC, Rohwerte ohne Korrektur), schreibt die Action **Skills Park Auslastung** (`.github/scripts/skillspark.py`) fünfmal täglich. Quelle ist die öffentliche Anzeige auf skillspark.ch; sie liefert auch vergangene Werte, darum holt jeder Lauf Verpasstes nach.
 - `skillspark/data/ferien.json` – Schulferien Winterthur, von Hand gepflegt, reicht bis August 2029.
 - Der Zähler verpasst Eintritte und steht abends oft unter null. Die Seite verteilt diese Abweichung gleichmässig über den Tag.
+
+## Startseite (`start/`)
+Ein Einstieg für Skikarte, Bikeparks, Skills Park und Sonnensuche, je mit dem aktuellen Stand in einer Zeile.
+Adresse: https://renewieser-alt.github.io/Bikeparks/start/ (in Chrome über «Zum Startbildschirm hinzufügen» als App ablegen)
+
+Die Zahlen rechnen dieselben Dateien wie in den Apps: `status.js` (Bikeparks), `ski/lage.js`, `skillspark/auslastung.js`.
+
+## Warnmail (`tools/waechter.gs`)
+Google Apps Script, das täglich gegen 09:15 prüft, ob die Daten aller vier Apps aktuell sind, und nur bei Problemen ein Mail schickt.
+Läuft im eigenen Google-Konto statt auf GitHub, damit es nicht mit dem Zeitplan von GitHub ausfällt. Einrichtung steht oben in der Datei. Änderungen hier müssen von Hand ins Apps Script kopiert werden.

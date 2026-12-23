@@ -46,46 +46,18 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg text{fill:var(--
 <section><h2>Verlauf nach Monat</h2><p class="mut">Mittlere Auslastung während der Öffnungszeiten in Prozent, alle Tage.</p><div id="monate"></div></section>
 <section><h2>Zu den Daten</h2><p class="mut" style="margin-bottom:0">Quelle ist die öffentliche Anzeige des Skills Park (100 % = 500 Personen im Sportbereich, ohne Bistro). Der Zähler erfasst nicht jeden Eintritt und steht nach Ladenschluss oft unter null. Diese Abweichung ist hier gleichmässig über den Tag verteilt herausgerechnet, Abendwerte sind deshalb Näherungen. Der laufende Tag ist nicht korrigiert. Tage mit verkürzter Öffnung (24., 25. und 31. Dezember, 1. Januar, 1. August) fehlen in den typischen Werten. Schulferien nach Plan der Stadt Winterthur. Am Sonntag von 10 bis 12 Uhr ist der Park für Kinder bis 6 Jahre reserviert.</p></section>
 </main>
-<script>
+<script type="module">
+import { AUF, zu, mittel, lokal, baueTage, ladeAuslastung } from './auslastung.js';
 const $ = id => document.getElementById(id);
 const TAGE = ['Mo','Di','Mi','Do','Fr','Sa','So'], LANG = ['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
 const MON = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
-const AUF = 600, zu = wt => wt === 6 ? 1260 : 1320;            // Öffnung in Minuten seit Mitternacht
-const SONDER = new Set(['12-24','12-25','12-31','01-01','08-01']);
 const RAMPE = ['#cce3fd','#b6d5f8','#9dc8f7','#84b9f3','#6aabf1','#519ced','#338ced','#257de0','#2370cd','#1b64be','#1757ac','#0f4a96','#0e3d7e'];
 const dunkel = matchMedia('(prefers-color-scheme: dark)');
-const mittel = a => a.reduce((s, x) => s + x, 0) / a.length;
 const quantil = (a, p) => { const s = [...a].sort((x, y) => x - y); return s[Math.round((s.length - 1) * p)]; };
 const uhr = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 
-// Sommerzeit: letzter Sonntag im März bis letzter Sonntag im Oktober, je 01:00 UTC.
-const letzterSo = (j, m) => { const d = new Date(Date.UTC(j, m + 1, 0, 1)); return d.setUTCDate(d.getUTCDate() - d.getUTCDay()); };
-const grenzen = {};
-function lokal(ms) {
-  const j = new Date(ms).getUTCFullYear(), g = grenzen[j] ??= [letzterSo(j, 2), letzterSo(j, 9)];
-  return new Date(ms + (ms >= g[0] && ms < g[1] ? 2 : 1) * 36e5);   // UTC-Felder = Schweizer Zeit
-}
-
 let tage = [], heute, modus, wtag, gewaehlt = null;
 
-function baueTage(zeilen, ferien) {
-  const map = new Map();
-  for (const [ms, v] of zeilen) {
-    const d = lokal(ms), tag = d.toISOString().slice(0, 10);
-    if (!map.has(tag)) map.set(tag, { tag, wt: (d.getUTCDay() + 6) % 7, roh: new Map() });
-    map.get(tag).roh.set(d.getUTCHours() * 60 + d.getUTCMinutes(), v);
-  }
-  for (const t of map.values()) {
-    const nacht = [1380, 1410].filter(m => t.roh.has(m)).map(m => t.roh.get(m));
-    const rest = nacht.length ? mittel(nacht) : 0, ende = zu(t.wt);
-    t.fertig = nacht.length > 0;
-    t.werte = new Map();
-    for (let m = AUF; m < ende; m += 30) if (t.roh.has(m)) t.werte.set(m, Math.max(0, t.roh.get(m) - rest * (m + 15 - AUF) / (ende - AUF)));
-    t.ferien = ferien.some(([a, b]) => t.tag >= a && t.tag <= b);
-    t.sonder = SONDER.has(t.tag.slice(5));
-  }
-  return [...map.values()];
-}
 const auswahl = wt => tage.filter(t => t.fertig && !t.sonder && t.wt === wt && (modus === 'alle' || t.ferien === (modus === 'ferien')));
 
 function stunde(wt, h) {
@@ -169,14 +141,10 @@ onresize = () => { if (tage.length && innerWidth !== breite) { breite = innerWid
 dunkel.onchange = () => tage.length && zeichneWoche();
 
 (async () => {
-  const jahre = []; for (let j = 2024; j <= new Date().getFullYear(); j++) jahre.push(j);
-  const [ferien, ...csv] = await Promise.all([
-    fetch('data/ferien.json').then(r => r.json()),
-    ...jahre.map(j => fetch(`data/auslastung-${j}.csv`, { cache: 'no-cache' }).then(r => r.ok ? r.text() : ''))]);
-  const zeilen = csv.flatMap(t => t.trim().split('\n').slice(1)).map(z => { const [a, b] = z.split(','); return [Date.parse(a), +b]; }).filter(z => z[0] && !isNaN(z[1]));
-  tage = baueTage(zeilen, ferien.ferien);
+  const { zeilen, ferien } = await ladeAuslastung('no-cache');
+  tage = baueTage(zeilen, ferien);
   const letzte = zeilen.at(-1)[0], jetzt = lokal(Date.now()).toISOString().slice(0, 10), l = lokal(letzte + 18e5);
-  heute = tage.find(t => t.tag === jetzt) ?? { wt: (lokal(Date.now()).getUTCDay() + 6) % 7, werte: new Map(), ferien: ferien.ferien.some(([a, b]) => jetzt >= a && jetzt <= b) };
+  heute = tage.find(t => t.tag === jetzt) ?? { wt: (lokal(Date.now()).getUTCDay() + 6) % 7, werte: new Map(), ferien: ferien.some(([a, b]) => jetzt >= a && jetzt <= b) };
   $('stand').textContent = `Letzte Messung ${l.getUTCDate()}.${l.getUTCMonth() + 1}.${l.getUTCFullYear()}, ${uhr(l.getUTCHours() * 60 + l.getUTCMinutes())} Uhr.`;
   modus = heute.ferien ? 'ferien' : 'schule'; wtag = heute.wt;
   zeichne(); zeichneMonate();
