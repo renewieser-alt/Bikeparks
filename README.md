@@ -32,7 +32,7 @@ Skigebiete bis 110 km Luftlinie um Wil: Familienpreis (2 Erwachsene, 2 Kinder im
 Adresse: https://renewieser-alt.github.io/Bikeparks/ski/
 
 - `ski/data/gebiete.json` – Stammdaten, von Hand gepflegt: Preise mit Quelle (`preise_stand`), Kinder, Lage, Abfragequellen. `preis.fam` nur setzen, wenn der Familientarif günstiger ist als die Einzelkarten.
-- `ski/data/status.json` – schreibt die Action **Skikarte aktualisieren** (`.github/scripts/ski.py`) von November bis April dreimal täglich. Quellen: Schweiz Tourismus (`ms:`), schneehoehen.de (`sh:`), ohne API-Key.
+- `ski/data/status.json` – schreibt die Action **Skikarte aktualisieren** (`.github/scripts/ski.py`) von November bis April dreimal täglich um 07:30, 08:45 und 17:40 (Uhrzeiten in `.github/scripts/ski_plan.py`, das Verspätungen von GitHub auffängt). Quellen: Schweiz Tourismus (`ms:`), schneehoehen.de (`sh:`), ohne API-Key.
 - `fahrt` = Fahrzeit ab Wil in Minuten (OSRM, ohne Verkehr, bis zur letzten befahrbaren Strasse + 5 min, einmalig gerechnet). Für ein neues Gebiet nachtragen.
 - `berg` = Bergstation des höchsten Lifts im Umkreis (OSM, Höhe aus Terrain Tiles). Das Wetter in der Liste gilt dort, in den Details zusätzlich für den Ort.
 - `preis.mofr` / `preis.sasu` = optionale Preise nur für Montag bis Freitag bzw. Samstag/Sonntag. Sie überschreiben den Grundpreis am passenden Tag.
