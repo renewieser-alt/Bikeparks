@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d2b36">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Freizeit">
+<title>Freizeit ab Wil</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f3,#0f1519);--card:light-dark(#fff,#1a2228);--ink:light-dark(#17212a,#ebf0f3);--mut:light-dark(#5a6872,#9caab4);--line:light-dark(#d9e0e5,#2c3840);--warn:light-dark(#9a5b00,#f0b04a)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:16px/1.4 Outfit,system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:calc(env(safe-area-inset-top) + 22px) 14px calc(env(safe-area-inset-bottom) + 24px)}
+h1{margin:0 4px;font-size:26px;font-weight:800;line-height:1.15}#tag{margin:2px 4px 18px;color:var(--mut)}
+a{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px;color:inherit;text-decoration:none;min-height:104px}
+a:active{border-color:var(--mut)}:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+a>svg{flex:none;width:62px;height:62px;border-radius:15px}
+a>div{flex:1}h2{margin:0;font-size:19px;font-weight:800;line-height:1.2}
+p{margin:0}.lage{margin-top:3px}.stand{margin-top:2px;font-size:13.5px;color:var(--mut)}.stand.alt{color:var(--warn);font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h1>Freizeit ab Wil</h1><p id="tag"></p>
+<a href="../ski/" id="ski"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#14507f" d="M0 0h64v64H0z"/><path fill="#dfeaf4" d="M6 50 27 15l10 17 6-8 15 26z"/><path fill="#fff" d="m27 15-7 12 5-2 3 4 3-4 3 1z"/></svg>
+<div><h2>Skikarte</h2><p class="lage">Wird geladen …</p><p class="stand"></p></div></a>
+<a href="../" id="bike"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#1f7a4d" d="M0 0h64v64H0z"/><g fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="18" cy="40" r="10"/><circle cx="46" cy="40" r="10"/><path d="m18 40 8-16h14l-10 16zM26 24l4 16M46 40l-7-21h6M22 22h7"/></g></svg>
+<div><h2>Bikeparks</h2><p class="lage">Wird geladen …</p><p class="stand"></p></div></a>
+<a href="../skillspark/" id="skills"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#6b3fa0" d="M0 0h64v64H0z"/><path fill="#fff" d="M12 38h8v12h-8zM24 28h8v22h-8zM36 16h8v34h-8zM48 32h6v18h-6z"/></svg>
+<div><h2>Skills Park Winterthur</h2><p class="lage">Wird geladen …</p><p class="stand"></p></div></a>
+<a href="/Sonnensuche/" id="sonne"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffb000" d="M0 0h64v64H0z"/><circle cx="32" cy="32" r="11" fill="#fff"/><path stroke="#fff" stroke-width="4" stroke-linecap="round" d="M32 10v5M32 49v5M10 32h5M49 32h5M16.500 16.500l3.500 3.500M44 44l3.500 3.500M16.500 47.500 20 44M44 20l3.500-3.500"/></svg>
+<div><h2>Sonnensuche</h2><p class="lage">Wird geladen …</p><p class="stand"></p></div></a>
+</main>
+<script src="../status.js"></script>
+<script type="module">
+import { lage } from '../ski/lage.js';
+import { AUF, SONDER, zu, mittel, lokal, baueTage, ladeAuslastung } from '../skillspark/auslastung.js';
+const json = u => fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw Error(`${u}: ${r.status}`); return r.json(); });
+const jetzt = new Date(), hier = lokal(+jetzt), heute = hier.toISOString().slice(0, 10), minute = hier.getUTCHours() * 60 + hier.getUTCMinutes();
+const uhr = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+document.getElementById('tag').textContent = jetzt.toLocaleDateString('de-CH', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Zurich' });
+
+/* Zeigt den Stand der Daten, ab maxH Stunden als veraltet */
+function stand(ms, maxH) {
+  const d = lokal(ms), tag = d.toISOString().slice(0, 10), gestern = lokal(+jetzt - 864e5).toISOString().slice(0, 10), alt = jetzt - ms > maxH * 36e5;
+  const wann = (tag === heute ? 'heute' : tag === gestern ? 'gestern' : `${d.getUTCDate()}.${d.getUTCMonth() + 1}.`) + ', ' + uhr(d.getUTCHours() * 60 + d.getUTCMinutes());
+  return [(alt ? 'Veraltet, Stand ' : 'Stand ') + wann, alt];
+}
+async function zeile(id, lade) {
+  const [l, s] = document.querySelectorAll(`#${id} p`);
+  try { const [text, st] = await lade(); l.textContent = text; if (st) { s.textContent = st[0]; s.classList.toggle('alt', !!st[1]); } }
+  catch (e) { console.error(e); l.textContent = 'Stand nicht verfügbar'; }
+}
+
+zeile('ski', async () => {
+  const [g, s] = await Promise.all([json('../ski/data/gebiete.json'), json('../ski/data/status.json')]);
+  const n = g.gebiete.filter(x => ['voll', 'teil'].includes(lage(s.gebiete[x.id] ?? {}, heute).k)).length;
+  const saison = [11, 12, 1, 2, 3, 4].includes(+heute.slice(5, 7));       // nur dann läuft die Abfrage
+  return [n || saison ? `${n} von ${g.gebiete.length} Gebieten offen` : 'Saisonpause', stand(Date.parse(s.stand), saison ? 18 : Infinity)];
+});
+zeile('bike', async () => {
+  const [p, s] = await Promise.all([json('../data/parks.json'), json('../data/status.json')]);
+  const tag = new Date(); tag.setHours(0, 0, 0, 0);
+  return [`${p.parks.filter(x => parkStatus(x, s.parks[x.id], tag).open).length} von ${p.parks.length} Parks offen`, stand(Date.parse(s.geprueft), 48)];
+});
+zeile('skills', async () => {
+  const { zeilen, ferien } = await ladeAuslastung('no-cache'), tage = baueTage(zeilen, ferien);
+  const wt = (hier.getUTCDay() + 6) % 7, frei = ferien.some(([a, b]) => heute >= a && heute <= b), ende = zu(wt);
+  const st = stand(zeilen.at(-1)[0] + 18e5, 36);
+  if (SONDER.has(heute.slice(5))) return ['Heute besondere Öffnungszeiten', st];
+  if (minute >= ende) return ['Heute geschlossen', st];
+  const m = Math.max(AUF, Math.floor(minute / 30) * 30);
+  const werte = tage.filter(t => t.fertig && !t.sonder && t.wt === wt && t.ferien === frei && t.werte.has(m)).map(t => t.werte.get(m));
+  const typ = werte.length ? `typisch ${Math.round(mittel(werte))}\u00a0% voll` : 'keine Vergleichswerte';
+  return [minute < AUF ? `Ab ${uhr(AUF)} offen, ${typ}` : `Jetzt ${typ}`, st];
+});
+zeile('sonne', async () => {
+  const w = await json('https://api.open-meteo.com/v1/forecast?latitude=47.46&longitude=9.05&hourly=sunshine_duration&forecast_days=2&timezone=Europe%2FZurich');
+  const std = f => Math.round(w.hourly.time.reduce((s, t, i) => s + (f(t, i) ? w.hourly.sunshine_duration[i] ?? 0 : 0), 0) / 3600);
+  // Der Wert einer Stunde gilt für die vorangehende Stunde
+  const jetztT = `${heute}T${uhr(minute)}`, rest = std(t => t.startsWith(heute) && t > jetztT), morgen = std(t => !t.startsWith(heute));
+  return [`Wil: heute noch ${rest}\u00a0h, morgen ${morgen}\u00a0h`, ['Sonnenstunden, Prognose Open-Meteo', false]];
+});
+// Als App auf dem Startbildschirm bleibt die Seite offen, darum beim Zurückkehren neu laden
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - jetzt > 10 * 6e4) location.reload(); });
+</script>
+</body>
+</html>
