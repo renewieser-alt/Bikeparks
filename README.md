@@ -36,7 +36,7 @@ Adresse: https://renewieser-alt.github.io/Bikeparks/ski/
 - `fahrt` = Fahrzeit ab Wil in Minuten (OSRM, ohne Verkehr, bis zur letzten befahrbaren Strasse + 5 min, einmalig gerechnet). Für ein neues Gebiet nachtragen.
 - `berg` = Bergstation des höchsten Lifts im Umkreis (OSM, Höhe aus Terrain Tiles). Das Wetter in der Liste gilt dort, in den Details zusätzlich für den Ort.
 - `preis.mofr` / `preis.sasu` = optionale Preise nur für Montag bis Freitag bzw. Samstag/Sonntag. Sie überschreiben den Grundpreis am passenden Tag.
-- Sonne, Wind und Neuschnee für heute plus 3 Tage lädt der Browser direkt von Open-Meteo (ohne Key, 3 h im Browser zwischengespeichert).
+- Sonne, Wind und Neuschnee für heute plus 3 Tage lädt der Browser direkt von Open-Meteo (ohne Key, 3 h im Browser zwischengespeichert). Der Wind ist die stärkste Böe von 8 bis 17 Uhr aus den Stundenwerten, angezeigt ab 50 km/h.
 - Preise vor jeder Saison neu recherchieren.
 
 ## Skills Park Auslastung (`skillspark/`)
