@@ -1,7 +1,7 @@
 name: Skikarte aktualisieren
 # Liest im Winter dreimal täglich Schneehöhe, Lifte und Pisten und schreibt ski/data/status.json.
-# GitHub startet geplante Läufe Stunden zu spät. Darum starten sie rund um die Uhr, und ski_plan.py wartet
-# auf die eigentlichen Uhrzeiten (dort unter ZEITEN) oder endet sofort, wenn nichts zu tun ist.
+# Pünktlich gestartet wird er von aussen (workflow_dispatch) durch das Google-Skript tools/waechter.gs.
+# Der Zeitplan hier ist nur Reserve, weil GitHub ihn Stunden zu spät oder gar nicht ausführt, siehe ski_plan.py.
 on:
   schedule:
     - cron: '23 */2 * 11,12,1-4 *'
