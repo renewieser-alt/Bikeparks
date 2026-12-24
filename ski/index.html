@@ -119,25 +119,31 @@ FX=daten.eur_chf;
 /* Tage: heute + 3. Wetter von Open-Meteo, Preise je nach Wochentag (mofr/sasu überschreiben den Grundpreis) */
 const TAGE=[0,1,2,3].map(i=>{const d=new Date(heute+'T12:00:00');d.setDate(d.getDate()+i);const w=d.getDay();
   return{i,iso:d.toLocaleDateString('sv-SE'),we:w===0||w===6,kurz:i===0?'Heute':d.toLocaleDateString('de-CH',{weekday:'short'}).replace('.',''),dat:`${d.getDate()}.${d.getMonth()+1}.`}});
-let T=0,W={},WT={};
+let T=0,W={},WT={},HOEHE={};
 function preisTag(p,we){const o=we?p.sasu:p.mofr;if(!o)return p;const q={...p,...o};if(o.erw!=null&&o.fam==null)delete q.fam;if(!('art' in o))delete q.art;return q}
 function rechne(){for(const g of G){const p=preisTag(g.preis,TAGE[T].we),f=p.cur==='EUR'?FX:1;g.pt=p;g.fam=Math.round((p.fam??2*p.erw+p.k6+p.k9)*f)}}
 G=daten.gebiete.map(g=>{const s=status.gebiete[g.id]||{};return{...g,s,l:lage(s,heute)}});rechne();
 const hm=m=>m==null?'':m<60?`${m} min`:`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')} h`;
 const WICON=c=>c==null?'':c<=1?'☀️':c<=2?'🌤️':c===3?'☁️':c<=48?'🌫️':c<=67||c>=80&&c<=82?'🌧️':c<=77||c>=85&&c<=86?'🌨️':'⛈️';
 const wtag=(g,t=T)=>W[g.id]?.[t];
-const wtxt=w=>!w?'':`${WICON(w.code)} ${zahl(w.sonne)} h Sonne`+(w.boe>=50?` · 💨 ${w.boe} km/h`:'');
+const wtxt=w=>!w?'':`${WICON(w.code)} ${zahl(w.sonne)} h Sonne`+(w.boe>=50?` · 💨 Böen ${w.boe} km/h`:'');
+/* Stärkste Böe während des Skibetriebs. Das Tagesmaximum von Open-Meteo enthält auch die Nacht.
+   Stundenwerte gelten für die Stunde davor, 9 bis 17 deckt also 8 bis 17 Uhr ab. */
+function boenTag({elevation,daily,hourly}){
+  const boe=daily.time.map(tag=>Math.max(0,...hourly.time.flatMap((z,i)=>z.startsWith(tag)&&+z.slice(11,13)>=9&&+z.slice(11,13)<=17?[hourly.wind_gusts_10m[i]??0]:[])));
+  return{elevation,daily:{...daily,boe}};
+}
 async function wetter(){
   /* Pro Gebiet der Ort und, falls bekannt, die Bergstation. In der Liste zählt der Berg (dort fährt man Ski). */
   const P=[];for(const g of daten.gebiete){P.push([g.id,'tal',g.lat,g.lon]);if(g.berg)P.push([g.id,'berg',g.berg.lat,g.berg.lon])}
   const u=`https://api.open-meteo.com/v1/forecast?latitude=${P.map(p=>p[2]).join(',')}&longitude=${P.map(p=>p[3]).join(',')}`+
-    '&daily=weather_code,sunshine_duration,wind_gusts_10m_max,temperature_2m_max,snowfall_sum&forecast_days=4&timezone=Europe%2FZurich';
-  const key='wetter2',alt=store.get(key,null);
+    '&daily=weather_code,sunshine_duration,temperature_2m_max,snowfall_sum&hourly=wind_gusts_10m&forecast_days=4&timezone=Europe%2FZurich';
+  const key='wetter3',alt=store.get(key,null);
   let r=alt&&Date.now()-alt.t<3*3600e3&&alt.tag===heute&&alt.n===P.length?alt.r:null;
-  if(!r){r=await fetch(u).then(x=>x.ok?x.json():null).catch(()=>null);if(Array.isArray(r))store.set(key,{t:Date.now(),tag:heute,n:P.length,r});else if(r&&!Array.isArray(r))r=[r]}
+  if(!r){r=await fetch(u).then(x=>x.ok?x.json():null).catch(()=>null);if(r&&!Array.isArray(r))r=[r];if(Array.isArray(r)){r=r.map(boenTag);store.set(key,{t:Date.now(),tag:heute,n:P.length,r})}}
   if(!Array.isArray(r))return;
   const T2={};
-  P.forEach(([id,art],i)=>{const d=r[i]?.daily;if(!d)return;(T2[id]??={})[art]=d.time.map((_,k)=>({code:d.weather_code[k],sonne:Math.round((d.sunshine_duration[k]||0)/360)/10,boe:Math.round(d.wind_gusts_10m_max[k]||0),tmax:Math.round(d.temperature_2m_max[k]),schnee:Math.round(d.snowfall_sum[k]||0)}))});
+  P.forEach(([id,art],i)=>{const d=r[i]?.daily;if(!d)return;if(art==='tal')HOEHE[id]=r[i].elevation;(T2[id]??={})[art]=d.time.map((_,k)=>({code:d.weather_code[k],sonne:Math.round((d.sunshine_duration[k]||0)/360)/10,boe:Math.round(d.boe[k]||0),tmax:Math.round(d.temperature_2m_max[k]),schnee:Math.round(d.snowfall_sum[k]||0)}))});
   for(const[id,x]of Object.entries(T2)){W[id]=x.berg||x.tal;if(x.berg&&x.tal)WT[id]=x.tal}
   zeichne();if(gewaehlt)zeige(gewaehlt);
 }
@@ -172,7 +178,7 @@ function details(g){
   <div class="lage"><i class="punkt" style="--c:${FARBE[g.l.k]}"></i><span>${esc(g.l.t)}${frisch(g)?esc(zustand):''}</span><span class="lp">${art(g)}CHF ${g.fam}<small> Familie</small></span></div>
   ${da?`<div class="werte"><div><b>${s.berg==null?'–':s.berg+' cm'}</b><span>Schnee oben${s.tal!=null?`, unten ${s.tal}`:''}</span></div><div><b>${paar(s.lifte_offen,s.lifte)}</b><span>Lifte offen</span></div><div><b>${paar(s.km_offen,s.km)}</b><span>Pisten-km offen</span></div></div>
   <div class="small" style="margin-top:6px">${s.neu?`Neuschnee ${s.neu} cm. `:''}Gemeldet ${s.gemeldet?zeit(s.gemeldet):'ohne Datum'}, ${q==='ms'?'Schweiz Tourismus':'schneehoehen.de'}.${s.fehler?' Letzte Abfrage gescheitert, Werte können veraltet sein.':''}</div>`:'<div class="small">Das Gebiet meldet zurzeit keine Schnee- und Liftdaten. Vor der Fahrt anrufen oder auf der Website nachsehen.</div>'}
-  ${W[g.id]?`${g.berg&&WT[g.id]?`<div class="small" style="margin-top:10px"><b>Am Berg</b>, ${zahl(g.berg.ele)} m ü. M.</div>`:''}<div class="wetter">${W[g.id].map((w,i)=>`<div class="${i===T?'an':''}">${TAGE[i].kurz}<b>${WICON(w.code)}</b>${zahl(w.sonne)} h Sonne<br>${w.tmax}°${w.schnee?` · ${w.schnee} cm Neuschnee`:''}${w.boe>=50?`<br>💨 ${w.boe} km/h`:''}</div>`).join('')}</div>${WT[g.id]?`<div class="small" style="margin-top:8px"><b>Im Tal</b> (Ort)</div><div class="wetter tal">${WT[g.id].map((w,i)=>`<div class="${i===T?'an':''}">${WICON(w.code)} ${zahl(w.sonne)} h<br>${w.tmax}°</div>`).join('')}</div>`:''}<div class="small" style="margin-top:4px">Open-Meteo${g.berg?', Berg = Bergstation des höchsten Lifts':', Wetter im Ort'}. Ab übermorgen nur Tendenz.</div>`:''}
+  ${W[g.id]?`${g.berg&&WT[g.id]?`<div class="small" style="margin-top:10px"><b>Am Berg</b>, ${zahl(g.berg.ele)} m ü. M.</div>`:''}<div class="wetter">${W[g.id].map((w,i)=>`<div class="${i===T?'an':''}">${TAGE[i].kurz}<b>${WICON(w.code)}</b>${zahl(w.sonne)} h Sonne<br>${w.tmax}°${w.schnee?` · ${w.schnee} cm Neuschnee`:''}${w.boe>=50?`<br>💨 Böen<br>${w.boe} km/h`:''}</div>`).join('')}</div>${WT[g.id]?`<div class="small" style="margin-top:8px"><b>Im Tal</b> (Ort)</div><div class="wetter tal">${WT[g.id].map((w,i)=>`<div class="${i===T?'an':''}">${WICON(w.code)} ${zahl(w.sonne)} h<br>${w.tmax}°</div>`).join('')}</div>`:''}<div class="small" style="margin-top:4px">Open-Meteo${g.berg?', Berg = Bergstation des höchsten Lifts':HOEHE[g.id]!=null?`, Wetter auf ${zahl(Math.round(HOEHE[g.id]/10)*10)} m Höhe`:''}. Böen = stärkste Windspitze von 8 bis 17 Uhr, ab 50 km/h angezeigt. Ab übermorgen nur Tendenz.</div>`:''}
   <dl><dt>Familie</dt><dd><big>${art(g)}CHF ${g.fam}</big> <span class="small">pro Tag</span>${g.preis.mofr||g.preis.sasu?`<div class="small">Preis für ${TAGE[T].we?'Samstag/Sonntag':'Montag bis Freitag'} (${TAGE[T].kurz})</div>`:''}<div>${eur?'EUR':'CHF'}: Erwachsene ${geld(p.erw)}, ${kind}${p.fam?`. Familientarif ${geld(p.fam)}`:''}</div>${p.info?`<div class="small">${esc(p.info)}</div>`:''}<div class="small">Quelle: ${esc(p.quelle)}</div></dd>
   <dt>Kinder</dt><dd><b>${{top:'Sehr geeignet',gut:'Gut geeignet',mittel:'Teilweise geeignet',unbekannt:'Keine Bewertung gefunden'}[k.stufe]}</b>${k.text?`<div>${esc(k.text)}</div>`:''}${plus.length?`<div class="small">${plus.map(esc).join(' · ')}</div>`:''}
   ${n?`<div class="balken" aria-hidden="true"><i style="--n:${n[0]};background:#2f7fd0"></i><i style="--n:${n[1]};background:#cf3f3a"></i><i style="--n:${n[2]};background:#4a4f57"></i></div><div class="small">${Math.round(n[0]/summe*100)} % leicht (${geld(n[0])} km), ${geld(n[1])} km mittel, ${geld(n[2])} km schwer</div>`:''}</dd>
