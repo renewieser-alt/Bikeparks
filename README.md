@@ -12,7 +12,7 @@ Panorama und Karte zeigen den Berg oben (`panorama.nord` = Himmelsrichtung, die 
 
 Die Karte daneben (`plan3d.js`) zeichnet MapLibre im Browser: 3D-Gelände, Höhenlinien, Pfeile in Fahrtrichtung, in CH/AT auch Luftbild. Alles ohne API-Key:
 OpenFreeMap (Vektorkarte), Terrain Tiles (Höhen), swisstopo und basemap.at (Luftbild). MapLibre liegt in `vendor/maplibre` und lädt erst beim Öffnen der Karte.
-Stile: Comic (Standard, `comic.js`, Bäume und Häuser werden im Browser gestreut), Relief, Luftbild. Schrift «Patrick Hand» (OFL) in `vendor/patrick-hand`.
+Stile: Comic (Standard, `comic.js`, Gebäude und POIs aus der Karte ab Zoom 13, Bäume werden im Browser gestreut), Relief, Luftbild. Schrift «Patrick Hand» (OFL) in `vendor/patrick-hand`.
 
 - `data/lines/quellen.json` – offizielle Angaben der Parks (Farbe/Stufe, Länge, Nummer, Schreibweisen). Von Hand gepflegt, geht OSM immer vor.
 - `data/lines/<park-id>.json` und `.webp` – erzeugt, nicht von Hand ändern.
