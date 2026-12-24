@@ -3,6 +3,7 @@
 Quellen je Gebiet stehen in ski/data/gebiete.json unter "quellen", die erste mit aktuellen Daten gewinnt:
   ms:<id>    Schneebericht von Schweiz Tourismus (snow.myswitzerland.com)
   sh:<slug>  schneehoehen.de
+Steht bei einem Gebiet "km_web", kommen die Pisten-km von dessen eigener Website, sofern sie lesbar sind.
 Fällt eine Abfrage aus, bleiben die letzten Werte stehen und "fehler" sagt warum.
 Aufruf: python3 .github/scripts/ski.py [gebiet-id ...]
 """
@@ -66,6 +67,11 @@ def iso(s, fmt):
         return None
 
 
+def pisten_summe(s):
+    """Offene km laut Pistenliste von Schweiz Tourismus (ohne Loipen und Schlittelwege)."""
+    return round(sum(float(x) for x in re.findall(r"\|Typ: [^|]*Piste[^|]*\|Zustand: [^|]*\|([\d.]+)/[\d.]+ km offen", s)), 1)
+
+
 def lies_ms(s):
     if "Schneebericht " not in s:
         raise ValueError("Seite nicht erkannt")
@@ -75,6 +81,9 @@ def lies_ms(s):
         return d
     lo, lt = paar(feld(s, r"Anlagen \(heute offen/total\)"))
     ko, kt = paar(feld(s, r"Pisten \(heute offen/total\)"))
+    if ko == 0 and lo:                      # manche Gebiete melden total 0 km, obwohl einzelne Pisten offen sind
+        ko = min(pisten_summe(s), kt or 0)
+        ko = int(ko) if ko == int(ko) else ko
     m = re.search(r"Letzte Aktualisierung: ([\d.]+, [\d:]+)", s)
     return d | {
         "lifte_offen": lo, "lifte": lt, "km_offen": ko, "km": kt,
@@ -97,6 +106,24 @@ def lies_sh(s):
         "gemeldet": (iso(m and m[1], "%d.%m.%Y") or "")[:10] or None}
 
 
+def lies_km_web(seite):
+    """Pisten-km von der Website des Gebiets, z.B. 'Pisten|(8,1/30,1km)' -> (8.1, 30.1)"""
+    ko, kt = paar(feld(text(seite), "Pisten"))
+    if ko is None or not kt or ko > kt:
+        raise ValueError("Pisten-km nicht gefunden")
+    return {"km_offen": ko, "km": kt, "km_quelle": "web"}
+
+
+def km_web(gebiet):
+    if "km_web" not in gebiet:
+        return {}
+    try:
+        return lies_km_web(laden(gebiet["km_web"]))
+    except (OSError, ValueError) as e:
+        print(f"::warning::{gebiet['id']}: Pisten-km der Website nicht lesbar, nehme die Hauptquelle ({e})")
+        return {}
+
+
 def pruefe(gebiet, alt):
     jetzt = datetime.now(ZEIT).isoformat(timespec="minutes")
     rest, fehler = {}, []
@@ -109,7 +136,7 @@ def pruefe(gebiet, alt):
             continue
         d = {k: v for k, v in d.items() if v is not None}
         if "lifte_offen" in d or "km_offen" in d:
-            return rest | d | {"quelle": q, "geprueft": jetzt}
+            return rest | d | km_web(gebiet) | {"quelle": q, "geprueft": jetzt}
         rest |= d
     if fehler:                              # Abfrage gescheitert: letzte Werte behalten
         return alt | {"geprueft": jetzt, "fehler": "; ".join(fehler)}
