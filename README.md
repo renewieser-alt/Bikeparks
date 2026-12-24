@@ -43,7 +43,8 @@ Adresse: https://renewieser-alt.github.io/Bikeparks/ski/
 Wann der Skills Park Winterthur leer oder voll ist: typische Woche, heutiger Verlauf, Monate, getrennt nach Schulzeit und Schulferien.
 Adresse: https://renewieser-alt.github.io/Bikeparks/skillspark/
 
-- `skillspark/data/auslastung-JJJJ.csv` – 30-Minuten-Mittelwerte in Prozent (Zeit in UTC, Rohwerte ohne Korrektur), schreibt die Action **Skills Park Auslastung** (`.github/scripts/skillspark.py`) fünfmal täglich. Quelle ist die öffentliche Anzeige auf skillspark.ch; sie liefert auch vergangene Werte, darum holt jeder Lauf Verpasstes nach.
+- `skillspark/data/auslastung-JJJJ.csv` – 30-Minuten-Mittelwerte in Prozent (Zeit in UTC, Rohwerte ohne Korrektur), schreibt die Action **Skills Park Auslastung** (`.github/scripts/skillspark.py`) tagsüber stündlich (GitHub lässt geplante Läufe teils aus). Quelle ist die öffentliche Anzeige auf skillspark.ch; sie liefert auch vergangene Werte, darum holt jeder Lauf Verpasstes nach.
+- `skillspark/data/oeffnungszeiten.json` – Sonderöffnungszeiten, liest dieselbe Action von skillspark.ch: jährliche Feiertage und datierte Hinweise, `null` = geschlossen.
 - `skillspark/data/ferien.json` – Schulferien Winterthur, von Hand gepflegt, reicht bis August 2029.
 - Der Zähler verpasst Eintritte und steht abends oft unter null. Die Seite verteilt diese Abweichung gleichmässig über den Tag.
 

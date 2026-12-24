@@ -38,23 +38,24 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg text{fill:var(--
 <div class="wahl" id="modus" role="group" aria-label="Zeitraum">
 <button data-m="schule">Schulzeit</button><button data-m="ferien">Schulferien</button><button data-m="alle">Alle Tage</button>
 </div>
+<section><h2 id="offen"></h2><p class="mut" id="bald" style="margin-bottom:0"></p></section>
 <section><h2 id="tt"></h2><p class="mut" id="tu"></p>
 <div class="wahl" id="tage" role="group" aria-label="Wochentag"></div>
 <div id="wert" aria-live="polite"></div><div id="kurve"></div><div class="leg" id="leg"></div></section>
 <section><h2>Typische Woche</h2><p class="mut">Mittlere Auslastung in Prozent pro Stunde. Tippe auf ein Feld für Details.</p>
 <table id="woche"></table><p id="detail" aria-live="polite"></p></section>
 <section><h2>Verlauf nach Monat</h2><p class="mut">Mittlere Auslastung während der Öffnungszeiten in Prozent, alle Tage.</p><div id="monate"></div></section>
-<section><h2>Zu den Daten</h2><p class="mut" style="margin-bottom:0">Quelle ist die öffentliche Anzeige des Skills Park (100 % = 500 Personen im Sportbereich, ohne Bistro). Der Zähler erfasst nicht jeden Eintritt und steht nach Ladenschluss oft unter null. Diese Abweichung ist hier gleichmässig über den Tag verteilt herausgerechnet, Abendwerte sind deshalb Näherungen. Der laufende Tag ist nicht korrigiert. Tage mit verkürzter Öffnung (24., 25. und 31. Dezember, 1. Januar, 1. August) fehlen in den typischen Werten. Schulferien nach Plan der Stadt Winterthur. Am Sonntag von 10 bis 12 Uhr ist der Park für Kinder bis 6 Jahre reserviert.</p></section>
+<section><h2>Zu den Daten</h2><p class="mut" style="margin-bottom:0">Quelle ist die öffentliche Anzeige des Skills Park (100 % = 500 Personen im Sportbereich, ohne Bistro). Der Zähler erfasst nicht jeden Eintritt und steht nach Ladenschluss oft unter null. Diese Abweichung ist hier gleichmässig über den Tag verteilt herausgerechnet, Abendwerte sind deshalb Näherungen. Der laufende Tag ist nicht korrigiert. Sonderöffnungszeiten kommen von skillspark.ch, die jährlichen Feiertage gelten auch rückwirkend. Solche Tage fehlen in den typischen Werten. Schulferien nach Plan der Stadt Winterthur. Am Sonntag von 10 bis 12 Uhr ist der Park für Kinder bis 6 Jahre reserviert.</p></section>
 </main>
 <script type="module">
-import { AUF, zu, mittel, lokal, baueTage, ladeAuslastung } from './auslastung.js';
+import { AUF, zu, uhr, mittel, lokal, wochentag, offen, istSonder, spanne, baueTage, ladeAuslastung } from './auslastung.js';
 const $ = id => document.getElementById(id);
 const TAGE = ['Mo','Di','Mi','Do','Fr','Sa','So'], LANG = ['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
 const MON = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
 const RAMPE = ['#cce3fd','#b6d5f8','#9dc8f7','#84b9f3','#6aabf1','#519ced','#338ced','#257de0','#2370cd','#1b64be','#1757ac','#0f4a96','#0e3d7e'];
 const dunkel = matchMedia('(prefers-color-scheme: dark)');
 const quantil = (a, p) => { const s = [...a].sort((x, y) => x - y); return s[Math.round((s.length - 1) * p)]; };
-const uhr = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+const datum = tag => `${+tag.slice(8)}.${+tag.slice(5, 7)}.`;
 
 let tage = [], heute, modus, wtag, gewaehlt = null;
 
@@ -88,33 +89,44 @@ function zeichneWoche() {
 }
 
 function zeichneTag() {
-  const istHeute = wtag === heute.wt, B = $('kurve').clientWidth, H = 230, L = 34, R = 10, O = 12, U = 26, ende = zu(wtag);
+  const istHeute = wtag === heute.wt, B = $('kurve').clientWidth, H = 230, L = 34, R = 10, O = 12, U = 26, sonder = istHeute && istSonder(heute.tag), ende = sonder ? offen(heute.tag)?.[1] ?? AUF : zu(wtag);
   $('tage').innerHTML = TAGE.map((t, i) => `<button data-t="${i}" aria-pressed="${i === wtag}" aria-label="${LANG[i]}">${t}</button>`).join('');
-  const typ = [], tg = auswahl(wtag);
+  const typ = [], tg = sonder ? tage.filter(t => t.fertig && t.tag !== heute.tag && t.tag.slice(5) === heute.tag.slice(5)) : auswahl(wtag);
   for (let m = AUF; m < ende; m += 30) { const a = tg.filter(t => t.werte.has(m)).map(t => t.werte.get(m)); if (a.length) typ.push([m, mittel(a), quantil(a, .1), quantil(a, .9)]); }
   const ist = istHeute ? [...heute.werte].sort((a, b) => a[0] - b[0]) : [];
   $('tt').textContent = istHeute ? `Heute, ${LANG[wtag]}` : LANG[wtag];
-  $('tu').textContent = `Typischer Verlauf (${mname[modus]}, ${tg.length} Tage)${ist.length ? ' und Messung von heute' : ''}, Auslastung in Prozent.`;
+  $('tu').textContent = (sonder ? `Sonderöffnungszeiten, darum Vergleich mit dem ${datum(heute.tag)} der Vorjahre (${tg.map(t => t.tag.slice(0, 4)).join(', ') || 'noch keine Daten'})` : `Typischer Verlauf (${mname[modus]}, ${tg.length} Tage)`) + `${ist.length ? ' und Messung von heute' : ''}, Auslastung in Prozent.`;
   const max = Math.max(100, ...typ.map(t => t[3]), ...ist.map(t => t[1])), x = m => L + (m - AUF) / (1320 - AUF) * (B - L - R), y = v => O + (1 - v / max) * (H - O - U);
   const linie = a => a.map(([m, v], i) => `${i ? 'L' : 'M'}${x(m + 15).toFixed(1)} ${y(v).toFixed(1)}`).join('');
   let s = `<svg viewBox="0 0 ${B} ${H}" role="img" aria-label="Verlauf ${LANG[wtag]}, die Werte stehen auch in der Tabelle Typische Woche">`;
   for (const v of [0, 50, 100]) s += `<line x1="${L}" x2="${B - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
   for (let h = 10; h <= 22; h += 2) s += `<text x="${x(h * 60)}" y="${H - 6}" text-anchor="${h === 22 ? 'end' : 'middle'}">${h}</text>`;
+  if (sonder && ende > AUF && ende < 1320) s += `<line x1="${x(ende)}" x2="${x(ende)}" y1="${O}" y2="${H - U}" stroke="var(--mut)" stroke-dasharray="4 4"/><text x="${x(ende) + 6}" y="${O + 16}">zu ab ${uhr(ende)}</text>`;
   if (typ.length) s += `<path d="${linie(typ.map(t => [t[0], t[3]]))}${linie(typ.map(t => [t[0], t[2]]).reverse()).replace('M', 'L')}Z" fill="var(--band)"/><path d="${linie(typ)}" fill="none" stroke="var(--mut)" stroke-width="2"/>`;
   if (ist.length) { const e = ist.at(-1); s += `<path d="${linie(ist)}" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linejoin="round"/><circle cx="${x(e[0] + 15)}" cy="${y(e[1])}" r="5" fill="var(--acc)" stroke="var(--card)" stroke-width="2"/>`; }
   $('kurve').innerHTML = s + `<line id="faden" y1="${O}" y2="${H - U}" stroke="var(--mut)" visibility="hidden"/></svg>`;
-  $('leg').innerHTML = (ist.length ? '<span><i class="a"></i>heute gemessen</span>' : '') + '<span><i></i>typisch</span><span><i class="b"></i>8 von 10 Tagen</span>';
+  $('leg').innerHTML = (ist.length ? '<span><i class="a"></i>heute gemessen</span>' : '') + (sonder ? '<span><i></i>Schnitt Vorjahre</span><span><i class="b"></i>Spanne Vorjahre</span>' : '<span><i></i>typisch</span><span><i class="b"></i>8 von 10 Tagen</span>');
   const zeige = m => {
     const t = typ.find(t => t[0] === m), i = ist.find(t => t[0] === m);
-    $('wert').textContent = `${uhr(m)} Uhr: ` + [i && `heute ${Math.round(i[1])} %`, t && `typisch ${Math.round(t[1])} % (${Math.round(t[2])} bis ${Math.round(t[3])} %)`].filter(Boolean).join(', ');
+    $('wert').textContent = `${uhr(m)} Uhr: ` + [i && `heute ${Math.round(i[1])} %`, t && `${sonder ? 'Vorjahre' : 'typisch'} ${Math.round(t[1])} % (${Math.round(t[2])} bis ${Math.round(t[3])} %)`].filter(Boolean).join(', ');
   };
-  if (ist.length) zeige(ist.at(-1)[0]); else if (typ.length) { const t = typ.reduce((a, b) => b[1] > a[1] ? b : a); $('wert').textContent = `Am vollsten um ${uhr(t[0])} Uhr mit typisch ${Math.round(t[1])} %`; } else $('wert').textContent = 'Für diese Auswahl gibt es noch keine Daten.';
+  if (ist.length) zeige(ist.at(-1)[0]); else if (typ.length) { const t = typ.reduce((a, b) => b[1] > a[1] ? b : a); $('wert').textContent = `Am vollsten um ${uhr(t[0])} Uhr mit ${sonder ? 'im Schnitt' : 'typisch'} ${Math.round(t[1])} %`; } else $('wert').textContent = 'Für diese Auswahl gibt es noch keine Daten.';
   const svg = $('kurve').firstChild;
   svg.onpointermove = svg.onpointerdown = e => {
     const b = svg.getBoundingClientRect(), m = Math.floor((AUF + ((e.clientX - b.left) / b.width * B - L) / (B - L - R) * (1320 - AUF)) / 30) * 30;
     if (m < AUF || m >= ende) return;
     const f = $('faden'); f.setAttribute('x1', x(m + 15)); f.setAttribute('x2', x(m + 15)); f.setAttribute('visibility', 'visible'); zeige(m);
   };
+}
+
+function zeichneZeiten() {
+  const o = offen(heute.tag), liste = [];
+  $('offen').textContent = o ? `Heute geöffnet ${spanne(o)}` : 'Heute geschlossen';
+  for (let i = 1; i <= 14; i++) {
+    const tag = new Date(Date.parse(heute.tag) + i * 864e5).toISOString().slice(0, 10);
+    if (istSonder(tag)) liste.push(`${TAGE[wochentag(tag)]} ${datum(tag)} ${spanne(offen(tag))}`);
+  }
+  $('bald').textContent = (istSonder(heute.tag) ? 'Sonderöffnungszeiten. ' : '') + (liste.length ? 'Demnächst anders als üblich: ' + liste.join(', ') + '.' : '');
 }
 
 function zeichneMonate() {
@@ -144,10 +156,10 @@ dunkel.onchange = () => tage.length && zeichneWoche();
   const { zeilen, ferien } = await ladeAuslastung('no-cache');
   tage = baueTage(zeilen, ferien);
   const letzte = zeilen.at(-1)[0], jetzt = lokal(Date.now()).toISOString().slice(0, 10), l = lokal(letzte + 18e5);
-  heute = tage.find(t => t.tag === jetzt) ?? { wt: (lokal(Date.now()).getUTCDay() + 6) % 7, werte: new Map(), ferien: ferien.some(([a, b]) => jetzt >= a && jetzt <= b) };
+  heute = tage.find(t => t.tag === jetzt) ?? { tag: jetzt, wt: (lokal(Date.now()).getUTCDay() + 6) % 7, werte: new Map(), ferien: ferien.some(([a, b]) => jetzt >= a && jetzt <= b) };
   $('stand').textContent = `Letzte Messung ${l.getUTCDate()}.${l.getUTCMonth() + 1}.${l.getUTCFullYear()}, ${uhr(l.getUTCHours() * 60 + l.getUTCMinutes())} Uhr.`;
   modus = heute.ferien ? 'ferien' : 'schule'; wtag = heute.wt;
-  zeichne(); zeichneMonate();
+  zeichneZeiten(); zeichne(); zeichneMonate();
 })().catch(e => { console.error(e); $('stand').textContent = 'Die Daten konnten nicht geladen werden.'; });
 </script>
 </body>

@@ -40,10 +40,9 @@ p{margin:0}.lage{margin-top:3px}.stand{margin-top:2px;font-size:13.5px;color:var
 <script src="../status.js"></script>
 <script type="module">
 import { lage } from '../ski/lage.js';
-import { AUF, SONDER, zu, mittel, lokal, baueTage, ladeAuslastung } from '../skillspark/auslastung.js';
+import { AUF, uhr, mittel, offen, istSonder, spanne, lokal, baueTage, ladeAuslastung } from '../skillspark/auslastung.js';
 const json = u => fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw Error(`${u}: ${r.status}`); return r.json(); });
 const jetzt = new Date(), hier = lokal(+jetzt), heute = hier.toISOString().slice(0, 10), minute = hier.getUTCHours() * 60 + hier.getUTCMinutes();
-const uhr = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 document.getElementById('tag').textContent = jetzt.toLocaleDateString('de-CH', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Zurich' });
 
 /* Zeigt den Stand der Daten, ab maxH Stunden als veraltet */
@@ -71,10 +70,10 @@ zeile('bike', async () => {
 });
 zeile('skills', async () => {
   const { zeilen, ferien } = await ladeAuslastung('no-cache'), tage = baueTage(zeilen, ferien);
-  const wt = (hier.getUTCDay() + 6) % 7, frei = ferien.some(([a, b]) => heute >= a && heute <= b), ende = zu(wt);
+  const wt = (hier.getUTCDay() + 6) % 7, frei = ferien.some(([a, b]) => heute >= a && heute <= b), zeit = offen(heute);
   const st = stand(zeilen.at(-1)[0] + 18e5, 36);
-  if (SONDER.has(heute.slice(5))) return ['Heute besondere Öffnungszeiten', st];
-  if (minute >= ende) return ['Heute geschlossen', st];
+  if (!zeit || minute >= zeit[1]) return ['Heute geschlossen', st];
+  if (istSonder(heute)) return [minute < zeit[0] ? `Heute nur ${spanne(zeit)}` : `Jetzt offen, heute nur bis ${uhr(zeit[1])} Uhr`, st];
   const m = Math.max(AUF, Math.floor(minute / 30) * 30);
   const werte = tage.filter(t => t.fertig && !t.sonder && t.wt === wt && t.ferien === frei && t.werte.has(m)).map(t => t.werte.get(m));
   const typ = werte.length ? `typisch ${Math.round(mittel(werte))}\u00a0% voll` : 'keine Vergleichswerte';
