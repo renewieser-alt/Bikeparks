@@ -31,14 +31,14 @@ TOUREN & TRAILS
 Endlose Trails für dich und dein Bike
 Wetter aktuell
 AROSA
--6 °C
 -2 °C
+0 °C
 Berg
 Tal
 AROSA WETTER IN DETAIL
 LENZERHEIDE
--5 °C
-0 °C
+-2 °C
+1 °C
 Berg
 Tal
 LENZERHEIDE WETTER IN DETAIL
@@ -95,40 +95,26 @@ Ticket auswählen
 Late Shred Bike Kingdom Park
 Biketicket 2 RIDE schwarz
 TICKETS KAUFEN
-BIKE KINGDOM – LAND DER EWIGEN TRAILS
-Bike Kingdom verbindet die drei Bike-Regionen Arosa, Lenzerheide und Chur zu einem vielseitigen Mountainbike-Gebiet in Graubünden. Zwei Bikeparks, zahlreiche Singletrails, alpine Mountainbike-Touren und Angebote für Familien erwarten dich. Ob erste Flowtrail-Erfahrung, technische Enduro-Abfahrt oder ein ganzer Tag im Bike Kingdom Park Lenzerheide, hier findest du den passenden Ride.
-Write your own legend!
-BIKE KINGDOM MERCHANDISE
-JETZT ONLINE BESTELLEN
 Bike Kingdom – Alles, was du wissen musst
 TOUREN & TRAILS
 Endlose Trails für dich und dein Bike
 BIKE KINGDOM PARK
 5 Freeride Strecken in Lenzerheide
-CODE OF RIDE
-Verhaltenstipps im Bike Kingdom
-TICKETS NOVEMBERHOCH
-Ganz bequem online 
+BETRIEBSZEITEN & TICKETS
+Wann und wie viel?
 BIKE KINGDOM EVENTS
 Alle Events im Überblick
-BIKE SERVICES
-Shops, Camps, Schulen & Hotels
-AB AN DEN SEE
-Raus aus dem Sattel, rein ins Wasser
 BIKE KINGDOM APP
 Let's play
-Nichts mehr verpassen!
-Mit dem Bike Newsletter geht dein Flow nicht verloren! Melde dich an und erhalte regelmässig News und Insights aus der Welt des Bike Kingdoms.
-Kontaktdaten
-Vorname
-Nachname
-E-Mail Adresse
-*
-Deutsch
-Englisch
-Sprache
-Ich akzeptiere die Datenschutzerklärung. *
-ABSENDEN
+BIKE SERVICES
+Shops, Camps, Schulen & Hotels
+CODE OF RIDE
+Verhaltenstipps im Bike Kingdom
+AB AN DEN SEE
+Raus aus dem Sattel, rein ins Wasser
+BIKE KINGDOM – LAND DER EWIGEN TRAILS
+Bike Kingdom verbindet die drei Bike-Regionen Arosa, Lenzerheide und Chur zu einem vielseitigen Mountainbike-Gebiet in Graubünden. Zwei Bikeparks, zahlreiche Singletrails, alpine Mountainbike-Touren und Angebote für Familien erwarten dich. Ob erste Flowtrail-Erfahrung, technische Enduro-Abfahrt oder ein ganzer Tag im Bike Kingdom Park Lenzerheide, hier findest du den passenden Ride.
+Write your own legend!
 BIKE KINGDOM / FAQ
 Good to know.
 Fragen & Antworten
@@ -148,6 +134,20 @@ Kann man im Bike Kingdom mit Kindern Mountainbiken?
 Brauche ich ein Ticket zum Mountainbiken im Bike Kingdom?
 08
 Wo finde ich eine Mountainbike-Trailkarte für Arosa, Lenzerheide und Chur?
+BIKE KINGDOM MERCHANDISE
+JETZT ONLINE BESTELLEN
+Nichts mehr verpassen!
+Mit dem Bike Newsletter geht dein Flow nicht verloren! Melde dich an und erhalte regelmässig News und Insights aus der Welt des Bike Kingdoms.
+Kontaktdaten
+Vorname
+Nachname
+E-Mail Adresse
+*
+Deutsch
+Englisch
+Sprache
+Ich akzeptiere die Datenschutzerklärung. *
+ABSENDEN
 Wissen, was läuft – News aus dem Bike Kingdom
 Top Events, Angebote, aktuelle Bauprojekte – Alles was du wissen musst, über die Trails in Arosa, Lenzerheide und Chur.
 16. November 2026
@@ -249,14 +249,14 @@ TOUREN & TRAILS
 Endlose Trails für dich und dein Bike
 Wetter aktuell
 AROSA
--6 °C
 -2 °C
+0 °C
 Berg
 Tal
 AROSA WETTER IN DETAIL
 LENZERHEIDE
--5 °C
-0 °C
+-2 °C
+1 °C
 Berg
 Tal
 LENZERHEIDE WETTER IN DETAIL
@@ -292,6 +292,8 @@ TICKETS KAUFEN
 ALLE TICKETS
 GEÖFFNETE ANLAGEN & TRAILS
 Touren und Trails im Bike Kingdom
+Unsere Enduro Touren Ideen – lass dich inspirieren
+Tourenvorschläge für Geniesser – lass es ruhig angehen
 Trail preview in 4k
 Tickets Bike Kingdom
  Home
@@ -308,6 +310,11 @@ TRAIL MAP
 Alle Trails auf einer Karte
 TRAIL GEHEIMTIPPS
 MTB-Trails abseits des Trubels
+UNSERE ENDURO TOUREN IDEEN – LASS DICH INSPIRIEREN
+Ausgewählt. Geprüft. Empfohlen.
+Flowige Singletrails, anstrengende Tagestouren und fahrtechnische Herausforderungen – das Bike Kingdom hat's. Die Highlights siehst du hier.
+TOURENVORSCHLÄGE FÜR GENIESSER – LASS ES RUHIG ANGEHEN
+Die richtigen Tourenvorschläge für alle, die es eher gemütlich angehen wollen.
 Trail preview in 4k
 Flieg mit uns über flowige Lines und alpine Trails – und finde heraus, welcher Trail am besten zu deinem Fahrstil passt.
 ZU DEN TRAILS
@@ -411,14 +418,14 @@ TOUREN & TRAILS
 Endlose Trails für dich und dein Bike
 Wetter aktuell
 AROSA
--6 °C
 -2 °C
+0 °C
 Berg
 Tal
 AROSA WETTER IN DETAIL
 LENZERHEIDE
--5 °C
-0 °C
+-2 °C
+1 °C
 Berg
 Tal
 LENZERHEIDE WETTER IN DETAIL
@@ -556,14 +563,14 @@ TOUREN & TRAILS
 Endlose Trails für dich und dein Bike
 Wetter aktuell
 AROSA
--6 °C
 -2 °C
+0 °C
 Berg
 Tal
 AROSA WETTER IN DETAIL
 LENZERHEIDE
--5 °C
-0 °C
+-2 °C
+1 °C
 Berg
 Tal
 LENZERHEIDE WETTER IN DETAIL
@@ -700,14 +707,14 @@ TOUREN & TRAILS
 Endlose Trails für dich und dein Bike
 Wetter aktuell
 AROSA
--6 °C
 -2 °C
+0 °C
 Berg
 Tal
 AROSA WETTER IN DETAIL
 LENZERHEIDE
--5 °C
-0 °C
+-2 °C
+1 °C
 Berg
 Tal
 LENZERHEIDE WETTER IN DETAIL
@@ -765,6 +772,8 @@ BIKESCHULEN
 Tipps. Trails. Technik.
 BIKE CAMPS & KURSE
 Bike-Erlebnisse, die in Erinnerung bleiben
+Unsere Tourenvorschläge für die ganze Familie
+Unsere Familientouren sind genau richtig für kleine Entdecker und grosse Geniesser. Kurze Strecken, kaum Steigungen, dafür jede Menge Highlights. Einfach Route aussuchen, Handy schnappen und los geht’s: Familienzeit, wie sie sein soll!
 Skill Center Arosa 
 An der Talstation Hörnli Express steht für die Kids ein abwechslungsreiches Skill Center Arosa. Kleine Übungssprünge, fein angelegte Rundkurse für die Kleinsten, Übungshindernisse und natürlich auch eine Grillstelle gehören hier zur Selbstverständlichkeit. Wollen die Kinder von den Profis lernen? Dann ist ein Kurs der Bärenbande der Arosa Bikeschool genau das Richtige. Vier unterschiedliche Übungstrails und ein Förderband – das brauchen Bikeanfänger:innen. Der Aufbau des Skill Center entspricht dem Schulungskonzept von der Arosa Bikeschool. Mit der Bären-Bike-Bande verbindet Bike-Technik mit spielerischen Elementen.
 SKILL CENTER AROSA

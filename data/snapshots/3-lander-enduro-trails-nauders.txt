@@ -20,14 +20,14 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-0 C°
-stark bewölkt bis bedeckt
+2 C°
+stark bewölkt, noch starke Schneeschauer
 110
 40
 Neuschnee
 + 10 cm
 ANLAGEN
-14 /15
+12 /15
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET
@@ -99,17 +99,18 @@ Terra Raetica Trails / TRT Das Trail Running Event vom 29. Juni - 3. Juli 2027 i
 ZUM EVENT
 ALLE TOP-EVENTS ANZEIGEN
 Events & Veranstaltungen
-Fendels
-23.12.2026 - 24.03.2027
-Wildbeobachtung im Freigehege in Fendels
 Kaunertal
-23.12.2026 - 24.03.2027
-Nachtskilauf
-Nachtskilauf - jeden Mittwoch am Dorflift Feichten von 20:00-22:00 Uhr
-Fendels
-23.12.2026 - 24.03.2027
-Nacht-Schneeschuhwanderung in Fendels
-Jeden Mittwoch
+25.12.2026 - 02.04.2027
+Gletschersafari
+Jeden Freitag
+Kaunertal
+26.12.2026 - 30.12.2026
+Luftgewehrschießen
+Sportschießanlage im Quellalpin Kaunertal
+Kaunertal
+21.12.2026 - 22.03.2027
+Rodelabend
+Jeden Montag
 ALLE VERANSTALTUNGEN VOR ORT
 Top Event
 Do. 31.Dez.2026 - 17:30
@@ -144,16 +145,17 @@ ZUM EVENT
 ALLE TOP-EVENTS ANZEIGEN
 Events & Veranstaltungen
 Nauders
-18.12.2026 - 01.04.2027
-Bauernmarkt
-VOM BECKAHOF UND BRENNERHOF
-Nauders
-23.12.2026 - 02.03.2027
-Kinder Rock Musik Show in der Winter.Wunder.Welt
-Nauders
 JEDEN FREITAG
 11.12.2026 - 02.04.2027
 Lama Trekking
+Nauders
+DONNERSTAG
+25.12.2026
+Weihnachtsblasen
+der Musikkapelle Nauders
+26.12.2026
+BUABATOG BEATS mit DJ SPICY
+26. Dezember | Bergkastel Nauders
 ALLE VERANSTALTUNGEN VOR ORT
 Top Event
 Sa. 26.Dez.2026 - Sa. 13.Mär.2027
@@ -264,14 +266,14 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-0 C°
-stark bewölkt bis bedeckt
+2 C°
+stark bewölkt, noch starke Schneeschauer
 110
 40
 Neuschnee
 + 10 cm
 ANLAGEN
-14 /15
+12 /15
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET
@@ -410,14 +412,14 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-0 C°
-stark bewölkt bis bedeckt
+2 C°
+stark bewölkt, noch starke Schneeschauer
 110
 40
 Neuschnee
 + 10 cm
 ANLAGEN
-14 /15
+12 /15
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET
@@ -580,14 +582,14 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-0 C°
-stark bewölkt bis bedeckt
+2 C°
+stark bewölkt, noch starke Schneeschauer
 110
 40
 Neuschnee
 + 10 cm
 ANLAGEN
-14 /15
+12 /15
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET
@@ -792,14 +794,14 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-0 C°
-stark bewölkt bis bedeckt
+2 C°
+stark bewölkt, noch starke Schneeschauer
 110
 40
 Neuschnee
 + 10 cm
 ANLAGEN
-14 /15
+12 /15
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET

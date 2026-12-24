@@ -140,9 +140,9 @@ PR, Media & Influencer
 © Ötztal Tourismus / Bergbahnen Sölden
 1.0 °C
 Live
-20-141 cm
-28/31
-135.9/147.2km
+20-143 cm
+15/31
+70.3/147.2km
 30/31
 
 ### https://www.soelden.com/en/activities/summer/bike-republic-soelden/bikepark-tickets
@@ -280,9 +280,9 @@ Accessibility
 © Ötztal Tourismus / Bergbahnen Sölden
 1.0 °C
 Live
-20-141 cm
-28/31
-135.9/147.2km
+20-144 cm
+15/31
+70.3/147.2km
 30/31
 
 ### https://www.soelden.com/en/activities/summer/bike-republic-soelden/trails-tours-routes/bikepark-with-lift-assistance
@@ -430,9 +430,9 @@ Accessibility
 © Ötztal Tourismus / Bergbahnen Sölden
 1.0 °C
 Live
-20-141 cm
-28/31
-135.9/147.2km
+20-144 cm
+15/31
+70.3/147.2km
 30/31
 
 ### https://www.soelden.com/en/activities/summer/bike-republic-soelden/bikepark-tickets/lifts-shuttle-operating-times
@@ -577,9 +577,9 @@ Accessibility
 © Ötztal Tourismus / Bergbahnen Sölden
 1.0 °C
 Live
-20-141 cm
-28/31
-135.9/147.2km
+20-144 cm
+15/31
+70.3/147.2km
 30/31
 
 ### https://www.soelden.com/en/activities/summer/bike-republic-soelden/bikepark-tickets/bike-ticket-prices
@@ -816,7 +816,7 @@ Accessibility
 © Ötztal Tourismus / Bergbahnen Sölden
 1.0 °C
 Live
-20-141 cm
-28/31
-135.9/147.2km
+20-144 cm
+15/31
+70.3/147.2km
 30/31
