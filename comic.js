@@ -2,6 +2,9 @@
    Bäume und Häuser sind kein Abbild einzelner Objekte. Sie füllen die Wald- und Siedlungsflächen der Karte. */
 const TUSCHE='#1f1d2b';
 const COMIC_SCHRIFT=['Patrick Hand'];
+// Grösse der Zeichnungen bei Zoom 10, 12, 14 und 17. Der Abstand beim Streuen richtet sich danach.
+const GROESSE={baum:[.34,.5,.75,1.1],haus:[.32,.45,.65,.95]};
+function comicMass(art,zoom){const z=[10,12,14,17],g=GROESSE[art];if(zoom<=z[0])return g[0];for(let i=1;i<4;i++)if(zoom<=z[i])return g[i-1]+(g[i]-g[i-1])*(zoom-z[i-1])/(z[i]-z[i-1]);return g[3]}
 
 function comicEbenen({t,k,rund,breite,text,name}){
   const schrift=(farbe=TUSCHE,rand='#fffbe8')=>({'text-color':farbe,'text-halo-color':rand,'text-halo-width':2});
@@ -26,8 +29,8 @@ function comicEbenen({t,k,rund,breite,text,name}){
     t('fahrweg','transportation',k('track','service'),{'line-color':'#f7e3b0','line-width':breite(12,.8,16,4)},{minzoom:12,...rund}),
     t('strasse-rand','transportation',strassen,{'line-color':'#4a3f4a','line-width':breite(9,1.3,16,13)},rund),
     t('strasse','transportation',strassen,{'line-color':['match',['get','class'],['motorway','trunk','primary'],'#ffd35c','#fff6d8'],'line-width':breite(9,.5,16,8.5)},rund),
-    {id:'baum',type:'symbol',source:'baeume',layout:{'icon-image':['concat','baum-',['get','v']],'icon-size':mass(.34,.5,.8,1.5),'icon-anchor':'bottom','icon-allow-overlap':true,'icon-ignore-placement':true}},
-    {id:'haus',type:'symbol',source:'haeuser',layout:{'icon-image':['concat','haus-',['get','v']],'icon-size':mass(.34,.5,.85,1.6),'icon-anchor':'bottom','icon-allow-overlap':true,'icon-ignore-placement':true}},
+    {id:'baum',type:'symbol',source:'baeume',layout:{'icon-image':['concat','baum-',['get','v']],'icon-size':mass(...GROESSE.baum),'icon-anchor':'bottom','icon-allow-overlap':true,'icon-ignore-placement':true}},
+    {id:'haus',type:'symbol',source:'haeuser',layout:{'icon-image':['concat','haus-',['get','v']],'icon-size':mass(...GROESSE.haus),'icon-anchor':'bottom','icon-allow-overlap':true,'icon-ignore-placement':true}},
     text('bachname','waterway',null,13,{...hand,'symbol-placement':'line','symbol-spacing':420},schrift('#185a86','#e8f8ff')),
     text('huette','poi',k('alpine_hut','restaurant','lodging'),13,{...hand,'icon-image':'huette','icon-anchor':'bottom','text-anchor':'top','text-offset':[0,.1]},schrift('#7a2f1c')),
     text('gipfel','mountain_peak',['has','name'],14,{...hand,'icon-image':'gipfel','icon-size':.85,'icon-anchor':'bottom','text-anchor':'top','text-offset':[0,.1],'text-field':['concat',name,['case',['has','ele'],['concat','\n',['get','ele'],' m'],'']]},schrift()),
@@ -57,27 +60,33 @@ function comicStreuen(map,geos){
   if(!map.getSource('baeume'))return;
   const welt=512*2**map.getZoom(),mx=(lo,la)=>{const s=Math.sin(la*Math.PI/180);return[(lo+180)/360,.5-Math.log((1+s)/(1-s))/(4*Math.PI)]};
   const box=map.getContainer(),m=map.getCenter(),[cx,cy]=mx(m.lng,m.lat),R=1.25*Math.max(box.clientWidth,box.clientHeight)/welt;
-  const N=640,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d',{willReadFrequently:true}),px=(lo,la)=>{const[a,b]=mx(lo,la);return[(a-cx+R)/(2*R)*N,(b-cy+R)/(2*R)*N]};
+  const N=1024,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d',{willReadFrequently:true}),px=(lo,la)=>{const[a,b]=mx(lo,la);return[(a-cx+R)/(2*R)*N,(b-cy+R)/(2*R)*N]};
   const pfad=(ringe,zu)=>{x.beginPath();for(const r of ringe){r.forEach(([lo,la],i)=>{const p=px(lo,la);i?x.lineTo(...p):x.moveTo(...p)});if(zu)x.closePath()}};
   const flaeche=(layer,klassen,farbe)=>{x.fillStyle=farbe;for(const f of map.querySourceFeatures('omt',{sourceLayer:layer,...(klassen?{filter:['in',['get','class'],['literal',klassen]]}:{})})){
     const g=f.geometry,p=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];for(const r of p){pfad(r,true);x.fill('evenodd')}}};
-  // Rot = Wald, Grün = Siedlung, Schwarz = frei
+  // Rot = Wald, Grün = Siedlung, Blau = Line oder Strasse, Schwarz = übrige Fläche
   x.fillStyle='#000';x.fillRect(0,0,N,N);
   flaeche('landcover',['wood'],'#f00');flaeche('landuse',['residential'],'#0f0');flaeche('water',null,'#000');
   const jePx=N/(2*R*welt);x.lineJoin=x.lineCap='round';
-  x.strokeStyle='#000';x.lineWidth=20*jePx;for(const g of geos)for(const z of g){pfad([z.map(([la,lo])=>[lo,la])]);x.stroke()}
-  x.lineWidth=Math.max(1.5,Math.min(9,(map.getZoom()-11)*3))*jePx;for(const f of map.querySourceFeatures('omt',{sourceLayer:'transportation',filter:['in',['get','class'],['literal',['motorway','trunk','primary','secondary','tertiary','minor']]]})){const g=f.geometry;pfad(g.type==='LineString'?[g.coordinates]:g.type==='MultiLineString'?g.coordinates:[]);x.stroke()}
-  const bild=x.getImageData(0,0,N,N).data,was=(a,b)=>{const i=Math.floor((a-cx+R)/(2*R)*N),j=Math.floor((b-cy+R)/(2*R)*N);if(i<0||j<0||i>=N||j>=N)return'';const o=(j*N+i)*4;return bild[o]>127?'w':bild[o+1]>127?'h':''};
+  x.strokeStyle='#00f';x.lineWidth=22*jePx;for(const g of geos)for(const z of g){pfad([z.map(([la,lo])=>[lo,la])]);x.stroke()}
+  x.lineWidth=Math.max(1.5,Math.min(14,(map.getZoom()-11)*3.5))*jePx;for(const f of map.querySourceFeatures('omt',{sourceLayer:'transportation',filter:['in',['get','class'],['literal',['motorway','trunk','primary','secondary','tertiary','minor']]]})){const g=f.geometry;pfad(g.type==='LineString'?[g.coordinates]:g.type==='MultiLineString'?g.coordinates:[]);x.stroke()}
+  const bild=x.getImageData(0,0,N,N).data,was=(a,b)=>{const i=Math.floor((a-cx+R)/(2*R)*N),j=Math.floor((b-cy+R)/(2*R)*N);if(i<0||j<0||i>=N||j>=N)return'';const o=(j*N+i)*4;return bild[o]>127?'w':bild[o+1]>127?'h':bild[o+2]>127?'s':''};
   const zufall=(i,j,s)=>{const v=Math.sin(i*127.1+j*311.7+s*74.7)*43758.5453;return v-Math.floor(v)};
-  const stufe=Math.round(map.getZoom()*2)/2,schritt=(box.clientWidth<600?21:27)/(512*2**stufe);
-  // «Oben» auf dem Bildschirm: dort darf hinter dem Baum keine Line verdeckt werden
-  const w=map.getBearing()*Math.PI/180,hoch=26*Math.min(1.2,.5+(stufe-11)*.12)/welt/Math.max(.45,Math.cos(map.getPitch()*Math.PI/180)),ob=[Math.sin(w)*hoch,-Math.cos(w)*hoch];
-  const baeume=[],haeuser=[],ll=(a,b)=>[a*360-180,Math.atan(Math.sinh(Math.PI*(1-2*b)))*180/Math.PI];
-  for(let i=Math.floor((cx-R)/schritt);i<=(cx+R)/schritt;i++)for(let j=Math.floor((cy-R)/schritt);j<=(cy+R)/schritt;j++){
-    const a=(i+.5+(zufall(i,j,1)-.5)*.8)*schritt,b=(j+.5+(zufall(i,j,2)-.5)*.8)*schritt,q=was(a,b);if(!q)continue;
-    if(q==='w'&&(was(a+ob[0]*.5,b+ob[1]*.5)!=='w'||was(a+ob[0],b+ob[1])!=='w'))continue;
-    const r=zufall(i,j,3);if(q==='h'&&(i+j)%2)continue;
-    (q==='w'?baeume:haeuser).push({type:'Feature',properties:{v:q==='w'?(r<.12?3:Math.floor(r*3)):Math.floor(r*3),g:.8+zufall(i,j,4)*.45},geometry:{type:'Point',coordinates:ll(a,b)}});
-  }
+  const stufe=Math.round(map.getZoom()*2)/2,w=map.getBearing()*Math.PI/180,kipp=Math.max(.45,Math.cos(map.getPitch()*Math.PI/180));
+  const ll=(a,b)=>[a*360-180,Math.atan(Math.sinh(Math.PI*(1-2*b)))*180/Math.PI];
+  // abstand in Bildbreiten, anteil = wie viele Rasterplätze besetzt werden
+  const streuen=(art,flaeche,breite,hoehe,abstand,anteil)=>{
+    const g=comicMass(art,stufe),schritt=Math.max(box.clientWidth<600?22:28,breite*g*abstand)/(512*2**stufe),aus=[];
+    // Auf dem Bildschirm nach oben und zur Seite: die Zeichnung darf dort weder Line noch Strasse verdecken
+    const h=hoehe*g/welt/kipp,s=breite*g*.45/welt,ob=[Math.sin(w)*h,-Math.cos(w)*h],re=[Math.cos(w)*s,Math.sin(w)*s];
+    const frei=(a,b)=>[0,.35,.7,1].every(t=>[-1,0,1].every(q=>was(a+ob[0]*t+re[0]*q,b+ob[1]*t+re[1]*q)!=='s'));
+    for(let i=Math.floor((cx-R)/schritt);i<=(cx+R)/schritt;i++)for(let j=Math.floor((cy-R)/schritt);j<=(cy+R)/schritt;j++){
+      if(zufall(i,j,5)>anteil)continue;
+      const a=(i+.5+(zufall(i,j,1)-.5)*.7)*schritt,b=(j+.5+(zufall(i,j,2)-.5)*.7)*schritt;if(was(a,b)!==flaeche||!frei(a,b))continue;
+      const r=zufall(i,j,3);aus.push({type:'Feature',properties:{v:art==='baum'&&r<.12?3:Math.floor(r*3),g:.8+zufall(i,j,4)*.4},geometry:{type:'Point',coordinates:ll(a,b)}});
+    }
+    return aus;
+  };
+  const baeume=streuen('baum','w',31,41,1.5,.75),haeuser=streuen('haus','h',32,30,2.4,.7);
   map.getSource('baeume').setData({type:'FeatureCollection',features:baeume});map.getSource('haeuser').setData({type:'FeatureCollection',features:haeuser});
 }
