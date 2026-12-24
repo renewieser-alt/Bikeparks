@@ -45,7 +45,7 @@ function k3Stil(land,stil){
     ...(comic?{'font-faces':{'Patrick Hand':[{url:new URL('vendor/patrick-hand/patrick-hand-latin-400-normal.woff2',document.baseURI).href},{url:new URL('vendor/patrick-hand/patrick-hand-latin-ext-400-normal.woff2',document.baseURI).href,'unicode-range':['U+0100-024F']}]}}:{}),
     glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
     sources:{
-      ...(comic?{baeume:leer,haeuser:leer}:{}),
+      ...(comic?{baeume:leer,nah:{type:'vector',url:'https://tiles.openfreemap.org/planet'}}:{}),
       omt:{type:'vector',url:'https://tiles.openfreemap.org/planet'},
       gelaende:{type:'raster-dem',tiles:[HOEHEN],encoding:'terrarium',tileSize:256,maxzoom:13,attribution:'Höhen: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank">Terrain Tiles</a>'},
       ...(sat?{luft:{type:'raster',tileSize:256,maxzoom:19,...LUFTBILD[land]}}:{
@@ -98,13 +98,14 @@ function k3Ebenen(map,d){
   e({id:'line',type:'line',source:'lines',layout:rund,paint:{'line-color':farbe,'line-width':dick(comic?.6:0)}});
   e({id:'line-wahl-rand',type:'line',source:'lines',layout:rund,filter:['==',['get','i'],-1],paint:{'line-color':comic?'#ffe14d':'#fff','line-width':dick(comic?8.5:6.5)}});
   e({id:'line-wahl',type:'line',source:'lines',layout:rund,filter:['==',['get','i'],-1],paint:{'line-color':farbe,'line-width':dick(3)}});
-  e({id:'richtung',type:'symbol',source:'lines',minzoom:13.5,layout:{'symbol-placement':'line','symbol-spacing':70,'icon-image':'pfeil','icon-size':.8,'icon-allow-overlap':true,'icon-ignore-placement':true}},undefined);
+  e({id:'richtung',type:'symbol',source:'lines',minzoom:13.5,layout:{'symbol-placement':'line','symbol-spacing':70,'icon-image':'pfeil','icon-size':.8,'icon-allow-overlap':true,'icon-ignore-placement':true}});
   e({id:'station',type:'circle',source:'stationen',paint:{'circle-radius':comic?5:4,'circle-color':comic?'#ffe14d':'#fff','circle-stroke-color':comic?TUSCHE:'#33403b','circle-stroke-width':comic?2.4:1.8}});
   if(comic)e({id:'gondel',type:'symbol',source:'lifte',layout:{'symbol-placement':'line','symbol-spacing':130,'icon-image':'gondel','icon-size':['interpolate',['linear'],['zoom'],10,.5,14,.95,17,1.4],'icon-rotation-alignment':'viewport','icon-pitch-alignment':'viewport','icon-anchor':'top','icon-allow-overlap':true,'icon-ignore-placement':true}},undefined);
-  e({id:'liftname',type:'symbol',source:'lifte',minzoom:13,layout:{'symbol-placement':'line-center','text-field':['get','name'],'text-font':normal,'text-size':comic?14:11,'text-offset':[0,-.9]},paint:{'text-color':strichFarbe,'text-halo-color':sat?'#10201a':'#fff','text-halo-width':1.4}},undefined);
-  e({id:'nummer',type:'symbol',source:'nummern',layout:{'icon-image':['concat','schild-',['get','farbe']],'icon-text-fit':'both','text-field':['get','nr'],'text-font':fett,'text-size':comic?15:12,'symbol-sort-key':['get','i'],'icon-padding':1,'text-padding':1},paint:{'text-color':'#fff'}},undefined);
+  e({id:'liftname',type:'symbol',source:'lifte',minzoom:13,layout:{'symbol-placement':'line-center','text-field':['get','name'],'text-font':normal,'text-size':comic?14:11,'text-offset':[0,-.9]},paint:{'text-color':strichFarbe,'text-halo-color':sat?'#10201a':'#fff','text-halo-width':1.4}});
+  // Zuoberst: bei Platzmangel gehen die Schilder der Lines allem anderen vor
+  e({id:'nummer',type:'symbol',source:'nummern',layout:{'icon-image':['concat','schild-',['get','farbe']],'icon-text-fit':'both','text-field':['get','nr'],'text-font':fett,'text-size':comic?15:12,'symbol-sort-key':['get','i'],'icon-padding':1,'text-padding':1},paint:{'text-color':'#fff'}},null);
   // Breite unsichtbare Fläche, damit sich die Linie mit dem Finger treffen lässt
-  e({id:'treffer',type:'line',source:'lines',paint:{'line-color':'#000','line-width':26,'line-opacity':0}},undefined);
+  e({id:'treffer',type:'line',source:'lines',paint:{'line-color':'#000','line-width':26,'line-opacity':0}});
 }
 
 async function k3Start(d,p){
@@ -115,13 +116,17 @@ async function k3Start(d,p){
   const map=K3.map=new ml.Map({container:box,style:k3Stil(p.land,PLAN.stil),center:[p.lon,p.lat],zoom:12,minZoom:8,maxZoom:18,maxPitch:75,bearing:store.get('norden',false)?0:d.panorama?.nord||0,pitch:flach?0:55,attributionControl:false,
     locale:{'AttributionControl.ToggleAttribution':'Quellen anzeigen'}});
   map.addControl(new ml.AttributionControl({compact:true}),'bottom-right');
-  map.on('style.load',()=>{box.classList.toggle('comic',PLAN.stil==='comic');K3.gestreut='';k3Bilder(map);k3Ebenen(map,d);k3Gelaende();k3Wahl(PLAN.sel)});
+  map.on('style.load',()=>{box.classList.toggle('comic',PLAN.stil==='comic');K3.gestreut='';
+    // Gebäude und POIs stehen erst in den feinsten Kacheln: eine Stufe früher laden
+    // (wirkt in der 3D-Ansicht, flach erscheinen sie ab Zoom 14)
+    const nah=map.getSource('nah');if(nah)nah.calculateTileZoom=(zoom,weit,hoch,mitte)=>zoom+1.6+Math.min(0,Math.log2(mitte/Math.hypot(weit,hoch)));
+    k3Bilder(map);k3Ebenen(map,d);k3Gelaende();k3Wahl(PLAN.sel)});
   map.on('click',e=>{const f=map.queryRenderedFeatures(e.point,{layers:['nummer','treffer'].filter(l=>map.getLayer(l))});
     // Bei mehreren Lines unter dem Finger gewinnt das Schild, sonst die nächste
     const i=(f.find(x=>x.layer.id==='nummer')??f[0])?.properties.i;planWahl(i==null||PLAN.sel===i?null:i,true)});
   map.on('mousemove','treffer',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','treffer',()=>map.getCanvas().style.cursor='');
   map.on('rotate',k3Kompass);
-  // Bäume und Häuser nach jeder Bewegung neu streuen, aber nur einmal pro Ausschnitt
+  // Bäume nach jeder Bewegung neu streuen, aber nur einmal pro Ausschnitt
   map.on('idle',()=>{if(PLAN.stil!=='comic'||map.isMoving())return;const c=map.getCenter(),k=[c.lng.toFixed(4),c.lat.toFixed(4),map.getZoom().toFixed(2),map.getBearing().toFixed(0),map.getPitch().toFixed(0),[...PLAN.an]].join();
     if(k===K3.gestreut)return;K3.gestreut=k;comicStreuen(map,d.lines.filter(l=>l.geo&&PLAN.an.has(l.farbe)).map(l=>l.geo))});
   // Auf dem Handy die Quellen einklappen, ein Tipp auf ⓘ zeigt sie
