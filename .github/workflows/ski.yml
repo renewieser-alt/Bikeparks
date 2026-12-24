@@ -32,6 +32,8 @@ jobs:
         if: github.event_name != 'schedule'
         timeout-minutes: 10
         run: |
+          # Ein Lauf in der Warteschlange startet auf altem Stand, ohne pull gibt es einen Konflikt in status.json
+          git pull --quiet --rebase
           python3 .github/scripts/ski.py
           git add ski/data/status.json
           if git diff --cached --quiet; then echo "Keine Änderung"; else git commit -m "Skikarte aktualisiert" && git pull --rebase && git push; fi
