@@ -1,6 +1,7 @@
-"""Geplanter Lauf der Skikarte: aktualisiert zu festen Uhrzeiten, auch wenn GitHub den Lauf Stunden zu spät startet.
+"""Reserve für die Skikarte. Den pünktlichen Start um 07:30, 08:45 und 17:40 macht das Google-Skript tools/waechter.gs.
+Bleibt er aus, springt dieser geplante Lauf 20 Minuten später ein.
 
-GitHub startet geplante Läufe oft 3 bis 8 Stunden verspätet. Darum plant ski.yml viele Läufe, und jeder
+GitHub startet geplante Läufe Stunden verspätet und lässt viele aus. Darum plant ski.yml viele Läufe, und jeder
   1. holt eine verpasste Aktualisierung sofort nach,
   2. wartet danach auf die nächste Uhrzeit aus ZEITEN, solange sie in die maximale Laufzeit passt.
 Ist nichts zu tun, endet er sofort. Pro Uhrzeit wird so höchstens einmal abgefragt.
@@ -10,7 +11,8 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-ZEITEN = ["07:30", "08:45", "17:40"]        # Schweizer Zeit; viele Gebiete melden erst zwischen 07:00 und 09:00
+ZEITEN = ["07:50", "09:05", "18:00"]        # Schweizer Zeit; viele Gebiete melden erst zwischen 07:00 und 09:00
+FRISCH = timedelta(minutes=40)               # so alt darf der Stand zum Termin sein, damit nichts zu tun ist
 MAX_WARTEN = timedelta(hours=5, minutes=30)  # GitHub bricht Jobs nach 6 Stunden ab
 ZEIT = ZoneInfo("Europe/Zurich")
 WURZEL = Path(__file__).resolve().parents[2]
@@ -49,7 +51,7 @@ def main():
     ende = jetzt() + MAX_WARTEN
     while True:
         letzter, naechster = termine(jetzt())
-        if stand() < letzter:
+        if stand() < letzter - FRISCH:
             print(f"Termin {letzter:%d.%m. %H:%M} fällig, aktualisiere um {jetzt():%H:%M}", flush=True)
             aktualisieren()
         if naechster > ende:

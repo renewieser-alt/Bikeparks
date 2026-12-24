@@ -1,22 +1,29 @@
 /**
- * Freizeit-Wächter: prüft jeden Morgen, ob die Daten der Freizeit-Apps aktuell sind, und schreibt nur bei Problemen ein Mail.
+ * Freizeit-Wächter
+ *  - startet die Aktualisierung der Skikarte um ca. 07:30, 08:45 und 17:40 Uhr (Google startet auf etwa 15 Minuten genau)
+ *  - prüft jeden Morgen, ob die Daten der Freizeit-Apps aktuell sind, und schreibt nur bei Problemen ein Mail
  * Läuft als Google Apps Script im eigenen Konto, also unabhängig vom Zeitplan bei GitHub.
  *
  * Einrichtung (einmalig):
  *  1. script.google.com → Neues Projekt → diesen Text einfügen → Speichern
- *  2. Oben Funktion "einrichten" wählen → Ausführen → Zugriff erlauben
- *  Danach kommt ein Testmail, und "pruefen" läuft täglich gegen 09:15 Uhr.
+ *  2. Projekteinstellungen (Zahnrad) → Script-Eigenschaften → GITHUB_TOKEN = <Dein Token>
+ *     Token: GitHub → Settings → Developer settings → Fine-grained tokens, nur Repository Bikeparks, nur Recht "Actions: Read and write"
+ *  3. Oben Funktion "einrichten" wählen → Ausführen → Zugriff erlauben
+ *  Danach kommt ein Testmail mit dem Ergebnis. Nach jeder Änderung an diesem Text "einrichten" nochmals ausführen.
  *
  * Mail gibt es, wenn ein Problem neu auftritt, wenn alles wieder läuft und montags als Erinnerung, solange etwas offen ist.
  */
 const BASIS = 'https://renewieser-alt.github.io/';
 const ZONE = 'Europe/Zurich';
 const STUNDE = 36e5;
+const START_URL = 'https://api.github.com/repos/renewieser-alt/Bikeparks/actions/workflows/ski.yml/dispatches';
+const STARTZEITEN = [[7, 30], [8, 45], [17, 40]];
 
 /** Pro App: liefert null (alles gut) oder einen Satz zum Problem. */
 const PRUEFUNGEN = {
+  'Start der Skikarte': jetzt => skisaison_(jetzt) ? PropertiesService.getScriptProperties().getProperty('startfehler') || null : null,
   'Skikarte': jetzt => {
-    if ([5, 6, 7, 8, 9, 10].includes(Number(tag_(jetzt).slice(5, 7)))) return null;   // Abfrage läuft nur von November bis April
+    if (!skisaison_(jetzt)) return null;
     const s = JSON.parse(lade_('Bikeparks/ski/data/status.json')), stand = new Date(s.stand);
     const gebiete = Object.values(s.gebiete), kaputt = gebiete.filter(g => g.fehler).length;
     // Die Aktualisierung von 07:30 muss da sein
@@ -39,9 +46,27 @@ const PRUEFUNGEN = {
 function einrichten() {
   ScriptApp.getProjectTriggers().forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('pruefen').timeBased().everyDays(1).atHour(9).nearMinute(15).inTimezone(ZONE).create();
+  STARTZEITEN.forEach(z => ScriptApp.newTrigger('starten').timeBased().everyDays(1).atHour(z[0]).nearMinute(z[1]).inTimezone(ZONE).create());
+  starten();
   const probleme = sammle_(new Date());
   PropertiesService.getScriptProperties().setProperty('probleme', Object.keys(probleme).join('|'));
-  mail_('Freizeit-Wächter ist eingerichtet', 'Der Wächter prüft ab jetzt jeden Morgen gegen 09:15 Uhr.\n\nStand jetzt: ' + (text_(probleme) || 'alles aktuell.'));
+  mail_('Freizeit-Wächter ist eingerichtet', 'Der Wächter prüft ab jetzt jeden Morgen gegen 09:15 Uhr.\n\nStand jetzt: ' + (text_(probleme) || 'alles aktuell.') + '\n\nDie Skikarte wurde ' + (probleme['Start der Skikarte'] ? 'nicht gestartet.' : 'zum Test gestartet (nur in der Skisaison).'));
+}
+
+/** Startet die Aktualisierung der Skikarte auf GitHub. Ein Fehler wird gemerkt und steht im nächsten Mail. */
+function starten() {
+  if (!skisaison_(new Date())) return;
+  const speicher = PropertiesService.getScriptProperties(), token = (speicher.getProperty('GITHUB_TOKEN') || '').trim();
+  let fehler = '';
+  if (!token) fehler = 'Script-Eigenschaft GITHUB_TOKEN fehlt.';
+  else try {
+    const r = UrlFetchApp.fetch(START_URL, { method: 'post', contentType: 'application/json', payload: JSON.stringify({ ref: 'main' }),
+      headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' }, muteHttpExceptions: true }), code = r.getResponseCode();
+    if (code === 401) fehler = 'GitHub lehnt den Token ab, er ist abgelaufen oder falsch kopiert.';
+    else if (code === 403 || code === 404) fehler = 'Dem Token fehlt das Recht «Actions: Read and write» für das Repository Bikeparks (HTTP ' + code + ').';
+    else if (code >= 300) fehler = 'GitHub antwortet mit HTTP ' + code + '.';
+  } catch (e) { fehler = 'GitHub nicht erreichbar: ' + e.message; }
+  speicher.setProperty('startfehler', fehler);
 }
 
 function pruefen() {
@@ -82,6 +107,8 @@ function zuAlt_(stand, stunden, jetzt) {
   if (isNaN(stand)) return 'Zeitstempel fehlt.';
   return jetzt - stand > stunden * STUNDE ? 'Seit ' + Math.floor((jetzt - stand) / STUNDE) + ' Stunden nicht aktualisiert, letzter Stand ' + zeit_(stand) + '.' : null;
 }
+/** Die Abfrage läuft nur von November bis April. */
+function skisaison_(d) { return ![5, 6, 7, 8, 9, 10].includes(Number(tag_(d).slice(5, 7))); }
 function tag_(d) { return Utilities.formatDate(d, ZONE, 'yyyy-MM-dd'); }
 function zeit_(d) { return Utilities.formatDate(d, ZONE, 'dd.MM.yyyy, HH:mm') + ' Uhr'; }
 function text_(probleme) { return Object.keys(probleme).map(n => n + ': ' + probleme[n]).join('\n'); }
