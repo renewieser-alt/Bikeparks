@@ -5,9 +5,13 @@ Die Anzeige liefert auch vergangene Werte. Jeder Lauf holt darum alles seit dem 
 Ein verspäteter oder ausgefallener Lauf hinterlässt keine Lücke. Beim ersten Lauf werden MONATE_ZURUECK geladen.
 
 Ablage: skillspark/data/auslastung-JJJJ.csv mit Beginn des Intervalls (UTC) und mittlerer Auslastung in Prozent.
+
+Zusätzlich liest jeder Lauf die Sonderöffnungszeiten von skillspark.ch nach skillspark/data/oeffnungszeiten.json.
 """
 import csv
+import html
 import json
+import re
 import sys
 import time
 import urllib.request
@@ -24,6 +28,47 @@ MONATE_ZURUECK = 24
 MAX_ALTER = timedelta(hours=24)  # ältere letzte Messung = Anzeige defekt, Lauf schlägt fehl
 ORDNER = Path(__file__).resolve().parents[2] / "skillspark" / "data"
 FORMAT = "%Y-%m-%dT%H:%MZ"
+URL_ZEITEN = "https://skillspark.ch/oeffnungszeiten/"
+MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli",
+          "August", "September", "Oktober", "November", "Dezember"]
+ZEIT = r"(?:(\d{1,2})(?:[.:](\d{2}))?\s*(?:Uhr\s*)?[-–]\s*(\d{1,2})(?:[.:](\d{2}))?\s*Uhr|(geschlossen))"
+
+
+def lies_zeiten(seite):
+    """Liest Sonderöffnungszeiten aus dem HTML: jährliche Feiertage ("24. Dezember: 10 – 16 Uhr")
+    und datierte Hinweise ("24.12.2026 von 10 -16 Uhr"). Wert: [auf, zu] oder None für geschlossen."""
+    text = re.sub(r"<(script|style)\b.*?</\1>", " ", seite, flags=re.S | re.I)
+    text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", text)))
+
+    def zeiten(g):
+        return None if g[4] else [f"{int(g[0]):02d}:{g[1] or '00'}", f"{int(g[2]):02d}:{g[3] or '00'}"]
+
+    jaehrlich, datum = {}, {}
+    for m in re.finditer(rf"\b(\d{{1,2}})\.\s*({'|'.join(MONATE)})\s*:\s*{ZEIT}", text):
+        jaehrlich[f"{MONATE.index(m[2]) + 1:02d}-{int(m[1]):02d}"] = zeiten(m.groups()[2:])
+    for m in re.finditer(rf"\b(\d{{1,2}})\.(\d{{1,2}})\.(20\d{{2}})\s*:?\s*(?:von\s*)?{ZEIT}", text):
+        datum[f"{m[3]}-{int(m[2]):02d}-{int(m[1]):02d}"] = zeiten(m.groups()[3:])
+    return jaehrlich, datum
+
+
+def aktualisiere_zeiten():
+    """Ein Fehler hier darf die Auslastung nicht stoppen: warnen und die gespeicherten Zeiten behalten."""
+    datei = ORDNER / "oeffnungszeiten.json"
+    try:
+        with urllib.request.urlopen(urllib.request.Request(URL_ZEITEN, headers={"User-Agent": "Mozilla/5.0"}), timeout=60) as r:
+            jaehrlich, datum = lies_zeiten(r.read().decode("utf-8", "replace"))
+        if not jaehrlich:
+            raise ValueError("keine Feiertage auf der Seite gefunden")
+    except (OSError, ValueError) as e:
+        print(f"::warning::Sonderöffnungszeiten nicht aktualisiert: {e}")
+        return
+    alt = json.loads(datei.read_text()) if datei.exists() else {}
+    # Datierte Hinweise verschwinden später von der Homepage, bleiben hier aber für die Auswertung erhalten.
+    neu = {"quelle": URL_ZEITEN, "jaehrlich": dict(sorted(jaehrlich.items())),
+           "datum": dict(sorted({**alt.get("datum", {}), **datum}.items()))}
+    if neu != alt:
+        datei.write_text(json.dumps(neu, ensure_ascii=False, indent=1) + "\n")
+    print(f"Sonderöffnungszeiten: {len(jaehrlich)} jährliche, {len(datum)} datierte auf der Homepage")
 
 
 def hole(von, bis):
@@ -98,6 +143,7 @@ def main():
         von = bis
         time.sleep(1)
     speichere(werte)
+    aktualisiere_zeiten()
     print(f"{len(werte) - vorher} neue Werte, total {len(werte)}")
     if not werte or jetzt - max(werte) > MAX_ALTER:
         sys.exit(f"Keine aktuellen Werte, letzte Messung: {max(werte) if werte else 'keine'}")
