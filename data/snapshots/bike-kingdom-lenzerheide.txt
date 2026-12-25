@@ -31,14 +31,14 @@ TOUREN & TRAILS
 Endlose Trails für dich und dein Bike
 Wetter aktuell
 AROSA
--2 °C
-0 °C
+-1 °C
+1 °C
 Berg
 Tal
 AROSA WETTER IN DETAIL
 LENZERHEIDE
--2 °C
-1 °C
+-1 °C
+3 °C
 Berg
 Tal
 LENZERHEIDE WETTER IN DETAIL
@@ -249,14 +249,14 @@ TOUREN & TRAILS
 Endlose Trails für dich und dein Bike
 Wetter aktuell
 AROSA
--2 °C
-0 °C
+-1 °C
+1 °C
 Berg
 Tal
 AROSA WETTER IN DETAIL
 LENZERHEIDE
--2 °C
-1 °C
+-1 °C
+3 °C
 Berg
 Tal
 LENZERHEIDE WETTER IN DETAIL
@@ -418,14 +418,14 @@ TOUREN & TRAILS
 Endlose Trails für dich und dein Bike
 Wetter aktuell
 AROSA
--2 °C
-0 °C
+-1 °C
+1 °C
 Berg
 Tal
 AROSA WETTER IN DETAIL
 LENZERHEIDE
--2 °C
-1 °C
+-1 °C
+3 °C
 Berg
 Tal
 LENZERHEIDE WETTER IN DETAIL
@@ -563,14 +563,14 @@ TOUREN & TRAILS
 Endlose Trails für dich und dein Bike
 Wetter aktuell
 AROSA
--2 °C
-0 °C
+-1 °C
+1 °C
 Berg
 Tal
 AROSA WETTER IN DETAIL
 LENZERHEIDE
--2 °C
-1 °C
+-1 °C
+3 °C
 Berg
 Tal
 LENZERHEIDE WETTER IN DETAIL
@@ -707,14 +707,14 @@ TOUREN & TRAILS
 Endlose Trails für dich und dein Bike
 Wetter aktuell
 AROSA
--2 °C
-0 °C
+-1 °C
+1 °C
 Berg
 Tal
 AROSA WETTER IN DETAIL
 LENZERHEIDE
--2 °C
-1 °C
+-1 °C
+3 °C
 Berg
 Tal
 LENZERHEIDE WETTER IN DETAIL

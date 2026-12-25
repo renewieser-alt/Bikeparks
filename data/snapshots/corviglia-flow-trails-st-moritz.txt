@@ -1,7 +1,7 @@
 ### https://www.mountains.ch/de
 Wichtige Information
 Die Pendelbahn Piz Nair steht zurzeit nur für den Ausflugsbetrieb zur Verfügung. 
-Die Skipisten ab Piz Nair sind noch nicht geöffnet. 
+Ab Samstag, 26.12.2026, sind die Skipisten ab Piz Nair geöffnet.
 zu den Anlagen
 Achtung: Phishing 
 Derzeit kommt es vermehrt zu Cyberangriffen auf externe Dienstleister, wie beispielsweise das Tischreservierungssystem Aleno, bei denen Kundendaten missbräuchlich verwendet werden. Betrüger kontaktieren Gäste anschliessend (z.B. per WhatsApp, SMS, E-Mail, Anruf, etc.) und nutzen dabei teilweise korrekte Buchungsdetails, um ihre Nachrichten glaubwürdig erscheinen zu lassen. Ziel dieser Betrugsversuche ist es, Gäste zur Herausgabe persönlicher Daten oder zur Ausführung von Zahlungen zu bewegen. 
@@ -102,7 +102,7 @@ Cookie Einstellungen
 ### https://www.mountains.ch/de/anlagen
 Wichtige Information
 Die Pendelbahn Piz Nair steht zurzeit nur für den Ausflugsbetrieb zur Verfügung. 
-Die Skipisten ab Piz Nair sind noch nicht geöffnet. 
+Ab Samstag, 26.12.2026, sind die Skipisten ab Piz Nair geöffnet.
 zu den Anlagen
 Achtung: Phishing 
 Derzeit kommt es vermehrt zu Cyberangriffen auf externe Dienstleister, wie beispielsweise das Tischreservierungssystem Aleno, bei denen Kundendaten missbräuchlich verwendet werden. Betrüger kontaktieren Gäste anschliessend (z.B. per WhatsApp, SMS, E-Mail, Anruf, etc.) und nutzen dabei teilweise korrekte Buchungsdetails, um ihre Nachrichten glaubwürdig erscheinen zu lassen. Ziel dieser Betrugsversuche ist es, Gäste zur Herausgabe persönlicher Daten oder zur Ausführung von Zahlungen zu bewegen. 
@@ -124,7 +124,7 @@ Pisten
 Highlights
 Winterwanderwege
 CORVIGLIA
-Anlagen 17/23
+Anlagen 8/23
 Offen
 Interaktive Karte
 – Corviglia
@@ -201,7 +201,7 @@ Frühlingsfahrplan
 07:45 Erste Talfahrt
 17:00 Letzte Bergfahrt
 17:30 Letzte Talfahrt
-Offen
+Geschlossen – Witterung
 Suvretta
 Schlepplift
 Winterfahrplan
@@ -241,17 +241,17 @@ FIS
 Sesselbahn 6er
 Winterfahrplan
 28.11.26 – 04.04.27
-Offen
+Geschlossen – Witterung
 Zauberteppich Runzöl
 Zauberteppich
 Winterfahrplan
 28.11.26 – 04.04.27
-Offen
+Geschlossen – Witterung
 Sass Runzöl
 Schlepplift
 Winterfahrplan
 28.11.26 – 04.04.27
-Offen
+Geschlossen – Witterung
 Marguns – Corviglia
 Sesselbahn 4er
 Winterfahrplan
@@ -261,22 +261,22 @@ Plateau Nair
 Sesselbahn 4er
 Winterfahrplan
 28.11.26 – 04.04.27
-Offen
+Geschlossen – Witterung
 Trais Fluors
 Sesselbahn 6er
 Winterfahrplan
 28.11.26 – 04.04.27
-Offen
+Geschlossen – Witterung
 Zauberteppich Marguns
 Zauberteppich
 Winterfahrplan
 28.11.26 – 04.04.27
-Offen
+Geschlossen – Witterung
 Glüna
 Sesselbahn 4er
 Winterfahrplan
 28.11.26 – 04.04.27
-Offen
+Geschlossen – Witterung
 Fuorcla Grischa
 Sesselbahn 3er
 Winterfahrplan
@@ -301,7 +301,7 @@ Ponylift Paradiso
 Pony-Lift
 Winterfahrplan
 04.12.26 – 04.04.27
-Offen
+Geschlossen
 MUOTTAS MURAGL
 Anlagen 1/1
 Offen
@@ -372,7 +372,7 @@ Cookie Einstellungen
 ### https://www.mountains.ch/de/tickets
 Wichtige Information
 Die Pendelbahn Piz Nair steht zurzeit nur für den Ausflugsbetrieb zur Verfügung. 
-Die Skipisten ab Piz Nair sind noch nicht geöffnet. 
+Ab Samstag, 26.12.2026, sind die Skipisten ab Piz Nair geöffnet.
 zu den Anlagen
 Achtung: Phishing 
 Derzeit kommt es vermehrt zu Cyberangriffen auf externe Dienstleister, wie beispielsweise das Tischreservierungssystem Aleno, bei denen Kundendaten missbräuchlich verwendet werden. Betrüger kontaktieren Gäste anschliessend (z.B. per WhatsApp, SMS, E-Mail, Anruf, etc.) und nutzen dabei teilweise korrekte Buchungsdetails, um ihre Nachrichten glaubwürdig erscheinen zu lassen. Ziel dieser Betrugsversuche ist es, Gäste zur Herausgabe persönlicher Daten oder zur Ausführung von Zahlungen zu bewegen. 

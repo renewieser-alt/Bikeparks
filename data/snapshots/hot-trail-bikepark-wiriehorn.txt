@@ -22,6 +22,7 @@ Anreise
 Karte & Übersicht
 Wetter & Livecams
 Aktuell
+Weihnachten am Wiriehorn
 Über uns
 Tickets & Betriebszeiten
 Gutschein
@@ -83,8 +84,8 @@ Berghotel entdecken
 Restaurant entdecken
 Aktuell am Wiriehorn
 Betriebsinfo
-Donnerstag, 24.12.2026 (verschoben)
-Saisonstart am 24. Dezember
+Ab Donnerstag, 24.12.2026 täglich
+Weihnachten am Wiriehorn
 Mehr erfahren
 Crowdfunding
 Rettet den Homad
@@ -173,6 +174,7 @@ Anreise
 Karte & Übersicht
 Wetter & Livecams
 Aktuell
+Weihnachten am Wiriehorn
 Über uns
 Tickets & Betriebszeiten
 Gutschein
@@ -335,6 +337,7 @@ Anreise
 Karte & Übersicht
 Wetter & Livecams
 Aktuell
+Weihnachten am Wiriehorn
 Über uns
 Tickets & Betriebszeiten
 Gutschein
@@ -449,6 +452,7 @@ Anreise
 Karte & Übersicht
 Wetter & Livecams
 Aktuell
+Weihnachten am Wiriehorn
 Über uns
 Tickets & Betriebszeiten
 Gutschein
@@ -548,6 +552,7 @@ Anreise
 Karte & Übersicht
 Wetter & Livecams
 Aktuell
+Weihnachten am Wiriehorn
 Über uns
 Tickets & Betriebszeiten
 Gutschein
@@ -598,9 +603,9 @@ Täglich, sofern es die Schneeverhältnisse erlauben.
 Wetter
 Temperatur
 Talstation Riedli (984 m.ü.M.)
-4 °C
+5 °C
 Bergstation Nüegg (1418 m.ü.M.)
-7 °C
+5 °C
 Schnee / Lawinengefahr
 Schnee
 Schneehöhe
@@ -621,8 +626,8 @@ Tubelfärrich (1725 m.ü.M.)
 Lawinengefahr
 Wiriehorn
 mässige Lawinengefahr
-Gefahrenstufe "mässig" (2-) an West- über Nordost- bis Südosthängen über 1800m.
-Anlagen (2/5 offen)
+Gefahrenstufe "mässig" (2) an allen Expositionen unter 2000m.
+Anlagen (3/5 offen)
 A • Wiriehorn: Riedli–Nüegg
 B • Skilift Skischule (beim Ferienzentrum)
 C • Röschteschwend
@@ -676,7 +681,7 @@ Winterwanderwege- und Schneeschuhtrails (5/5 offen)
 35 • Schneeschuhtrail Tubelfärrich (3.5 km)
 36 • Schneeschuhtrail Homad (4.7 km)
 37 • Winterwanderweg Nüegg – Schwarzenberg (Schneebar Wiriehorn) (0.8 km)
-Diverses (1/5 offen)
+Diverses (2/5 offen)
 Abendbetrieb Sesselbahn
 Nachtskifahren
 Homad
@@ -689,7 +694,7 @@ offen
 in Vorbereitung
 geschlossen
 keine Meldung
-Letzte Änderung: 24.12.2026 13:00 Uhr
+Letzte Änderung: 25.12.2026 12:45 Uhr
 Pistenplan
 Preise Sommer
 Bergbahn
