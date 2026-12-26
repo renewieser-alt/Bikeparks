@@ -49,14 +49,14 @@ Adresse: https://renewieser-alt.github.io/Bikeparks/skillspark/
 - Der Zähler verpasst Eintritte und steht abends oft unter null. Die Seite verteilt diese Abweichung gleichmässig über den Tag.
 
 ## Freizeitkarte (`freizeit/`)
-Rund 70 Ausflugsziele für Kinder bis 110 km Luftlinie und 2 Stunden Fahrt ab Wil: Freestyle- und Trampolinhallen, Indoor-Bike, Bäder, Klettern, Lasertag, Indoorspielplätze, Freizeitparks, im Winter Eisbahnen und Schlittelwege. Mit Familienpreis und Öffnungszeiten, wo vorhanden mit Auslastung.
+Rund 85 Ausflugsziele für Kinder bis 110 km Luftlinie und 2 Stunden Fahrt ab Wil: Freestyle- und Trampolinhallen, Indoor-Bike, Bäder, Klettern, Lasertag, Indoorspielplätze, Freizeitparks, Wildparks und Zoos, im Winter Eisbahnen und Schlittelwege. Mit Familienpreis und Öffnungszeiten, wo vorhanden mit Auslastung.
 Adresse: https://renewieser-alt.github.io/Bikeparks/freizeit/
 
 - `freizeit/data/ziele.json` – alle Angaben, von Hand gepflegt. `stand` = Datum der Recherche, ab einem halben Jahr zeigt die Startseite «Veraltet».
 - `preis`: Einzelpreise `erw`, `kind1`, `kind2` (jüngeres und älteres Kind), `fam` nur, wenn der Familientarif günstiger ist oder nur er bekannt ist. `basis` = wofür der Preis gilt, `zuschauen` = Preis für Eltern, die nur zuschauen, `art: "ab"` = dynamischer Mindestpreis.
-- `zeiten`: sieben Einträge ab Montag, `null` = geschlossen. `ferien` = Zeiten in den Schulferien der Region (Daten oben in der Datei), `sonder` = einzelne Tage (`JJJJ-MM-TT` oder jährlich `MM-TT`), `feiertag` = Zeiten an Feiertagen (`"normal"`, `"ferien"` oder ein Fenster). Fehlt eine Feiertagsangabe, zeigt die Seite «Zeiten prüfen».
+- `zeiten`: sieben Einträge ab Montag, `null` = geschlossen, `00:00-24:00` = immer offen. `ferien` = Zeiten in den Schulferien der Region (Daten oben in der Datei), `sonder` = einzelne Tage (`JJJJ-MM-TT` oder jährlich `MM-TT`), `feiertag` = Zeiten an Feiertagen (`"normal"`, `"ferien"` oder ein Fenster). Fehlt eine Feiertagsangabe, zeigt die Seite «Zeiten prüfen».
 - `saison`: `["MM-TT", "MM-TT"]`, ausserhalb steht «Saisonpause».
-- `perioden`: `[{von, bis, zeiten, …}]`, wenn die Zeiten je Saison wechseln (`MM-TT`). `winter`, `sommer` = Text zu saisonalen Zusatzangeboten in den Details. `wenn` = Bedingung wie «nur bei Schnee», das Ziel erscheint dann grau statt grün.
+- `perioden`: `[{von, bis, zeiten, preis, …}]`, wenn Zeiten oder Preis je Saison wechseln (`MM-TT`). `winter`, `sommer` = Text zu saisonalen Zusatzangeboten in den Details. `wenn` = Bedingung wie «nur bei Schnee», das Ziel erscheint dann grau statt grün.
 - `live`: `skillspark` (typischer Wert und Tageskurve aus `skillspark/data`), `crowdmonitor` (öffentliche Besucherzähler, der Browser fragt sie direkt ab) oder nur ein Link.
 - `fahrt` = Minuten ab Wil (OSRM, ohne Verkehr), `km` = Luftlinie. Für neue Ziele nachtragen.
 - Preise und Zeiten zweimal pro Jahr prüfen.
