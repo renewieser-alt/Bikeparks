@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#a8325e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Freizeitkarte">
+<title>Freizeitkarte ab Wil</title>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="../vendor/maplibre/maplibre-gl.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef3f7,#0f161c);--card:light-dark(#fff,#18222b);--ink:light-dark(#15222d,#e9f0f5);--mut:light-dark(#566775,#9aabb8);
+--line:light-dark(#d5e0e8,#2b3944);--acc:light-dark(#a8325e,#ff9dc0);--kopf:#a8325e;--soft:light-dark(#fbe6ee,#432233);--offen:#1b8a5a;--spaeter:#d99a00;--zu:#c2453d;--leer:#8391a0;--nav:60px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Outfit,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,select{font:inherit;color:inherit}a{color:var(--acc)}
+:focus-visible{outline:3px solid #e07a1f;outline-offset:2px}
+header{background:var(--kopf);color:#fff;padding:calc(env(safe-area-inset-top) + 9px) 16px 9px}
+h1{margin:0;font-size:20px;font-weight:800;line-height:1.2}#sub{font-size:13px;opacity:.92}
+.tools{background:var(--card);border-bottom:1px solid var(--line);padding:8px 12px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:transparent;border-radius:20px;padding:0 13px;min-height:40px;font-size:15px;cursor:pointer;white-space:nowrap}
+.chipsel{flex:none;border-radius:20px;min-height:40px}.chipsel.an{background:var(--kopf);border-color:var(--kopf);color:#fff}
+.tage{display:flex;gap:6px;margin-bottom:7px;max-width:560px}.tag{flex:1;border:1px solid var(--line);background:transparent;border-radius:12px;min-height:38px;font-size:14.5px;cursor:pointer;line-height:1.15}
+.tag[aria-pressed=true]{background:var(--soft);border-color:var(--acc);color:var(--acc);font-weight:600}.tag .dm{display:none}.tag small{display:block;font-size:11.5px;color:var(--mut);font-weight:400}
+.chip[aria-pressed=true]{background:var(--kopf);border-color:var(--kopf);color:#fff}
+#buehne{flex:1;position:relative;min-height:0}
+#kartenteil,#liste{position:absolute;inset:0 0 calc(var(--nav) + env(safe-area-inset-bottom)) 0}
+#map{position:absolute;inset:0;background:#edf2f6}
+#liste{overflow-y:auto;padding:10px 12px;display:none}
+body.liste #liste{display:block}body.liste #kartenteil{visibility:hidden}
+.live{display:inline-block;background:var(--soft);color:var(--acc);border-radius:8px;padding:1px 8px;font-size:13px;font-weight:600;margin-top:4px}
+.plan{border-collapse:collapse;font-size:14.5px}.plan td{padding:1px 14px 1px 0;vertical-align:top}.plan .an td{font-weight:800}
+#kat{max-width:150px}#fahrt,#preis{max-width:135px}
+.kopfzeile{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut);margin:0 2px 8px}.kopfzeile span{flex:1}
+select{border:1px solid var(--line);border-radius:12px;background:var(--card);min-height:40px;padding:0 8px;font-size:15px}
+.zeile{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:8px;cursor:pointer}
+.zeile .t{flex:1}.name{font-weight:600;font-size:16.5px;line-height:1.25}.unter{font-size:14px;color:var(--mut);margin-top:3px}
+.preis{text-align:right;font-weight:800;font-size:17px;white-space:nowrap}.preis small{display:block;font-weight:400;font-size:12.5px;color:var(--mut)}
+.punkt{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c)}
+#blatt{position:absolute;z-index:5;left:0;right:0;bottom:calc(var(--nav) + env(safe-area-inset-bottom));max-height:72%;overflow-y:auto;background:var(--card);border-radius:18px 18px 0 0;box-shadow:0 -4px 24px #0004;padding:14px 16px 18px}
+#blatt[hidden]{display:none}
+.btop{display:flex;gap:4px;align-items:flex-start}.btop h2{flex:1;margin:0;font-size:20px;line-height:1.2}.btop h2 small{display:block;font-size:14px;font-weight:400;color:var(--mut);margin-top:3px}
+.ik{flex:none;border:0;background:transparent;width:44px;height:44px;margin:-8px -6px 0 0;font-size:22px;cursor:pointer;color:var(--mut)}.ik[aria-pressed=true]{color:#e0a100}
+.lage{display:flex;align-items:center;gap:8px;font-weight:600;margin:8px 0 10px}.lage .lp{margin-left:auto;white-space:nowrap;font-weight:800}.lage .lp small{font-weight:400;color:var(--mut);font-size:12px}
+.griff{display:none;width:100%;height:22px;border:0;background:transparent;cursor:pointer;padding:0;margin:0 0 2px}.griff::before{content:'';display:block;width:40px;height:5px;border-radius:3px;background:var(--line);margin:8px auto 0}
+dl{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;margin:14px 0 0;font-size:15px}dt{color:var(--mut);font-size:14px;padding-top:1px}dd{margin:0}dd big{font-size:20px;font-weight:800}
+.small{font-size:13px;color:var(--mut)}
+.acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn{flex:1 1 100px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;cursor:pointer}
+.btn.pri{background:var(--kopf);border-color:var(--kopf);color:#fff}
+#legende{position:absolute;left:8px;top:8px;background:#fffffff0;color:#15222d;border-radius:12px;padding:7px 11px;font-size:13px;line-height:1.55;box-shadow:0 1px 5px #0003}
+#legende div{display:flex;align-items:center;gap:7px}#legende .punkt{width:10px;height:10px}
+nav{position:absolute;z-index:6;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;height:var(--nav);border:0;background:transparent;color:var(--mut);cursor:pointer;font-size:15px}nav button[aria-pressed=true]{color:var(--acc);font-weight:600;box-shadow:inset 0 3px var(--acc)}
+.leer{text-align:center;color:var(--mut);padding:30px 10px}
+footer{font-size:12.5px;color:var(--mut);padding:8px 4px 20px}
+.maplibregl-ctrl-attrib{font-size:11px;color:#333}
+@media(max-width:899px){
+ header{padding:calc(env(safe-area-inset-top) + 6px) 14px 6px}h1{font-size:17px}#sub{font-size:12px}
+ .tools{padding:6px 10px}.tage{gap:5px;margin-bottom:6px}.tag{min-height:32px;font-size:13.5px;white-space:nowrap}.tag small{display:none}.tag .dm{display:inline}.tag.tend{border-style:dashed}
+ .chip,.chipsel{min-height:34px;font-size:14px}.chip{padding:0 11px}
+ #blatt{max-height:50%;padding:4px 14px 14px;transition:max-height .2s}#blatt.gross{max-height:calc(100% - 6px)}
+ .griff{display:block}.btop h2{font-size:18px}.btop h2 small{font-size:13px}.lage{margin:6px 0 8px;font-size:15px}
+ #legende{top:auto;bottom:8px;left:8px;display:flex;flex-wrap:wrap;gap:0 10px;font-size:11.5px;right:44px;padding:4px 9px;line-height:1.5}#legende .lk{display:none}#legende div:last-child{flex-basis:100%}}
+@media(min-width:900px){
+ nav{display:none}#liste,body.liste #liste{display:block;right:auto;width:410px;bottom:0;border-right:1px solid var(--line)}
+ #kartenteil,body.liste #kartenteil{visibility:visible;left:410px;bottom:0}
+ #blatt{left:auto;right:14px;bottom:30px;width:400px;max-height:calc(100% - 44px);border-radius:18px}
+}
+</style>
+</head>
+<body>
+<header><h1>Freizeitkarte ab Wil</h1><div id="sub">lädt …</div></header>
+<div class="tools"><div class="tage" id="tage" role="group" aria-label="Tag"></div>
+<div class="chips" id="chips" role="group" aria-label="Filter">
+  <select id="kat" class="chipsel" aria-label="Art"><option value="">Art: alle</option></select>
+  <button class="chip" data-f="offen">Offen</button>
+  <button class="chip" data-f="innen">Drinnen</button>
+  <button class="chip" data-f="aussen">Draussen</button>
+  <select id="fahrt" class="chipsel" aria-label="Fahrzeit"><option value="0">Fahrzeit: alle</option><option value="30">bis 30 min</option><option value="45">bis 45 min</option><option value="60">bis 1 h</option><option value="90">bis 1½ h</option></select>
+  <select id="preis" class="chipsel" aria-label="Familienpreis"><option value="0">Preis: alle</option><option value="50">bis CHF 50</option><option value="80">bis CHF 80</option><option value="120">bis CHF 120</option></select>
+  <button class="chip" data-f="live">Mit Auslastung</button>
+  <button class="chip" data-f="fav">★ Merkliste</button>
+</div></div>
+<div id="buehne">
+  <div id="liste"><div class="kopfzeile"><span id="anzahl" aria-live="polite"></span>
+    <select id="sort" aria-label="Sortierung"><option value="fahrt">Fahrzeit</option><option value="preis">Familienpreis</option><option value="name">Name</option></select></div>
+    <div id="zeilen"></div><footer id="fuss"></footer></div>
+  <div id="kartenteil"><div id="map" role="application" aria-label="Karte der Ausflugsziele"></div>
+    <div id="legende"><div><i class="punkt" style="--c:var(--offen)"></i>offen</div><div id="leg-sp"><i class="punkt" style="--c:var(--spaeter)"></i>öffnet noch</div><div><i class="punkt" style="--c:var(--zu)"></i>zu</div><div><i class="punkt" style="--c:var(--leer)"></i>prüfen</div><div>Zahl = Familie CHF</div></div></div>
+  <section id="blatt" aria-label="Details zum Ziel" hidden></section>
+  <nav><button id="nav-karte">Karte</button><button id="nav-liste">Liste</button></nav>
+</div>
+<script type="module">
+import{lage,familie,jetztCH,plusTage,tageszeiten,feiertag,uhr}from'./zeiten.js';
+import{ladeLive}from'./live.js';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const geld=x=>x.toLocaleString('de-CH',{minimumFractionDigits:Number.isInteger(x)?0:2,maximumFractionDigits:2});
+const datum=s=>{const[j,m,t]=s.split('-');return`${+t}.${+m}.${j}`};
+const hm=m=>m<60?`${m} min`:`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')} h`;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('freizeit_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('freizeit_'+k,JSON.stringify(v))}catch{}}};
+const FARBE={offen:'#1b8a5a',spaeter:'#d99a00',zu:'#c2453d',leer:'#8391a0'};
+const LAND={CH:'',LI:' (FL)',AT:' (AT)',DE:' (DE)'};
+const WT=['Mo','Di','Mi','Do','Fr','Sa','So'];
+const filter=new Set(store.get('f',[])),fav=new Set(store.get('fav',[]));
+const daten=await fetch('data/ziele.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(e=>{$('#sub').textContent='Daten konnten nicht geladen werden. Bitte neu laden.';throw e});
+const Z=daten.ziele,FX=daten.eur_chf,LIVE={};
+let map=null,gewaehlt=null,T=0,jetzt=jetztCH();
+for(const z of Z)z.chf=familie(z.preis,FX);
+const tag=()=>plusTage(jetzt.tag,T);
+const tagName=i=>i===0?'Heute':i===1?'Morgen':WT[(new Date(plusTage(jetzt.tag,i)+'T00:00Z').getUTCDay()+6)%7];
+function rechne(){jetzt=jetztCH();for(const z of Z)z.l=lage(z,tag(),jetzt,daten.ferien)}
+const katName=z=>z.kat.map(k=>daten.kategorien[k]).join(', ');
+const preisText=z=>z.chf==null?'–':(z.preis.art?z.preis.art+' ':'')+z.chf;
+
+const passt=z=>{const k=$('#kat').value,f=+$('#fahrt').value,p=+$('#preis').value;
+  return(!k||z.kat.includes(k))&&(!f||z.fahrt<=f)&&(!p||z.chf!=null&&z.chf<=p)&&(!filter.has('offen')||z.l.k==='offen'||z.l.k==='spaeter'||z.l.k==='leer'&&!z.anmeldung&&!!z.zeiten)
+    &&(!filter.has('innen')||z.innen)&&(!filter.has('aussen')||z.aussen)&&(!filter.has('live')||z.live)&&(!filter.has('fav')||fav.has(z.id))};
+
+function zeichne(){
+  const sort=$('#sort').value,L=Z.filter(passt);
+  L.sort((a,b)=>sort==='name'?a.name.localeCompare(b.name,'de'):sort==='preis'?(a.chf??1e9)-(b.chf??1e9)||a.fahrt-b.fahrt:a.fahrt-b.fahrt);
+  $('#anzahl').textContent=`${L.length} von ${Z.length} Zielen`;
+  $('#zeilen').innerHTML=L.map(z=>`<button class="zeile" data-id="${z.id}"><i class="punkt" style="--c:${FARBE[z.l.k]}"></i><span class="t"><span class="name">${esc(z.name)}</span><span class="unter" style="display:block">${esc(z.l.t)}</span><span class="unter" style="display:block">${hm(z.fahrt)} · ${esc(z.ort)}${LAND[z.land]} · ${esc(katName(z))}</span>${T===0&&LIVE[z.id]?`<span class="live">${esc(LIVE[z.id].kurz)}</span>`:''}</span><span class="preis">${preisText(z)}<small>${z.chf==null?'Preis fehlt':'CHF, '+esc(z.preis.basis)}</small></span></button>`).join('')||'<div class="leer">Kein Ziel passt zu diesen Filtern.</div>';
+  $('#tage').innerHTML=[0,1,2,3,4].map(i=>`<button class="tag" data-t="${i}" aria-pressed="${i===T}">${tagName(i)}</button>`).join('');
+  document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',filter.has(b.dataset.f)));
+  store.set('f',[...filter]);store.set('sort',sort);
+  for(const s of['kat','fahrt','preis']){store.set(s,$('#'+s).value);$('#'+s).classList.toggle('an',!!+$('#'+s).value||s==='kat'&&!!$('#kat').value)}
+  $('#leg-sp').style.display=T?'none':'';
+  const n=Z.filter(z=>z.l.k==='offen').length,sp=Z.filter(z=>z.l.k==='spaeter').length;
+  $('#sub').textContent=T?`${tagName(T)}: ${n} von ${Z.length} Zielen offen`:`${n} von ${Z.length} Zielen jetzt offen${sp?`, ${sp} öffnen noch`:''}`;
+  map?.getSource('ziele')?.setData(geo());
+}
+/* Zeiten der nächsten sieben Tage, inklusive Ferien- und Sonderzeiten */
+function plan(z){
+  return'<table class="plan">'+[0,1,2,3,4,5,6].map(i=>{const t=plusTage(jetzt.tag,i),x=tageszeiten(z,t,daten.ferien),w=WT[(new Date(t+'T00:00Z').getUTCDay()+6)%7];
+    return`<tr class="${i===T?'an':''}"><td>${w} ${+t.slice(8)}.${+t.slice(5,7)}.</td><td>${x.f.length?x.f.map(([a,b])=>`${uhr(a)}–${uhr(b)}`).join(', '):'geschlossen'}${x.unsicher?` <span class="small">${esc(x.unsicher)}, bitte prüfen</span>`:''}</td></tr>`}).join('')+'</table>';
+}
+function details(z){
+  const p=z.preis,l=LIVE[z.id];
+  const einzel=p&&(p.erw!=null?`${p.cur}: Erwachsene ${p.erw===0?'gratis':geld(p.erw)}, ${p.kind1===0&&p.kind2===0?'Kinder gratis':p.kind1===p.kind2?`Kind ${geld(p.kind1)}`:`Kinder ${p.kind1===0?'gratis':geld(p.kind1)} und ${geld(p.kind2)}`}${p.fam!=null?`. Familientarif ${geld(p.fam)}`:''}`:p.fam!=null?`Familientarif ${p.cur} ${geld(p.fam)}`:'');
+  const nurK=p?.zuschauen!=null?Math.round((2*p.zuschauen+p.kind1+p.kind2)*(p.cur==='EUR'?FX:1)):null;
+  return`<button class="griff" id="b-griff" aria-label="Details vergrössern"></button><div class="btop"><h2 tabindex="-1">${esc(z.name)}<small>${esc(z.ort)}${LAND[z.land]} · ${hm(z.fahrt)} Fahrt ohne Stau, ${z.km} km Luftlinie</small></h2>
+   <button class="ik" id="b-fav" aria-label="Merken" aria-pressed="${fav.has(z.id)}">${fav.has(z.id)?'★':'☆'}</button><button class="ik" id="b-zu" aria-label="Schliessen">✕</button></div>
+  <div class="lage"><i class="punkt" style="--c:${FARBE[z.l.k]}"></i><span>${T?tagName(T)+': ':''}${esc(z.l.t)}</span><span class="lp">${z.chf==null?'':`${p.art?p.art+' ':''}CHF ${z.chf}<small> Familie</small>`}</span></div>
+  ${l?`<div class="live">${esc(l.kurz)}</div><div class="small" style="margin:3px 0 8px">${esc(l.lang)}</div>`:''}
+  <div>${esc(z.text)}</div>
+  <dl><dt>Familie</dt><dd>${p?`<big>${p.art?p.art+' ':''}CHF ${z.chf}</big> <span class="small">${esc(p.basis)}</span><div>${einzel}</div>${nurK!=null?`<div>Eltern schauen nur zu: CHF ${nurK}</div>`:''}${p.info?`<div class="small">${esc(p.info)}</div>`:''}`:'Kein Preis gefunden, siehe Website'}</dd>
+  <dt>Zeiten</dt><dd>${z.zeiten&&!(z.saison&&z.l.t==='Saisonpause')?plan(z):esc(z.l.t)}${z.zeiten_info?`<div class="small">${esc(z.zeiten_info)}</div>`:''}</dd>
+  ${z.ab?`<dt>Alter</dt><dd>${esc(z.ab)}</dd>`:''}${z.hinweis?`<dt>Hinweis</dt><dd>${esc(z.hinweis)}</dd>`:''}</dl>
+  <div class="small" style="margin-top:10px">Quelle: ${esc(z.quelle)}, geprüft am ${datum(z.stand??daten.stand)}.</div>
+  <div class="acts"><a class="btn pri" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(z.name+', '+z.ort)}" target="_blank" rel="noopener">Route</a><a class="btn" href="${esc(z.web)}" target="_blank" rel="noopener">Website</a>${z.live?.link?`<a class="btn" href="${esc(z.live.link)}" target="_blank" rel="noopener">Auslastung</a>`:''}</div>`;
+}
+function zeige(id,flug){
+  const z=Z.find(x=>x.id===id);if(!z)return;gewaehlt=id;
+  const b=$('#blatt');b.innerHTML=details(z);b.hidden=false;b.scrollTop=0;b.querySelector('h2').focus({preventScroll:true});
+  $('#b-zu').onclick=schliesse;
+  b.classList.remove('gross');$('#b-griff').onclick=()=>{b.classList.toggle('gross');b.scrollTop=0};
+  $('#b-fav').onclick=()=>{fav.has(id)?fav.delete(id):fav.add(id);store.set('fav',[...fav]);const f=$('#b-fav');f.setAttribute('aria-pressed',fav.has(id));f.textContent=fav.has(id)?'★':'☆';zeichne()};
+  if(map?.getLayer('wahl')){map.setFilter('wahl',['==',['get','id'],id]);sichtbar(z,flug)}
+}
+/* Gewähltes Ziel über dem Detailblatt zeigen (Handy) bzw. links davon (Desktop) */
+function sichtbar(g,flug){
+  const mob=innerWidth<900,c=map.getContainer(),H=c.clientHeight,h=mob?$('#blatt').offsetHeight:0,pt=map.project([g.lon,g.lat]);
+  const frei=mob?pt.y>16&&pt.y<H-h-24&&pt.x>16&&pt.x<c.clientWidth-16:pt.x<c.clientWidth-430&&pt.x>16&&pt.y>16&&pt.y<H-16;
+  if(flug||!frei)map.easeTo({center:[g.lon,g.lat],zoom:flug?Math.max(map.getZoom(),9):map.getZoom(),offset:mob?[0,-h/2]:[-215,0],duration:500});
+}
+function schliesse(){$('#blatt').hidden=true;gewaehlt=null;map?.getLayer('wahl')&&map.setFilter('wahl',['==',['get','id'],''])}
+function ansicht(v){document.body.classList.toggle('liste',v==='liste');if(v!=='liste')requestAnimationFrame(()=>{map?.resize();map?.triggerRepaint()});$('#nav-karte').setAttribute('aria-pressed',v!=='liste');$('#nav-liste').setAttribute('aria-pressed',v==='liste')}
+
+const RANG={offen:0,spaeter:100,leer:200,zu:300};
+const geo=()=>({type:'FeatureCollection',features:Z.filter(passt).map(z=>({type:'Feature',geometry:{type:'Point',coordinates:[z.lon,z.lat]},
+  properties:{id:z.id,name:z.name,preis:preisText(z),farbe:FARBE[z.l.k],r:8,rang:RANG[z.l.k]+z.fahrt/10}}))});
+/* Umkreis als Linie */
+function kreis(h,km){const P=[];for(let i=0;i<=120;i++){const w=i/60*Math.PI;P.push([h.lon+km/(111.32*Math.cos(h.lat*Math.PI/180))*Math.sin(w),h.lat+km/110.9*Math.cos(w)])}return{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:P}}}
+async function karte(){
+  const ml=await import('../vendor/maplibre/maplibre-gl.mjs'),h=daten.home,om='openmaptiles';
+  const text=(farbe)=>({'text-color':farbe,'text-halo-color':'#fff','text-halo-width':1.6});
+  const name=['coalesce',['get','name:de'],['get','name']];
+  const m=new ml.Map({container:'map',bounds:innerWidth<900?[[8.3,47.0],[9.85,47.85]]:[[7.7,46.7],[10.4,48.0]],minZoom:6,maxZoom:14,dragRotate:false,pitchWithRotate:false,attributionControl:{compact:true},
+   style:{version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+    sources:{[om]:{type:'vector',url:'https://tiles.openfreemap.org/planet'},
+      hoehe:{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:11,attribution:'Höhen: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a>'},
+      kreis:{type:'geojson',data:kreis(h,daten.radius_km)},wil:{type:'geojson',data:{type:'Feature',properties:{},geometry:{type:'Point',coordinates:[h.lon,h.lat]}}},ziele:{type:'geojson',data:geo()}},
+    layers:[{id:'grund',type:'background',paint:{'background-color':'#f3f6f8'}},
+     {id:'wald',type:'fill',source:om,'source-layer':'landcover',filter:['==',['get','class'],'wood'],paint:{'fill-color':'#d5e3dd','fill-opacity':.7}},
+     {id:'relief',type:'hillshade',source:'hoehe',paint:{'hillshade-exaggeration':.45,'hillshade-shadow-color':'#54718a','hillshade-highlight-color':'#ffffff','hillshade-accent-color':'#8ea6b8'}},
+     {id:'wasser',type:'fill',source:om,'source-layer':'water',paint:{'fill-color':'#a9cde6'}},
+     {id:'autobahn',type:'line',source:om,'source-layer':'transportation',filter:['==',['get','class'],'motorway'],paint:{'line-color':'#c3a77d','line-width':['interpolate',['linear'],['zoom'],7,.8,12,3]}},
+     {id:'strasse',type:'line',source:om,'source-layer':'transportation',minzoom:9,filter:['in',['get','class'],['literal',['trunk','primary','secondary']]],paint:{'line-color':'#c9d0d6','line-width':['interpolate',['linear'],['zoom'],9,.6,13,2.5]}},
+     {id:'grenze',type:'line',source:om,'source-layer':'boundary',filter:['all',['==',['get','admin_level'],2],['!=',['get','maritime'],1]],paint:{'line-color':'#7b8794','line-width':1.3,'line-dasharray':[4,2]}},
+     {id:'kreis',type:'line',source:'kreis',paint:{'line-color':'#a8325e','line-width':1.2,'line-dasharray':[2,3],'line-opacity':.6}},
+     {id:'punkte',type:'circle',source:'ziele',layout:{'circle-sort-key':['-',0,['get','rang']]},paint:{'circle-radius':['interpolate',['linear'],['zoom'],7,['*',.75,['get','r']],10,['get','r']],'circle-color':['get','farbe'],'circle-stroke-color':'#fff','circle-stroke-width':1.8}},
+     {id:'wahl',type:'circle',source:'ziele',filter:['==',['get','id'],''],paint:{'circle-radius':15,'circle-color':'transparent','circle-stroke-color':'#a8325e','circle-stroke-width':3.5}},
+     {id:'orte',type:'symbol',source:om,'source-layer':'place',filter:['in',['get','class'],['literal',['city','town']]],layout:{'text-field':name,'text-font':['Noto Sans Regular'],'text-size':11.5},paint:text('#6b7884')},
+     {id:'preise',type:'symbol',source:'ziele',layout:{'symbol-sort-key':['get','rang'],'text-field':['step',['zoom'],['get','preis'],9.4,['format',['get','preis'],{'font-scale':1.08},'\n',{},['get','name'],{'font-scale':.84}]],'text-font':['Noto Sans Bold'],'text-size':13,'text-variable-anchor':['top','bottom','left','right'],'text-radial-offset':.85,'text-justify':'auto','text-line-height':1.1,'text-padding':3},paint:text('#15222d')},
+     {id:'wil-p',type:'circle',source:'wil',paint:{'circle-radius':6,'circle-color':'#a8325e','circle-stroke-color':'#fff','circle-stroke-width':2}},
+     {id:'wil-t',type:'symbol',source:'wil',layout:{'text-field':'Wil','text-font':['Noto Sans Bold'],'text-size':14,'text-offset':[0,-1.2],'text-allow-overlap':true},paint:text('#a8325e')}]}});
+  m.touchZoomRotate.disableRotation();
+  if(innerWidth>=900)m.addControl(new ml.NavigationControl({showCompass:false}),'top-right');
+  m.addControl(new ml.GeolocateControl({positionOptions:{enableHighAccuracy:true}}),'top-right');
+  m.on('click',e=>{const r=14,f=m.queryRenderedFeatures([[e.point.x-r,e.point.y-r],[e.point.x+r,e.point.y+r]],{layers:['punkte','preise']});
+    if(!f.length)return schliesse();
+    const d=x=>{const q=m.project(x.geometry.coordinates);return Math.hypot(q.x-e.point.x,q.y-e.point.y)};
+    zeige(f.sort((a,b)=>d(a)-d(b))[0].properties.id)});
+  for(const l of['punkte','preise']){m.on('mouseenter',l,()=>m.getCanvas().style.cursor='pointer');m.on('mouseleave',l,()=>m.getCanvas().style.cursor='')}
+  m.once('load',()=>{const a=document.querySelector('.maplibregl-ctrl-attrib');a?.classList.remove('maplibregl-compact-show');a?.removeAttribute('open')});
+  map=m;if(gewaehlt)m.once('load',()=>gewaehlt&&zeige(gewaehlt));
+}
+const neu=()=>{rechne();zeichne();if(gewaehlt)zeige(gewaehlt)};
+for(const[k,n]of Object.entries(daten.kategorien))$('#kat').add(new Option(n,k));
+$('#chips').onclick=e=>{const f=e.target.closest('.chip')?.dataset.f;if(!f)return;filter.has(f)?filter.delete(f):filter.add(f);if(f==='innen')filter.delete('aussen');if(f==='aussen')filter.delete('innen');zeichne()};
+$('#sort').value=store.get('sort','fahrt');$('#sort').onchange=zeichne;
+for(const s of['kat','fahrt','preis']){$('#'+s).value=store.get(s,$('#'+s).value);if(!$('#'+s).value&&s!=='kat')$('#'+s).value='0';$('#'+s).onchange=zeichne}
+$('#tage').onclick=e=>{const b=e.target.closest('.tag');if(!b)return;T=+b.dataset.t;neu()};
+$('#zeilen').onclick=e=>{const z=e.target.closest('[data-id]');if(z)zeige(z.dataset.id,true)};
+$('#nav-karte').onclick=()=>ansicht('karte');$('#nav-liste').onclick=()=>ansicht('liste');
+addEventListener('keydown',e=>{if(e.key==='Escape')schliesse()});
+$('#fuss').innerHTML=`Familie = 2 Erwachsene, 2 Kinder im Primarschulalter, alle aktiv dabei, Normalpreis ohne Leihmaterial. Die Dauer steht beim Preis und unterscheidet sich je Ziel. «ab» = dynamischer Mindestpreis. EUR zum Kurs ${FX}. Preise und Öffnungszeiten recherchiert am ${datum(daten.stand)}, ohne Gewähr. Grau = an Feiertagen fehlt eine Angabe oder Besuch nur auf Anmeldung. Skigebiete, Bikeparks und Pumptracks stehen in den <a href="../start/">anderen Apps</a>.`;
+ansicht('karte');rechne();zeichne();
+ladeLive(Z,(id,wert)=>{LIVE[id]=wert;zeichne();if(gewaehlt===id)zeige(id)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){rechne();zeichne()}});
+karte().catch(()=>{ansicht('liste');$('#map').innerHTML='<p style="padding:90px 20px;color:#15222d">Die Karte konnte nicht geladen werden. Die Liste funktioniert trotzdem.</p>'});
+</script>
+</body>
+</html>
