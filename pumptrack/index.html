@@ -48,9 +48,9 @@ body.liste #liste{display:block}body.liste #kartenteil{visibility:hidden}
 .lage{display:flex;align-items:center;gap:8px;font-weight:600;margin:8px 0}
 .wetter{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .wetter button{border:0;border-top:4px solid var(--c);background:var(--bg);border-radius:10px;padding:5px 3px 7px;font-size:13px;line-height:1.35;cursor:pointer}
-.wetter b{display:block;font-size:21px;line-height:1.3}.wetter button[aria-pressed=true]{outline:2px solid var(--acc)}
-.std{display:flex;gap:3px;overflow-x:auto;margin-top:10px;padding-bottom:4px}
-.std div{flex:1 0 42px;text-align:center;font-size:12.5px;line-height:1.35;background:var(--bg);border-radius:8px;padding:4px 0 0;overflow:hidden}
+.wetter b{display:block;font-size:18px;line-height:1.4;white-space:nowrap}.wetter button[aria-pressed=true]{outline:2px solid var(--acc)}
+.std{display:flex;gap:3px;overflow-x:auto;scrollbar-width:none;margin-top:10px;padding-bottom:4px}
+.std div{flex:1 0 46px;white-space:nowrap;text-align:center;font-size:12.5px;line-height:1.35;background:var(--bg);border-radius:8px;padding:4px 0 0;overflow:hidden}
 .std i{display:block;height:6px;background:var(--c);margin-top:4px}.std b{display:block;font-size:14px}
 .small{font-size:13px;color:var(--mut);margin-top:8px}
 .acts{display:flex;gap:8px;margin-top:12px}
@@ -65,8 +65,19 @@ nav button{flex:1;height:var(--nav);border:0;background:transparent;color:var(--
 .leer{text-align:center;color:var(--mut);padding:30px 10px}
 footer{font-size:12.5px;color:var(--mut);padding:8px 4px 20px}
 .maplibregl-ctrl-attrib{font-size:11px;color:#333}
+@media(max-width:899px){
+ :root{--nav:50px}
+ header{display:flex;align-items:baseline;gap:10px;padding:calc(env(safe-area-inset-top) + 6px) 12px 6px}h1{font-size:16px;white-space:nowrap}#sub{flex:1;text-align:right;font-size:12.5px;line-height:1.25}
+ .tools{padding:6px 8px}.tage{gap:4px;margin-bottom:5px}.tage button{min-height:36px;font-size:13px}
+ .chips{gap:5px}.chip,.chips select{min-height:36px;font-size:13.5px;padding:0 9px}
+ /* Offene Details auf der Karte: Tage stehen auch im Blatt, darum Filterleiste und Legende weg */
+ body.details:not(.liste) .tools,body.details #legende{display:none}
+ #blatt{padding:10px 12px 12px;scrollbar-width:none}.btop h2{font-size:17px}.btop small{font-size:13px;margin-top:1px}.ik{margin-top:-6px}
+ .lage{margin:5px 0 7px;font-size:14.5px}.wetter{gap:5px}.wetter button{padding:3px 2px 5px;font-size:12.5px;line-height:1.3}.wetter b{font-size:17px}
+ .acts{margin-top:8px}.btn{min-height:42px;font-size:14.5px}.mehr{display:none}.gross .mehr{display:block}
+}
 @media(min-width:900px){
- nav{display:none}#liste,body.liste #liste{display:block;right:auto;width:410px;bottom:0;border-right:1px solid var(--line)}
+ #b-mehr{display:none}nav{display:none}#liste,body.liste #liste{display:block;right:auto;width:410px;bottom:0;border-right:1px solid var(--line)}
  #kartenteil,body.liste #kartenteil{visibility:visible;left:410px;bottom:0}
  #blatt{left:auto;right:14px;bottom:30px;width:410px;max-height:calc(100% - 44px);border-radius:18px}
 }
@@ -78,8 +89,8 @@ footer{font-size:12.5px;color:var(--mut);padding:8px 4px 20px}
 <div class="chips" id="chips" role="group" aria-label="Filter">
   <select id="umkreis" aria-label="Umkreis"><option value="30">bis 30 km</option><option value="60">bis 60 km</option><option value="100">bis 100 km</option><option value="0">alle</option></select>
   <button class="chip" data-f="trocken">trocken</button>
-  <button class="chip" data-f="fav">★ Merkliste</button>
-  <button class="chip" id="ort">ab meinem Standort</button>
+  <button class="chip" data-f="fav">★ Gemerkt</button>
+  <button class="chip" id="ort" aria-label="Distanz ab meinem Standort">ab hier</button>
 </div></div>
 <div id="buehne">
   <div id="liste"><div class="kopfzeile"><span id="anzahl" aria-live="polite"></span>
@@ -107,7 +118,7 @@ const TAGE = [0, 1, 2, 3].map(i => {
   return { iso: d.toISOString().slice(0, 10), kurz: i ? d.toLocaleDateString('de-CH', { weekday: 'short', timeZone: 'UTC' }).replace('.', '') : 'Heute', dat: `${d.getUTCDate()}.${d.getUTCMonth() + 1}.` };
 });
 const filter = new Set(store.get('f', [])), fav = new Set(store.get('fav', []));
-let T = 0, P = [], von = WIL, eigen = false, gewaehlt = null, map = null, fehler = false, laedt = true;
+let gross = false, T = 0, P = [], von = WIL, eigen = false, gewaehlt = null, map = null, fehler = false, laedt = true;
 
 const umkreis = () => +$('#umkreis').value;
 const lage = x => tag(x, TAGE[T].iso);
@@ -135,22 +146,25 @@ function zeichne() {
 function details(x) {
   const n = jetzt(x), S = stunden(x), w = lage(x), H = hoehe(x);
   const std = S?.filter(s => s.tag === TAGE[T].iso && s.h >= 7 && s.h <= 21 && (T || !n || s.von >= n.von));
+  const acts = `<div class="acts"><a class="btn pri" href="https://www.google.com/maps/dir/?api=1&destination=${x.lat},${x.lon}" target="_blank" rel="noopener">Route</a>${x.web ? `<a class="btn" href="${esc(x.web)}" target="_blank" rel="noopener">Website</a>` : ''}${S && n ? `<button class="btn" id="b-mehr" aria-expanded="${gross}">${gross ? 'Weniger' : 'Stunden'}</button>` : ''}</div>`;
   return `<div class="btop"><h2 tabindex="-1">${esc(x.name)}<small>${x.ort && !x.name.includes(x.ort) ? esc(x.ort) + ' · ' : ''}${distanz(x)} km Luftlinie ab ${eigen ? 'Deinem Standort' : 'Wil'}</small></h2>
     <button class="ik" id="b-fav" aria-label="Merken" aria-pressed="${fav.has(x.id)}">${fav.has(x.id) ? '★' : '☆'}</button><button class="ik" id="b-zu" aria-label="Schliessen">✕</button></div>
   ${x.ca ? '<div class="small" style="margin-top:4px">Genaue Lage unbekannt, der Punkt zeigt die Ortsmitte.</div>' : ''}
   ${S && n ? `<div class="lage"><i class="punkt" style="--c:${FARBE[ZF[n.z]]}"></i>Jetzt ${ZUSTAND[n.z]}, ${n.temp}°${w && !(T === 0 && w.abend) ? `<span style="font-weight:400">· ${TAGE[T].kurz} ${w.text}</span>` : ''}</div>
-  <div class="wetter">${TAGE.map((t, i) => { const d = tag(x, t.iso); return d ? `<button data-t="${i}" aria-pressed="${i === T}" style="--c:${FARBE[d.k]}">${t.kurz}<b>${icon(d.code)}</b>${d.tmax}°<br>${zahl(d.sonne, 1)} h ☀<br>${d.regen >= .1 ? zahl(d.regen, 1) : 0} mm</button>` : ''; }).join('')}</div>
-  ${std.length ? `<div class="std">${std.map(s => `<div>${s.h} Uhr<b>${s.temp}°</b>${s.regen >= .1 ? zahl(s.regen, 1) + ' mm' : s.sonne >= .3 ? '☀️' : '–'}<i style="--c:${FARBE[ZF[s.z]]}" title="${ZUSTAND[s.z]}"></i></div>`).join('')}</div>` : ''}
-  <div class="small">Der Balken zeigt, ob die Bahn trocken, nass oder verschneit ist (Schätzung für Asphalt).${H != null ? ` Wetter für ${zahl(Math.round(H / 10) * 10)} m ü. M.` : ''}${T > 1 ? ' Ab übermorgen nur Tendenz.' : ''} Quelle: Open-Meteo.</div>`
-    : `<div class="small">${fehler ? 'Wetter zurzeit nicht verfügbar.' : 'Wetter wird geladen …'}</div>`}
-  <div class="acts"><a class="btn pri" href="https://www.google.com/maps/dir/?api=1&destination=${x.lat},${x.lon}" target="_blank" rel="noopener">Route</a>${x.web ? `<a class="btn" href="${esc(x.web)}" target="_blank" rel="noopener">Website</a>` : ''}</div>`;
+  <div class="wetter">${TAGE.map((t, i) => { const d = tag(x, t.iso); return d ? `<button data-t="${i}" aria-pressed="${i === T}" style="--c:${FARBE[d.k]}">${t.kurz}<b>${icon(d.code)} ${d.tmax}°</b>${zahl(d.sonne, 1)} h ☀<br>${d.regen >= .1 ? zahl(d.regen, 1) : 0} mm</button>` : ''; }).join('')}</div>
+  ${acts}<div class="mehr">${std.length ? `<div class="std">${std.map(s => `<div>${s.h} Uhr<b>${s.temp}°</b>${s.regen >= .1 ? zahl(s.regen, 1) + ' mm' : s.sonne >= .3 ? '☀️' : '–'}<i style="--c:${FARBE[ZF[s.z]]}" title="${ZUSTAND[s.z]}"></i></div>`).join('')}</div>` : ''}
+  <div class="small">Der Balken zeigt, ob die Bahn trocken, nass oder verschneit ist (Schätzung für Asphalt).${H != null ? ` Wetter für ${zahl(Math.round(H / 10) * 10)} m ü. M.` : ''}${T > 1 ? ' Ab übermorgen nur Tendenz.' : ''} Quelle: Open-Meteo.</div></div>`
+    : `<div class="small">${fehler ? 'Wetter zurzeit nicht verfügbar.' : 'Wetter wird geladen …'}</div>${acts}`}`;
 }
 function zeige(id, flug, neu = true) {
   const x = P.find(p => p.id === id); if (!x) return;
+  if (neu) gross = false;
   gewaehlt = id;
   const b = $('#blatt'); b.innerHTML = details(x); b.hidden = false;
   if (neu) { b.scrollTop = 0; b.querySelector('h2').focus({ preventScroll: true }); }
+  b.classList.toggle('gross', gross); document.body.classList.add('details'); map?.resize();
   $('#b-zu').onclick = schliesse;
+  if ($('#b-mehr')) $('#b-mehr').onclick = () => { gross = !gross; zeige(id, false, false); if (map) sichtbar(x); };
   $('#b-fav').onclick = () => { fav.has(id) ? fav.delete(id) : fav.add(id); store.set('fav', [...fav]); zeichne(); zeige(id, false, false); };
   b.querySelectorAll('[data-t]').forEach(k => k.onclick = () => waehleTag(+k.dataset.t));
   if (map?.getLayer('wahl')) { map.setFilter('wahl', ['==', ['get', 'id'], id]); if (neu) sichtbar(x, flug); }
@@ -162,7 +176,7 @@ function sichtbar(x, flug) {
   const frei = mob ? p.y > 60 && p.y < H - h - 24 && p.x > 16 && p.x < c.clientWidth - 16 : p.x < c.clientWidth - 440 && p.x > 16 && p.y > 16 && p.y < H - 16;
   if (flug || !frei) map.easeTo({ center: [x.lon, x.lat], zoom: flug ? Math.max(map.getZoom(), 11) : map.getZoom(), offset: mob ? [0, -h / 2] : [-220, 0], duration: 500 });
 }
-function schliesse() { $('#blatt').hidden = true; gewaehlt = null; map?.getLayer('wahl') && map.setFilter('wahl', ['==', ['get', 'id'], '']); }
+function schliesse() { $('#blatt').hidden = true; gewaehlt = null; document.body.classList.remove('details'); map?.resize(); map?.getLayer('wahl') && map.setFilter('wahl', ['==', ['get', 'id'], '']); }
 function waehleTag(t) { T = t; zeichne(); if (gewaehlt) zeige(gewaehlt, false, false); }
 function ansicht(v) {
   document.body.classList.toggle('liste', v === 'liste');
@@ -221,8 +235,8 @@ $('#tage').onclick = e => { const b = e.target.closest('[data-t]'); if (b) waehl
 $('#chips').onclick = e => { const f = e.target.closest('.chip')?.dataset.f; if (!f) return; filter.has(f) ? filter.delete(f) : filter.add(f); zeichne(); };
 $('#ort').onclick = () => {
   if (eigen) { eigen = false; von = WIL; return neuerOrt(); }
-  $('#ort').textContent = 'Standort wird gesucht …';
-  const ende = () => { $('#ort').textContent = 'ab meinem Standort'; };
+  $('#ort').textContent = 'sucht …';
+  const ende = () => { $('#ort').textContent = 'ab hier'; };
   if (!navigator.geolocation) { ende(); $('#sub').textContent = 'Standort nicht verfügbar'; return; }
   navigator.geolocation.getCurrentPosition(p => { ende(); eigen = true; von = { lat: p.coords.latitude, lon: p.coords.longitude }; neuerOrt(); },
     () => { ende(); $('#sub').textContent = 'Standort nicht verfügbar, Zugriff im Browser erlauben'; }, { timeout: 15000, maximumAge: 3e5 });
