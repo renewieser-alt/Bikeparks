@@ -21,7 +21,7 @@ const nichtssagend = n => !n || /^\W*(asphalt\W*)?pump[ _-]?(track|park)s?(\W+(b
 
 export async function ladeTracks() {
   const [s, eigene, orte] = await Promise.all([json('/Sonnensuche/spots.json'), json(new URL('eigene.json', BASIS)), json(new URL('orte.json', BASIS))]);
-  const roh = eigene.map(e => ({ ...e, web: web(e.web), genau: true }));
+  const roh = eigene.map(e => ({ ...e, web: web(e.web), genau: !e.ca }));
   for (const { lat, lon, t } of s.spots) if (istPump(t)) {
     const ca = /\(Lage ca\.\)/.test(t.name ?? '');
     roh.push({ name: (t.name ?? '').replace(/\s*\(Lage ca\.\)/, ''), lat, lon, ca, web: web(t.website) ?? web(t.cw) });
@@ -36,7 +36,8 @@ export async function ladeTracks() {
   }
   for (const x of T) {
     let ort = null, d = Infinity;
-    for (const [name, lat, lon] of orte) { if (Math.abs(lat - x.lat) > .06) continue; const e = km(x, { lat, lon }); if (e < d) { d = e; ort = name; } }
+    for (const [name, lat, lon] of orte) { if (Math.abs(lat - x.lat) > .06) continue; const e = km(x, { lat, lon }); if (e < d) { d = e; ort = name; }
+      if (e < 6 && x.name.replace(/St\.? /, 'Sankt ').includes(name.replace(/ (\(.*\)|[A-Z]{2})$/, ''))) x.ortImNamen = true; }
     x.ort = d <= 5 ? ort : null;
     if (nichtssagend(x.name)) x.name = x.ort ? `Pumptrack bei ${x.ort}` : 'Pumptrack ohne Namen';
     x.id = `${x.lat},${x.lon}`;

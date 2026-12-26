@@ -38,7 +38,7 @@ body.liste #liste{display:block}body.liste #kartenteil{visibility:hidden}
 .kopfzeile{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut);margin:0 2px 8px}.kopfzeile span{flex:1}
 .kopfzeile select{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:40px;padding:0 8px;font-size:15px}
 .zeile{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 13px;margin-bottom:8px;cursor:pointer}
-.zeile .t{flex:1}.name{display:block;font-weight:600;line-height:1.25}.unter{display:block;font-size:14px;color:var(--mut);margin-top:2px}
+.zeile .t{flex:1}.name{display:block;font-weight:600;line-height:1.25}.ort{font-weight:400;color:var(--mut)}.unter{display:block;font-size:14px;color:var(--mut);margin-top:2px}
 .dist{font-weight:800;white-space:nowrap}
 .punkt{flex:none;display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c)}
 #blatt{position:absolute;z-index:5;left:0;right:0;bottom:calc(var(--nav) + env(safe-area-inset-bottom));max-height:76%;overflow-y:auto;background:var(--card);border-radius:18px 18px 0 0;box-shadow:0 -4px 24px #0004;padding:14px 14px 16px}
@@ -124,6 +124,8 @@ const umkreis = () => +$('#umkreis').value;
 const lage = x => tag(x, TAGE[T].iso);
 const passt = x => (filter.has('fav') ? fav.has(x.id) : !umkreis() || x.km <= umkreis()) && (!filter.has('trocken') || ['trocken', 'teils'].includes(lage(x)?.k));
 const wtxt = w => `${icon(w.code)} ${w.tmax}°, ${zahl(w.sonne, 1)} h Sonne${w.regen >= .1 ? `, ${zahl(w.regen, 1)} mm` : ''}`;
+/* Ortschaft, wenn der Name keine nennt */
+const ortZu = x => x.ortImNamen || !x.ort || x.name.includes(x.ort) ? '' : x.ort;
 const distanz = x => x.km < 10 ? zahl(x.km, 1) : zahl(x.km);
 
 function rechneDistanz() { for (const x of P) x.km = km(von, x); }
@@ -134,7 +136,7 @@ function zeichne() {
   $('#anzahl').textContent = `${L.length} Pumptracks`;
   $('#sub').textContent = `${L.length} Pumptracks` + (bekannt.length ? `, ${TAGE[T].kurz === 'Heute' ? 'heute' : 'am ' + TAGE[T].kurz} ${tr} trocken${bekannt.length < L.length ? ` (Wetter für ${bekannt.length} geladen)` : ''}` : laedt ? ', Wetter wird geladen …' : '') + (fehler ? '. Wetter zurzeit nicht verfügbar' : '');
   $('#zeilen').innerHTML = L.slice(0, 300).map(x => { const w = lage(x);
-    return `<button class="zeile" data-id="${x.id}"><i class="punkt" style="--c:${FARBE[w?.k ?? 'leer']}"></i><span class="t"><span class="name">${esc(x.name)}</span><span class="unter">${w ? `${w.text[0].toUpperCase() + w.text.slice(1)} · ${wtxt(w)}` : 'Wetter beim Antippen'}</span></span><span class="dist">${distanz(x)} km</span></button>`; }).join('') +
+    return `<button class="zeile" data-id="${x.id}"><i class="punkt" style="--c:${FARBE[w?.k ?? 'leer']}"></i><span class="t"><span class="name">${esc(x.name)}${ortZu(x) ? ` <span class="ort">${esc(ortZu(x))}</span>` : ''}</span><span class="unter">${w ? `${w.text[0].toUpperCase() + w.text.slice(1)} · ${wtxt(w)}` : 'Wetter beim Antippen'}</span></span><span class="dist">${distanz(x)} km</span></button>`; }).join('') +
     (L.length > 300 ? '<div class="leer">Die ersten 300 sind aufgeführt, alle stehen auf der Karte.</div>' : '') || `<div class="leer">${filter.has('fav') && !fav.size ? 'Die Merkliste ist leer. Pumptrack antippen und ☆ wählen.' : 'Kein Pumptrack passt zu diesen Filtern.'}</div>`;
   $('#tage').innerHTML = TAGE.map((t, i) => `<button data-t="${i}" class="${i > 1 ? 'tend' : ''}" aria-pressed="${i === T}"${i > 1 ? ' title="Tendenz"' : ''}>${t.kurz}${i ? ' ' + t.dat : ''}</button>`).join('');
   document.querySelectorAll('.chip[data-f]').forEach(b => b.setAttribute('aria-pressed', filter.has(b.dataset.f)));
@@ -147,9 +149,9 @@ function details(x) {
   const n = jetzt(x), S = stunden(x), w = lage(x), H = hoehe(x);
   const std = S?.filter(s => s.tag === TAGE[T].iso && s.h >= 7 && s.h <= 21 && (T || !n || s.von >= n.von));
   const acts = `<div class="acts"><a class="btn pri" href="https://www.google.com/maps/dir/?api=1&destination=${x.lat},${x.lon}" target="_blank" rel="noopener">Route</a>${x.web ? `<a class="btn" href="${esc(x.web)}" target="_blank" rel="noopener">Website</a>` : ''}${S && n ? `<button class="btn" id="b-mehr" aria-expanded="${gross}">${gross ? 'Weniger' : 'Stunden'}</button>` : ''}</div>`;
-  return `<div class="btop"><h2 tabindex="-1">${esc(x.name)}<small>${x.ort && !x.name.includes(x.ort) ? esc(x.ort) + ' · ' : ''}${distanz(x)} km Luftlinie ab ${eigen ? 'Deinem Standort' : 'Wil'}</small></h2>
+  return `<div class="btop"><h2 tabindex="-1">${esc(x.name)}<small>${ortZu(x) ? esc(ortZu(x)) + ' · ' : ''}${distanz(x)} km Luftlinie ab ${eigen ? 'Deinem Standort' : 'Wil'}</small></h2>
     <button class="ik" id="b-fav" aria-label="Merken" aria-pressed="${fav.has(x.id)}">${fav.has(x.id) ? '★' : '☆'}</button><button class="ik" id="b-zu" aria-label="Schliessen">✕</button></div>
-  ${x.ca ? '<div class="small" style="margin-top:4px">Genaue Lage unbekannt, der Punkt zeigt die Ortsmitte.</div>' : ''}
+  ${x.ca ? '<div class="small" style="margin-top:4px">Lage ungefähr, der Punkt zeigt die Ortsmitte oder Umgebung.</div>' : ''}
   ${S && n ? `<div class="lage"><i class="punkt" style="--c:${FARBE[ZF[n.z]]}"></i>Jetzt ${ZUSTAND[n.z]}, ${n.temp}°${w && !(T === 0 && w.abend) ? `<span style="font-weight:400">· ${TAGE[T].kurz} ${w.text}</span>` : ''}</div>
   <div class="wetter">${TAGE.map((t, i) => { const d = tag(x, t.iso); return d ? `<button data-t="${i}" aria-pressed="${i === T}" style="--c:${FARBE[d.k]}">${t.kurz}<b>${icon(d.code)} ${d.tmax}°</b>${zahl(d.sonne, 1)} h ☀<br>${d.regen >= .1 ? zahl(d.regen, 1) : 0} mm</button>` : ''; }).join('')}</div>
   ${acts}<div class="mehr">${std.length ? `<div class="std">${std.map(s => `<div>${s.h} Uhr<b>${s.temp}°</b>${s.regen >= .1 ? zahl(s.regen, 1) + ' mm' : s.sonne >= .3 ? '☀️' : '–'}<i style="--c:${FARBE[ZF[s.z]]}" title="${ZUSTAND[s.z]}"></i></div>`).join('')}</div>` : ''}
