@@ -129,11 +129,11 @@ Skip to content
 summer
 winter
 Today
-7° 5°
-Saturday
-11° 12°
+13° 12°
 Sunday
-7° -1°
+1° -1°
+Monday
+3° 2°
 WEBCAM
 WEATHER
 CONTACT
@@ -193,8 +193,8 @@ Youtube
 #Lac_Blanc
 Partners
 Discover the partners of the Lac Blanc resort tourist office.
-Restaurant le Flamme and Co
-Let yourself be surprised by reinvented tartes flambées: surprising but always gourmet, a pleasure for the taste buds!
+Mathis’s table
+Refined regional cuisine in a cozy setting, with a warm welcome. A great spot for food lovers.
 LEARN MORE
 Lac Blanc Station Tourist Office
 - Vosges Massif

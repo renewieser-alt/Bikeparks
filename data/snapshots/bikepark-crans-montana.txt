@@ -1,5 +1,5 @@
 ### https://www.crans-montana.ch/en/downhill/
-6.6° C 14/24 Webcams
+9.2° C 22/24 Webcams
 EN 
 Activities
 Accommodation
@@ -95,7 +95,7 @@ Vous acceptez explicitement l'utilisation de cookies. Vous pouvez révoquer ce c
 Accepter
 
 ### https://www.crans-montana.ch/en/downhill/mapbike
-6.6° C 14/24 Webcams
+9.2° C 22/24 Webcams
 EN 
 Activities
 Accommodation
@@ -380,7 +380,7 @@ Vous acceptez explicitement l'utilisation de cookies. Vous pouvez révoquer ce c
 Accepter
 
 ### https://www.crans-montana.ch/en/downhill/transports_bike
-6.6° C 14/24 Webcams
+9.2° C 22/24 Webcams
 EN 
 Activities
 Accommodation
@@ -423,7 +423,7 @@ Vous acceptez explicitement l'utilisation de cookies. Vous pouvez révoquer ce c
 Accepter
 
 ### https://www.crans-montana.ch/en/downhill/bike_shop
-6.6° C 14/24 Webcams
+9.2° C 22/24 Webcams
 EN 
 Activities
 Accommodation

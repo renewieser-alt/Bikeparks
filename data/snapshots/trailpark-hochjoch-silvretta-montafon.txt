@@ -40,12 +40,12 @@ Trailpark Hochjoch
 Climbing
 Adventure Worlds
 Trail running
-1°/5°
+2°/8°
 Weather
 Min.
-1°
+2°
 Max.
-5°
+8°
 Details 
 120 cm
 Snow
@@ -57,7 +57,7 @@ Details
 35 open
 Cable cars & lifts
 35 open
-102 km open
+111 km open
 Details 
 Webcams
 Level 3
