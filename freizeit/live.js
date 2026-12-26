@@ -1,18 +1,35 @@
 // Auslastung für Ziele mit Feld live. Jede Quelle meldet ihren Wert, sobald er da ist; fällt eine aus, bleibt das Feld leer.
-import { AUF, uhr, mittel, offen, lokal, baueTage, ladeAuslastung } from '../skillspark/auslastung.js';
+import { AUF, uhr, mittel, offen, istSonder, lokal, wochentag, baueTage, ladeAuslastung } from '../skillspark/auslastung.js';
 
 const CROWD = 'wss://badi-public.crowdmonitor.ch:9591/api';   // öffentliche Besucherzähler, auch auf der Website der Stadt Zürich
 
-/** Skills Park: typischer Wert für Wochentag und Uhrzeit, dieselbe Rechnung wie auf der Startseite */
+/** Skills Park: typische Werte je Wochentag, getrennt nach Schulzeit und Schulferien, dieselbe Auswahl wie auf skillspark/ */
 async function skillspark(z, melde) {
   const { zeilen, ferien } = await ladeAuslastung('no-cache'), tage = baueTage(zeilen, ferien);
   const hier = lokal(Date.now()), heute = hier.toISOString().slice(0, 10), minute = hier.getUTCHours() * 60 + hier.getUTCMinutes();
-  const zeit = offen(heute), wt = (hier.getUTCDay() + 6) % 7, frei = ferien.some(([a, b]) => heute >= a && heute <= b);
-  if (!zeit || minute >= zeit[1]) return;
-  const m = Math.max(AUF, Math.floor(minute / 30) * 30);
-  const werte = tage.filter(t => t.fertig && !t.sonder && t.wt === wt && t.ferien === frei && t.werte.has(m)).map(t => t.werte.get(m));
-  if (!werte.length) return;
-  melde(z.id, { kurz: `Typisch ${Math.round(mittel(werte))} % voll um ${uhr(m)}`, lang: `Mittel aus ${werte.length} vergleichbaren Tagen (${frei ? 'Schulferien' : 'Schulzeit'}, gleicher Wochentag). Verlauf unter «Auslastung».` });
+  const frei = tag => ferien.some(([a, b]) => tag >= a && tag <= b);
+  // An Sondertagen (z.B. 31.12.) zählt nur dasselbe Datum der Vorjahre
+  const vergleich = tag => istSonder(tag)
+    ? tage.filter(t => t.fertig && t.tag < tag && t.tag.slice(5) === tag.slice(5))
+    : tage.filter(t => t.fertig && !t.sonder && t.tag !== tag && t.wt === wochentag(tag) && t.ferien === frei(tag));
+  const grundlage = (tag, n) => istSonder(tag) ? `${+tag.slice(8)}.${+tag.slice(5, 7)}. der Vorjahre` : `Mittel aus ${n} vergleichbaren Tagen (${frei(tag) ? 'Schulferien' : 'Schulzeit'}, gleicher Wochentag)`;
+  const stunde = (t, h) => { const v = [h, h + 30].filter(m => t.werte.has(m)).map(m => t.werte.get(m)); return v.length ? mittel(v) : null; };
+  /** Stundenwerte in Prozent für einen Tag: typ = typisch, ist = heute gemessen (nur ganze Stunden) */
+  const kurve = tag => {
+    const zeit = offen(tag), tg = zeit ? vergleich(tag) : [], da = tag === heute && tage.find(t => t.tag === tag), typ = [], ist = [];
+    if (zeit) for (let h = Math.floor(zeit[0] / 60) * 60; h < zeit[1]; h += 60) {
+      const a = tg.map(t => stunde(t, h)).filter(v => v != null);
+      if (a.length) typ.push([h, mittel(a)]);
+      if (da && da.werte.has(h) && da.werte.has(h + 30)) ist.push([h, stunde(da, h)]);
+    }
+    return typ.length ? { typ, ist, jetzt: tag === heute ? Math.floor(minute / 60) * 60 : null, text: grundlage(tag, tg.length) } : null;
+  };
+  const zeit = offen(heute), wert = { kurve };
+  if (zeit && minute < zeit[1]) {
+    const m = Math.max(AUF, Math.floor(minute / 30) * 30), werte = vergleich(heute).filter(t => t.werte.has(m)).map(t => t.werte.get(m));
+    if (werte.length) wert.kurz = `Typisch ${Math.round(mittel(werte))} % voll um ${uhr(m)}`;
+  }
+  melde(z.id, wert);
 }
 
 /** Besucherzähler: schickt laufend Listen mit {uid, name, currentfill, maxspace} */

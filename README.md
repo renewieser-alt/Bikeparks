@@ -56,7 +56,7 @@ Adresse: https://renewieser-alt.github.io/Bikeparks/freizeit/
 - `preis`: Einzelpreise `erw`, `kind1`, `kind2` (jüngeres und älteres Kind), `fam` nur, wenn der Familientarif günstiger ist oder nur er bekannt ist. `basis` = wofür der Preis gilt, `zuschauen` = Preis für Eltern, die nur zuschauen, `art: "ab"` = dynamischer Mindestpreis.
 - `zeiten`: sieben Einträge ab Montag, `null` = geschlossen. `ferien` = Zeiten in den Schulferien der Region (Daten oben in der Datei), `sonder` = einzelne Tage (`JJJJ-MM-TT` oder jährlich `MM-TT`), `feiertag` = Zeiten an Feiertagen (`"normal"`, `"ferien"` oder ein Fenster). Fehlt eine Feiertagsangabe, zeigt die Seite «Zeiten prüfen».
 - `saison`: `["MM-TT", "MM-TT"]`, ausserhalb steht «Saisonpause».
-- `live`: `skillspark` (typischer Wert aus `skillspark/data`), `crowdmonitor` (öffentliche Besucherzähler, der Browser fragt sie direkt ab) oder nur ein Link.
+- `live`: `skillspark` (typischer Wert und Tageskurve aus `skillspark/data`), `crowdmonitor` (öffentliche Besucherzähler, der Browser fragt sie direkt ab) oder nur ein Link.
 - `fahrt` = Minuten ab Wil (OSRM, ohne Verkehr), `km` = Luftlinie. Für neue Ziele nachtragen.
 - Preise und Zeiten zweimal pro Jahr prüfen.
 
