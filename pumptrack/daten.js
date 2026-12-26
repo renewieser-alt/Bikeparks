@@ -1,4 +1,4 @@
-// Pumptracks und örtliches Wetter. Genutzt von pumptrack/ und start/.
+// Pumptracks und örtliches Wetter. Genutzt von pumptrack/, freizeit/ (nur Wetter) und start/.
 const BASIS = new URL('.', import.meta.url);
 const json = u => fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw Error(`${u}: ${r.status}`); return r.json(); });
 export const WIL = { lat: 47.4615, lon: 9.0469 };
@@ -60,7 +60,7 @@ export async function ladeWetter(tracks) {
   for (let i = 0; i < L.length; i += 100) {
     const teil = L.slice(i, i + 100);
     let r = await json(`https://api.open-meteo.com/v1/forecast?latitude=${teil.map(p => p[1].lat.toFixed(3))}&longitude=${teil.map(p => p[1].lon.toFixed(3))}` +
-      `&hourly=${FELDER}&past_days=1&forecast_days=4&timezone=Europe%2FZurich`);
+      `&hourly=${FELDER}&past_days=1&forecast_days=5&timezone=Europe%2FZurich`);
     if (!Array.isArray(r)) r = [r];
     r.forEach((o, k) => { W[teil[k][0]] = { t: Date.now(), tag: heute(), hoehe: o.elevation, zeit0: o.hourly.time[0], h: FELDER.map(f => o.hourly[f]) }; });
   }

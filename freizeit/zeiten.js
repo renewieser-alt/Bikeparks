@@ -62,7 +62,7 @@ const spanne = f => f.map(([a, b]) => `${uhr(a)} bis ${uhr(b)}`).join(', ');
 export function lage(z, tag, jetzt, ferien) {
   const t = tageszeiten(z, tag, ferien), heute = tag === jetzt.tag;
   if (!t) return { k: 'leer', t: z.anmeldung ? 'Nur auf Anmeldung' : 'Zeiten auf der Website' };
-  if (t.saison) return { k: 'zu', t: 'Saisonpause' };
+  if (t.saison) return { k: 'pause', t: 'Saisonpause' };
   if (t.f.some(immer)) return { k: 'offen', t: 'Immer offen' };
   // wenn = Bedingung wie «nur bei Schnee»: ob wirklich offen ist, weiss nur die Website
   const offen = t.unsicher || z.wenn ? 'leer' : 'offen';
