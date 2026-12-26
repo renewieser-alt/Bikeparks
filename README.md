@@ -49,7 +49,7 @@ Adresse: https://renewieser-alt.github.io/Bikeparks/skillspark/
 - Der Zähler verpasst Eintritte und steht abends oft unter null. Die Seite verteilt diese Abweichung gleichmässig über den Tag.
 
 ## Freizeitkarte (`freizeit/`)
-Rund 130 Ausflugsziele für Kinder bis 110 km Luftlinie und 2 Stunden Fahrt ab Wil: Freestyle- und Trampolinhallen, Indoor-Bike, Bäder, Klettern, Lasertag, Indoorspielplätze, Museen, Freizeitparks, Rodelbahnen, Seilparks, Freibäder, Minigolf, Erlebniswege, Wildparks und Zoos, im Winter Eisbahnen und Schlittelwege. Mit Familienpreis und Öffnungszeiten, bei Zielen im Freien mit Wetter (Open-Meteo, Code aus `pumptrack/daten.js`), wo vorhanden mit Auslastung.
+Rund 170 Ausflugsziele für Kinder bis 110 km Luftlinie und 2 Stunden Fahrt ab Wil: Freestyle- und Trampolinhallen, Indoor-Bike, Bäder, Klettern, Lasertag, Indoorspielplätze, Museen, Freizeitparks, Rodelbahnen, Seilparks, Freibäder, Minigolf, Erlebniswege, Wildparks und Zoos, im Winter Eisbahnen und Schlittelwege. Mit Familienpreis und Öffnungszeiten, bei Zielen im Freien mit Wetter (Open-Meteo, Code aus `pumptrack/daten.js`), wo vorhanden mit Auslastung.
 Adresse: https://renewieser-alt.github.io/Bikeparks/freizeit/
 
 - `freizeit/data/ziele.json` – alle Angaben, von Hand gepflegt. `stand` = Datum der Recherche, ab einem halben Jahr zeigt die Startseite «Veraltet».
