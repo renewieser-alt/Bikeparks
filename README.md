@@ -65,7 +65,7 @@ Karte und Liste der Pumptracks (Schweiz und Umgebung) mit örtlichem Wetter für
 Adresse: https://renewieser-alt.github.io/Bikeparks/pumptrack/
 
 - Standorte: `/Sonnensuche/spots.json` aus dem Repo Sonnensuche (dort wöchentlich aktualisiert), damit es nur eine Liste gibt. Ohne die Sonnensuche auf GitHub Pages läuft diese Seite nicht.
-- `pumptrack/eigene.json` – eigene Ergänzungen mit genauer Lage, von Hand gepflegt. Sie ersetzen Einträge mit ungefährer Lage bis 3 km.
+- `pumptrack/eigene.json` – eigene Ergänzungen, von Hand gepflegt (Abgleich mit pumptrack.com am 26.12.2026). Sie ersetzen Einträge mit ungefährer Lage bis 3 km. `ca: true` = Lage ungefähr.
 - `pumptrack/orte.json` – Ortsnamen aus OpenStreetMap (einmalig geholt), damit Tracks ohne Namen «Pumptrack bei …» heissen.
 - `pumptrack/daten.js` – Standorte, Wetter und Trocken-Schätzung, auch von `start/` genutzt. Das Wetter lädt der Browser direkt von Open-Meteo (ohne Key, 1 h zwischengespeichert), automatisch bis 100 km, weiter weg beim Antippen.
 - Trocken-Schätzung: Regen füllt einen Wasserfilm bis 1 mm, der mit Wärme und Sonne abtrocknet. Faustregel für Asphalt, nicht gemessen.
