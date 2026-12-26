@@ -48,11 +48,21 @@ Adresse: https://renewieser-alt.github.io/Bikeparks/skillspark/
 - `skillspark/data/ferien.json` – Schulferien Winterthur, von Hand gepflegt, reicht bis August 2029.
 - Der Zähler verpasst Eintritte und steht abends oft unter null. Die Seite verteilt diese Abweichung gleichmässig über den Tag.
 
+## Pumptracks (`pumptrack/`)
+Karte und Liste der Pumptracks (Schweiz und Umgebung) mit örtlichem Wetter für heute plus 3 Tage und einer Schätzung, ob die Bahn trocken ist.
+Adresse: https://renewieser-alt.github.io/Bikeparks/pumptrack/
+
+- Standorte: `/Sonnensuche/spots.json` aus dem Repo Sonnensuche (dort wöchentlich aktualisiert), damit es nur eine Liste gibt. Ohne die Sonnensuche auf GitHub Pages läuft diese Seite nicht.
+- `pumptrack/eigene.json` – eigene Ergänzungen mit genauer Lage, von Hand gepflegt. Sie ersetzen Einträge mit ungefährer Lage bis 3 km.
+- `pumptrack/orte.json` – Ortsnamen aus OpenStreetMap (einmalig geholt), damit Tracks ohne Namen «Pumptrack bei …» heissen.
+- `pumptrack/daten.js` – Standorte, Wetter und Trocken-Schätzung, auch von `start/` genutzt. Das Wetter lädt der Browser direkt von Open-Meteo (ohne Key, 1 h zwischengespeichert), automatisch bis 100 km, weiter weg beim Antippen.
+- Trocken-Schätzung: Regen füllt einen Wasserfilm bis 1 mm, der mit Wärme und Sonne abtrocknet. Faustregel für Asphalt, nicht gemessen.
+
 ## Startseite (`start/`)
-Ein Einstieg für Skikarte, Bikeparks, Skills Park und Sonnensuche, je mit dem aktuellen Stand in einer Zeile.
+Ein Einstieg für Skikarte, Bikeparks, Pumptracks, Skills Park und Sonnensuche, je mit dem aktuellen Stand in einer Zeile.
 Adresse: https://renewieser-alt.github.io/Bikeparks/start/ (in Chrome über «Zum Startbildschirm hinzufügen» als App ablegen)
 
-Die Zahlen rechnen dieselben Dateien wie in den Apps: `status.js` (Bikeparks), `ski/lage.js`, `skillspark/auslastung.js`.
+Die Zahlen rechnen dieselben Dateien wie in den Apps: `status.js` (Bikeparks), `ski/lage.js`, `pumptrack/daten.js`, `skillspark/auslastung.js`.
 
 ## Warnmail und Start der Skikarte (`tools/waechter.gs`)
 Google Apps Script, das die Skikarte dreimal täglich startet (braucht einen GitHub-Token als Script-Eigenschaft) und gegen 09:15 prüft, ob die Daten aller vier Apps aktuell sind, und nur bei Problemen ein Mail schickt.

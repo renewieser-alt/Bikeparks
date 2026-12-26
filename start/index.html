@@ -32,6 +32,8 @@ p{margin:0}.lage{margin-top:3px}.stand{margin-top:2px;font-size:13.5px;color:var
 <div><h2>Skikarte</h2><p class="lage">Wird geladen …</p><p class="stand"></p></div></a>
 <a href="../" id="bike"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#1f7a4d" d="M0 0h64v64H0z"/><g fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="18" cy="40" r="10"/><circle cx="46" cy="40" r="10"/><path d="m18 40 8-16h14l-10 16zM26 24l4 16M46 40l-7-21h6M22 22h7"/></g></svg>
 <div><h2>Bikeparks</h2><p class="lage">Wird geladen …</p><p class="stand"></p></div></a>
+<a href="../pumptrack/" id="pump"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#a63c1a" d="M0 0h64v64H0z"/><circle cx="46" cy="17" r="6" fill="#ffc94d"/><path fill="#fff" d="M0 40c7-12 15-12 22 0s14 12 21 0 14-12 21 0v24H0z"/></svg>
+<div><h2>Pumptracks</h2><p class="lage">Wird geladen …</p><p class="stand"></p></div></a>
 <a href="../skillspark/" id="skills"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#6b3fa0" d="M0 0h64v64H0z"/><path fill="#fff" d="M12 38h8v12h-8zM24 28h8v22h-8zM36 16h8v34h-8zM48 32h6v18h-6z"/></svg>
 <div><h2>Skills Park Winterthur</h2><p class="lage">Wird geladen …</p><p class="stand"></p></div></a>
 <a href="/Sonnensuche/" id="sonne"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffb000" d="M0 0h64v64H0z"/><circle cx="32" cy="32" r="11" fill="#fff"/><path stroke="#fff" stroke-width="4" stroke-linecap="round" d="M32 10v5M32 49v5M10 32h5M49 32h5M16.500 16.500l3.500 3.500M44 44l3.500 3.500M16.500 47.500 20 44M44 20l3.500-3.500"/></svg>
@@ -41,6 +43,7 @@ p{margin:0}.lage{margin-top:3px}.stand{margin-top:2px;font-size:13.5px;color:var
 <script type="module">
 import { lage } from '../ski/lage.js';
 import { AUF, uhr, mittel, offen, istSonder, spanne, lokal, baueTage, ladeAuslastung } from '../skillspark/auslastung.js';
+import { WIL, km, ladeTracks, ladeWetter, tag as pumpTag } from '../pumptrack/daten.js';
 const json = u => fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw Error(`${u}: ${r.status}`); return r.json(); });
 const jetzt = new Date(), hier = lokal(+jetzt), heute = hier.toISOString().slice(0, 10), minute = hier.getUTCHours() * 60 + hier.getUTCMinutes();
 document.getElementById('tag').textContent = jetzt.toLocaleDateString('de-CH', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Zurich' });
@@ -67,6 +70,12 @@ zeile('bike', async () => {
   const [p, s] = await Promise.all([json('../data/parks.json'), json('../data/status.json')]);
   const tag = new Date(); tag.setHours(0, 0, 0, 0);
   return [`${p.parks.filter(x => parkStatus(x, s.parks[x.id], tag).open).length} von ${p.parks.length} Parks offen`, stand(Date.parse(s.geprueft), 48)];
+});
+zeile('pump', async () => {
+  const L = (await ladeTracks()).tracks.filter(x => km(WIL, x) <= 30);
+  await ladeWetter(L);
+  const n = L.filter(x => pumpTag(x, heute)?.k === 'trocken').length;
+  return [`${n} von ${L.length} heute trocken`, ['Bis 30\u00a0km, geschätzt aus Wetter', false]];
 });
 zeile('skills', async () => {
   const { zeilen, ferien } = await ladeAuslastung('no-cache'), tage = baueTage(zeilen, ferien);
