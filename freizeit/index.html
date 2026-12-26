@@ -100,7 +100,7 @@ footer{font-size:12.5px;color:var(--mut);padding:8px 4px 20px}
   <nav><button id="nav-karte">Karte</button><button id="nav-liste">Liste</button></nav>
 </div>
 <script type="module">
-import{lage,familie,jetztCH,plusTage,tageszeiten,feiertag,uhr}from'./zeiten.js';
+import{lage,familie,saisonal,immer,jetztCH,plusTage,tageszeiten,feiertag,uhr}from'./zeiten.js';
 import{ladeLive}from'./live.js';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -115,12 +115,12 @@ const filter=new Set(store.get('f',[])),fav=new Set(store.get('fav',[]));
 const daten=await fetch('data/ziele.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(e=>{$('#sub').textContent='Daten konnten nicht geladen werden. Bitte neu laden.';throw e});
 const Z=daten.ziele,FX=daten.eur_chf,LIVE={};
 let map=null,gewaehlt=null,T=0,jetzt=jetztCH();
-for(const z of Z)z.chf=familie(z.preis,FX);
 const tag=()=>plusTage(jetzt.tag,T);
 const tagName=i=>i===0?'Heute':i===1?'Morgen':WT[(new Date(plusTage(jetzt.tag,i)+'T00:00Z').getUTCDay()+6)%7];
-function rechne(){jetzt=jetztCH();for(const z of Z)z.l=lage(z,tag(),jetzt,daten.ferien)}
+function rechne(){jetzt=jetztCH();for(const z of Z){z.l=lage(z,tag(),jetzt,daten.ferien);z.p=saisonal(z,tag()).preis;z.chf=familie(z.p,FX)}}
+const chf=z=>`${z.p.art?z.p.art+' ':''}CHF ${z.chf}`;
 const katName=z=>z.kat.map(k=>daten.kategorien[k]).join(', ');
-const preisText=z=>z.chf==null?'–':(z.preis.art?z.preis.art+' ':'')+z.chf;
+const preisText=z=>z.chf==null?'–':z.chf===0?'gratis':(z.p.art?z.p.art+' ':'')+z.chf;
 
 const passt=z=>{const k=$('#kat').value,f=+$('#fahrt').value,p=+$('#preis').value;
   return(!k||z.kat.includes(k))&&(!f||z.fahrt<=f)&&(!p||z.chf!=null&&z.chf<=p)&&(!filter.has('offen')||z.l.k==='offen'||z.l.k==='spaeter'||z.l.k==='leer'&&!z.anmeldung&&!!(z.zeiten||z.perioden))
@@ -130,7 +130,7 @@ function zeichne(){
   const sort=$('#sort').value,L=Z.filter(passt);
   L.sort((a,b)=>sort==='name'?a.name.localeCompare(b.name,'de'):sort==='preis'?(a.chf??1e9)-(b.chf??1e9)||a.fahrt-b.fahrt:a.fahrt-b.fahrt);
   $('#anzahl').textContent=`${L.length} von ${Z.length} Zielen`;
-  $('#zeilen').innerHTML=L.map(z=>`<button class="zeile" data-id="${z.id}"><i class="punkt" style="--c:${FARBE[z.l.k]}"></i><span class="t"><span class="name">${esc(z.name)}</span><span class="unter" style="display:block">${esc(z.l.t)}</span><span class="unter" style="display:block">${hm(z.fahrt)} · ${esc(z.ort)}${LAND[z.land]} · ${esc(katName(z))}</span>${T===0&&LIVE[z.id]?.kurz?`<span class="live">${esc(LIVE[z.id].kurz)}</span>`:''}</span><span class="preis">${preisText(z)}<small>${z.chf==null?'Preis fehlt':'CHF, '+esc(z.preis.basis)}</small></span></button>`).join('')||'<div class="leer">Kein Ziel passt zu diesen Filtern.</div>';
+  $('#zeilen').innerHTML=L.map(z=>`<button class="zeile" data-id="${z.id}"><i class="punkt" style="--c:${FARBE[z.l.k]}"></i><span class="t"><span class="name">${esc(z.name)}</span><span class="unter" style="display:block">${esc(z.l.t)}</span><span class="unter" style="display:block">${hm(z.fahrt)} · ${esc(z.ort)}${LAND[z.land]} · ${esc(katName(z))}</span>${T===0&&LIVE[z.id]?.kurz?`<span class="live">${esc(LIVE[z.id].kurz)}</span>`:''}</span><span class="preis">${preisText(z)}<small>${z.chf==null?'Preis fehlt':(z.chf?'CHF, ':'')+esc(z.p.basis)}</small></span></button>`).join('')||'<div class="leer">Kein Ziel passt zu diesen Filtern.</div>';
   $('#tage').innerHTML=[0,1,2,3,4].map(i=>`<button class="tag" data-t="${i}" aria-pressed="${i===T}">${tagName(i)}</button>`).join('');
   document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',filter.has(b.dataset.f)));
   store.set('f',[...filter]);store.set('sort',sort);
@@ -143,7 +143,7 @@ function zeichne(){
 /* Zeiten der nächsten sieben Tage, inklusive Ferien- und Sonderzeiten */
 function plan(z){
   return'<table class="plan">'+[0,1,2,3,4,5,6].map(i=>{const t=plusTage(jetzt.tag,i),x=tageszeiten(z,t,daten.ferien),w=WT[(new Date(t+'T00:00Z').getUTCDay()+6)%7];
-    return`<tr class="${i===T?'an':''}"><td>${w} ${+t.slice(8)}.${+t.slice(5,7)}.</td><td>${x.f.length?x.f.map(([a,b])=>`${uhr(a)}–${uhr(b)}`).join(', '):x.saison?'Saisonpause':'geschlossen'}${x.unsicher?` <span class="small">${esc(x.unsicher)}, bitte prüfen</span>`:''}</td></tr>`}).join('')+'</table>';
+    return`<tr class="${i===T?'an':''}"><td>${w} ${+t.slice(8)}.${+t.slice(5,7)}.</td><td>${x.f.some(immer)?'immer offen':x.f.length?x.f.map(([a,b])=>`${uhr(a)}–${uhr(b)}`).join(', '):x.saison?'Saisonpause':'geschlossen'}${x.unsicher?` <span class="small">${esc(x.unsicher)}, bitte prüfen</span>`:''}</td></tr>`}).join('')+'</table>';
 }
 /* Auslastung pro Stunde: Balken = typisch, Punkte = heute gemessen. Mit Punkten stehen die Zahlen oben in einer Reihe, damit sich nichts überdeckt. */
 function kurve(k){
@@ -154,16 +154,16 @@ function kurve(k){
   <div class="small">Balken${k.ist.length?' und Zahlen':''}: ${esc(k.text)}.${k.ist.length?` Punkte: heute gemessen, zuletzt ${Math.round(k.ist.at(-1)[1])} %.`:''}</div></figure>`;
 }
 function details(z){
-  const p=z.preis,l=LIVE[z.id];
-  const einzel=p&&(p.erw!=null?`${p.cur}: Erwachsene ${p.erw===0?'gratis':geld(p.erw)}, ${p.kind1===0&&p.kind2===0?'Kinder gratis':p.kind1===p.kind2?`Kind ${geld(p.kind1)}`:`Kinder ${p.kind1===0?'gratis':geld(p.kind1)} und ${geld(p.kind2)}`}${p.fam!=null?`. Familientarif ${geld(p.fam)}`:''}`:p.fam!=null?`Familientarif ${p.cur} ${geld(p.fam)}`:'');
+  const p=z.p,l=LIVE[z.id];
+  const einzel=p&&z.chf===0?'':p&&(p.erw!=null?`${p.cur}: Erwachsene ${p.erw===0?'gratis':geld(p.erw)}, ${p.kind1===0&&p.kind2===0?'Kinder gratis':p.kind1===p.kind2?`Kind ${geld(p.kind1)}`:`Kinder ${p.kind1===0?'gratis':geld(p.kind1)} und ${geld(p.kind2)}`}${p.fam!=null?`. Familientarif ${geld(p.fam)}`:''}`:p.fam!=null?`Familientarif ${p.cur} ${geld(p.fam)}`:'');
   const nurK=p?.zuschauen!=null?Math.round((2*p.zuschauen+p.kind1+p.kind2)*(p.cur==='EUR'?FX:1)):null;
   return`<button class="griff" id="b-griff" aria-label="Details vergrössern"></button><div class="btop"><h2 tabindex="-1">${esc(z.name)}<small>${esc(z.ort)}${LAND[z.land]} · ${hm(z.fahrt)} Fahrt ohne Stau, ${z.km} km Luftlinie</small></h2>
    <button class="ik" id="b-fav" aria-label="Merken" aria-pressed="${fav.has(z.id)}">${fav.has(z.id)?'★':'☆'}</button><button class="ik" id="b-zu" aria-label="Schliessen">✕</button></div>
-  <div class="lage"><i class="punkt" style="--c:${FARBE[z.l.k]}"></i><span>${T?tagName(T)+': ':''}${esc(z.l.t)}</span><span class="lp">${z.chf==null?'':`${p.art?p.art+' ':''}CHF ${z.chf}<small> Familie</small>`}</span></div>
+  <div class="lage"><i class="punkt" style="--c:${FARBE[z.l.k]}"></i><span>${T?tagName(T)+': ':''}${esc(z.l.t)}</span><span class="lp">${z.chf==null?'':z.chf===0?'gratis':`${chf(z)}<small> Familie</small>`}</span></div>
   ${T===0&&l?.kurz?`<div class="live">${esc(l.kurz)}</div>`:''}${l?.lang?`<div class="small" style="margin:3px 0 8px">${esc(l.lang)}</div>`:''}
   ${kurve(l?.kurve?.(tag()))}
   <div>${esc(z.text)}</div>
-  <dl><dt>Familie</dt><dd>${p?`<big>${p.art?p.art+' ':''}CHF ${z.chf}</big> <span class="small">${esc(p.basis)}</span><div>${einzel}</div>${nurK!=null?`<div>Eltern schauen nur zu: CHF ${nurK}</div>`:''}${p.info?`<div class="small">${esc(p.info)}</div>`:''}`:'Kein Preis gefunden, siehe Website'}</dd>
+  <dl><dt>Familie</dt><dd>${p?`<big>${z.chf===0?'gratis':chf(z)}</big> <span class="small">${esc(p.basis)}</span><div>${einzel}</div>${nurK!=null?`<div>Eltern schauen nur zu: CHF ${nurK}</div>`:''}${p.info?`<div class="small">${esc(p.info)}</div>`:''}`:'Kein Preis gefunden, siehe Website'}</dd>
   <dt>Zeiten</dt><dd>${(z.zeiten||z.perioden)&&z.l.t!=='Saisonpause'?plan(z):esc(z.l.t)}${z.zeiten_info?`<div class="small">${esc(z.zeiten_info)}</div>`:''}</dd>
   ${z.winter?`<dt>Winter</dt><dd>${esc(z.winter)}</dd>`:''}${z.sommer?`<dt>Sommer</dt><dd>${esc(z.sommer)}</dd>`:''}
   ${z.ab?`<dt>Alter</dt><dd>${esc(z.ab)}</dd>`:''}${z.hinweis?`<dt>Hinweis</dt><dd>${esc(z.hinweis)}</dd>`:''}</dl>

@@ -31,21 +31,21 @@ export function feiertag(tag) {
 
 const inSaison = (saison, tag) => { const t = tag.slice(5), [a, b] = saison; return a <= b ? t >= a && t <= b : t >= a || t <= b; };
 
+/** Angaben eines Ziels, wie sie an diesem Tag gelten (perioden eingerechnet) */
+export const saisonal = (z, tag) => ({ ...z, ...z.perioden?.find(p => inSaison([p.von, p.bis], tag)) });
+
 const FESTTAGE = ['12-24', '12-25', '12-31', '01-01'];
 /**
  * Zeiten eines Ziels an einem Tag: {f: Fenster[], unsicher: Name des Feiertags} oder null = unbekannt.
  * Reihenfolge: Saison, sonder (JJJJ-MM-TT vor jährlich MM-TT), Feiertag, Schulferien, normale Woche.
- * perioden: [{von, bis (MM-TT), zeiten, feiertag, …}] ersetzt die Angaben des Ziels in diesem Zeitraum,
+ * perioden: [{von, bis (MM-TT), zeiten, preis, feiertag, …}] ersetzt die Angaben des Ziels in diesem Zeitraum,
  * ausserhalb gelten seine eigenen zeiten. Hat es keine, ist dann Saisonpause.
  * Eine Feiertagsregel gilt an Heiligabend, Weihnachten, Silvester und Neujahr nur mit festtage: true.
  */
 export function tageszeiten(z, tag, ferien = {}) {
   if (z.saison && !inSaison(z.saison, tag)) return { f: [], saison: true };
-  if (z.perioden) {
-    const p = z.perioden.find(p => inSaison([p.von, p.bis], tag));
-    if (!p && !z.zeiten) return { f: [], saison: true };
-    z = { ...z, ...p };
-  }
+  z = saisonal(z, tag);
+  if (z.perioden && !z.zeiten) return { f: [], saison: true };
   for (const s of [tag, tag.slice(5)]) if (z.sonder && s in z.sonder) return { f: fenster(z.sonder[s]) };
   if (!z.zeiten) return null;
   const fest = feiertag(tag), wt = wochentag(tag), frei = z.ferien && (ferien[z.ferien.region] ?? []).some(([a, b]) => tag >= a && tag <= b);
@@ -55,12 +55,15 @@ export function tageszeiten(z, tag, ferien = {}) {
   return { f: z.feiertag === 'normal' ? woche : z.feiertag === 'ferien' ? fenster(z.ferien.zeiten[wt]) : fenster(z.feiertag) };
 }
 
+/** Rund um die Uhr zugänglich: "00:00-24:00" */
+export const immer = ([a, b]) => b - a >= 1440;
 const spanne = f => f.map(([a, b]) => `${uhr(a)} bis ${uhr(b)}`).join(', ');
 /** Lage an einem Tag. jetzt = {tag, minute}; für andere Tage als heute zählt nur, ob geöffnet ist. */
 export function lage(z, tag, jetzt, ferien) {
   const t = tageszeiten(z, tag, ferien), heute = tag === jetzt.tag;
   if (!t) return { k: 'leer', t: z.anmeldung ? 'Nur auf Anmeldung' : 'Zeiten auf der Website' };
   if (t.saison) return { k: 'zu', t: 'Saisonpause' };
+  if (t.f.some(immer)) return { k: 'offen', t: 'Immer offen' };
   // wenn = Bedingung wie «nur bei Schnee»: ob wirklich offen ist, weiss nur die Website
   const offen = t.unsicher || z.wenn ? 'leer' : 'offen';
   const vorbehalt = t.f.length && z.wenn && !t.unsicher ? `, ${z.wenn}` : t.unsicher ? `, ${t.unsicher}: Zeiten prüfen` : '';
