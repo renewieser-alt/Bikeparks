@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#a63c1a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pumptracks">
+<title>Pumptracks ab Wil</title>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="../vendor/maplibre/maplibre-gl.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ee,#15120f);--card:light-dark(#fff,#211c18);--ink:light-dark(#231a15,#f3ece6);--mut:light-dark(#6b5d54,#b0a196);
+--line:light-dark(#e2d9d2,#3b322b);--acc:light-dark(#a63c1a,#f2a184);--kopf:#a63c1a;--soft:light-dark(#f8e7df,#43271c);--nav:60px;
+--trocken:#1b8a5a;--teils:#d99a00;--nass:#2f74c9;--schnee:#7f6bb5;--leer:#98a0a6}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Outfit,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,select{font:inherit;color:inherit}a{color:var(--acc)}
+:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+header{background:var(--kopf);color:#fff;padding:calc(env(safe-area-inset-top) + 7px) 14px 7px}
+h1{margin:0;font-size:18px;font-weight:800;line-height:1.2}#sub{font-size:13px}
+.tools{background:var(--card);border-bottom:1px solid var(--line);padding:7px 10px}
+.tage{display:flex;gap:5px;margin-bottom:6px;max-width:560px}
+.tage button{flex:1;border:1px solid var(--line);background:transparent;border-radius:12px;min-height:40px;font-size:14px;cursor:pointer;white-space:nowrap;padding:0 4px}
+.tage .tend{border-style:dashed}.tage button[aria-pressed=true]{background:var(--soft);border-color:var(--acc);color:var(--acc);font-weight:600}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip,.chips select{flex:none;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:0 12px;min-height:40px;font-size:14.5px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--kopf);border-color:var(--kopf);color:#fff}
+#buehne{flex:1;position:relative;min-height:0}
+#kartenteil,#liste{position:absolute;inset:0 0 calc(var(--nav) + env(safe-area-inset-bottom)) 0}
+#map{position:absolute;inset:0;background:#f4f3ef}
+#liste{overflow-y:auto;padding:10px 12px;display:none}
+body.liste #liste{display:block}body.liste #kartenteil{visibility:hidden}
+.kopfzeile{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut);margin:0 2px 8px}.kopfzeile span{flex:1}
+.kopfzeile select{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:40px;padding:0 8px;font-size:15px}
+.zeile{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 13px;margin-bottom:8px;cursor:pointer}
+.zeile .t{flex:1}.name{display:block;font-weight:600;line-height:1.25}.unter{display:block;font-size:14px;color:var(--mut);margin-top:2px}
+.dist{font-weight:800;white-space:nowrap}
+.punkt{flex:none;display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c)}
+#blatt{position:absolute;z-index:5;left:0;right:0;bottom:calc(var(--nav) + env(safe-area-inset-bottom));max-height:76%;overflow-y:auto;background:var(--card);border-radius:18px 18px 0 0;box-shadow:0 -4px 24px #0004;padding:14px 14px 16px}
+#blatt[hidden]{display:none}
+.btop{display:flex;gap:4px;align-items:flex-start}.btop h2{flex:1;margin:0;font-size:19px;line-height:1.2}.btop h2:focus{outline:0}.btop small{display:block;font-size:14px;font-weight:400;color:var(--mut);margin-top:3px}
+.ik{flex:none;border:0;background:transparent;width:44px;height:44px;margin:-8px -6px 0 0;font-size:22px;cursor:pointer;color:var(--mut)}.ik[aria-pressed=true]{color:#d99a00}
+.lage{display:flex;align-items:center;gap:8px;font-weight:600;margin:8px 0}
+.wetter{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.wetter button{border:0;border-top:4px solid var(--c);background:var(--bg);border-radius:10px;padding:5px 3px 7px;font-size:13px;line-height:1.35;cursor:pointer}
+.wetter b{display:block;font-size:21px;line-height:1.3}.wetter button[aria-pressed=true]{outline:2px solid var(--acc)}
+.std{display:flex;gap:3px;overflow-x:auto;margin-top:10px;padding-bottom:4px}
+.std div{flex:1 0 42px;text-align:center;font-size:12.5px;line-height:1.35;background:var(--bg);border-radius:8px;padding:4px 0 0;overflow:hidden}
+.std i{display:block;height:6px;background:var(--c);margin-top:4px}.std b{display:block;font-size:14px}
+.small{font-size:13px;color:var(--mut);margin-top:8px}
+.acts{display:flex;gap:8px;margin-top:12px}
+.btn{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.btn.pri{background:var(--kopf);border-color:var(--kopf);color:#fff}
+#legende{position:absolute;left:8px;right:44px;bottom:8px;width:fit-content;background:#fffffff0;color:#231a15;border-radius:12px;padding:4px 10px;font-size:12.5px;box-shadow:0 1px 5px #0003;display:flex;flex-wrap:wrap;gap:0 11px}
+#legende span{display:flex;align-items:center;gap:5px}#legende [hidden]{display:none}#legende .punkt{width:10px;height:10px}
+#luft{position:absolute;left:8px;top:8px;border:0;border-radius:10px;background:#fffffff0;color:#231a15;min-height:40px;padding:0 13px;font-size:14px;font-weight:600;box-shadow:0 1px 5px #0003;cursor:pointer}
+#luft[aria-pressed=true]{background:var(--kopf);color:#fff}
+nav{position:absolute;z-index:6;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;height:var(--nav);border:0;background:transparent;color:var(--mut);cursor:pointer;font-size:15px}nav button[aria-pressed=true]{color:var(--acc);font-weight:600;box-shadow:inset 0 3px var(--acc)}
+.leer{text-align:center;color:var(--mut);padding:30px 10px}
+footer{font-size:12.5px;color:var(--mut);padding:8px 4px 20px}
+.maplibregl-ctrl-attrib{font-size:11px;color:#333}
+@media(min-width:900px){
+ nav{display:none}#liste,body.liste #liste{display:block;right:auto;width:410px;bottom:0;border-right:1px solid var(--line)}
+ #kartenteil,body.liste #kartenteil{visibility:visible;left:410px;bottom:0}
+ #blatt{left:auto;right:14px;bottom:30px;width:410px;max-height:calc(100% - 44px);border-radius:18px}
+}
+</style>
+</head>
+<body>
+<header><h1>Pumptracks ab Wil</h1><div id="sub" aria-live="polite">Wird geladen …</div></header>
+<div class="tools"><div class="tage" id="tage" role="group" aria-label="Tag"></div>
+<div class="chips" id="chips" role="group" aria-label="Filter">
+  <select id="umkreis" aria-label="Umkreis"><option value="30">bis 30 km</option><option value="60">bis 60 km</option><option value="100">bis 100 km</option><option value="0">alle</option></select>
+  <button class="chip" data-f="trocken">trocken</button>
+  <button class="chip" data-f="fav">★ Merkliste</button>
+  <button class="chip" id="ort">ab meinem Standort</button>
+</div></div>
+<div id="buehne">
+  <div id="liste"><div class="kopfzeile"><span id="anzahl" aria-live="polite"></span>
+    <select id="sort" aria-label="Sortierung"><option value="km">Distanz</option><option value="sonne">Sonne</option><option value="name">Name</option></select></div>
+    <div id="zeilen"></div>
+    <footer>Trocken oder nass ist aus Regen, Temperatur und Sonne geschätzt (Faustregel für Asphalt, Erdbahnen trocknen langsamer), keine Messung. Schatten, Laub und Schneeräumung kennt das Modell nicht. Ab übermorgen nur Tendenz. Wetter: <a href="https://open-meteo.com/">Open-Meteo</a>. Standorte: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, ergänzt aus <a href="https://www.mbrand.info/map/">mbrand.info</a> und <a href="https://pumptrack.com/">pumptrack.com</a><span id="stand"></span>. Distanzen sind Luftlinie.</footer></div>
+  <div id="kartenteil"><div id="map" role="application" aria-label="Karte der Pumptracks"></div>
+    <button id="luft" aria-pressed="false">Luftbild</button>
+    <div id="legende"><span><i class="punkt" style="--c:var(--trocken)"></i>trocken</span><span><i class="punkt" style="--c:var(--teils)"></i>zeitweise</span><span><i class="punkt" style="--c:var(--nass)"></i>nass</span><span><i class="punkt" style="--c:var(--schnee)"></i>Schnee</span><span id="l-leer" hidden><i class="punkt" style="--c:var(--leer)"></i>antippen</span></div></div>
+  <section id="blatt" aria-label="Details zum Pumptrack" hidden></section>
+  <nav><button id="nav-karte">Karte</button><button id="nav-liste">Liste</button></nav>
+</div>
+<script type="module">
+import { WIL, heute, km, ladeTracks, ladeWetter, stunden, jetzt, tag, icon, hoehe } from './daten.js';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const zahl = (x, d = 0) => x.toLocaleString('de-CH', { minimumFractionDigits: d, maximumFractionDigits: d });
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('pump_' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('pump_' + k, JSON.stringify(v)); } catch { /* voll */ } } };
+const FARBE = { trocken: '#1b8a5a', teils: '#d99a00', nass: '#2f74c9', schnee: '#7f6bb5', leer: '#98a0a6' };
+const ZUSTAND = { trocken: 'trocken', nass: 'nass', eis: 'nass, Eis möglich', schnee: 'Schnee' }, ZF = { trocken: 'trocken', nass: 'nass', eis: 'schnee', schnee: 'schnee' };
+const WETTER_KM = 100;                       // so weit lädt das Wetter von selbst, weiter weg erst beim Antippen
+const TAG0 = heute();
+const TAGE = [0, 1, 2, 3].map(i => {
+  const d = new Date(TAG0 + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + i);
+  return { iso: d.toISOString().slice(0, 10), kurz: i ? d.toLocaleDateString('de-CH', { weekday: 'short', timeZone: 'UTC' }).replace('.', '') : 'Heute', dat: `${d.getUTCDate()}.${d.getUTCMonth() + 1}.` };
+});
+const filter = new Set(store.get('f', [])), fav = new Set(store.get('fav', []));
+let T = 0, P = [], von = WIL, eigen = false, gewaehlt = null, map = null, fehler = false, laedt = true;
+
+const umkreis = () => +$('#umkreis').value;
+const lage = x => tag(x, TAGE[T].iso);
+const passt = x => (filter.has('fav') ? fav.has(x.id) : !umkreis() || x.km <= umkreis()) && (!filter.has('trocken') || ['trocken', 'teils'].includes(lage(x)?.k));
+const wtxt = w => `${icon(w.code)} ${w.tmax}°, ${zahl(w.sonne, 1)} h Sonne${w.regen >= .1 ? `, ${zahl(w.regen, 1)} mm` : ''}`;
+const distanz = x => x.km < 10 ? zahl(x.km, 1) : zahl(x.km);
+
+function rechneDistanz() { for (const x of P) x.km = km(von, x); }
+function zeichne() {
+  const L = P.filter(passt), sort = $('#sort').value;
+  L.sort(sort === 'name' ? (a, b) => a.name.localeCompare(b.name, 'de') : sort === 'sonne' ? (a, b) => (lage(b)?.sonne ?? -1) - (lage(a)?.sonne ?? -1) || a.km - b.km : (a, b) => a.km - b.km);
+  const bekannt = L.filter(lage), tr = bekannt.filter(x => lage(x).k === 'trocken').length;
+  $('#anzahl').textContent = `${L.length} Pumptracks`;
+  $('#sub').textContent = `${L.length} Pumptracks` + (bekannt.length ? `, ${TAGE[T].kurz === 'Heute' ? 'heute' : 'am ' + TAGE[T].kurz} ${tr} trocken${bekannt.length < L.length ? ` (Wetter für ${bekannt.length} geladen)` : ''}` : laedt ? ', Wetter wird geladen …' : '') + (fehler ? '. Wetter zurzeit nicht verfügbar' : '');
+  $('#zeilen').innerHTML = L.slice(0, 300).map(x => { const w = lage(x);
+    return `<button class="zeile" data-id="${x.id}"><i class="punkt" style="--c:${FARBE[w?.k ?? 'leer']}"></i><span class="t"><span class="name">${esc(x.name)}</span><span class="unter">${w ? `${w.text[0].toUpperCase() + w.text.slice(1)} · ${wtxt(w)}` : 'Wetter beim Antippen'}</span></span><span class="dist">${distanz(x)} km</span></button>`; }).join('') +
+    (L.length > 300 ? '<div class="leer">Die ersten 300 sind aufgeführt, alle stehen auf der Karte.</div>' : '') || `<div class="leer">${filter.has('fav') && !fav.size ? 'Die Merkliste ist leer. Pumptrack antippen und ☆ wählen.' : 'Kein Pumptrack passt zu diesen Filtern.'}</div>`;
+  $('#tage').innerHTML = TAGE.map((t, i) => `<button data-t="${i}" class="${i > 1 ? 'tend' : ''}" aria-pressed="${i === T}"${i > 1 ? ' title="Tendenz"' : ''}>${t.kurz}${i ? ' ' + t.dat : ''}</button>`).join('');
+  document.querySelectorAll('.chip[data-f]').forEach(b => b.setAttribute('aria-pressed', filter.has(b.dataset.f)));
+  $('#ort').setAttribute('aria-pressed', eigen); $('#l-leer').hidden = bekannt.length === L.length;
+  store.set('f', [...filter]); store.set('sort', sort); store.set('umkreis', $('#umkreis').value);
+  map?.getSource('pump')?.setData(geo());
+}
+
+function details(x) {
+  const n = jetzt(x), S = stunden(x), w = lage(x), H = hoehe(x);
+  const std = S?.filter(s => s.tag === TAGE[T].iso && s.h >= 7 && s.h <= 21 && (T || !n || s.von >= n.von));
+  return `<div class="btop"><h2 tabindex="-1">${esc(x.name)}<small>${x.ort && !x.name.includes(x.ort) ? esc(x.ort) + ' · ' : ''}${distanz(x)} km Luftlinie ab ${eigen ? 'Deinem Standort' : 'Wil'}</small></h2>
+    <button class="ik" id="b-fav" aria-label="Merken" aria-pressed="${fav.has(x.id)}">${fav.has(x.id) ? '★' : '☆'}</button><button class="ik" id="b-zu" aria-label="Schliessen">✕</button></div>
+  ${x.ca ? '<div class="small" style="margin-top:4px">Genaue Lage unbekannt, der Punkt zeigt die Ortsmitte.</div>' : ''}
+  ${S && n ? `<div class="lage"><i class="punkt" style="--c:${FARBE[ZF[n.z]]}"></i>Jetzt ${ZUSTAND[n.z]}, ${n.temp}°${w && !(T === 0 && w.abend) ? `<span style="font-weight:400">· ${TAGE[T].kurz} ${w.text}</span>` : ''}</div>
+  <div class="wetter">${TAGE.map((t, i) => { const d = tag(x, t.iso); return d ? `<button data-t="${i}" aria-pressed="${i === T}" style="--c:${FARBE[d.k]}">${t.kurz}<b>${icon(d.code)}</b>${d.tmax}°<br>${zahl(d.sonne, 1)} h ☀<br>${d.regen >= .1 ? zahl(d.regen, 1) : 0} mm</button>` : ''; }).join('')}</div>
+  ${std.length ? `<div class="std">${std.map(s => `<div>${s.h} Uhr<b>${s.temp}°</b>${s.regen >= .1 ? zahl(s.regen, 1) + ' mm' : s.sonne >= .3 ? '☀️' : '–'}<i style="--c:${FARBE[ZF[s.z]]}" title="${ZUSTAND[s.z]}"></i></div>`).join('')}</div>` : ''}
+  <div class="small">Der Balken zeigt, ob die Bahn trocken, nass oder verschneit ist (Schätzung für Asphalt).${H != null ? ` Wetter für ${zahl(Math.round(H / 10) * 10)} m ü. M.` : ''}${T > 1 ? ' Ab übermorgen nur Tendenz.' : ''} Quelle: Open-Meteo.</div>`
+    : `<div class="small">${fehler ? 'Wetter zurzeit nicht verfügbar.' : 'Wetter wird geladen …'}</div>`}
+  <div class="acts"><a class="btn pri" href="https://www.google.com/maps/dir/?api=1&destination=${x.lat},${x.lon}" target="_blank" rel="noopener">Route</a>${x.web ? `<a class="btn" href="${esc(x.web)}" target="_blank" rel="noopener">Website</a>` : ''}</div>`;
+}
+function zeige(id, flug, neu = true) {
+  const x = P.find(p => p.id === id); if (!x) return;
+  gewaehlt = id;
+  const b = $('#blatt'); b.innerHTML = details(x); b.hidden = false;
+  if (neu) { b.scrollTop = 0; b.querySelector('h2').focus({ preventScroll: true }); }
+  $('#b-zu').onclick = schliesse;
+  $('#b-fav').onclick = () => { fav.has(id) ? fav.delete(id) : fav.add(id); store.set('fav', [...fav]); zeichne(); zeige(id, false, false); };
+  b.querySelectorAll('[data-t]').forEach(k => k.onclick = () => waehleTag(+k.dataset.t));
+  if (map?.getLayer('wahl')) { map.setFilter('wahl', ['==', ['get', 'id'], id]); if (neu) sichtbar(x, flug); }
+  if (neu && !stunden(x)) hole([x]);
+}
+/* Gewählten Pumptrack über dem Detailblatt zeigen (Handy) bzw. links davon (Desktop) */
+function sichtbar(x, flug) {
+  const mob = innerWidth < 900, c = map.getContainer(), H = c.clientHeight, h = mob ? $('#blatt').offsetHeight : 0, p = map.project([x.lon, x.lat]);
+  const frei = mob ? p.y > 60 && p.y < H - h - 24 && p.x > 16 && p.x < c.clientWidth - 16 : p.x < c.clientWidth - 440 && p.x > 16 && p.y > 16 && p.y < H - 16;
+  if (flug || !frei) map.easeTo({ center: [x.lon, x.lat], zoom: flug ? Math.max(map.getZoom(), 11) : map.getZoom(), offset: mob ? [0, -h / 2] : [-220, 0], duration: 500 });
+}
+function schliesse() { $('#blatt').hidden = true; gewaehlt = null; map?.getLayer('wahl') && map.setFilter('wahl', ['==', ['get', 'id'], '']); }
+function waehleTag(t) { T = t; zeichne(); if (gewaehlt) zeige(gewaehlt, false, false); }
+function ansicht(v) {
+  document.body.classList.toggle('liste', v === 'liste');
+  if (v !== 'liste') requestAnimationFrame(() => map?.resize());
+  $('#nav-karte').setAttribute('aria-pressed', v !== 'liste'); $('#nav-liste').setAttribute('aria-pressed', v === 'liste');
+}
+async function hole(L) {
+  laedt = true;
+  try { await ladeWetter(L); fehler = false; } catch (e) { console.error(e); fehler = true; }
+  laedt = false; zeichne(); if (gewaehlt) zeige(gewaehlt, false, false);
+}
+const holeUmgebung = () => hole(P.filter(x => x.km <= WETTER_KM || fav.has(x.id)));
+
+const geo = () => ({ type: 'FeatureCollection', features: P.filter(passt).map(x => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [x.lon, x.lat] }, properties: { id: x.id, name: x.name.replace(/^Pump ?track (bei )?/i, ''), farbe: FARBE[lage(x)?.k ?? 'leer'], km: x.km } })) });
+const rahmen = () => { const r = Math.min(umkreis() || 100, 100) / 111, b = r / Math.cos(von.lat * Math.PI / 180); return [[von.lon - b, von.lat - r], [von.lon + b, von.lat + r]]; };
+const hier = () => ({ type: 'Feature', properties: { t: eigen ? 'Du' : 'Wil' }, geometry: { type: 'Point', coordinates: [von.lon, von.lat] } });
+async function karte() {
+  const ml = await import('../vendor/maplibre/maplibre-gl.mjs'), om = 'openmaptiles';
+  const text = farbe => ({ 'text-color': farbe, 'text-halo-color': '#fff', 'text-halo-width': 1.6 });
+  const linie = (id, klassen, farbe, a, b, minzoom) => ({ id, type: 'line', source: om, 'source-layer': 'transportation', minzoom, filter: ['in', ['get', 'class'], ['literal', klassen]], paint: { 'line-color': farbe, 'line-width': ['interpolate', ['linear'], ['zoom'], minzoom, a, 17, b] } });
+  const luft = (id, tiles, bounds, attribution) => [{ [id]: { type: 'raster', tiles: [tiles], tileSize: 256, maxzoom: 19, bounds, attribution } }, { id, type: 'raster', source: id, layout: { visibility: 'none' } }];
+  const [atQ, atL] = luft('luft-at', 'https://mapsneu.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/{z}/{y}/{x}.jpeg', [9.5, 46.3, 17.2, 49.1], 'Luftbild: <a href="https://basemap.at">basemap.at</a>');
+  const [chQ, chL] = luft('luft-ch', 'https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/{z}/{x}/{y}.jpeg', [5.9, 45.8, 10.5, 47.85], 'Luftbild © <a href="https://www.swisstopo.admin.ch">swisstopo</a>');
+  const m = new ml.Map({ container: 'map', bounds: rahmen(), minZoom: 5, maxZoom: 19, dragRotate: false, pitchWithRotate: false, attributionControl: { compact: true },
+    style: { version: 8, glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+      sources: { [om]: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' }, ...atQ, ...chQ, hier: { type: 'geojson', data: hier() }, pump: { type: 'geojson', data: geo() } },
+      layers: [
+        { id: 'grund', type: 'background', paint: { 'background-color': '#f6f4ef' } },
+        { id: 'wald', type: 'fill', source: om, 'source-layer': 'landcover', filter: ['==', ['get', 'class'], 'wood'], paint: { 'fill-color': '#d9e6d2', 'fill-opacity': .7 } },
+        { id: 'wasser', type: 'fill', source: om, 'source-layer': 'water', paint: { 'fill-color': '#a9cde6' } },
+        linie('weg', ['minor', 'service', 'tertiary', 'path', 'track'], '#d8d2ca', .4, 7, 12), linie('strasse', ['trunk', 'primary', 'secondary'], '#d0c6ba', .6, 11, 9), linie('autobahn', ['motorway'], '#d6a96f', .8, 14, 6),
+        { id: 'haus', type: 'fill', source: om, 'source-layer': 'building', minzoom: 14, paint: { 'fill-color': '#e0d9d0' } },
+        { id: 'grenze', type: 'line', source: om, 'source-layer': 'boundary', filter: ['all', ['==', ['get', 'admin_level'], 2], ['!=', ['get', 'maritime'], 1]], paint: { 'line-color': '#8a7f77', 'line-width': 1.3, 'line-dasharray': [4, 2] } },
+        atL, chL,
+        { id: 'punkte', type: 'circle', source: 'pump', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 7, 5, 10, 8, 14, 10], 'circle-color': ['get', 'farbe'], 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.8 } },
+        { id: 'wahl', type: 'circle', source: 'pump', filter: ['==', ['get', 'id'], ''], paint: { 'circle-radius': 15, 'circle-color': 'transparent', 'circle-stroke-color': '#a63c1a', 'circle-stroke-width': 3.5 } },
+        { id: 'orte', type: 'symbol', source: om, 'source-layer': 'place', filter: ['in', ['get', 'class'], ['literal', ['city', 'town']]], layout: { 'text-field': ['coalesce', ['get', 'name:de'], ['get', 'name']], 'text-font': ['Noto Sans Regular'], 'text-size': 11.5 }, paint: text('#7a6f66') },
+        { id: 'namen', type: 'symbol', source: 'pump', minzoom: 9, layout: { 'symbol-sort-key': ['get', 'km'], 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Bold'], 'text-size': 12.5, 'text-variable-anchor': ['top', 'bottom', 'left', 'right'], 'text-radial-offset': .9, 'text-justify': 'auto', 'text-max-width': 9 }, paint: text('#231a15') },
+        { id: 'hier-p', type: 'circle', source: 'hier', paint: { 'circle-radius': 5, 'circle-color': '#231a15', 'circle-stroke-color': '#fff', 'circle-stroke-width': 2 } },
+        { id: 'hier-t', type: 'symbol', source: 'hier', layout: { 'text-field': ['get', 't'], 'text-font': ['Noto Sans Bold'], 'text-size': 14, 'text-offset': [0, -1.1], 'text-allow-overlap': true }, paint: text('#231a15') }] } });
+  m.touchZoomRotate.disableRotation();
+  if (innerWidth >= 900) m.addControl(new ml.NavigationControl({ showCompass: false }), 'top-right');
+  m.on('click', e => {
+    const r = 14, f = m.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], { layers: ['punkte', 'namen'] });
+    if (!f.length) return schliesse();
+    const d = x => { const q = m.project(x.geometry.coordinates); return Math.hypot(q.x - e.point.x, q.y - e.point.y); };
+    zeige(f.sort((a, b) => d(a) - d(b))[0].properties.id);
+  });
+  for (const l of ['punkte', 'namen']) { m.on('mouseenter', l, () => m.getCanvas().style.cursor = 'pointer'); m.on('mouseleave', l, () => m.getCanvas().style.cursor = ''); }
+  m.once('load', () => { const a = $('.maplibregl-ctrl-attrib'); a?.classList.remove('maplibregl-compact-show'); a?.removeAttribute('open'); zeichne(); if (gewaehlt) zeige(gewaehlt); });
+  map = m;
+}
+function neuerOrt() { rechneDistanz(); zeichne(); map?.getSource('hier')?.setData(hier()); map?.fitBounds(rahmen(), { duration: 500 }); holeUmgebung(); }
+
+$('#tage').onclick = e => { const b = e.target.closest('[data-t]'); if (b) waehleTag(+b.dataset.t); };
+$('#chips').onclick = e => { const f = e.target.closest('.chip')?.dataset.f; if (!f) return; filter.has(f) ? filter.delete(f) : filter.add(f); zeichne(); };
+$('#ort').onclick = () => {
+  if (eigen) { eigen = false; von = WIL; return neuerOrt(); }
+  $('#ort').textContent = 'Standort wird gesucht …';
+  const ende = () => { $('#ort').textContent = 'ab meinem Standort'; };
+  if (!navigator.geolocation) { ende(); $('#sub').textContent = 'Standort nicht verfügbar'; return; }
+  navigator.geolocation.getCurrentPosition(p => { ende(); eigen = true; von = { lat: p.coords.latitude, lon: p.coords.longitude }; neuerOrt(); },
+    () => { ende(); $('#sub').textContent = 'Standort nicht verfügbar, Zugriff im Browser erlauben'; }, { timeout: 15000, maximumAge: 3e5 });
+};
+$('#umkreis').value = store.get('umkreis', '60'); $('#umkreis').onchange = () => { zeichne(); map?.fitBounds(rahmen(), { duration: 500 }); };
+$('#sort').value = store.get('sort', 'km'); $('#sort').onchange = zeichne;
+$('#zeilen').onclick = e => { const z = e.target.closest('[data-id]'); if (z) zeige(z.dataset.id, true); };
+$('#nav-karte').onclick = () => ansicht('karte'); $('#nav-liste').onclick = () => ansicht('liste');
+$('#luft').onclick = () => { if (!map?.getLayer('luft-ch')) return; const an = $('#luft').getAttribute('aria-pressed') !== 'true'; $('#luft').setAttribute('aria-pressed', an); for (const l of ['luft-ch', 'luft-at']) map.setLayoutProperty(l, 'visibility', an ? 'visible' : 'none'); };
+addEventListener('keydown', e => { if (e.key === 'Escape') schliesse(); });
+// Als App bleibt die Seite offen, darum beim Zurückkehren nachladen bzw. am neuen Tag neu starten
+document.addEventListener('visibilitychange', () => { if (document.hidden || !P.length) return; if (heute() !== TAG0) location.reload(); else holeUmgebung(); });
+
+ansicht('karte');
+try {
+  const d = await ladeTracks(); P = d.tracks;
+  $('#stand').textContent = ` (Stand ${new Date(d.stand).toLocaleDateString('de-CH')})`;
+  rechneDistanz(); zeichne(); holeUmgebung();
+  karte().catch(e => { console.error(e); ansicht('liste'); $('#map').innerHTML = '<p style="padding:90px 20px;color:#231a15">Die Karte konnte nicht geladen werden. Die Liste funktioniert trotzdem.</p>'; });
+} catch (e) { console.error(e); $('#sub').textContent = 'Pumptracks konnten nicht geladen werden. Bitte neu laden.'; }
+</script>
+</body>
+</html>
