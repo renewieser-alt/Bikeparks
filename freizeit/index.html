@@ -123,7 +123,7 @@ const katName=z=>z.kat.map(k=>daten.kategorien[k]).join(', ');
 const preisText=z=>z.chf==null?'–':(z.preis.art?z.preis.art+' ':'')+z.chf;
 
 const passt=z=>{const k=$('#kat').value,f=+$('#fahrt').value,p=+$('#preis').value;
-  return(!k||z.kat.includes(k))&&(!f||z.fahrt<=f)&&(!p||z.chf!=null&&z.chf<=p)&&(!filter.has('offen')||z.l.k==='offen'||z.l.k==='spaeter'||z.l.k==='leer'&&!z.anmeldung&&!!z.zeiten)
+  return(!k||z.kat.includes(k))&&(!f||z.fahrt<=f)&&(!p||z.chf!=null&&z.chf<=p)&&(!filter.has('offen')||z.l.k==='offen'||z.l.k==='spaeter'||z.l.k==='leer'&&!z.anmeldung&&!!(z.zeiten||z.perioden))
     &&(!filter.has('innen')||z.innen)&&(!filter.has('aussen')||z.aussen)&&(!filter.has('live')||z.live)&&(!filter.has('fav')||fav.has(z.id))};
 
 function zeichne(){
@@ -143,7 +143,7 @@ function zeichne(){
 /* Zeiten der nächsten sieben Tage, inklusive Ferien- und Sonderzeiten */
 function plan(z){
   return'<table class="plan">'+[0,1,2,3,4,5,6].map(i=>{const t=plusTage(jetzt.tag,i),x=tageszeiten(z,t,daten.ferien),w=WT[(new Date(t+'T00:00Z').getUTCDay()+6)%7];
-    return`<tr class="${i===T?'an':''}"><td>${w} ${+t.slice(8)}.${+t.slice(5,7)}.</td><td>${x.f.length?x.f.map(([a,b])=>`${uhr(a)}–${uhr(b)}`).join(', '):'geschlossen'}${x.unsicher?` <span class="small">${esc(x.unsicher)}, bitte prüfen</span>`:''}</td></tr>`}).join('')+'</table>';
+    return`<tr class="${i===T?'an':''}"><td>${w} ${+t.slice(8)}.${+t.slice(5,7)}.</td><td>${x.f.length?x.f.map(([a,b])=>`${uhr(a)}–${uhr(b)}`).join(', '):x.saison?'Saisonpause':'geschlossen'}${x.unsicher?` <span class="small">${esc(x.unsicher)}, bitte prüfen</span>`:''}</td></tr>`}).join('')+'</table>';
 }
 /* Auslastung pro Stunde: Balken = typisch, Punkte = heute gemessen. Mit Punkten stehen die Zahlen oben in einer Reihe, damit sich nichts überdeckt. */
 function kurve(k){
@@ -164,7 +164,8 @@ function details(z){
   ${kurve(l?.kurve?.(tag()))}
   <div>${esc(z.text)}</div>
   <dl><dt>Familie</dt><dd>${p?`<big>${p.art?p.art+' ':''}CHF ${z.chf}</big> <span class="small">${esc(p.basis)}</span><div>${einzel}</div>${nurK!=null?`<div>Eltern schauen nur zu: CHF ${nurK}</div>`:''}${p.info?`<div class="small">${esc(p.info)}</div>`:''}`:'Kein Preis gefunden, siehe Website'}</dd>
-  <dt>Zeiten</dt><dd>${z.zeiten&&!(z.saison&&z.l.t==='Saisonpause')?plan(z):esc(z.l.t)}${z.zeiten_info?`<div class="small">${esc(z.zeiten_info)}</div>`:''}</dd>
+  <dt>Zeiten</dt><dd>${(z.zeiten||z.perioden)&&z.l.t!=='Saisonpause'?plan(z):esc(z.l.t)}${z.zeiten_info?`<div class="small">${esc(z.zeiten_info)}</div>`:''}</dd>
+  ${z.winter?`<dt>Winter</dt><dd>${esc(z.winter)}</dd>`:''}${z.sommer?`<dt>Sommer</dt><dd>${esc(z.sommer)}</dd>`:''}
   ${z.ab?`<dt>Alter</dt><dd>${esc(z.ab)}</dd>`:''}${z.hinweis?`<dt>Hinweis</dt><dd>${esc(z.hinweis)}</dd>`:''}</dl>
   <div class="small" style="margin-top:10px">Quelle: ${esc(z.quelle)}, geprüft am ${datum(z.stand??daten.stand)}.</div>
   <div class="acts"><a class="btn pri" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(z.name+', '+z.ort)}" target="_blank" rel="noopener">Route</a><a class="btn" href="${esc(z.web)}" target="_blank" rel="noopener">Website</a>${z.live?.link?`<a class="btn" href="${esc(z.live.link)}" target="_blank" rel="noopener">Auslastung</a>`:''}</div>`;
@@ -234,7 +235,7 @@ $('#tage').onclick=e=>{const b=e.target.closest('.tag');if(!b)return;T=+b.datase
 $('#zeilen').onclick=e=>{const z=e.target.closest('[data-id]');if(z)zeige(z.dataset.id,true)};
 $('#nav-karte').onclick=()=>ansicht('karte');$('#nav-liste').onclick=()=>ansicht('liste');
 addEventListener('keydown',e=>{if(e.key==='Escape')schliesse()});
-$('#fuss').innerHTML=`Familie = 2 Erwachsene, 2 Kinder im Primarschulalter, alle aktiv dabei, Normalpreis ohne Leihmaterial. Die Dauer steht beim Preis und unterscheidet sich je Ziel. «ab» = dynamischer Mindestpreis. EUR zum Kurs ${FX}. Preise und Öffnungszeiten recherchiert am ${datum(daten.stand)}, ohne Gewähr. Grau = an Feiertagen fehlt eine Angabe oder Besuch nur auf Anmeldung. Skigebiete, Bikeparks und Pumptracks stehen in den <a href="../start/">anderen Apps</a>.`;
+$('#fuss').innerHTML=`Familie = 2 Erwachsene, 2 Kinder im Primarschulalter, alle aktiv dabei, Normalpreis ohne Leihmaterial. Die Dauer steht beim Preis und unterscheidet sich je Ziel. «ab» = dynamischer Mindestpreis. EUR zum Kurs ${FX}. Preise und Öffnungszeiten recherchiert am ${datum(daten.stand)}, ohne Gewähr. Grau = an Feiertagen fehlt eine Angabe, Besuch nur auf Anmeldung oder abhängig von Schnee und Wetter. Skigebiete, Bikeparks und Pumptracks stehen in den <a href="../start/">anderen Apps</a>.`;
 ansicht('karte');rechne();zeichne();
 ladeLive(Z,(id,wert)=>{LIVE[id]=wert;zeichne();if(gewaehlt===id)zeige(id)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){rechne();zeichne()}});

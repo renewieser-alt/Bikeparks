@@ -35,10 +35,17 @@ const FESTTAGE = ['12-24', '12-25', '12-31', '01-01'];
 /**
  * Zeiten eines Ziels an einem Tag: {f: Fenster[], unsicher: Name des Feiertags} oder null = unbekannt.
  * Reihenfolge: Saison, sonder (JJJJ-MM-TT vor jährlich MM-TT), Feiertag, Schulferien, normale Woche.
+ * perioden: [{von, bis (MM-TT), zeiten, feiertag, …}] ersetzt die Angaben des Ziels in diesem Zeitraum,
+ * ausserhalb gelten seine eigenen zeiten. Hat es keine, ist dann Saisonpause.
  * Eine Feiertagsregel gilt an Heiligabend, Weihnachten, Silvester und Neujahr nur mit festtage: true.
  */
 export function tageszeiten(z, tag, ferien = {}) {
   if (z.saison && !inSaison(z.saison, tag)) return { f: [], saison: true };
+  if (z.perioden) {
+    const p = z.perioden.find(p => inSaison([p.von, p.bis], tag));
+    if (!p && !z.zeiten) return { f: [], saison: true };
+    z = { ...z, ...p };
+  }
   for (const s of [tag, tag.slice(5)]) if (z.sonder && s in z.sonder) return { f: fenster(z.sonder[s]) };
   if (!z.zeiten) return null;
   const fest = feiertag(tag), wt = wochentag(tag), frei = z.ferien && (ferien[z.ferien.region] ?? []).some(([a, b]) => tag >= a && tag <= b);
@@ -54,17 +61,19 @@ export function lage(z, tag, jetzt, ferien) {
   const t = tageszeiten(z, tag, ferien), heute = tag === jetzt.tag;
   if (!t) return { k: 'leer', t: z.anmeldung ? 'Nur auf Anmeldung' : 'Zeiten auf der Website' };
   if (t.saison) return { k: 'zu', t: 'Saisonpause' };
-  const vorbehalt = t.unsicher ? `, ${t.unsicher}: Zeiten prüfen` : '';
+  // wenn = Bedingung wie «nur bei Schnee»: ob wirklich offen ist, weiss nur die Website
+  const offen = t.unsicher || z.wenn ? 'leer' : 'offen';
+  const vorbehalt = t.f.length && z.wenn && !t.unsicher ? `, ${z.wenn}` : t.unsicher ? `, ${t.unsicher}: Zeiten prüfen` : '';
   if (heute) {
     // Nach Mitternacht kann noch das Fenster von gestern laufen
     const g = tageszeiten(z, plusTage(tag, -1), ferien), rest = g?.f.find(([, b]) => b - 1440 > jetzt.minute);
     if (rest) return { k: 'offen', t: `Offen bis ${uhr(rest[1])}` };
     const an = t.f.find(([a, b]) => a <= jetzt.minute && jetzt.minute < b), naechstes = t.f.find(([a]) => a > jetzt.minute);
-    if (an) return { k: t.unsicher ? 'leer' : 'offen', t: `Offen bis ${uhr(an[1])}` + vorbehalt };
-    if (naechstes) return { k: t.unsicher ? 'leer' : 'spaeter', t: `Öffnet ${uhr(naechstes[0])}, bis ${uhr(naechstes[1])}` + vorbehalt };
+    if (an) return { k: offen, t: `Offen bis ${uhr(an[1])}` + vorbehalt };
+    if (naechstes) return { k: offen === 'leer' ? 'leer' : 'spaeter', t: `Öffnet ${uhr(naechstes[0])}, bis ${uhr(naechstes[1])}` + vorbehalt };
     return t.f.length ? { k: 'zu', t: `Seit ${uhr(t.f.at(-1)[1])} geschlossen` } : { k: 'zu', t: 'Heute geschlossen' + vorbehalt };
   }
-  return t.f.length ? { k: t.unsicher ? 'leer' : 'offen', t: spanne(t.f) + vorbehalt } : { k: 'zu', t: 'Geschlossen' + vorbehalt };
+  return t.f.length ? { k: offen, t: spanne(t.f) + vorbehalt } : { k: 'zu', t: 'Geschlossen' + vorbehalt };
 }
 
 /** Familienpreis in CHF: 2 Erwachsene, 2 Kinder. null = kein Preis bekannt */
