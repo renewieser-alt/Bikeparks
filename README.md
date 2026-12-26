@@ -49,17 +49,18 @@ Adresse: https://renewieser-alt.github.io/Bikeparks/skillspark/
 - Der Zähler verpasst Eintritte und steht abends oft unter null. Die Seite verteilt diese Abweichung gleichmässig über den Tag.
 
 ## Freizeitkarte (`freizeit/`)
-Rund 85 Ausflugsziele für Kinder bis 110 km Luftlinie und 2 Stunden Fahrt ab Wil: Freestyle- und Trampolinhallen, Indoor-Bike, Bäder, Klettern, Lasertag, Indoorspielplätze, Freizeitparks, Wildparks und Zoos, im Winter Eisbahnen und Schlittelwege. Mit Familienpreis und Öffnungszeiten, wo vorhanden mit Auslastung.
+Rund 115 Ausflugsziele für Kinder bis 110 km Luftlinie und 2 Stunden Fahrt ab Wil: Freestyle- und Trampolinhallen, Indoor-Bike, Bäder, Klettern, Lasertag, Indoorspielplätze, Freizeitparks, Rodelbahnen, Seilparks, Freibäder, Erlebniswege, Wildparks und Zoos, im Winter Eisbahnen und Schlittelwege. Mit Familienpreis und Öffnungszeiten, bei Zielen im Freien mit Wetter (Open-Meteo, Code aus `pumptrack/daten.js`), wo vorhanden mit Auslastung.
 Adresse: https://renewieser-alt.github.io/Bikeparks/freizeit/
 
 - `freizeit/data/ziele.json` – alle Angaben, von Hand gepflegt. `stand` = Datum der Recherche, ab einem halben Jahr zeigt die Startseite «Veraltet».
+- `kategorien`: Arten mit Name, Symbol und Gruppe im Filter. `kat` = Arten eines Ziels, die erste bestimmt das Symbol. `aussen: true` = im Freien, zeigt das Wetter. `ab` = Mindestalter und Grösse.
 - `preis`: Einzelpreise `erw`, `kind1`, `kind2` (jüngeres und älteres Kind), `fam` nur, wenn der Familientarif günstiger ist oder nur er bekannt ist. `basis` = wofür der Preis gilt, `zuschauen` = Preis für Eltern, die nur zuschauen, `art: "ab"` = dynamischer Mindestpreis.
 - `zeiten`: sieben Einträge ab Montag, `null` = geschlossen, `00:00-24:00` = immer offen. `ferien` = Zeiten in den Schulferien der Region (Daten oben in der Datei), `sonder` = einzelne Tage (`JJJJ-MM-TT` oder jährlich `MM-TT`), `feiertag` = Zeiten an Feiertagen (`"normal"`, `"ferien"` oder ein Fenster). Fehlt eine Feiertagsangabe, zeigt die Seite «Zeiten prüfen».
 - `saison`: `["MM-TT", "MM-TT"]`, ausserhalb steht «Saisonpause».
 - `perioden`: `[{von, bis, zeiten, preis, …}]`, wenn Zeiten oder Preis je Saison wechseln (`MM-TT`). `winter`, `sommer` = Text zu saisonalen Zusatzangeboten in den Details. `wenn` = Bedingung wie «nur bei Schnee», das Ziel erscheint dann grau statt grün.
 - `live`: `skillspark` (typischer Wert und Tageskurve aus `skillspark/data`), `crowdmonitor` (öffentliche Besucherzähler, der Browser fragt sie direkt ab) oder nur ein Link.
 - `fahrt` = Minuten ab Wil (OSRM, ohne Verkehr), `km` = Luftlinie. Für neue Ziele nachtragen.
-- Preise und Zeiten zweimal pro Jahr prüfen.
+- Eine wöchentliche Aufgabe prüft Zeiten und Preise reihum gegen die Quellen und schlägt Änderungen als Pull Request vor. `stand` bei einem Ziel = zuletzt geprüft.
 
 ## Pumptracks (`pumptrack/`)
 Karte und Liste der Pumptracks (Schweiz und Umgebung) mit örtlichem Wetter für heute plus 3 Tage und einer Schätzung, ob die Bahn trocken ist.

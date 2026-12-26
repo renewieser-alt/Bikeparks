@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#eef3f7,#0f161c);--card:light-dark(#fff,#18222b);--ink:light-dark(#15222d,#e9f0f5);--mut:light-dark(#566775,#9aabb8);
---line:light-dark(#d5e0e8,#2b3944);--acc:light-dark(#a8325e,#ff9dc0);--kopf:#a8325e;--soft:light-dark(#fbe6ee,#432233);--offen:#1b8a5a;--spaeter:#d99a00;--zu:#c2453d;--leer:#8391a0;--nav:60px}
+--line:light-dark(#d5e0e8,#2b3944);--acc:light-dark(#a8325e,#ff9dc0);--kopf:#a8325e;--soft:light-dark(#fbe6ee,#432233);--offen:#1b8a5a;--spaeter:#d99a00;--zu:#c2453d;--leer:#8391a0;--pause:#c9bcc2;--nav:60px}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.45 Outfit,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
@@ -25,10 +25,9 @@ h1{margin:0;font-size:20px;font-weight:800;line-height:1.2}#sub{font-size:13px;o
 .tools{background:var(--card);border-bottom:1px solid var(--line);padding:8px 12px}
 .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1px solid var(--line);background:transparent;border-radius:20px;padding:0 13px;min-height:40px;font-size:15px;cursor:pointer;white-space:nowrap}
-.chipsel{flex:none;border-radius:20px;min-height:40px}.chipsel.an{background:var(--kopf);border-color:var(--kopf);color:#fff}
 .tage{display:flex;gap:6px;margin-bottom:7px;max-width:560px}.tag{flex:1;border:1px solid var(--line);background:transparent;border-radius:12px;min-height:38px;font-size:14.5px;cursor:pointer;line-height:1.15}
 .tag[aria-pressed=true]{background:var(--soft);border-color:var(--acc);color:var(--acc);font-weight:600}.tag .dm{display:none}.tag small{display:block;font-size:11.5px;color:var(--mut);font-weight:400}
-.chip[aria-pressed=true]{background:var(--kopf);border-color:var(--kopf);color:#fff}
+.chip[aria-pressed=true],#b-filter.an{background:var(--kopf);border-color:var(--kopf);color:#fff}
 #buehne{flex:1;position:relative;min-height:0}
 #kartenteil,#liste{position:absolute;inset:0 0 calc(var(--nav) + env(safe-area-inset-bottom)) 0}
 #map{position:absolute;inset:0;background:#edf2f6}
@@ -38,7 +37,13 @@ body.liste #liste{display:block}body.liste #kartenteil{visibility:hidden}
 .kurve{margin:8px 0 12px}.kurve figcaption{font-size:14px;font-weight:600;margin-bottom:2px}.kurve svg{display:block;width:100%;max-width:420px}
 .kurve rect{fill:var(--acc);opacity:.4}.kurve rect.jz{opacity:.85}.kurve text{fill:var(--ink);font-size:11.5px;text-anchor:middle}.kurve .st{fill:var(--mut)}.kurve line{stroke:var(--line)}.kurve circle{fill:var(--ink);stroke:var(--card);stroke-width:1.5}
 .plan{border-collapse:collapse;font-size:14.5px}.plan td{padding:1px 14px 1px 0;vertical-align:top}.plan .an td{font-weight:800}
-#kat{max-width:150px}#fahrt,#preis{max-width:135px}
+#filter{position:absolute;z-index:7;inset:0;overflow-y:auto;background:var(--card);padding:12px 14px 0}#filter[hidden]{display:none}
+#filter h3{margin:14px 0 7px;font-size:14px;font-weight:600;color:var(--mut)}#filter h3:first-of-type{margin-top:0}
+.wahl{display:flex;flex-wrap:wrap;gap:7px}.wahl .chip{font-size:15px;min-height:40px}.wahl .chip small{opacity:.75;margin-left:3px}.wahl .chip.null{opacity:.5}
+.fb{position:sticky;bottom:0;background:var(--card);display:flex;gap:8px;padding:14px 0 12px}
+.gruppe{font-size:14px;font-weight:600;color:var(--mut);margin:14px 2px 7px}.pause{opacity:.72}
+.wetter{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:10px 0}.wetter button{border:0;background:var(--bg);border-radius:10px;padding:5px 2px 6px;font-size:12.5px;line-height:1.35;cursor:pointer}
+.wetter b{display:block;font-size:16px;line-height:1.4;white-space:nowrap}.wetter button[aria-pressed=true]{outline:2px solid var(--acc)}
 .kopfzeile{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut);margin:0 2px 8px}.kopfzeile span{flex:1}
 select{border:1px solid var(--line);border-radius:12px;background:var(--card);min-height:40px;padding:0 8px;font-size:15px}
 .zeile{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:8px;cursor:pointer}
@@ -66,12 +71,12 @@ footer{font-size:12.5px;color:var(--mut);padding:8px 4px 20px}
 @media(max-width:899px){
  header{padding:calc(env(safe-area-inset-top) + 6px) 14px 6px}h1{font-size:17px}#sub{font-size:12px}
  .tools{padding:6px 10px}.tage{gap:5px;margin-bottom:6px}.tag{min-height:32px;font-size:13.5px;white-space:nowrap}.tag small{display:none}.tag .dm{display:inline}.tag.tend{border-style:dashed}
- .chip,.chipsel{min-height:34px;font-size:14px}.chip{padding:0 11px}
+ .chip{min-height:34px;font-size:14px}.chip{padding:0 11px}
  #blatt{max-height:50%;padding:4px 14px 14px;transition:max-height .2s}#blatt.gross{max-height:calc(100% - 6px)}
  .griff{display:block}.btop h2{font-size:18px}.btop h2 small{font-size:13px}.lage{margin:6px 0 8px;font-size:15px}
  #legende{top:auto;bottom:8px;left:8px;display:flex;flex-wrap:wrap;gap:0 10px;font-size:11.5px;right:44px;padding:4px 9px;line-height:1.5}#legende .lk{display:none}#legende div:last-child{flex-basis:100%}}
 @media(min-width:900px){
- nav{display:none}#liste,body.liste #liste{display:block;right:auto;width:410px;bottom:0;border-right:1px solid var(--line)}
+ nav{display:none}#filter{right:auto;width:410px;border-right:1px solid var(--line)}#liste,body.liste #liste{display:block;right:auto;width:410px;bottom:0;border-right:1px solid var(--line)}
  #kartenteil,body.liste #kartenteil{visibility:visible;left:410px;bottom:0}
  #blatt{left:auto;right:14px;bottom:30px;width:400px;max-height:calc(100% - 44px);border-radius:18px}
 }
@@ -81,34 +86,35 @@ footer{font-size:12.5px;color:var(--mut);padding:8px 4px 20px}
 <header><h1>Freizeitkarte ab Wil</h1><div id="sub">lädt …</div></header>
 <div class="tools"><div class="tage" id="tage" role="group" aria-label="Tag"></div>
 <div class="chips" id="chips" role="group" aria-label="Filter">
-  <select id="kat" class="chipsel" aria-label="Art"><option value="">Art: alle</option></select>
+  <button class="chip" id="b-filter" aria-expanded="false" aria-controls="filter">Filter</button>
   <button class="chip" data-f="offen">Offen</button>
   <button class="chip" data-f="innen">Drinnen</button>
   <button class="chip" data-f="aussen">Draussen</button>
-  <select id="fahrt" class="chipsel" aria-label="Fahrzeit"><option value="0">Fahrzeit: alle</option><option value="30">bis 30 min</option><option value="45">bis 45 min</option><option value="60">bis 1 h</option><option value="90">bis 1½ h</option></select>
-  <select id="preis" class="chipsel" aria-label="Familienpreis"><option value="0">Preis: alle</option><option value="50">bis CHF 50</option><option value="80">bis CHF 80</option><option value="120">bis CHF 120</option></select>
+  <button class="chip" data-f="trocken" hidden>Ohne Regen</button>
   <button class="chip" data-f="live">Mit Auslastung</button>
   <button class="chip" data-f="fav">★ Merkliste</button>
 </div></div>
 <div id="buehne">
   <div id="liste"><div class="kopfzeile"><span id="anzahl" aria-live="polite"></span>
-    <select id="sort" aria-label="Sortierung"><option value="fahrt">Fahrzeit</option><option value="preis">Familienpreis</option><option value="name">Name</option></select></div>
+    <select id="sort" aria-label="Sortierung"><option value="fahrt">Fahrzeit</option><option value="preis">Familienpreis</option><option value="art">Art</option><option value="name">Name</option></select></div>
     <div id="zeilen"></div><footer id="fuss"></footer></div>
   <div id="kartenteil"><div id="map" role="application" aria-label="Karte der Ausflugsziele"></div>
-    <div id="legende"><div><i class="punkt" style="--c:var(--offen)"></i>offen</div><div id="leg-sp"><i class="punkt" style="--c:var(--spaeter)"></i>öffnet noch</div><div><i class="punkt" style="--c:var(--zu)"></i>zu</div><div><i class="punkt" style="--c:var(--leer)"></i>prüfen</div><div>Zahl = Familie CHF</div></div></div>
+    <div id="legende"><div><i class="punkt" style="--c:var(--offen)"></i>offen</div><div id="leg-sp"><i class="punkt" style="--c:var(--spaeter)"></i>öffnet noch</div><div><i class="punkt" style="--c:var(--zu)"></i>zu</div><div><i class="punkt" style="--c:var(--pause)"></i>Saisonpause</div><div><i class="punkt" style="--c:var(--leer)"></i>prüfen</div><div>Zahl = Familie CHF</div></div></div>
+  <section id="filter" aria-label="Filter" hidden></section>
   <section id="blatt" aria-label="Details zum Ziel" hidden></section>
   <nav><button id="nav-karte">Karte</button><button id="nav-liste">Liste</button></nav>
 </div>
 <script type="module">
 import{lage,familie,saisonal,immer,jetztCH,plusTage,tageszeiten,feiertag,uhr}from'./zeiten.js';
 import{ladeLive}from'./live.js';
+import{ladeWetter,tag as wetterTag,icon}from'../pumptrack/daten.js';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const geld=x=>x.toLocaleString('de-CH',{minimumFractionDigits:Number.isInteger(x)?0:2,maximumFractionDigits:2});
 const datum=s=>{const[j,m,t]=s.split('-');return`${+t}.${+m}.${j}`};
 const hm=m=>m<60?`${m} min`:`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')} h`;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('freizeit_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('freizeit_'+k,JSON.stringify(v))}catch{}}};
-const FARBE={offen:'#1b8a5a',spaeter:'#d99a00',zu:'#c2453d',leer:'#8391a0'};
+const FARBE={offen:'#1b8a5a',spaeter:'#d99a00',zu:'#c2453d',leer:'#8391a0',pause:'#c9bcc2'};
 const LAND={CH:'',LI:' (FL)',AT:' (AT)',DE:' (DE)'};
 const WT=['Mo','Di','Mi','Do','Fr','Sa','So'];
 const filter=new Set(store.get('f',[])),fav=new Set(store.get('fav',[]));
@@ -117,27 +123,44 @@ const Z=daten.ziele,FX=daten.eur_chf,LIVE={};
 let map=null,gewaehlt=null,T=0,jetzt=jetztCH();
 const tag=()=>plusTage(jetzt.tag,T);
 const tagName=i=>i===0?'Heute':i===1?'Morgen':WT[(new Date(plusTage(jetzt.tag,i)+'T00:00Z').getUTCDay()+6)%7];
-function rechne(){jetzt=jetztCH();for(const z of Z){z.l=lage(z,tag(),jetzt,daten.ferien);z.p=saisonal(z,tag()).preis;z.chf=familie(z.p,FX)}}
+function rechne(){jetzt=jetztCH();for(const z of Z){z.l=lage(z,tag(),jetzt,daten.ferien);z.p=saisonal(z,tag()).preis;z.chf=familie(z.p,FX);z.w=z.aussen?wetterTag(z,tag()):null}}
 const chf=z=>`${z.p.art?z.p.art+' ':''}CHF ${z.chf}`;
-const katName=z=>z.kat.map(k=>daten.kategorien[k]).join(', ');
+const KAT=daten.kategorien,katName=z=>z.kat.map(k=>KAT[k].name).join(', ');
+const regenText=w=>w.regen>=.1?`${w.regen.toLocaleString('de-CH',{maximumFractionDigits:1})} mm`:'kein Regen';
 const preisText=z=>z.chf==null?'–':z.chf===0?'gratis':(z.p.art?z.p.art+' ':'')+z.chf;
 
-const passt=z=>{const k=$('#kat').value,f=+$('#fahrt').value,p=+$('#preis').value;
-  return(!k||z.kat.includes(k))&&(!f||z.fahrt<=f)&&(!p||z.chf!=null&&z.chf<=p)&&(!filter.has('offen')||z.l.k==='offen'||z.l.k==='spaeter'||z.l.k==='leer'&&!z.anmeldung&&!!(z.zeiten||z.perioden))
-    &&(!filter.has('innen')||z.innen)&&(!filter.has('aussen')||z.aussen)&&(!filter.has('live')||z.live)&&(!filter.has('fav')||fav.has(z.id))};
+/* Auswahl im Filterblatt: mehrere Arten zugleich, dazu Fahrzeit und Preis */
+const FAHRT=[[0,'Alle'],[30,'bis 30 min'],[45,'bis 45 min'],[60,'bis 1 h'],[90,'bis 1½ h']],PREIS=[[-1,'Alle'],[0,'Gratis'],[50,'bis CHF 50'],[80,'bis CHF 80'],[120,'bis CHF 120']];
+const wahl={kat:new Set(store.get('kats',[]).filter(k=>KAT[k])),fahrt:store.get('fahrt2',0),preis:store.get('preis2',-1)};
+const ohneArt=z=>(!wahl.fahrt||z.fahrt<=wahl.fahrt)&&(wahl.preis<0||z.chf!=null&&z.chf<=wahl.preis)&&(!filter.has('offen')||z.l.k==='offen'||z.l.k==='spaeter'||z.l.k==='leer'&&!z.anmeldung&&!!(z.zeiten||z.perioden))
+    &&(!filter.has('innen')||z.innen)&&(!filter.has('aussen')||z.aussen)&&(!filter.has('trocken')||z.innen||!z.w||z.w.regen<1)&&(!filter.has('live')||z.live)&&(!filter.has('fav')||fav.has(z.id));
+const passt=z=>(!wahl.kat.size||z.kat.some(k=>wahl.kat.has(k)))&&ohneArt(z);
+function filterblatt(){
+  const L=Z.filter(ohneArt),knopf=(art,v,an,text,n)=>`<button class="chip${n===0?' null':''}" data-${art}="${v}" aria-pressed="${an}">${text}${n==null?'':` <small>${n}</small>`}</button>`;
+  $('#filter').innerHTML=[...new Set(Object.values(KAT).map(k=>k.gruppe))].map(g=>`<h3>${g}</h3><div class="wahl">${Object.entries(KAT).filter(([,k])=>k.gruppe===g).map(([id,k])=>knopf('kat',id,wahl.kat.has(id),`${k.icon} ${esc(k.name)}`,L.filter(z=>z.kat.includes(id)).length)).join('')}</div>`).join('')
+    +`<h3>Fahrzeit</h3><div class="wahl">${FAHRT.map(([v,t])=>knopf('fahrt',v,v===wahl.fahrt,t)).join('')}</div><h3>Preis für die Familie</h3><div class="wahl">${PREIS.map(([v,t])=>knopf('preis',v,v===wahl.preis,t)).join('')}</div>
+    <div class="fb"><button class="btn" id="f-weg">Zurücksetzen</button><button class="btn pri" id="f-zu">${(n=>n===1?'1 Ziel':n+' Ziele')(Z.filter(passt).length)} zeigen</button></div>`;
+}
+function filterAuf(auf){$('#filter').hidden=!auf;$('#b-filter').setAttribute('aria-expanded',auf);if(auf){filterblatt();$('#filter').scrollTop=0}}
 
 function zeichne(){
   const sort=$('#sort').value,L=Z.filter(passt);
-  L.sort((a,b)=>sort==='name'?a.name.localeCompare(b.name,'de'):sort==='preis'?(a.chf??1e9)-(b.chf??1e9)||a.fahrt-b.fahrt:a.fahrt-b.fahrt);
+  const ks=Object.keys(KAT),art=z=>ks.indexOf(z.kat.find(k=>wahl.kat.has(k))??z.kat[0]);
+  L.sort((a,b)=>sort==='name'?a.name.localeCompare(b.name,'de'):sort==='preis'?(a.chf??1e9)-(b.chf??1e9)||a.fahrt-b.fahrt:sort==='art'?art(a)-art(b)||a.fahrt-b.fahrt:a.fahrt-b.fahrt);
   $('#anzahl').textContent=`${L.length} von ${Z.length} Zielen`;
-  $('#zeilen').innerHTML=L.map(z=>`<button class="zeile" data-id="${z.id}"><i class="punkt" style="--c:${FARBE[z.l.k]}"></i><span class="t"><span class="name">${esc(z.name)}</span><span class="unter" style="display:block">${esc(z.l.t)}</span><span class="unter" style="display:block">${hm(z.fahrt)} · ${esc(z.ort)}${LAND[z.land]} · ${esc(katName(z))}</span>${T===0&&LIVE[z.id]?.kurz?`<span class="live">${esc(LIVE[z.id].kurz)}</span>`:''}</span><span class="preis">${preisText(z)}<small>${z.chf==null?'Preis fehlt':(z.chf?'CHF, ':'')+esc(z.p.basis)}</small></span></button>`).join('')||'<div class="leer">Kein Ziel passt zu diesen Filtern.</div>';
+  const zeile=z=>`<button class="zeile${z.l.k==='pause'?' pause':''}" data-id="${z.id}"><i class="punkt" style="--c:${FARBE[z.l.k]}"></i><span class="t"><span class="name">${esc(z.name)}</span><span class="unter" style="display:block">${esc(z.l.t)}${z.w&&z.l.k!=='pause'?` · ${icon(z.w.code)} ${z.w.tmax}°, ${regenText(z.w)}`:''}</span><span class="unter" style="display:block">${hm(z.fahrt)} · ${esc(z.ort)}${LAND[z.land]} · ${KAT[z.kat[0]].icon} ${esc(katName(z))}</span>${T===0&&LIVE[z.id]?.kurz?`<span class="live">${esc(LIVE[z.id].kurz)}</span>`:''}</span><span class="preis">${preisText(z)}<small>${z.chf==null?'Preis fehlt':(z.chf?'CHF, ':'')+esc(z.p.basis)}</small></span></button>`;
+  const da=L.filter(z=>z.l.k!=='pause'),pause=L.filter(z=>z.l.k==='pause');
+  $('#zeilen').innerHTML=(sort==='art'?da.map((z,i)=>(i&&art(da[i-1])===art(z)?'':`<div class="gruppe">${KAT[ks[art(z)]].icon} ${esc(KAT[ks[art(z)]].name)}</div>`)+zeile(z)):da.map(zeile)).join('')
+    +(pause.length?`<div class="gruppe">In der Saisonpause (${pause.length})</div>${pause.map(zeile).join('')}`:'')||'<div class="leer">Kein Ziel passt zu diesen Filtern.</div>';
   $('#tage').innerHTML=[0,1,2,3,4].map(i=>`<button class="tag" data-t="${i}" aria-pressed="${i===T}">${tagName(i)}</button>`).join('');
   document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',filter.has(b.dataset.f)));
   store.set('f',[...filter]);store.set('sort',sort);
-  for(const s of['kat','fahrt','preis']){store.set(s,$('#'+s).value);$('#'+s).classList.toggle('an',!!+$('#'+s).value||s==='kat'&&!!$('#kat').value)}
+  store.set('kats',[...wahl.kat]);store.set('fahrt2',wahl.fahrt);store.set('preis2',wahl.preis);
+  const nf=wahl.kat.size+(wahl.fahrt>0)+(wahl.preis>=0);$('#b-filter').textContent=nf?`Filter (${nf})`:'Filter';$('#b-filter').classList.toggle('an',nf>0);
+  if(!$('#filter').hidden)filterblatt();
   $('#leg-sp').style.display=T?'none':'';
-  const n=Z.filter(z=>z.l.k==='offen').length,sp=Z.filter(z=>z.l.k==='spaeter').length;
-  $('#sub').textContent=T?`${tagName(T)}: ${n} von ${Z.length} Zielen offen`:`${n} von ${Z.length} Zielen jetzt offen${sp?`, ${sp} öffnen noch`:''}`;
+  const n=Z.filter(z=>z.l.k==='offen').length,sp=Z.filter(z=>z.l.k==='spaeter').length,pa=Z.filter(z=>z.l.k==='pause').length;
+  $('#sub').textContent=T?`${tagName(T)}: ${n} von ${Z.length} Zielen offen${pa?`, ${pa} in Saisonpause`:''}`:`${n} von ${Z.length} Zielen jetzt offen${sp?`, ${sp} öffnen noch`:''}${pa?`, ${pa} in Saisonpause`:''}`;
   map?.getSource('ziele')?.setData(geo());
 }
 /* Zeiten der nächsten sieben Tage, inklusive Ferien- und Sonderzeiten */
@@ -153,6 +176,12 @@ function kurve(k){
   <svg viewBox="0 0 ${B} 110" role="img" aria-label="${k.typ.map(([m,v])=>`${h(m)} Uhr ${Math.round(v)} %`).join(', ')}">${k.typ.map(([m,v])=>`<rect class="${m===k.jetzt?'jz':''}" x="${(x(m)+1).toFixed(1)}" y="${y(v).toFixed(1)}" width="${(s-2).toFixed(1)}" height="${(U-y(v)).toFixed(1)}" rx="3"/><text x="${(x(m)+s/2).toFixed(1)}" y="${k.ist.length?9:(y(v)-4).toFixed(1)}">${Math.round(v)}</text><text class="st" x="${(x(m)+s/2).toFixed(1)}" y="106">${h(m)}</text>`).join('')}<line x1="0" x2="${B}" y1="${U}" y2="${U}"/>${k.ist.map(([m,v])=>`<circle cx="${(x(m)+s/2).toFixed(1)}" cy="${y(v).toFixed(1)}" r="4.5"/>`).join('')}</svg>
   <div class="small">Balken${k.ist.length?' und Zahlen':''}: ${esc(k.text)}.${k.ist.length?` Punkte: heute gemessen, zuletzt ${Math.round(k.ist.at(-1)[1])} %.`:''}</div></figure>`;
 }
+/* Wetter am Ort für alle Tage der Auswahl, nur bei Zielen im Freien */
+function wetter(z){
+  if(!z.aussen)return'';
+  const L=[0,1,2,3,4].map(i=>[i,wetterTag(z,plusTage(jetzt.tag,i))]).filter(([,w])=>w);
+  return L.length?`<div class="wetter">${L.map(([i,w])=>`<button data-t="${i}" aria-pressed="${i===T}">${tagName(i)}<b>${icon(w.code)} ${w.tmax}°</b>${regenText(w)}</button>`).join('')}</div>`:'';
+}
 function details(z){
   const p=z.p,l=LIVE[z.id];
   const einzel=p&&z.chf===0?'':p&&(p.erw!=null?`${p.cur}: Erwachsene ${p.erw===0?'gratis':geld(p.erw)}, ${p.kind1===0&&p.kind2===0?'Kinder gratis':p.kind1===p.kind2?`Kind ${geld(p.kind1)}`:`Kinder ${p.kind1===0?'gratis':geld(p.kind1)} und ${geld(p.kind2)}`}${p.fam!=null?`. Familientarif ${geld(p.fam)}`:''}`:p.fam!=null?`Familientarif ${p.cur} ${geld(p.fam)}`:'');
@@ -163,8 +192,9 @@ function details(z){
   ${T===0&&l?.kurz?`<div class="live">${esc(l.kurz)}</div>`:''}${l?.lang?`<div class="small" style="margin:3px 0 8px">${esc(l.lang)}</div>`:''}
   ${kurve(l?.kurve?.(tag()))}
   <div>${esc(z.text)}</div>
+  ${wetter(z)}
   <dl><dt>Familie</dt><dd>${p?`<big>${z.chf===0?'gratis':chf(z)}</big> <span class="small">${esc(p.basis)}</span><div>${einzel}</div>${nurK!=null?`<div>Eltern schauen nur zu: CHF ${nurK}</div>`:''}${p.info?`<div class="small">${esc(p.info)}</div>`:''}`:'Kein Preis gefunden, siehe Website'}</dd>
-  <dt>Zeiten</dt><dd>${(z.zeiten||z.perioden)&&z.l.t!=='Saisonpause'?plan(z):esc(z.l.t)}${z.zeiten_info?`<div class="small">${esc(z.zeiten_info)}</div>`:''}</dd>
+  <dt>Zeiten</dt><dd>${(z.zeiten||z.perioden)&&z.l.k!=='pause'?plan(z):esc(z.l.t)}${z.zeiten_info?`<div class="small">${esc(z.zeiten_info)}</div>`:''}</dd>
   ${z.winter?`<dt>Winter</dt><dd>${esc(z.winter)}</dd>`:''}${z.sommer?`<dt>Sommer</dt><dd>${esc(z.sommer)}</dd>`:''}
   ${z.ab?`<dt>Alter</dt><dd>${esc(z.ab)}</dd>`:''}${z.hinweis?`<dt>Hinweis</dt><dd>${esc(z.hinweis)}</dd>`:''}</dl>
   <div class="small" style="margin-top:10px">Quelle: ${esc(z.quelle)}, geprüft am ${datum(z.stand??daten.stand)}.</div>
@@ -175,6 +205,7 @@ function zeige(id,flug){
   const b=$('#blatt');b.innerHTML=details(z);b.hidden=false;b.scrollTop=0;b.querySelector('h2').focus({preventScroll:true});
   $('#b-zu').onclick=schliesse;
   b.classList.remove('gross');$('#b-griff').onclick=()=>{b.classList.toggle('gross');b.scrollTop=0};
+  b.querySelector('.wetter')?.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){T=+t.dataset.t;neu()}});
   $('#b-fav').onclick=()=>{fav.has(id)?fav.delete(id):fav.add(id);store.set('fav',[...fav]);const f=$('#b-fav');f.setAttribute('aria-pressed',fav.has(id));f.textContent=fav.has(id)?'★':'☆';zeichne()};
   if(map?.getLayer('wahl')){map.setFilter('wahl',['==',['get','id'],id]);sichtbar(z,flug)}
 }
@@ -187,13 +218,13 @@ function sichtbar(g,flug){
 function schliesse(){$('#blatt').hidden=true;gewaehlt=null;map?.getLayer('wahl')&&map.setFilter('wahl',['==',['get','id'],''])}
 function ansicht(v){document.body.classList.toggle('liste',v==='liste');if(v!=='liste')requestAnimationFrame(()=>{map?.resize();map?.triggerRepaint()});$('#nav-karte').setAttribute('aria-pressed',v!=='liste');$('#nav-liste').setAttribute('aria-pressed',v==='liste')}
 
-const RANG={offen:0,spaeter:100,leer:200,zu:300};
+const RANG={offen:0,spaeter:100,leer:200,zu:300,pause:400};
 const geo=()=>({type:'FeatureCollection',features:Z.filter(passt).map(z=>({type:'Feature',geometry:{type:'Point',coordinates:[z.lon,z.lat]},
-  properties:{id:z.id,name:z.name,preis:preisText(z),farbe:FARBE[z.l.k],r:8,rang:RANG[z.l.k]+z.fahrt/10}}))});
+  properties:{id:z.id,name:z.name,preis:z.l.k==='pause'?'':preisText(z),bild:'k-'+z.kat[0],farbe:FARBE[z.l.k],r:z.l.k==='pause'?6:8,rang:RANG[z.l.k]+z.fahrt/10}}))});
 /* Umkreis als Linie */
 function kreis(h,km){const P=[];for(let i=0;i<=120;i++){const w=i/60*Math.PI;P.push([h.lon+km/(111.32*Math.cos(h.lat*Math.PI/180))*Math.sin(w),h.lat+km/110.9*Math.cos(w)])}return{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:P}}}
 async function karte(){
-  const ml=await import('../vendor/maplibre/maplibre-gl.mjs'),h=daten.home,om='openmaptiles';
+  const ml=await import('../vendor/maplibre/maplibre-gl.mjs'),h=daten.home,om='openmaptiles',NAH=9.4;   // ab dieser Stufe zeigen die Punkte das Symbol der Art
   const text=(farbe)=>({'text-color':farbe,'text-halo-color':'#fff','text-halo-width':1.6});
   const name=['coalesce',['get','name:de'],['get','name']];
   const m=new ml.Map({container:'map',bounds:innerWidth<900?[[8.3,47.0],[9.85,47.85]]:[[7.7,46.7],[10.4,48.0]],minZoom:6,maxZoom:14,dragRotate:false,pitchWithRotate:false,attributionControl:{compact:true},
@@ -209,36 +240,48 @@ async function karte(){
      {id:'strasse',type:'line',source:om,'source-layer':'transportation',minzoom:9,filter:['in',['get','class'],['literal',['trunk','primary','secondary']]],paint:{'line-color':'#c9d0d6','line-width':['interpolate',['linear'],['zoom'],9,.6,13,2.5]}},
      {id:'grenze',type:'line',source:om,'source-layer':'boundary',filter:['all',['==',['get','admin_level'],2],['!=',['get','maritime'],1]],paint:{'line-color':'#7b8794','line-width':1.3,'line-dasharray':[4,2]}},
      {id:'kreis',type:'line',source:'kreis',paint:{'line-color':'#a8325e','line-width':1.2,'line-dasharray':[2,3],'line-opacity':.6}},
-     {id:'punkte',type:'circle',source:'ziele',layout:{'circle-sort-key':['-',0,['get','rang']]},paint:{'circle-radius':['interpolate',['linear'],['zoom'],7,['*',.75,['get','r']],10,['get','r']],'circle-color':['get','farbe'],'circle-stroke-color':'#fff','circle-stroke-width':1.8}},
-     {id:'wahl',type:'circle',source:'ziele',filter:['==',['get','id'],''],paint:{'circle-radius':15,'circle-color':'transparent','circle-stroke-color':'#a8325e','circle-stroke-width':3.5}},
+     {id:'punkte',type:'circle',source:'ziele',maxzoom:NAH,layout:{'circle-sort-key':['-',0,['get','rang']]},paint:{'circle-radius':['interpolate',['linear'],['zoom'],7,['*',.75,['get','r']],10,['get','r']],'circle-color':['get','farbe'],'circle-stroke-color':'#fff','circle-stroke-width':1.8}},
+     {id:'ringe',type:'circle',source:'ziele',minzoom:NAH,layout:{'circle-sort-key':['-',0,['get','rang']]},paint:{'circle-radius':['*',1.6,['get','r']],'circle-color':'#fff','circle-stroke-color':['get','farbe'],'circle-stroke-width':3.5}},
+     {id:'wahl',type:'circle',source:'ziele',filter:['==',['get','id'],''],paint:{'circle-radius':['step',['zoom'],15,9.4,19],'circle-color':'transparent','circle-stroke-color':'#a8325e','circle-stroke-width':3.5}},
      {id:'orte',type:'symbol',source:om,'source-layer':'place',filter:['in',['get','class'],['literal',['city','town']]],layout:{'text-field':name,'text-font':['Noto Sans Regular'],'text-size':11.5},paint:text('#6b7884')},
-     {id:'preise',type:'symbol',source:'ziele',layout:{'symbol-sort-key':['get','rang'],'text-field':['step',['zoom'],['get','preis'],9.4,['format',['get','preis'],{'font-scale':1.08},'\n',{},['get','name'],{'font-scale':.84}]],'text-font':['Noto Sans Bold'],'text-size':13,'text-variable-anchor':['top','bottom','left','right'],'text-radial-offset':.85,'text-justify':'auto','text-line-height':1.1,'text-padding':3},paint:text('#15222d')},
+     {id:'preise',type:'symbol',source:'ziele',layout:{'symbol-sort-key':['get','rang'],'text-field':['step',['zoom'],['get','preis'],9.4,['format',['get','preis'],{'font-scale':1.08},'\n',{},['get','name'],{'font-scale':.84}]],'text-font':['Noto Sans Bold'],'text-size':13,'text-variable-anchor':['top','bottom','left','right'],'text-radial-offset':['step',['zoom'],.85,9.4,1.25],'text-justify':'auto','text-line-height':1.1,'text-padding':3},paint:text('#15222d')},
      {id:'wil-p',type:'circle',source:'wil',paint:{'circle-radius':6,'circle-color':'#a8325e','circle-stroke-color':'#fff','circle-stroke-width':2}},
      {id:'wil-t',type:'symbol',source:'wil',layout:{'text-field':'Wil','text-font':['Noto Sans Bold'],'text-size':14,'text-offset':[0,-1.2],'text-allow-overlap':true},paint:text('#a8325e')}]}});
+  /* Symbole der Arten als Bild, weil die Kartenschrift keine Emojis kennt */
+  m.once('style.load',()=>{
+    for(const[id,k]of Object.entries(KAT)){const c=document.createElement('canvas');c.width=c.height=40;const x=c.getContext('2d',{willReadFrequently:true});x.font='28px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(k.icon,20,22);m.addImage('k-'+id,x.getImageData(0,0,40,40),{pixelRatio:2})}
+    m.addLayer({id:'bilder',type:'symbol',source:'ziele',minzoom:NAH,layout:{'symbol-sort-key':['-',0,['get','rang']],'icon-image':['get','bild'],'icon-size':['*',.125,['get','r']],'icon-allow-overlap':true,'icon-ignore-placement':true}},'wahl')});
   m.touchZoomRotate.disableRotation();
   if(innerWidth>=900)m.addControl(new ml.NavigationControl({showCompass:false}),'top-right');
   m.addControl(new ml.GeolocateControl({positionOptions:{enableHighAccuracy:true}}),'top-right');
-  m.on('click',e=>{const r=14,f=m.queryRenderedFeatures([[e.point.x-r,e.point.y-r],[e.point.x+r,e.point.y+r]],{layers:['punkte','preise']});
+  m.on('click',e=>{const r=14,f=m.queryRenderedFeatures([[e.point.x-r,e.point.y-r],[e.point.x+r,e.point.y+r]],{layers:['punkte','ringe','preise']});
     if(!f.length)return schliesse();
     const d=x=>{const q=m.project(x.geometry.coordinates);return Math.hypot(q.x-e.point.x,q.y-e.point.y)};
     zeige(f.sort((a,b)=>d(a)-d(b))[0].properties.id)});
-  for(const l of['punkte','preise']){m.on('mouseenter',l,()=>m.getCanvas().style.cursor='pointer');m.on('mouseleave',l,()=>m.getCanvas().style.cursor='')}
+  for(const l of['punkte','ringe','preise']){m.on('mouseenter',l,()=>m.getCanvas().style.cursor='pointer');m.on('mouseleave',l,()=>m.getCanvas().style.cursor='')}
   m.once('load',()=>{const a=document.querySelector('.maplibregl-ctrl-attrib');a?.classList.remove('maplibregl-compact-show');a?.removeAttribute('open')});
   map=m;if(gewaehlt)m.once('load',()=>gewaehlt&&zeige(gewaehlt));
 }
 const neu=()=>{rechne();zeichne();if(gewaehlt)zeige(gewaehlt)};
-for(const[k,n]of Object.entries(daten.kategorien))$('#kat').add(new Option(n,k));
+$('#b-filter').onclick=()=>filterAuf($('#filter').hidden);
+$('#filter').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(b.id==='f-zu')return filterAuf(false);
+  if(b.id==='f-weg'){wahl.kat.clear();wahl.fahrt=0;wahl.preis=-1;filter.clear()}
+  else if(d.kat)wahl.kat.has(d.kat)?wahl.kat.delete(d.kat):wahl.kat.add(d.kat);
+  else if(d.fahrt!=null)wahl.fahrt=+d.fahrt;else if(d.preis!=null)wahl.preis=+d.preis;
+  const y=$('#filter').scrollTop;zeichne();$('#filter').scrollTop=y};
 $('#chips').onclick=e=>{const f=e.target.closest('.chip')?.dataset.f;if(!f)return;filter.has(f)?filter.delete(f):filter.add(f);if(f==='innen')filter.delete('aussen');if(f==='aussen')filter.delete('innen');zeichne()};
 $('#sort').value=store.get('sort','fahrt');$('#sort').onchange=zeichne;
-for(const s of['kat','fahrt','preis']){$('#'+s).value=store.get(s,$('#'+s).value);if(!$('#'+s).value&&s!=='kat')$('#'+s).value='0';$('#'+s).onchange=zeichne}
 $('#tage').onclick=e=>{const b=e.target.closest('.tag');if(!b)return;T=+b.dataset.t;neu()};
 $('#zeilen').onclick=e=>{const z=e.target.closest('[data-id]');if(z)zeige(z.dataset.id,true)};
 $('#nav-karte').onclick=()=>ansicht('karte');$('#nav-liste').onclick=()=>ansicht('liste');
-addEventListener('keydown',e=>{if(e.key==='Escape')schliesse()});
-$('#fuss').innerHTML=`Familie = 2 Erwachsene, 2 Kinder im Primarschulalter, alle aktiv dabei, Normalpreis ohne Leihmaterial. Die Dauer steht beim Preis und unterscheidet sich je Ziel. «ab» = dynamischer Mindestpreis. EUR zum Kurs ${FX}. Preise und Öffnungszeiten recherchiert am ${datum(daten.stand)}, ohne Gewähr. Grau = an Feiertagen fehlt eine Angabe, Besuch nur auf Anmeldung oder abhängig von Schnee und Wetter. Skigebiete, Bikeparks und Pumptracks stehen in den <a href="../start/">anderen Apps</a>.`;
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#filter').hidden?schliesse():filterAuf(false)});
+$('#fuss').innerHTML=`Familie = 2 Erwachsene, 2 Kinder im Primarschulalter, alle aktiv dabei, Normalpreis ohne Leihmaterial. Die Dauer steht beim Preis und unterscheidet sich je Ziel. «ab» = dynamischer Mindestpreis. EUR zum Kurs ${FX}. Preise und Öffnungszeiten recherchiert am ${datum(daten.stand)}, ohne Gewähr. Grau = an Feiertagen fehlt eine Angabe, Besuch nur auf Anmeldung oder abhängig von Schnee und Wetter. Wetter: <a href="https://open-meteo.com/">Open-Meteo</a>, von 8 Uhr bis Sonnenuntergang, ab übermorgen nur Tendenz. «Ohne Regen» blendet Ziele im Freien ab 1 mm Regen aus. Skigebiete, Bikeparks und Pumptracks stehen in den <a href="../start/">anderen Apps</a>.`;
 ansicht('karte');rechne();zeichne();
 ladeLive(Z,(id,wert)=>{LIVE[id]=wert;zeichne();if(gewaehlt===id)zeige(id)});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){rechne();zeichne()}});
+const holeWetter=()=>ladeWetter(Z.filter(z=>z.aussen)).then(()=>{$('[data-f=trocken]').hidden=false;neu()}).catch(e=>console.warn('Wetter',e));
+$('[data-f=trocken]').hidden=!filter.has('trocken');holeWetter();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){rechne();zeichne();holeWetter()}});
 karte().catch(()=>{ansicht('liste');$('#map').innerHTML='<p style="padding:90px 20px;color:#15222d">Die Karte konnte nicht geladen werden. Die Liste funktioniert trotzdem.</p>'});
 </script>
 </body>
