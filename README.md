@@ -48,6 +48,18 @@ Adresse: https://renewieser-alt.github.io/Bikeparks/skillspark/
 - `skillspark/data/ferien.json` – Schulferien Winterthur, von Hand gepflegt, reicht bis August 2029.
 - Der Zähler verpasst Eintritte und steht abends oft unter null. Die Seite verteilt diese Abweichung gleichmässig über den Tag.
 
+## Freizeitkarte (`freizeit/`)
+Rund 60 Ausflugsziele für Kinder bis 110 km Luftlinie und 2 Stunden Fahrt ab Wil: Freestyle- und Trampolinhallen, Indoor-Bike, Bäder, Klettern, Lasertag, Indoorspielplätze, Freizeitparks. Mit Familienpreis und Öffnungszeiten, wo vorhanden mit Auslastung.
+Adresse: https://renewieser-alt.github.io/Bikeparks/freizeit/
+
+- `freizeit/data/ziele.json` – alle Angaben, von Hand gepflegt. `stand` = Datum der Recherche, ab einem halben Jahr zeigt die Startseite «Veraltet».
+- `preis`: Einzelpreise `erw`, `kind1`, `kind2` (jüngeres und älteres Kind), `fam` nur, wenn der Familientarif günstiger ist oder nur er bekannt ist. `basis` = wofür der Preis gilt, `zuschauen` = Preis für Eltern, die nur zuschauen, `art: "ab"` = dynamischer Mindestpreis.
+- `zeiten`: sieben Einträge ab Montag, `null` = geschlossen. `ferien` = Zeiten in den Schulferien der Region (Daten oben in der Datei), `sonder` = einzelne Tage (`JJJJ-MM-TT` oder jährlich `MM-TT`), `feiertag` = Zeiten an Feiertagen (`"normal"`, `"ferien"` oder ein Fenster). Fehlt eine Feiertagsangabe, zeigt die Seite «Zeiten prüfen».
+- `saison`: `["MM-TT", "MM-TT"]`, ausserhalb steht «Saisonpause».
+- `live`: `skillspark` (typischer Wert aus `skillspark/data`), `crowdmonitor` (öffentliche Besucherzähler, der Browser fragt sie direkt ab) oder nur ein Link.
+- `fahrt` = Minuten ab Wil (OSRM, ohne Verkehr), `km` = Luftlinie. Für neue Ziele nachtragen.
+- Preise und Zeiten zweimal pro Jahr prüfen.
+
 ## Pumptracks (`pumptrack/`)
 Karte und Liste der Pumptracks (Schweiz und Umgebung) mit örtlichem Wetter für heute plus 3 Tage und einer Schätzung, ob die Bahn trocken ist.
 Adresse: https://renewieser-alt.github.io/Bikeparks/pumptrack/
@@ -59,10 +71,10 @@ Adresse: https://renewieser-alt.github.io/Bikeparks/pumptrack/
 - Trocken-Schätzung: Regen füllt einen Wasserfilm bis 1 mm, der mit Wärme und Sonne abtrocknet. Faustregel für Asphalt, nicht gemessen.
 
 ## Startseite (`start/`)
-Ein Einstieg für Skikarte, Bikeparks, Pumptracks, Skills Park und Sonnensuche, je mit dem aktuellen Stand in einer Zeile.
+Ein Einstieg für Skikarte, Bikeparks, Freizeitkarte, Pumptracks, Skills Park und Sonnensuche, je mit dem aktuellen Stand in einer Zeile.
 Adresse: https://renewieser-alt.github.io/Bikeparks/start/ (in Chrome über «Zum Startbildschirm hinzufügen» als App ablegen)
 
-Die Zahlen rechnen dieselben Dateien wie in den Apps: `status.js` (Bikeparks), `ski/lage.js`, `pumptrack/daten.js`, `skillspark/auslastung.js`.
+Die Zahlen rechnen dieselben Dateien wie in den Apps: `status.js` (Bikeparks), `ski/lage.js`, `freizeit/zeiten.js`, `pumptrack/daten.js`, `skillspark/auslastung.js`.
 
 ## Warnmail und Start der Skikarte (`tools/waechter.gs`)
 Google Apps Script, das die Skikarte dreimal täglich startet (braucht einen GitHub-Token als Script-Eigenschaft) und gegen 09:15 prüft, ob die Daten aller vier Apps aktuell sind, und nur bei Problemen ein Mail schickt.
