@@ -1,16 +1,16 @@
 {
- "stand": "2026-12-27T08:42+01:00",
+ "stand": "2026-12-27T17:34+01:00",
  "gebiete": {
   "degersheim": {
    "saison_von": "2026-11-20",
    "saison_bis": "2027-03-15",
-   "geprueft": "2026-12-27T08:41+01:00",
+   "geprueft": "2026-12-27T17:33+01:00",
    "keine_daten": true
   },
   "schwellbrunn": {
    "saison_von": "2026-12-05",
    "saison_bis": "2027-03-07",
-   "geprueft": "2026-12-27T08:41+01:00",
+   "geprueft": "2026-12-27T17:33+01:00",
    "keine_daten": true
   },
   "atzmaennig": {
@@ -21,14 +21,15 @@
    "km_offen": 0,
    "km": 8,
    "neu": 0,
+   "zustand": "geschlossen",
    "gemeldet": "2026-12-27",
    "quelle": "sh:atzmaennig",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "urnaesch": {
    "saison_von": "2026-11-28",
    "saison_bis": "2027-03-28",
-   "geprueft": "2026-12-27T08:41+01:00",
+   "geprueft": "2026-12-27T17:33+01:00",
    "keine_daten": true
   },
   "wolzenalp": {
@@ -44,7 +45,7 @@
    "zustand": "geschlossen",
    "gemeldet": "2026-12-27T04:02",
    "quelle": "ms:42",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "ebenalp-horn": {
    "saison_von": "2026-12-03",
@@ -59,7 +60,7 @@
    "zustand": "gut-fahrbar",
    "gemeldet": "2026-12-27T06:59",
    "quelle": "ms:50",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "amden": {
    "saison_von": "2026-12-05",
@@ -74,7 +75,7 @@
    "zustand": "keine Meldung",
    "gemeldet": "2026-12-27T04:19",
    "quelle": "ms:53",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "chaeserrugg": {
    "saison_von": "2026-11-21",
@@ -87,9 +88,9 @@
    "tal": 0,
    "neu": 0,
    "zustand": "gut",
-   "gemeldet": "2026-12-27T07:18",
+   "gemeldet": "2026-12-27T09:36",
    "quelle": "ms:203",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "wildhaus": {
    "saison_von": "2026-12-19",
@@ -102,9 +103,9 @@
    "tal": 0,
    "neu": 0,
    "zustand": "gut",
-   "gemeldet": "2026-12-27T08:40",
+   "gemeldet": "2026-12-27T12:05",
    "quelle": "ms:32",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "heiden": {
    "lifte_offen": 0,
@@ -115,7 +116,7 @@
    "zustand": "geschlossen",
    "gemeldet": "2026-12-14",
    "quelle": "sh:heiden-grub-oberegg",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "filzbach": {
    "saison_von": "2026-12-19",
@@ -124,16 +125,14 @@
    "lifte": 1,
    "berg": 7,
    "tal": 0,
-   "neu": 0,
-   "zustand": "geschlossen",
-   "gemeldet": "2026-12-27",
-   "quelle": "sh:kerenzerberg-filzbach",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "gemeldet": "2026-12-27T16:16",
+   "quelle": "ms:43",
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "mollis-schilt": {
    "saison_von": "2026-12-05",
    "saison_bis": "2027-03-14",
-   "geprueft": "2026-12-27T08:41+01:00",
+   "geprueft": "2026-12-27T17:33+01:00",
    "keine_daten": true
   },
   "flumserberg": {
@@ -147,9 +146,9 @@
    "tal": 25,
    "neu": 0,
    "zustand": "gut",
-   "gemeldet": "2026-12-27T03:00",
+   "gemeldet": "2026-12-27T09:09",
    "quelle": "ms:113",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "oberiberg": {
    "saison_von": "2026-12-05",
@@ -164,7 +163,7 @@
    "zustand": "fahrbar-gut",
    "gemeldet": "2026-12-27T08:28",
    "quelle": "ms:287",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "hoch-ybrig": {
    "lifte_offen": 13,
@@ -177,7 +176,7 @@
    "zustand": "gut",
    "gemeldet": "2026-12-27",
    "quelle": "sh:hoch-ybrig-oberiberg",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "sattel": {
    "saison_von": "2026-11-28",
@@ -192,22 +191,22 @@
    "zustand": "geschlossen",
    "gemeldet": "2026-12-27",
    "quelle": "sh:sattel-hochstuckli",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "mythenregion": {
    "saison_von": "2026-11-28",
    "saison_bis": "2027-03-20",
    "lifte_offen": 17,
    "lifte": 17,
-   "km_offen": 17.91,
-   "km": 50,
+   "km_offen": 17.9,
+   "km": 47.1,
    "berg": 71,
    "tal": 25,
-   "neu": 0,
+   "neu": 1,
    "zustand": "gut",
-   "gemeldet": "2026-12-27",
-   "quelle": "sh:mythenregion",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "gemeldet": "2026-12-27T09:35",
+   "quelle": "ms:22",
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "laterns": {
    "lifte_offen": 5,
@@ -220,7 +219,7 @@
    "zustand": "gut",
    "gemeldet": "2026-12-27",
    "quelle": "sh:laterns",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "braunwald": {
    "saison_von": "2026-12-19",
@@ -232,7 +231,7 @@
    "neu": 10,
    "gemeldet": "2026-12-27T04:30",
    "quelle": "ms:115",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "malbun": {
    "saison_von": "2026-12-19",
@@ -247,7 +246,7 @@
    "zustand": "gut",
    "gemeldet": "2026-12-27T08:30",
    "quelle": "ms:112",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "boedele": {
    "lifte_offen": 0,
@@ -260,7 +259,7 @@
    "zustand": "geschlossen",
    "gemeldet": "2026-12-27",
    "quelle": "sh:skiregion-boedele",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "stoos": {
    "saison_von": "2026-11-17",
@@ -275,7 +274,7 @@
    "zustand": "gut",
    "gemeldet": "2026-12-27T07:10",
    "quelle": "ms:19",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "scheidegg": {
    "lifte_offen": 0,
@@ -286,9 +285,9 @@
    "tal": 0,
    "neu": 0,
    "zustand": "geschlossen",
-   "gemeldet": "2026-12-26",
+   "gemeldet": "2026-12-27",
    "quelle": "sh:scheidegg",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "pizol": {
    "saison_von": "2026-11-25",
@@ -301,9 +300,9 @@
    "tal": 80,
    "neu": 0,
    "zustand": "gut-fahrbar",
-   "gemeldet": "2026-12-27T07:04",
+   "gemeldet": "2026-12-27T12:18",
    "quelle": "ms:41",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "elm": {
    "saison_von": "2026-12-19",
@@ -318,7 +317,7 @@
    "zustand": "gut",
    "gemeldet": "2026-12-27T04:01",
    "quelle": "ms:49",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "brandnertal": {
    "lifte_offen": 14,
@@ -331,7 +330,7 @@
    "zustand": "gut",
    "gemeldet": "2026-12-27",
    "quelle": "sh:brandnertal",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "damuels": {
    "lifte_offen": 28,
@@ -340,26 +339,26 @@
    "km": 109,
    "berg": 100,
    "tal": 60,
-   "neu": 20,
+   "neu": 0,
    "zustand": "gut",
    "gemeldet": "2026-12-27",
    "quelle": "sh:damuels",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "rigi": {
    "saison_von": "2026-11-28",
    "saison_bis": "2027-03-07",
-   "lifte_offen": 1,
+   "lifte_offen": 7,
    "lifte": 10,
    "km_offen": 0.3,
-   "km": 9,
+   "km": 10.4,
    "berg": 15,
    "tal": 0,
-   "neu": 0,
-   "zustand": "befahrbar",
-   "gemeldet": "2026-12-27",
-   "quelle": "sh:rigi",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "neu": 4,
+   "zustand": "fahrbar",
+   "gemeldet": "2026-12-27T15:02",
+   "quelle": "ms:21",
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "raggal": {
    "lifte_offen": 0,
@@ -372,7 +371,7 @@
    "zustand": "geschlossen",
    "gemeldet": "2026-12-27",
    "quelle": "sh:raggal",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "klewenalp": {
    "saison_von": "2026-12-19",
@@ -385,9 +384,9 @@
    "tal": 15,
    "neu": 0,
    "zustand": "gut",
-   "gemeldet": "2026-12-27T04:01",
+   "gemeldet": "2026-12-27T11:03",
    "quelle": "ms:110",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "gruesch-danusa": {
    "saison_von": "2026-12-05",
@@ -403,7 +402,7 @@
    "gemeldet": "2026-12-27T04:02",
    "km_quelle": "web",
    "quelle": "ms:122",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "schetteregg": {
    "lifte_offen": 4,
@@ -416,7 +415,7 @@
    "zustand": "gut",
    "gemeldet": "2026-12-27",
    "quelle": "sh:schetteregg",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "sonntag-stein": {
    "lifte_offen": 3,
@@ -425,10 +424,11 @@
    "km": 7,
    "berg": 70,
    "tal": 30,
+   "neu": 0,
    "zustand": "sehr gut",
    "gemeldet": "2026-12-27",
    "quelle": "sh:sonntag",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "hochhaederich": {
    "lifte_offen": 4,
@@ -436,26 +436,27 @@
    "km_offen": 9,
    "km": 10.5,
    "berg": 30,
-   "tal": 20,
+   "tal": 25,
+   "neu": 0,
    "zustand": "gut",
    "gemeldet": "2026-12-27",
    "quelle": "sh:alpenarena-hochhaederich",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "laax": {
    "saison_von": "2026-11-28",
    "saison_bis": "2027-04-15",
-   "lifte_offen": 20,
+   "lifte_offen": 0,
    "lifte": 26,
-   "km_offen": 114.3,
+   "km_offen": 106.1,
    "km": 216,
    "berg": 125,
    "tal": 10,
    "neu": 0,
    "zustand": "gut",
-   "gemeldet": "2026-12-27T08:40",
+   "gemeldet": "2026-12-27T16:45",
    "quelle": "ms:67",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "steibis": {
    "lifte_offen": 2,
@@ -468,22 +469,22 @@
    "zustand": "befahrbar",
    "gemeldet": "2026-12-27",
    "quelle": "sh:skiarena-steibis",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "golm": {
    "lifte_offen": 9,
    "lifte": 9,
    "km_offen": 18,
    "km": 44,
-   "berg": 85,
+   "berg": 70,
    "tal": 10,
-   "neu": 20,
+   "neu": 0,
    "gemeldet": "2026-12-27",
    "quelle": "sh:golm",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "diedamskopf": {
-   "lifte_offen": 9,
+   "lifte_offen": 8,
    "lifte": 9,
    "km_offen": 25.9,
    "km": 40,
@@ -493,7 +494,7 @@
    "zustand": "gut",
    "gemeldet": "2026-12-27",
    "quelle": "sh:diedamskopf",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "chur-brambrueesch": {
    "saison_von": "2026-12-05",
@@ -508,7 +509,7 @@
    "zustand": "fahrbar-gut",
    "gemeldet": "2026-12-27T07:42",
    "quelle": "ms:82",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "brigels": {
    "saison_von": "2026-12-19",
@@ -523,17 +524,18 @@
    "zustand": "gut",
    "gemeldet": "2026-12-27T08:06",
    "quelle": "ms:126",
-   "geprueft": "2026-12-27T08:41+01:00"
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "huendle": {
-   "lifte_offen": 0,
+   "lifte_offen": 1,
    "lifte": 10,
    "km_offen": 0,
    "km": 18,
    "neu": 0,
+   "zustand": "geschlossen",
    "gemeldet": "2026-12-27",
    "quelle": "sh:huendle-thalkirchdorf",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:33+01:00"
   },
   "isny": {
    "lifte_offen": 0,
@@ -544,9 +546,9 @@
    "tal": 0,
    "neu": 0,
    "zustand": "geschlossen",
-   "gemeldet": "2026-12-25",
+   "gemeldet": "2026-12-27",
    "quelle": "sh:isny",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "obersaxen": {
    "saison_von": "2026-12-05",
@@ -556,12 +558,12 @@
    "km_offen": 76.5,
    "km": 116.5,
    "berg": 58,
-   "tal": 20,
+   "tal": 18,
    "neu": 0,
    "zustand": "gut",
-   "gemeldet": "2026-12-27T04:01",
+   "gemeldet": "2026-12-27T09:46",
    "quelle": "ms:64",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "heuberge": {
    "saison_von": "2026-12-19",
@@ -576,7 +578,7 @@
    "zustand": "gut",
    "gemeldet": "2026-12-27T07:23",
    "quelle": "ms:68",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "balderschwang": {
    "lifte_offen": 4,
@@ -588,19 +590,19 @@
    "neu": 0,
    "gemeldet": "2026-12-27",
    "quelle": "sh:balderschwang",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "kristberg": {
-   "lifte_offen": 1,
+   "lifte_offen": 4,
    "lifte": 4,
-   "km_offen": 0,
+   "km_offen": 2.43,
    "km": 7,
-   "berg": 25,
-   "tal": 15,
+   "berg": 50,
+   "tal": 10,
    "neu": 0,
    "gemeldet": "2026-12-27",
    "quelle": "sh:kristberg",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "missen": {
    "lifte_offen": 0,
@@ -613,7 +615,7 @@
    "zustand": "geschlossen",
    "gemeldet": "2026-12-26",
    "quelle": "sh:thalerhoehe-skilifte-missen",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "hochwang": {
    "lifte_offen": 3,
@@ -626,7 +628,7 @@
    "zustand": "gut",
    "gemeldet": "2026-12-26",
    "quelle": "sh:hochwang",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "tschiertschen": {
    "saison_von": "2026-12-19",
@@ -641,19 +643,20 @@
    "zustand": "gut-fahrbar",
    "gemeldet": "2026-12-27T06:57",
    "quelle": "ms:57",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "ifen": {
    "lifte_offen": 17,
    "lifte": 20,
-   "km_offen": 31,
+   "km_offen": 33,
    "km": 67,
-   "berg": 182,
-   "tal": 64,
+   "berg": 178,
+   "tal": 10,
+   "neu": 0,
    "zustand": "gut",
-   "gemeldet": "2026-12-26",
+   "gemeldet": "2026-12-27",
    "quelle": "sh:walmendingerhorn-ifen-heuberg",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "menzenschwand": {
    "lifte_offen": 0,
@@ -666,7 +669,7 @@
    "zustand": "geschlossen",
    "gemeldet": "2026-12-27",
    "quelle": "sh:st-blasien-menzenschwand",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "gargellen": {
    "lifte_offen": 8,
@@ -675,16 +678,16 @@
    "km": 28.1,
    "berg": 105,
    "tal": 65,
-   "neu": 25,
+   "neu": 0,
    "zustand": "gut",
    "gemeldet": "2026-12-27",
    "quelle": "sh:gargellen",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "warth": {
    "lifte_offen": 84,
    "lifte": 85,
-   "km_offen": 243,
+   "km_offen": 244,
    "km": 301,
    "berg": 115,
    "tal": 90,
@@ -692,7 +695,7 @@
    "zustand": "gut",
    "gemeldet": "2026-12-27",
    "quelle": "sh:warth-schroecken",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "grasgehren": {
    "lifte_offen": 5,
@@ -705,27 +708,27 @@
    "zustand": "gut",
    "gemeldet": "2026-12-27",
    "quelle": "sh:skiparadies-grasgehren",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "engelberg-titlis": {
    "saison_von": "2026-10-29",
    "saison_bis": "2027-05-01",
    "lifte_offen": 22,
-   "lifte": 28,
+   "lifte": 30,
    "km_offen": 41.7,
-   "km": 82,
+   "km": 62.5,
    "berg": 88,
    "tal": 6,
    "neu": 0,
    "zustand": "gut",
-   "gemeldet": "2026-12-27",
-   "quelle": "sh:engelberg-titlis",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "gemeldet": "2026-12-27T09:33",
+   "quelle": "ms:73",
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "engelberg-brunni": {
    "saison_von": "2026-12-05",
    "saison_bis": "2027-03-29",
-   "geprueft": "2026-12-27T08:42+01:00",
+   "geprueft": "2026-12-27T17:34+01:00",
    "keine_daten": true
   },
   "disentis": {
@@ -733,15 +736,15 @@
    "saison_bis": "2027-04-11",
    "lifte_offen": 10,
    "lifte": 12,
-   "km_offen": 17,
-   "km": 60,
+   "km_offen": 20.4,
+   "km": 52.8,
    "berg": 62,
-   "tal": 2,
+   "tal": 0,
    "neu": 0,
    "zustand": "gut",
-   "gemeldet": "2026-12-27",
-   "quelle": "sh:disentis-3000",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "gemeldet": "2026-12-27T13:33",
+   "quelle": "ms:130",
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "sarn": {
    "lifte_offen": 4,
@@ -754,7 +757,7 @@
    "zustand": "gut",
    "gemeldet": "2026-12-26",
    "quelle": "sh:sarn-heinzenberg",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "sonnenkopf": {
    "lifte_offen": 9,
@@ -763,36 +766,36 @@
    "km": 31,
    "berg": 120,
    "tal": 20,
-   "neu": 20,
+   "neu": 0,
    "zustand": "sehr gut",
    "gemeldet": "2026-12-27",
    "quelle": "sh:sonnenkopf",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "lech-zuers": {
    "lifte_offen": 82,
    "lifte": 85,
-   "km_offen": 167,
+   "km_offen": 246,
    "km": 302,
    "berg": 185,
    "tal": 60,
-   "neu": 25,
+   "neu": 0,
    "zustand": "gut",
    "gemeldet": "2026-12-27",
    "quelle": "sh:lech-zuers",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "silvretta-montafon": {
    "lifte_offen": 35,
    "lifte": 35,
-   "km_offen": 111,
+   "km_offen": 112,
    "km": 141,
    "berg": 120,
    "tal": 5,
-   "neu": 15,
+   "neu": 0,
    "gemeldet": "2026-12-27",
    "quelle": "sh:silvretta-montafon",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "bolsterlang": {
    "lifte_offen": 3,
@@ -804,7 +807,7 @@
    "neu": 0,
    "gemeldet": "2026-12-27",
    "quelle": "sh:hoernerbahn-bolsterlang",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "ofterschwang": {
    "lifte_offen": 6,
@@ -817,62 +820,62 @@
    "zustand": "gut",
    "gemeldet": "2026-12-27",
    "quelle": "sh:ofterschwanger-horn",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "feldberg": {
    "lifte_offen": 8,
    "lifte": 16,
-   "km_offen": 2.9,
+   "km_offen": 2.8,
    "km": 24,
    "berg": 20,
-   "tal": 5,
-   "neu": 0,
+   "tal": 10,
+   "neu": 5,
    "gemeldet": "2026-12-27",
    "quelle": "sh:liftverbund-feldberg",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "lenzerheide": {
    "saison_von": "2026-11-28",
    "saison_bis": "2027-04-11",
-   "lifte_offen": 41,
+   "lifte_offen": 42,
    "lifte": 43,
-   "km_offen": 142.4,
+   "km_offen": 152.6,
    "km": 224.9,
    "berg": 92,
    "tal": 65,
    "neu": 0,
    "zustand": "keine Meldung",
-   "gemeldet": "2026-12-27T08:03",
+   "gemeldet": "2026-12-27T15:01",
    "quelle": "ms:66",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "arosa": {
    "saison_von": "2026-11-28",
    "saison_bis": "2027-04-11",
-   "lifte_offen": 41,
+   "lifte_offen": 42,
    "lifte": 43,
-   "km_offen": 142.4,
+   "km_offen": 152.6,
    "km": 224.9,
    "berg": 85,
    "tal": 70,
    "neu": 0,
    "zustand": "gut",
-   "gemeldet": "2026-12-27T08:38",
+   "gemeldet": "2026-12-27T17:31",
    "quelle": "ms:123",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "fellhorn": {
    "lifte_offen": 11,
    "lifte": 13,
-   "km_offen": 25,
+   "km_offen": 26,
    "km": 37.8,
-   "berg": 185,
-   "tal": 15,
-   "neu": 25,
+   "berg": 178,
+   "tal": 10,
+   "neu": 0,
    "zustand": "gut",
    "gemeldet": "2026-12-27",
    "quelle": "sh:fellhorn-kanzelwand-de",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "madrisa": {
    "saison_von": "2026-12-18",
@@ -881,13 +884,13 @@
    "lifte": 9,
    "km_offen": 20.4,
    "km": 27.8,
-   "berg": 91,
-   "tal": 42,
-   "neu": 0,
+   "berg": 90,
+   "tal": 40,
+   "neu": 7,
    "zustand": "gut",
-   "gemeldet": "2026-12-27T08:40",
+   "gemeldet": "2026-12-27T17:20",
    "quelle": "ms:380",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "sedrun": {
    "saison_von": "2026-11-14",
@@ -902,7 +905,7 @@
    "zustand": "gut",
    "gemeldet": "2026-12-27T06:35",
    "quelle": "ms:125",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "tschappina": {
    "saison_von": "2026-12-19",
@@ -917,7 +920,7 @@
    "zustand": "gut-fahrbar",
    "gemeldet": "2026-12-27T08:26",
    "quelle": "ms:58",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "eschach": {
    "lifte_offen": 6,
@@ -929,19 +932,20 @@
    "neu": 0,
    "gemeldet": "2026-12-27",
    "quelle": "sh:eschach",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "soellereck": {
    "lifte_offen": 6,
    "lifte": 8,
    "km_offen": 8.3,
    "km": 13.9,
-   "berg": 182,
-   "tal": 15,
+   "berg": 179,
+   "tal": 10,
+   "neu": 0,
    "zustand": "gut",
    "gemeldet": "2026-12-27",
    "quelle": "sh:soellereck",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "melchsee-frutt": {
    "saison_von": "2026-12-12",
@@ -954,9 +958,9 @@
    "tal": 90,
    "neu": 0,
    "zustand": "gut",
-   "gemeldet": "2026-12-27T05:32",
+   "gemeldet": "2026-12-27T17:27",
    "quelle": "ms:24",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "todtnauberg": {
    "lifte_offen": 0,
@@ -965,26 +969,26 @@
    "km": 12.7,
    "berg": 5,
    "tal": 1,
-   "neu": 0,
+   "neu": 3,
    "zustand": "geschlossen",
-   "gemeldet": "2026-12-25",
+   "gemeldet": "2026-12-27",
    "quelle": "sh:todtnauer-ferienland",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "parsenn": {
    "saison_von": "2026-11-13",
    "saison_bis": "2027-04-04",
-   "lifte_offen": 18,
+   "lifte_offen": 16,
    "lifte": 18,
    "km_offen": 86.8,
    "km": 102,
-   "berg": 111,
-   "tal": 54,
+   "berg": 110,
+   "tal": 53,
    "neu": 0,
    "zustand": "gut",
-   "gemeldet": "2026-12-27T03:00",
+   "gemeldet": "2026-12-27T12:40",
    "quelle": "ms:379",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "schatzalp": {
    "saison_von": "2026-11-28",
@@ -993,13 +997,13 @@
    "lifte": 4,
    "km_offen": 7.7,
    "km": 7.7,
-   "berg": 65,
-   "tal": 44,
-   "neu": 3,
+   "berg": 70,
+   "tal": 53,
+   "neu": 0,
    "zustand": "Saisonschluss",
-   "gemeldet": "2026-12-27T03:00",
+   "gemeldet": "2026-12-27T09:46",
    "quelle": "ms:378",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "vals": {
    "saison_von": "2026-12-19",
@@ -1014,35 +1018,35 @@
    "zustand": "fahrbar-gut",
    "gemeldet": "2026-12-27T08:35",
    "quelle": "ms:116",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "jakobshorn": {
    "saison_von": "2026-11-27",
    "saison_bis": "2027-04-11",
-   "lifte_offen": 10,
+   "lifte_offen": 9,
    "lifte": 10,
-   "km_offen": 45.4,
+   "km_offen": 49.4,
    "km": 49.4,
-   "berg": 111,
-   "tal": 54,
+   "berg": 110,
+   "tal": 53,
    "neu": 0,
    "zustand": "Saisonschluss",
-   "gemeldet": "2026-12-27T03:00",
+   "gemeldet": "2026-12-27T14:40",
    "quelle": "ms:376",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "nebelhorn": {
    "lifte_offen": 7,
    "lifte": 7,
-   "km_offen": 4.2,
+   "km_offen": 12,
    "km": 17.1,
-   "berg": 182,
+   "berg": 178,
    "tal": 10,
    "neu": 0,
    "zustand": "gut",
-   "gemeldet": "2026-12-26",
+   "gemeldet": "2026-12-27",
    "quelle": "sh:nebelhorn",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "muggenbrunn": {
    "lifte_offen": 1,
@@ -1052,9 +1056,9 @@
    "berg": 10,
    "tal": 0,
    "neu": 0,
-   "gemeldet": "2026-12-26",
+   "gemeldet": "2026-12-27",
    "quelle": "sh:muggenbrunn",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "rinerhorn": {
    "saison_von": "2026-12-18",
@@ -1063,13 +1067,13 @@
    "lifte": 5,
    "km_offen": 27.6,
    "km": 53.1,
-   "berg": 111,
-   "tal": 54,
+   "berg": 100,
+   "tal": 53,
    "neu": 0,
    "zustand": "Saisonschluss",
-   "gemeldet": "2026-12-27T03:00",
+   "gemeldet": "2026-12-27T09:45",
    "quelle": "ms:375",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "belchen": {
    "lifte_offen": 1,
@@ -1082,7 +1086,7 @@
    "zustand": "geschlossen",
    "gemeldet": "2026-12-27",
    "quelle": "sh:belchen",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "moerlialp": {
    "saison_von": "2026-12-19",
@@ -1096,7 +1100,7 @@
    "zustand": "gut",
    "gemeldet": "2026-12-27T04:02",
    "quelle": "ms:23",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "hasliberg": {
    "saison_von": "2026-12-12",
@@ -1109,24 +1113,24 @@
    "tal": 0,
    "neu": 10,
    "zustand": "gut",
-   "gemeldet": "2026-12-27T07:06",
+   "gemeldet": "2026-12-27T16:35",
    "quelle": "ms:225",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "spluegen": {
    "saison_von": "2026-12-05",
    "saison_bis": "2027-03-29",
-   "lifte_offen": 6,
+   "lifte_offen": 7,
    "lifte": 7,
-   "km_offen": 20,
+   "km_offen": 21.5,
    "km": 27.4,
    "berg": 62,
    "tal": 0,
    "neu": 0,
    "zustand": "gut",
-   "gemeldet": "2026-12-27T08:06",
+   "gemeldet": "2026-12-27T11:48",
    "quelle": "ms:84",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "oberjoch": {
    "lifte_offen": 4,
@@ -1138,7 +1142,7 @@
    "neu": 0,
    "gemeldet": "2026-12-27",
    "quelle": "sh:oberjoch",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "unterjoch": {
    "lifte_offen": 3,
@@ -1150,7 +1154,7 @@
    "neu": 0,
    "gemeldet": "2026-12-27",
    "quelle": "sh:spieserlifte-unterjoch",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "savognin": {
    "saison_von": "2026-12-05",
@@ -1165,7 +1169,7 @@
    "zustand": "gut",
    "gemeldet": "2026-12-27T04:31",
    "quelle": "ms:129",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "soerenberg": {
    "saison_von": "2026-12-19",
@@ -1180,7 +1184,7 @@
    "zustand": "gut",
    "gemeldet": "2026-12-27T08:31",
    "quelle": "ms:107",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "berguen": {
    "saison_von": "2026-12-19",
@@ -1195,7 +1199,7 @@
    "zustand": "gut",
    "gemeldet": "2026-12-27T08:00",
    "quelle": "ms:299",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "wertach": {
    "lifte_offen": 0,
@@ -1208,12 +1212,12 @@
    "zustand": "geschlossen",
    "gemeldet": "2026-12-27",
    "quelle": "sh:buron-lifte-wertach",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "cari": {
    "saison_von": "2025-12-06",
    "saison_bis": "2026-03-22",
-   "geprueft": "2026-12-27T08:42+01:00",
+   "geprueft": "2026-12-27T17:34+01:00",
    "keine_daten": true
   },
   "marbachegg": {
@@ -1226,9 +1230,10 @@
    "berg": 40,
    "tal": 0,
    "neu": 0,
+   "zustand": "geschlossen",
    "gemeldet": "2026-12-27",
    "quelle": "sh:marbachegg",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "airolo": {
    "saison_von": "2026-12-19",
@@ -1241,9 +1246,9 @@
    "tal": 76,
    "neu": 0,
    "zustand": "fahrbar",
-   "gemeldet": "2026-12-27T08:01",
+   "gemeldet": "2026-12-27T15:20",
    "quelle": "ms:162",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   },
   "nesselwang": {
    "lifte_offen": 2,
@@ -1256,7 +1261,7 @@
    "zustand": "teilweise befahrbar",
    "gemeldet": "2026-12-27",
    "quelle": "sh:alpspitzbahn-nesselwang",
-   "geprueft": "2026-12-27T08:42+01:00"
+   "geprueft": "2026-12-27T17:34+01:00"
   }
  }
 }
