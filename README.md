@@ -37,7 +37,7 @@ Adresse: https://renewieser-alt.github.io/Bikeparks/ski/
 - `berg` = Bergstation des höchsten Lifts im Umkreis (OSM, Höhe aus Terrain Tiles). Das Wetter in der Liste gilt dort, in den Details zusätzlich für den Ort.
 - `preis.mofr` / `preis.sasu` = optionale Preise nur für Montag bis Freitag bzw. Samstag/Sonntag. Sie überschreiben den Grundpreis am passenden Tag.
 - Sonne, Wind und Neuschnee für heute plus 3 Tage lädt der Browser direkt von Open-Meteo (ohne Key, 3 h im Browser zwischengespeichert). Der Wind ist die stärkste Böe von 8 bis 17 Uhr aus den Stundenwerten, angezeigt ab 50 km/h.
-- Tagesstatus (`ski/lage.js`): Eine heutige Meldung mit offenen Liften geht den Saisondaten vor. 0 Lifte bei offenen Pisten zählen von 16 bis 8 Uhr als Betriebsschluss, tagsüber als geschlossen. Ab 18 h ohne neuen Stand warnt der Kopf.
+- Tagesstatus (`ski/lage.js`): Eine heutige Meldung mit offenen Liften geht den Saisondaten vor. Meldet ein Gebiet zwischen 16 und 8 Uhr 0 Lifte bei offenen Pisten (z.B. Laax nach Betriebsschluss), behält `ski.py` die Lifte der letzten Tagesmeldung. Ab 18 h ohne neuen Stand warnt der Kopf.
 - Preise vor jeder Saison neu recherchieren.
 
 ## Skills Park Auslastung (`skillspark/`)

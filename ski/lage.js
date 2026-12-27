@@ -5,9 +5,6 @@ export const datum=s=>{const[j,m,t]=s.slice(0,10).split('-');return`${+t}.${+m}.
 const winterAb=heute=>`${+heute.slice(0,4)-(+heute.slice(5,7)<11)}-08-01`;
 const imWinter=tag=>[11,12,1,2].includes(+tag.slice(5,7));
 
-/* Nach Betriebsschluss melden manche Gebiete 0 Lifte, aber weiterhin die Pisten des Tages (z.B. Laax von 16:45 bis 08:00).
-   Tagsüber heissen 0 Lifte dagegen wirklich geschlossen, z.B. bei Sturm. */
-export const betriebsschluss=s=>s.lifte_offen===0&&s.km_offen>0&&/T(0[0-7]|1[6-9]|2)/.test(s.gemeldet||'');
 const laeuft=s=>(s.lifte_offen??1)>0&&(s.km_offen??1)>0&&(s.lifte_offen!=null||s.km_offen!=null);
 
 /** Meldung vorhanden, aber nicht von heute */
@@ -29,7 +26,7 @@ export function lage(s,heute,tag=heute){
   if(s.keine_daten||(s.lifte_offen==null&&s.km_offen==null))return{k:'leer',t:'Keine aktuelle Meldung'};
   if(alt)return{k:'leer',t:'Letzte Meldung '+(s.gemeldet?datum(s.gemeldet):'unbekannt')};
   const mit=(k,t)=>({k,t:tag>heute?'Zuletzt '+t[0].toLowerCase()+t.slice(1):t});
-  if((s.lifte_offen===0&&!betriebsschluss(s))||(!s.km_offen&&/geschlossen/.test(s.zustand||'')))return mit('zu','Geschlossen');
+  if(s.lifte_offen===0||(!s.km_offen&&/geschlossen/.test(s.zustand||'')))return mit('zu','Geschlossen');
   if(s.km&&s.km_offen===0)return mit('zu','Keine Pisten offen');      // einzelne Lifte laufen, z.B. für Fussgänger
   const teil=s.km?s.km_offen/s.km:s.lifte?s.lifte_offen/s.lifte:0;
   return teil>=.6?mit('voll','Grösstenteils offen'):mit('teil','Teilweise offen');
