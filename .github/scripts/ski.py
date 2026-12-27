@@ -142,6 +142,12 @@ def km_web(gebiet):
         return {}
 
 
+def betriebsschluss(d):
+    """Manche Gebiete (z.B. Laax) stellen abends die Lifte auf 0, lassen die Pisten aber stehen. Tagsüber heisst 0 wirklich zu."""
+    zeit = (d.get("gemeldet") or "")[11:13]
+    return d.get("lifte_offen") == 0 and d.get("km_offen", 0) > 0 and zeit != "" and not 8 <= int(zeit) < 16
+
+
 def pruefe(gebiet, alt):
     jetzt = datetime.now(ZEIT).isoformat(timespec="minutes")
     rest, fehler = {}, []
@@ -155,6 +161,8 @@ def pruefe(gebiet, alt):
             continue
         BILANZ.append((art, True))
         d = {k: v for k, v in d.items() if v is not None}
+        if betriebsschluss(d) and "lifte_offen" in alt:
+            d["lifte_offen"] = alt["lifte_offen"]        # letzte Tagesmeldung, bis das Gebiet am Morgen neu meldet
         if "lifte_offen" in d or "km_offen" in d:
             return rest | d | km_web(gebiet) | {"quelle": q, "geprueft": jetzt}
         rest |= d

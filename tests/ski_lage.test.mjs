@@ -6,23 +6,8 @@ import { lage, meldungAlt, standAlt } from '../ski/lage.js';
 const laax = { saison_von: '2026-11-14', saison_bis: '2027-04-11', lifte_offen: 0, lifte: 26, km_offen: 114.3, km: 224, zustand: 'gut' };
 const frutt = { saison_von: '2026-12-12', saison_bis: '2027-01-01', lifte_offen: 15, lifte: 16, km_offen: 30, km: 38, gemeldet: '2027-01-02T07:30' };
 
-test('Abends nach Betriebsschluss zählt die Pistenmeldung, für heute und morgen', () => {
-  const s = { ...laax, gemeldet: '2026-12-26T16:45' };
-  assert.equal(lage(s, '2026-12-26').k, 'teil');
-  assert.equal(lage(s, '2026-12-26', '2026-12-27').k, 'teil');
-});
-test('Frühmorgens vor Betriebsbeginn zählt die Pistenmeldung', () => {
-  assert.equal(lage({ ...laax, gemeldet: '2026-12-27T04:02' }, '2026-12-27').k, 'teil');
-});
-test('Tagsüber keine Lifte bleibt geschlossen, z.B. bei Sturm', () => {
-  assert.equal(lage({ ...laax, gemeldet: '2026-12-27T08:40' }, '2026-12-27').k, 'zu');
-  assert.equal(lage({ ...laax, gemeldet: '2026-12-27T13:00' }, '2026-12-27').k, 'zu');
-});
-test('Ohne Uhrzeit in der Meldung bleibt ein Gebiet ohne Lifte geschlossen', () => {
-  assert.equal(lage({ ...laax, gemeldet: '2026-12-26' }, '2026-12-26').k, 'zu');
-});
-test('Abends ohne Lifte und ohne offene Pisten ist geschlossen', () => {
-  assert.equal(lage({ ...laax, km_offen: 0, gemeldet: '2026-12-26T16:45' }, '2026-12-26').k, 'zu');
+test('0 Lifte heisst geschlossen, auch wenn noch Pisten gemeldet sind', () => {
+  for (const zeit of ['T08:40', 'T16:45', '']) assert.equal(lage({ ...laax, gemeldet: '2026-12-27' + zeit }, '2026-12-27').k, 'zu');
 });
 
 test('Eine heutige Meldung mit offenen Liften geht dem Saisonende vor', () => {

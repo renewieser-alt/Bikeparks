@@ -49,6 +49,16 @@ class Lesen(unittest.TestCase):
         self.assertTrue(d["keine_daten"])
         self.assertNotIn("fehler", d)
 
+    def test_nach_betriebsschluss_bleiben_die_lifte_der_tagesmeldung(self):
+        def lifte(zeit, vorher, km="18"):
+            seite = MS.replace("15/16", "0/16").replace("08:40", zeit).replace("18 / 44", km + " / 44")
+            return pruefe(["ms:1"], {"ms": seite}, {"lifte_offen": vorher})["lifte_offen"]
+        self.assertEqual(lifte("16:45", 9), 9)
+        self.assertEqual(lifte("04:02", 9), 9)       # am nächsten Morgen vor Betriebsbeginn
+        self.assertEqual(lifte("08:40", 9), 0)       # tagsüber heisst 0 wirklich zu, z.B. bei Sturm
+        self.assertEqual(lifte("16:45", 0), 0)       # war schon tagsüber zu
+        self.assertEqual(lifte("16:45", 9, km="0"), 0)
+
     def test_unerwarteter_fehler_betrifft_nur_diese_quelle(self):
         d = pruefe(["ms:1", "sh:x"], {"ms": AttributeError("kaputt"), "sh": SH})
         self.assertEqual(d["lifte_offen"], 3)

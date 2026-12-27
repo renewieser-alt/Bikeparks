@@ -447,7 +447,7 @@
   "laax": {
    "saison_von": "2026-11-28",
    "saison_bis": "2027-04-15",
-   "lifte_offen": 0,
+   "lifte_offen": 20,
    "lifte": 26,
    "km_offen": 106.1,
    "km": 216,
