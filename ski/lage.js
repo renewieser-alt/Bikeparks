@@ -7,7 +7,7 @@ const imWinter=tag=>[11,12,1,2].includes(+tag.slice(5,7));
 
 /* Nach Betriebsschluss melden manche Gebiete 0 Lifte, aber weiterhin die Pisten des Tages (z.B. Laax von 16:45 bis 08:00).
    Tagsüber heissen 0 Lifte dagegen wirklich geschlossen, z.B. bei Sturm. */
-const betriebsschluss=s=>s.lifte_offen===0&&s.km_offen>0&&/T(0[0-7]|1[6-9]|2)/.test(s.gemeldet||'');
+export const betriebsschluss=s=>s.lifte_offen===0&&s.km_offen>0&&/T(0[0-7]|1[6-9]|2)/.test(s.gemeldet||'');
 const laeuft=s=>(s.lifte_offen??1)>0&&(s.km_offen??1)>0&&(s.lifte_offen!=null||s.km_offen!=null);
 
 /** Meldung vorhanden, aber nicht von heute */
