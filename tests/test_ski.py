@@ -1,0 +1,161 @@
+"""Tests für die Abfrage der Skikarte. Aufruf: python3 -m unittest discover tests"""
+import contextlib, http.client, io, json, subprocess, sys, tempfile, unittest
+from pathlib import Path
+from unittest import mock
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / ".github/scripts"))
+import ski, ski_plan
+
+MS = ("<h1>Schneebericht Test</h1><p>Saison Start:</p><p>12.12.2026</p><p>Anlagen (heute offen/total)</p><p>15/16</p>"
+      "<p>Pisten (heute offen/total)</p><p>18 / 44 km</p><p>Letzte Aktualisierung: 27.12.2026, 08:40</p>")
+SH = "<h1>Schneelage Test</h1><p>Geöffnete Lifte:</p><p>3/5</p><p>Geöffnete Pisten:</p><p>7/9 km</p>"
+ALT = {"lifte_offen": 9, "gemeldet": "2026-12-26T08:00"}
+
+
+def pruefe(quellen, seiten, alt=ALT):
+    """Prüft ein Gebiet, seiten: Quelle -> HTML oder Ausnahme"""
+    def laden(url):
+        s = seiten["ms" if "myswitzerland" in url else "sh"]
+        if isinstance(s, Exception):
+            raise s
+        return s
+    with mock.patch.object(ski, "laden", laden):
+        return ski.pruefe({"id": "x", "quellen": quellen}, alt)
+
+
+class Lesen(unittest.TestCase):
+    def test_werte(self):
+        d = ski.lies_ms(ski.text(MS))
+        self.assertEqual((d["lifte_offen"], d["lifte"], d["km_offen"], d["km"], d["gemeldet"]), (15, 16, 18, 44, "2026-12-27T08:40"))
+        d = ski.lies_sh(ski.text(SH))
+        self.assertEqual((d["lifte_offen"], d["km"]), (3, 9))
+
+    def test_umbenannte_felder_sind_ein_fehler_und_werte_bleiben(self):
+        for q, seite in (("ms:1", MS.replace("Anlagen (", "Lifte (").replace("Pisten (", "Abfahrten (")), ("sh:x", SH.replace("Geöffnete", "Offene"))):
+            with self.subTest(q):
+                d = pruefe([q], {q[:2]: seite})
+                self.assertEqual(d["lifte_offen"], 9)
+                self.assertIn("fehler", d)
+
+    def test_ein_umbenanntes_feld_ist_auch_ein_fehler(self):
+        self.assertIn("fehler", pruefe(["ms:1"], {"ms": MS.replace("Anlagen (", "Lifte (")}))
+
+    def test_gebiet_ohne_pistenangabe_ist_kein_fehler(self):
+        seite = MS.replace("<p>Pisten (heute offen/total)</p><p>18 / 44 km</p>", "")      # z.B. Braunwald
+        self.assertEqual(pruefe(["ms:1"], {"ms": seite})["lifte_offen"], 15)
+
+    def test_gebiet_ohne_aktuelle_daten_ist_kein_fehler(self):
+        d = pruefe(["ms:1"], {"ms": "<h1>Schneebericht Test</h1><p>Es sind keine aktuellen Daten vorhanden</p>"})
+        self.assertTrue(d["keine_daten"])
+        self.assertNotIn("fehler", d)
+
+    def test_unerwarteter_fehler_betrifft_nur_diese_quelle(self):
+        d = pruefe(["ms:1", "sh:x"], {"ms": AttributeError("kaputt"), "sh": SH})
+        self.assertEqual(d["lifte_offen"], 3)
+
+
+class Laden(unittest.TestCase):
+    def setUp(self):
+        ski.AUSFAELLE.clear()
+        p = mock.patch.object(ski.time, "sleep")
+        p.start(); self.addCleanup(p.stop)
+
+    def test_abgebrochene_antwort_wird_wiederholt(self):
+        gut = mock.MagicMock(); gut.__enter__.return_value.read.return_value = b"ok"
+        halb = mock.MagicMock(); halb.__enter__.return_value.read.side_effect = http.client.IncompleteRead(b"o")
+        with mock.patch.object(ski.urllib.request, "urlopen", side_effect=[halb, gut]):
+            self.assertEqual(ski.laden("https://a.ch/1"), "ok")
+
+    def test_tote_quelle_wird_nach_fuenf_ausfaellen_uebersprungen(self):
+        with mock.patch.object(ski.urllib.request, "urlopen", side_effect=TimeoutError()) as auf:
+            for i in range(8):
+                with self.assertRaises(OSError):
+                    ski.laden(f"https://a.ch/{i}")
+            self.assertEqual(auf.call_count, 15)
+            with self.assertRaises(OSError):
+                ski.laden("https://b.ch/1")         # andere Quelle wird weiter versucht
+            self.assertEqual(auf.call_count, 18)
+
+
+class Lauf(unittest.TestCase):
+    """main() mit eigenem Datenordner"""
+    def lauf(self, seiten, alt=None):
+        with tempfile.TemporaryDirectory() as t:
+            gebiete = [{"id": f"m{i}", "quellen": ["ms:1"]} for i in range(2)] + [{"id": f"s{i}", "quellen": ["sh:x"]} for i in range(5)]
+            (Path(t) / "gebiete.json").write_text(json.dumps({"gebiete": gebiete}))
+            if alt:
+                (Path(t) / "status.json").write_text(json.dumps({"gebiete": alt}))
+            laden = lambda url: seiten["ms" if "myswitzerland" in url else "sh"]
+            code = 0
+            with mock.patch.object(ski, "DATA", Path(t)), mock.patch.object(ski, "laden", laden), \
+                    mock.patch.object(sys, "argv", ["ski.py"]), contextlib.redirect_stdout(io.StringIO()):
+                try:
+                    ski.main()
+                except SystemExit as e:
+                    code = e.code
+            return code, json.loads((Path(t) / "status.json").read_text())
+
+    def test_alles_gut(self):
+        code, s = self.lauf({"ms": MS, "sh": SH})
+        self.assertEqual((code, s["gestoert"]), (0, []))
+
+    def test_kleinere_quelle_umgebaut_meldet_fehler_und_schreibt_den_rest(self):
+        code, s = self.lauf({"ms": "<h1>Schneebericht neu</h1>", "sh": SH})
+        self.assertTrue(code)
+        self.assertEqual(s["gestoert"], ["ms"])
+        self.assertEqual(s["gebiete"]["s0"]["lifte_offen"], 3)
+
+    def test_pistenangabe_faellt_ueberall_weg(self):
+        ohne = lambda s: s.replace("Pisten (", "Abfahrten (").replace("Geöffnete Pisten", "Offene Pisten")
+        alt = {g: {"lifte_offen": 1, "km_offen": 2} for g in ("m0", "m1", "s0", "s1", "s2", "s3", "s4")}
+        code, s = self.lauf({"ms": ohne(MS), "sh": SH.replace("7/9 km", "")}, alt)
+        self.assertTrue(code)
+        self.assertEqual(s["gestoert"], ["Pisten-km"])
+
+
+class Sichern(unittest.TestCase):
+    """ski_plan.aktualisieren() gegen ein echtes, lokales Git-Repository"""
+    def setUp(self):
+        t = tempfile.TemporaryDirectory(); self.addCleanup(t.cleanup)
+        self.w = Path(t.name)
+        self.git(self.w, "init", "-q", "--bare", "-b", "main", "fern")
+        for n in ("a", "b"):
+            self.git(self.w, "clone", "-q", "fern", n)
+            self.git(self.w / n, "config", "user.name", "t"); self.git(self.w / n, "config", "user.email", "t@example.com")
+            if n == "a":                          # a ist der Lauf der Skikarte, b eine andere Action
+                (self.w / "a/ski/data").mkdir(parents=True); (self.w / "a/.github/scripts").mkdir(parents=True)
+                (self.w / "a/ski/data/status.json").write_text("alt")
+                self.git(self.w / "a", "add", "."); self.git(self.w / "a", "commit", "-qm", "start"); self.git(self.w / "a", "push", "-qu", "origin", "main")
+
+    def git(self, ordner, *args):
+        return subprocess.run(["git", *args], cwd=ordner, check=True, capture_output=True, text=True).stdout
+
+    def skript(self, text):
+        (self.w / "a/.github/scripts/ski.py").write_text(text)
+
+    def aktualisieren(self):
+        with mock.patch.object(ski_plan, "WURZEL", self.w / "a"), mock.patch.object(ski_plan.time, "sleep"):
+            return ski_plan.aktualisieren()
+
+    def test_gute_daten_werden_auch_bei_teilausfall_gesichert(self):
+        self.skript("import sys; open('ski/data/status.json','w').write('neu'); sys.exit('Quelle gestört')")
+        self.assertNotEqual(self.aktualisieren(), 0)
+        self.assertEqual(self.git(self.w / "fern", "show", "main:ski/data/status.json"), "neu")
+
+    def test_fremder_push_dazwischen_verliert_den_lauf_nicht(self):
+        # b schiebt genau zwischen pull und push einen Commit ein
+        self.skript("open('ski/data/status.json','w').write('neu')")
+        (self.w / "b/x").write_text("x"); self.git(self.w / "b", "add", "x"); self.git(self.w / "b", "commit", "-qm", "fremd")
+        echt, offen = ski_plan.git, [True]
+        def git(*args):
+            if args[0] == "push" and offen:
+                offen.clear(); self.git(self.w / "b", "push", "-q")
+            echt(*args)
+        with mock.patch.object(ski_plan, "git", git):
+            self.assertEqual(self.aktualisieren(), 0)
+        self.assertEqual(self.git(self.w / "fern", "show", "main:ski/data/status.json"), "neu")
+        self.assertEqual(self.git(self.w / "fern", "show", "main:x"), "x")
+
+
+if __name__ == "__main__":
+    unittest.main()

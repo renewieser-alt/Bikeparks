@@ -28,6 +28,7 @@ const PRUEFUNGEN = {
     const gebiete = Object.values(s.gebiete), kaputt = gebiete.filter(g => g.fehler).length;
     // Die Aktualisierung von 07:30 muss da sein
     if (tag_(stand) !== tag_(jetzt) || Utilities.formatDate(stand, ZONE, 'HH:mm') < '07:00') return 'Heute Morgen nicht aktualisiert, letzter Stand ' + zeit_(stand) + '.';
+    if (s.gestoert && s.gestoert.length) return 'Quelle gestört oder umgebaut: ' + s.gestoert.map(q => ({ ms: 'Schweiz Tourismus', sh: 'schneehoehen.de' })[q] || q).join(', ') + '.';
     return kaputt > gebiete.length / 3 ? kaputt + ' von ' + gebiete.length + ' Gebieten konnten nicht abgefragt werden.' : null;
   },
   'Bikeparks': jetzt => {
