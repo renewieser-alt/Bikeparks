@@ -55,12 +55,13 @@ Adresse: https://renewieser-alt.github.io/Bikeparks/freizeit/
 - `freizeit/data/ziele.json` – alle Angaben, von Hand gepflegt. `stand` = Datum der Recherche, ab einem halben Jahr zeigt die Startseite «Veraltet».
 - `kategorien`: Arten mit Name, Symbol und Gruppe im Filter. `kat` = Arten eines Ziels, die erste bestimmt das Symbol. `aussen: true` = im Freien, zeigt das Wetter. `ab` = Mindestalter und Grösse.
 - `preis`: Einzelpreise `erw`, `kind1`, `kind2` (jüngeres und älteres Kind), `fam` nur, wenn der Familientarif günstiger ist oder nur er bekannt ist. `basis` = wofür der Preis gilt, `zuschauen` = Preis für Eltern, die nur zuschauen, `art: "ab"` = dynamischer Mindestpreis.
-- `zeiten`: sieben Einträge ab Montag, `null` = geschlossen, `00:00-24:00` = immer offen. `ferien` = Zeiten in den Schulferien der Region (Daten oben in der Datei), `sonder` = einzelne Tage (`JJJJ-MM-TT` oder jährlich `MM-TT`), `feiertag` = Zeiten an Feiertagen (`"normal"`, `"ferien"` oder ein Fenster). Fehlt eine Feiertagsangabe, zeigt die Seite «Zeiten prüfen».
+- `zeiten`: sieben Einträge ab Montag, `null` = geschlossen, `00:00-24:00` = immer offen. `ferien` = Zeiten in den Schulferien der Region (Daten oben in der Datei, `AG` = Kreisschule Entfelden, `pruefen: true` = Zeiten in den Ferien nicht genau bekannt, das Ziel erscheint grau), `sonder` = einzelne Tage (`JJJJ-MM-TT` oder jährlich `MM-TT`), `feiertag` = Zeiten an Feiertagen (`"normal"`, `"ferien"` oder ein Fenster). Fehlt eine Feiertagsangabe, zeigt die Seite «Zeiten prüfen».
 - `saison`: `["MM-TT", "MM-TT"]`, ausserhalb steht «Saisonpause».
-- `perioden`: `[{von, bis, zeiten, preis, …}]`, wenn Zeiten oder Preis je Saison wechseln (`MM-TT`). `winter`, `sommer` = Text zu saisonalen Zusatzangeboten in den Details. `wenn` = Bedingung wie «nur bei Schnee», das Ziel erscheint dann grau statt grün.
+- `perioden`: `[{von, bis, zeiten, preis, …}]`, wenn Zeiten oder Preis je Saison wechseln (`MM-TT`). `winter`, `sommer` = Text zu saisonalen Zusatzangeboten in den Details. `wenn` = Bedingung wie «nur bei Schnee», das Ziel erscheint dann grau statt grün. Steht darin «Wetter», ist es bei einer Prognose unter 1 mm Regen grün.
 - `live`: `skillspark` (typischer Wert und Tageskurve aus `skillspark/data`), `crowdmonitor` (öffentliche Besucherzähler, der Browser fragt sie direkt ab) oder nur ein Link.
 - `fahrt` = Minuten ab Wil (OSRM, ohne Verkehr), `km` = Luftlinie. Für neue Ziele nachtragen.
 - Eine wöchentliche Aufgabe prüft Zeiten und Preise reihum gegen die Quellen und schlägt Änderungen als Pull Request vor. `stand` bei einem Ziel = zuletzt geprüft.
+- `node --test tests/*.mjs` prüft Aufbau und Widersprüche der Daten, auch automatisch bei jedem Pull Request (Action **Tests**).
 
 ## Pumptracks (`pumptrack/`)
 Karte und Liste der Pumptracks (Schweiz und Umgebung) mit örtlichem Wetter für heute plus 3 Tage und einer Schätzung, ob die Bahn trocken ist.

@@ -36,10 +36,11 @@ export const saisonal = (z, tag) => ({ ...z, ...z.perioden?.find(p => inSaison([
 
 const FESTTAGE = ['12-24', '12-25', '12-31', '01-01'];
 /**
- * Zeiten eines Ziels an einem Tag: {f: Fenster[], unsicher: Name des Feiertags} oder null = unbekannt.
+ * Zeiten eines Ziels an einem Tag: {f: Fenster[], unsicher: Name des Feiertags oder «Schulferien»} oder null = unbekannt.
  * Reihenfolge: Saison, sonder (JJJJ-MM-TT vor jährlich MM-TT), Feiertag, Schulferien, normale Woche.
  * perioden: [{von, bis (MM-TT), zeiten, preis, feiertag, …}] ersetzt die Angaben des Ziels in diesem Zeitraum,
  * ausserhalb gelten seine eigenen zeiten. Hat es keine, ist dann Saisonpause.
+ * ferien.pruefen: true = in den Schulferien gelten andere, nicht genau bekannte Zeiten.
  * Eine Feiertagsregel gilt an Heiligabend, Weihnachten, Silvester und Neujahr nur mit festtage: true.
  */
 export function tageszeiten(z, tag, ferien = {}) {
@@ -49,8 +50,8 @@ export function tageszeiten(z, tag, ferien = {}) {
   for (const s of [tag, tag.slice(5)]) if (z.sonder && s in z.sonder) return { f: fenster(z.sonder[s]) };
   if (!z.zeiten) return null;
   const fest = feiertag(tag), wt = wochentag(tag), frei = z.ferien && (ferien[z.ferien.region] ?? []).some(([a, b]) => tag >= a && tag <= b);
-  const woche = fenster((frei ? z.ferien.zeiten : z.zeiten)[wt]);
-  if (!fest) return { f: woche };
+  const woche = fenster((frei && z.ferien.zeiten || z.zeiten)[wt]);
+  if (!fest) return frei && z.ferien.pruefen ? { f: woche, unsicher: 'Schulferien' } : { f: woche };
   if (!z.feiertag || FESTTAGE.includes(tag.slice(5)) && !z.festtage) return { f: woche, unsicher: fest };
   return { f: z.feiertag === 'normal' ? woche : z.feiertag === 'ferien' ? fenster(z.ferien.zeiten[wt]) : fenster(z.feiertag) };
 }
@@ -58,14 +59,16 @@ export function tageszeiten(z, tag, ferien = {}) {
 /** Rund um die Uhr zugänglich: "00:00-24:00" */
 export const immer = ([a, b]) => b - a >= 1440;
 const spanne = f => f.map(([a, b]) => `${uhr(a)} bis ${uhr(b)}`).join(', ');
-/** Lage an einem Tag. jetzt = {tag, minute}; für andere Tage als heute zählt nur, ob geöffnet ist. */
-export function lage(z, tag, jetzt, ferien) {
+/** Hängt der Betrieb vom Wetter ab, gilt er bis 1 mm Regen am Tag als sicher genug. Ob Schnee liegt, sagt die Prognose nicht. */
+const wetterPasst = (z, w) => /wetter/i.test(z.wenn) && w?.regen < 1;
+/** Lage an einem Tag. jetzt = {tag, minute}; für andere Tage als heute zählt nur, ob geöffnet ist. w = Wetter am Tag, falls bekannt. */
+export function lage(z, tag, jetzt, ferien, w) {
   const t = tageszeiten(z, tag, ferien), heute = tag === jetzt.tag;
   if (!t) return { k: 'leer', t: z.anmeldung ? 'Nur auf Anmeldung' : 'Zeiten auf der Website' };
   if (t.saison) return { k: 'pause', t: 'Saisonpause' };
   if (t.f.some(immer)) return { k: 'offen', t: 'Immer offen' };
   // wenn = Bedingung wie «nur bei Schnee»: ob wirklich offen ist, weiss nur die Website
-  const offen = t.unsicher || z.wenn ? 'leer' : 'offen';
+  const offen = t.unsicher || z.wenn && !wetterPasst(z, w) ? 'leer' : 'offen', zu = t.unsicher ? 'leer' : 'zu';
   const vorbehalt = t.f.length && z.wenn && !t.unsicher ? `, ${z.wenn}` : t.unsicher ? `, ${t.unsicher}: Zeiten prüfen` : '';
   if (heute) {
     // Nach Mitternacht kann noch das Fenster von gestern laufen
@@ -74,9 +77,9 @@ export function lage(z, tag, jetzt, ferien) {
     const an = t.f.find(([a, b]) => a <= jetzt.minute && jetzt.minute < b), naechstes = t.f.find(([a]) => a > jetzt.minute);
     if (an) return { k: offen, t: `Offen bis ${uhr(an[1])}` + vorbehalt };
     if (naechstes) return { k: offen === 'leer' ? 'leer' : 'spaeter', t: `Öffnet ${uhr(naechstes[0])}, bis ${uhr(naechstes[1])}` + vorbehalt };
-    return t.f.length ? { k: 'zu', t: `Seit ${uhr(t.f.at(-1)[1])} geschlossen` } : { k: 'zu', t: 'Heute geschlossen' + vorbehalt };
+    return t.f.length ? { k: 'zu', t: `Seit ${uhr(t.f.at(-1)[1])} geschlossen` } : { k: zu, t: 'Heute geschlossen' + vorbehalt };
   }
-  return t.f.length ? { k: offen, t: spanne(t.f) + vorbehalt } : { k: 'zu', t: 'Geschlossen' + vorbehalt };
+  return t.f.length ? { k: offen, t: spanne(t.f) + vorbehalt } : { k: zu, t: 'Geschlossen' + vorbehalt };
 }
 
 /** Familienpreis in CHF: 2 Erwachsene, 2 Kinder. null = kein Preis bekannt */

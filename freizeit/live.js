@@ -32,10 +32,20 @@ async function skillspark(z, melde) {
   melde(z.id, wert);
 }
 
-/** Besucherzähler: schickt laufend Listen mit {uid, name, currentfill, maxspace} */
+/** Was jetzt noch stimmt: gezählte Werte (Feld t) 10 Minuten lang, die Kurzangabe nur, solange nicht geschlossen ist. */
+export function gueltig(l, lage, ms) {
+  if (!l || l.t && ms - l.t > 10 * 6e4) return undefined;
+  if (lage !== 'zu' && lage !== 'pause') return l;
+  return l.kurve ? { kurve: l.kurve } : undefined;
+}
+
+let ws = null;
+/** Besucherzähler: schickt laufend Listen mit {uid, name, currentfill, maxspace}. Nach 1 Minute Schluss, das spart Akku. */
 function crowdmonitor(ziele, melde) {
-  const ws = new WebSocket(CROWD), schluss = setTimeout(() => ws.close(), 60000);
-  ws.onopen = () => ws.send('all');
+  ws?.close();
+  ws = new WebSocket(CROWD);
+  const dieser = ws, schluss = setTimeout(() => dieser.close(), 60000);
+  ws.onopen = () => dieser.send('all');
   ws.onmessage = e => {
     let liste; try { liste = JSON.parse(e.data); } catch { return; }
     if (!Array.isArray(liste)) return;
@@ -43,7 +53,7 @@ function crowdmonitor(ziele, melde) {
       const b = liste.find(x => new RegExp(z.live.name, 'i').test(x.name ?? '')), da = Number(b?.currentfill), max = Number(b?.maxspace);
       if (!b || !(max > 0) || isNaN(da)) continue;
       const p = Math.min(100, Math.max(0, Math.round(da / max * 100)));
-      melde(z.id, { kurz: `Jetzt ${p} % voll`, lang: `${Math.max(0, da)} von ${max} Plätzen belegt, live gezählt.` });
+      melde(z.id, { kurz: `Jetzt ${p} % voll`, lang: `${Math.max(0, da)} von ${max} Plätzen belegt, live gezählt.`, t: Date.now() });
     }
   };
   ws.onclose = () => clearTimeout(schluss);

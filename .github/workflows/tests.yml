@@ -1,0 +1,19 @@
+name: Tests
+# Prüft Statuslogik, Daten und Abfrage-Skripte bei jedem Pull Request und nach Änderungen auf main
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths: ['ski/*.js', 'freizeit/**', '.github/scripts/**', 'tests/**', '.github/workflows/tests.yml']
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Seiten und Daten
+        run: node --test tests/*.mjs
+      - name: Skripte
+        run: python3 -m unittest discover tests   # findet test_*.py
