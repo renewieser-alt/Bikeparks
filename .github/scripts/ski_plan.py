@@ -5,6 +5,7 @@ GitHub startet geplante Läufe Stunden verspätet und lässt viele aus. Darum pl
   1. holt eine verpasste Aktualisierung sofort nach,
   2. wartet danach auf die nächste Uhrzeit aus ZEITEN, solange sie in die maximale Laufzeit passt.
 Ist nichts zu tun, endet er sofort. Pro Uhrzeit wird so höchstens einmal abgefragt.
+Mit dem Argument "sofort" aktualisiert er einmal ohne Zeitplan, so startet ihn das Google-Skript.
 """
 import json, subprocess, sys, time
 from datetime import datetime, timedelta
@@ -40,23 +41,36 @@ def stand():
 
 
 def aktualisieren():
-    subprocess.run([sys.executable, ".github/scripts/ski.py"], cwd=WURZEL, check=True)
+    """Fragt ab und sichert das Ergebnis. Auch bei gestörter Quelle, dann ist der Rückgabewert nicht 0."""
+    code = subprocess.run([sys.executable, ".github/scripts/ski.py"], cwd=WURZEL).returncode
     git("add", STATUS)
+    if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=WURZEL).returncode == 0:
+        raise SystemExit(code or "status.json wurde nicht geschrieben")
     git("commit", "--quiet", "-m", "Skikarte aktualisiert")
-    git("pull", "--quiet", "--rebase")
-    git("push", "--quiet")
+    for versuch in range(4):                 # andere Actions können zwischen pull und push etwas hochladen
+        try:
+            git("pull", "--quiet", "--rebase")
+            git("push", "--quiet")
+            return code
+        except subprocess.CalledProcessError:
+            if versuch == 3:
+                raise
+            time.sleep(5 * (versuch + 1))
 
 
 def main():
-    ende = jetzt() + MAX_WARTEN
+    if sys.argv[1:] == ["sofort"]:
+        git("pull", "--quiet", "--rebase")   # ein Lauf in der Warteschlange startet auf altem Stand
+        sys.exit(aktualisieren())
+    ende, gestoert = jetzt() + MAX_WARTEN, 0
     while True:
         letzter, naechster = termine(jetzt())
         if stand() < letzter - FRISCH:
             print(f"Termin {letzter:%d.%m. %H:%M} fällig, aktualisiere um {jetzt():%H:%M}", flush=True)
-            aktualisieren()
+            gestoert = aktualisieren() or gestoert
         if naechster > ende:
             print(f"Nächster Termin {naechster:%d.%m. %H:%M} liegt zu weit weg, ein späterer Lauf übernimmt")
-            return
+            sys.exit(gestoert)
         print(f"Warte auf {naechster:%d.%m. %H:%M}", flush=True)
         while (rest := naechster.timestamp() - time.time()) > 0:
             time.sleep(min(rest + 1, 300))

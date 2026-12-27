@@ -1,17 +1,35 @@
 // Tagesstatus eines Skigebiets. Genutzt von der Skikarte und von start/. Tage als JJJJ-MM-TT
 export const datum=s=>{const[j,m,t]=s.slice(0,10).split('-');return`${+t}.${+m}.${j}`};
 
+/* Erster Tag des laufenden Winters. Ältere Saisondaten stammen vom Vorjahr. Von Mai bis Oktober gilt noch der letzte Winter. */
+const winterAb=heute=>`${+heute.slice(0,4)-(+heute.slice(5,7)<11)}-08-01`;
+const imWinter=tag=>[11,12,1,2].includes(+tag.slice(5,7));
+
+/* Nach Betriebsschluss melden manche Gebiete 0 Lifte, aber weiterhin die Pisten des Tages (z.B. Laax von 16:45 bis 08:00).
+   Tagsüber heissen 0 Lifte dagegen wirklich geschlossen, z.B. bei Sturm. */
+const betriebsschluss=s=>s.lifte_offen===0&&s.km_offen>0&&/T(0[0-7]|1[6-9]|2)/.test(s.gemeldet||'');
+const laeuft=s=>(s.lifte_offen??1)>0&&(s.km_offen??1)>0&&(s.lifte_offen!=null||s.km_offen!=null);
+
+/** Meldung vorhanden, aber nicht von heute */
+export const meldungAlt=(s,heute)=>!!s.gemeldet&&s.gemeldet.slice(0,10)<heute;
+/** Die Abfrage läuft von November bis April dreimal täglich, nach 18 h ohne neuen Stand stimmt etwas nicht. */
+export const standAlt=(stand,ms)=>![5,6,7,8,9,10].includes(new Date(ms).getMonth()+1)&&ms-Date.parse(stand)>18*36e5;
+
 /* Tagesstatus: Anteil offener Pisten-km, ohne km-Angabe Anteil offener Lifte.
-   Die Gebiete melden nur den heutigen Tag. Für einen späteren tag gilt die letzte Meldung, geprüft gegen die Saisondaten. */
+   Die Gebiete melden nur den heutigen Tag. Für einen späteren tag gilt die letzte Meldung, geprüft gegen die Saisondaten.
+   Eine heutige Meldung mit offenen Liften und Pisten geht den Saisondaten vor. */
 export function lage(s,heute,tag=heute){
-  if(s.saison_von&&tag<s.saison_von)return{k:'zu',t:'Saisonstart '+datum(s.saison_von)};
-  if(s.saison_bis&&tag>s.saison_bis)return{k:'zu',t:'Saison beendet'};
-  if(s.saison_von&&heute<s.saison_von)return{k:'leer',t:`Saisonstart ${datum(s.saison_von)}, noch keine Meldung`};
+  const gilt=s.saison_bis&&s.saison_bis<winterAb(heute)?{}:s,offenHeute=tag===heute&&s.gemeldet?.slice(0,10)===heute&&laeuft(s);
+  if(!offenHeute){
+    if(gilt.saison_von&&tag<gilt.saison_von)return{k:'zu',t:'Saisonstart '+datum(gilt.saison_von)};
+    if(gilt.saison_bis&&tag>gilt.saison_bis)return tag>heute&&imWinter(gilt.saison_bis)?{k:'leer',t:`Saisonende ${datum(gilt.saison_bis)} gemeldet, bitte prüfen`}:{k:'zu',t:'Saison beendet'};
+    if(gilt.saison_von&&heute<gilt.saison_von)return{k:'leer',t:`Saisonstart ${datum(gilt.saison_von)}, noch keine Meldung`};
+  }
   const alt=!s.gemeldet||(new Date(heute)-new Date(s.gemeldet.slice(0,10)))/864e5>3;
   if(s.keine_daten||(s.lifte_offen==null&&s.km_offen==null))return{k:'leer',t:'Keine aktuelle Meldung'};
   if(alt)return{k:'leer',t:'Letzte Meldung '+(s.gemeldet?datum(s.gemeldet):'unbekannt')};
   const mit=(k,t)=>({k,t:tag>heute?'Zuletzt '+t[0].toLowerCase()+t.slice(1):t});
-  if(s.lifte_offen===0||(!s.km_offen&&/geschlossen/.test(s.zustand||'')))return mit('zu','Geschlossen');
+  if((s.lifte_offen===0&&!betriebsschluss(s))||(!s.km_offen&&/geschlossen/.test(s.zustand||'')))return mit('zu','Geschlossen');
   if(s.km&&s.km_offen===0)return mit('zu','Keine Pisten offen');      // einzelne Lifte laufen, z.B. für Fussgänger
   const teil=s.km?s.km_offen/s.km:s.lifte?s.lifte_offen/s.lifte:0;
   return teil>=.6?mit('voll','Grösstenteils offen'):mit('teil','Teilweise offen');

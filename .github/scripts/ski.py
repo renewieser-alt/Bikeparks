@@ -4,10 +4,12 @@ Quellen je Gebiet stehen in ski/data/gebiete.json unter "quellen", die erste mit
   ms:<id>    Schneebericht von Schweiz Tourismus (snow.myswitzerland.com)
   sh:<slug>  schneehoehen.de
 Steht bei einem Gebiet "km_web", kommen die Pisten-km von dessen eigener Website, sofern sie lesbar sind.
-Fällt eine Abfrage aus, bleiben die letzten Werte stehen und "fehler" sagt warum.
+Fällt eine Abfrage aus oder fehlen auf der Seite die erwarteten Felder, bleiben die letzten Werte stehen und "fehler"
+sagt warum. Scheitert eine Quelle bei mehr als der Hälfte der Abfragen, steht sie in "gestoert" und das Skript endet
+nach dem Schreiben mit Fehler.
 Aufruf: python3 .github/scripts/ski.py [gebiet-id ...]
 """
-import html, json, re, sys, time, urllib.request
+import html, http.client, json, re, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
@@ -19,18 +21,25 @@ ZEIT = ZoneInfo("Europe/Zurich")
 URL = {"ms": "https://snow.myswitzerland.com/detail?id=", "sh": "https://www.schneehoehen.de/skigebiete/schneebericht/"}
 
 
-class KeineDaten(Exception):
-    pass
+MAX_AUSFAELLE = 5   # so viele Seiten hintereinander, dann gilt die Quelle als tot und wird nicht mehr abgewartet
+AUSFAELLE = {}      # Host -> gescheiterte Seiten seit der letzten Antwort
+BILANZ = []         # (Art der Quelle, gelungen) je Abfrage dieses Laufs
 
 
 def laden(url):
+    host = url.split("/")[2]
+    if AUSFAELLE.get(host, 0) >= MAX_AUSFAELLE:
+        raise OSError(f"{host} antwortet nicht, übersprungen")
     for versuch in range(3):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=40) as r:
-                return r.read().decode("utf-8", "replace")
-        except OSError:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=30) as r:
+                seite = r.read().decode("utf-8", "replace")
+            AUSFAELLE[host] = 0
+            return seite
+        except (OSError, http.client.HTTPException) as e:
             if versuch == 2:
-                raise
+                AUSFAELLE[host] = AUSFAELLE.get(host, 0) + 1
+                raise OSError(str(e) or repr(e)) from e
             time.sleep(3 * (versuch + 1))
 
 
@@ -60,6 +69,13 @@ def feld(s, label):
     return m[1].strip() if m else None
 
 
+def pflicht(s, *labels):
+    """Fehlt ein Feld ganz, hat die Quelle ihre Seite umgebaut. Ein leerer Wert ist dagegen erlaubt."""
+    fehlt = [x for x in labels if not re.search(r"\|" + x + r"\|", s)]
+    if fehlt:
+        raise ValueError("Feld fehlt: " + ", ".join(x.replace("\\", "") for x in fehlt))
+
+
 def iso(s, fmt):
     try:
         return datetime.strptime(s, fmt).isoformat(timespec="minutes")
@@ -79,6 +95,7 @@ def lies_ms(s):
     d = {"saison_von": saison[0] and saison[0][:10], "saison_bis": saison[1] and saison[1][:10]}
     if "keine aktuellen Daten" in s:
         return d
+    pflicht(s, r"Anlagen \(heute offen/total\)")      # Pisten fehlen bei einzelnen Gebieten wirklich, z.B. Braunwald
     lo, lt = paar(feld(s, r"Anlagen \(heute offen/total\)"))
     ko, kt = paar(feld(s, r"Pisten \(heute offen/total\)"))
     if ko == 0 and lo:                      # manche Gebiete melden total 0 km, obwohl einzelne Pisten offen sind
@@ -95,6 +112,7 @@ def lies_ms(s):
 def lies_sh(s):
     if "|Schneelage " not in s:
         raise ValueError("Seite nicht erkannt")
+    pflicht(s, "Geöffnete Lifte:", "Geöffnete Pisten:")
     lo, lt = paar(feld(s, "Geöffnete Lifte:"))
     ko, kt = paar(feld(s, "Geöffnete Pisten:"))
     m = re.search(r"zuletzt aktualisiert am ([\d.]+)", s)
@@ -131,9 +149,11 @@ def pruefe(gebiet, alt):
         art, key = q.split(":", 1)
         try:
             d = {"ms": lies_ms, "sh": lies_sh}[art](text(laden(URL[art] + key)))
-        except (OSError, ValueError) as e:
+        except Exception as e:              # auch Unerwartetes darf nur dieses Gebiet treffen, nicht den ganzen Lauf
             fehler.append(f"{q}: {e}")
+            BILANZ.append((art, False))
             continue
+        BILANZ.append((art, True))
         d = {k: v for k, v in d.items() if v is not None}
         if "lifte_offen" in d or "km_offen" in d:
             return rest | d | km_web(gebiet) | {"quelle": q, "geprueft": jetzt}
@@ -150,17 +170,24 @@ def main():
     for a in alt.values():
         a.pop("fehler", None)
     nur = set(sys.argv[1:])
+    BILANZ.clear()
     wahl = [g for g in gebiete if not nur or g["id"] in nur]
     with ThreadPoolExecutor(4) as ex:
         neu = dict(zip([g["id"] for g in wahl], ex.map(lambda g: pruefe(g, alt.get(g["id"], {})), wahl)))
     out = {g["id"]: neu.get(g["id"]) or alt.get(g["id"]) for g in gebiete}
     out = {k: v for k, v in out.items() if v}
-    ziel.write_text(json.dumps({"stand": datetime.now(ZEIT).isoformat(timespec="minutes"), "gebiete": out},
+    quote = {art: [ok for a, ok in BILANZ if a == art] for art in URL}
+    gestoert = [art for art, oks in quote.items() if oks and oks.count(False) > len(oks) / 2]
+    for feld_, name in (("lifte_offen", "Lifte"), ("km_offen", "Pisten-km")):
+        vorher, nachher = (sum(feld_ in x.get(g, {}) for g in neu) for x in (alt, neu))
+        if nachher < vorher / 2:
+            gestoert.append(name)            # Angabe fällt bei vielen Gebieten zugleich weg: Feld umbenannt
+    ziel.write_text(json.dumps({"stand": datetime.now(ZEIT).isoformat(timespec="minutes"), "gestoert": gestoert, "gebiete": out},
                                ensure_ascii=False, indent=1) + "\n")
     kaputt = [k for k, v in neu.items() if v.get("fehler")]
     print(f"{len(neu)} geprüft, {sum('lifte_offen' in v for v in neu.values())} mit Liftdaten, Fehler: {kaputt or 'keine'}")
-    if len(kaputt) > len(neu) / 2:
-        sys.exit("Mehr als die Hälfte der Abfragen gescheitert, vermutlich hat eine Quelle die Seite umgebaut.")
+    if gestoert:
+        sys.exit(f"Gestört: {', '.join(gestoert)}. Die Quelle ist nicht erreichbar oder hat ihre Seite umgebaut.")
 
 
 if __name__ == "__main__":

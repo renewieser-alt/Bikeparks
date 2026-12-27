@@ -21,7 +21,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.45 Outfit,system-ui,sans-
 button,select{font:inherit;color:inherit}a{color:var(--acc)}
 :focus-visible{outline:3px solid #e07a1f;outline-offset:2px}
 header{background:var(--kopf);color:#fff;padding:calc(env(safe-area-inset-top) + 9px) 16px 9px}
-h1{margin:0;font-size:20px;font-weight:800;line-height:1.2}#sub{font-size:13px;opacity:.92}
+h1{margin:0;font-size:20px;font-weight:800;line-height:1.2}#sub{font-size:13px;opacity:.92}#sub.alt{opacity:1;font-weight:600}#sub.alt::before{content:'⚠️ '}
 .tools{background:var(--card);border-bottom:1px solid var(--line);padding:8px 12px}
 .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1px solid var(--line);background:transparent;border-radius:20px;padding:0 13px;min-height:40px;font-size:15px;cursor:pointer;white-space:nowrap}
@@ -101,7 +101,7 @@ footer{font-size:12.5px;color:var(--mut);padding:8px 4px 20px}
   <nav><button id="nav-karte">Karte</button><button id="nav-liste">Liste</button></nav>
 </div>
 <script type="module">
-import{lage,datum}from'./lage.js';
+import{lage,datum,meldungAlt,standAlt}from'./lage.js';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const zahl=(x,d=0)=>x.toLocaleString('de-CH',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -116,7 +116,8 @@ const BOE_WARN=60; // km/h, ab hier Hinweis auf mögliche Liftausfälle (Schätz
 let kmMin=+store.get('kmmin',0)||0;
 const filter=new Set(store.get('f',[])),fav=new Set(store.get('fav',[]));
 let G=[],FX=1,map=null,gewaehlt=null;
-const [daten,status]=await Promise.all(['gebiete','status'].map(f=>fetch(`data/${f}.json`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}))).catch(e=>{$('#sub').textContent='Daten konnten nicht geladen werden. Bitte neu laden.';throw e});
+const lade=f=>fetch(`data/${f}.json`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
+let geladen=Date.now(),[daten,status]=await Promise.all(['gebiete','status'].map(lade)).catch(e=>{$('#sub').textContent='Daten konnten nicht geladen werden. Bitte neu laden.';throw e});
 FX=daten.eur_chf;
 
 /* Tage: heute + 3. Wetter von Open-Meteo, Preise je nach Wochentag (mofr/sasu überschreiben den Grundpreis) */
@@ -150,7 +151,7 @@ async function wetter(){
   const T2={};
   P.forEach(([id,art],i)=>{const d=r[i]?.daily;if(!d)return;if(art==='tal')HOEHE[id]=r[i].elevation;(T2[id]??={})[art]=d.time.map((_,k)=>({code:d.weather_code[k],sonne:Math.round((d.sunshine_duration[k]||0)/360)/10,boe:Math.round(d.boe[k]||0),tmax:Math.round(d.temperature_2m_max[k]),schnee:Math.round(d.snowfall_sum[k]||0)}))});
   for(const[id,x]of Object.entries(T2)){W[id]=x.berg||x.tal;if(x.berg&&x.tal)WT[id]=x.tal}
-  zeichne();if(gewaehlt)zeige(gewaehlt);
+  zeichne();auffrischen();
 }
 function tageLeiste(){$('#tage').innerHTML=TAGE.map(t=>`<button class="tag${t.i>=2?' tend':''}" data-t="${t.i}" aria-pressed="${t.i===T}"${t.i>=2?' title="Tendenz"':''}>${t.kurz}${t.i?`<span class="dm"> ${t.dat.replace(/\d+\.$/,'')}</span>`:''}<small>${t.i?`<i>${t.dat} </i>`:''}${t.i>=2?'Tendenz':''}</small></button>`).join('')}
 const art=g=>g.pt.art?g.pt.art+' ':'';
@@ -158,7 +159,7 @@ const passt=g=>(!kmMin||offen(g)&&(g.s.km_offen??-1)>=kmMin)&&(!filter.has('offe
 const offen=g=>g.l.k==='voll'||g.l.k==='teil';
 const frisch=g=>g.l.k!=='leer';
 /* Listenzeilen, immer in derselben Reihenfolge: Fahrt und Kinder, Wetter, Pisten und Schnee, Windwarnung */
-const pistenText=g=>!frisch(g)?g.l.t:[g.s.km_offen!=null&&g.s.km?`Pisten ${zahl(g.s.km_offen)}/${zahl(g.s.km)} km`:offen(g)&&g.s.lifte_offen!=null?`Lifte ${g.s.lifte_offen}/${g.s.lifte}`:g.l.t,g.s.berg!=null?`Schnee ${g.s.berg} cm`:''].filter(Boolean).join(' · ');
+const pistenText=g=>!frisch(g)?g.l.t:[g.s.km_offen!=null&&g.s.km?`Pisten ${zahl(g.s.km_offen)}/${zahl(g.s.km)} km`:offen(g)&&g.s.lifte_offen!=null?`Lifte ${g.s.lifte_offen}/${g.s.lifte}`:g.l.t,g.s.berg!=null?`Schnee ${g.s.berg} cm`:'',offen(g)&&meldungAlt(g.s,heute)?'Meldung vom '+datum(g.s.gemeldet).replace(/\d+$/,''):''].filter(Boolean).join(' · ');
 const zeile=g=>`<button class="zeile" data-id="${g.id}"><i class="punkt" style="--c:${FARBE[g.l.k]}" role="img" aria-label="${esc(g.l.t)}"></i><span><span class="name">${esc(g.name)}</span><span class="unter" style="display:block">${[hm(g.fahrt),KINDER[g.kinder.stufe]].filter(Boolean).join(' · ')}</span></span><span class="preis">${art(g)}${g.fam}<small>CHF Familie</small></span>
   ${wtag(g)?`<span class="unter breit">${wtxt(wtag(g))}</span>`:''}<span class="unter breit">${esc(pistenText(g))}</span>${sturm(g)?`<span class="unter breit wind">⚠️ Windprognose: ${pruefen()}</span>`:''}</button>`;
 
@@ -178,7 +179,8 @@ function zeichne(){
   const sort=$('#sort').value,L=G.filter(passt);
   const wert={km:g=>g.fahrt,preis:g=>g.fam,pisten:g=>-(frisch(g)?g.s.km_offen??-1:-2),schnee:g=>-(frisch(g)?g.s.berg??-1:-2)}[sort];
   L.sort((a,b)=>wert(a)-wert(b)||a.fahrt-b.fahrt);
-  $('#sub').textContent=`${L.length} von ${G.length} Gebieten · Pisten: Stand ${zeit(status.stand)}`;
+  const alt=standAlt(status.stand,Date.now());
+  $('#sub').textContent=`${L.length} von ${G.length} Gebieten · ${alt?'Pisten veraltet, Stand':'Pisten: Stand'} ${zeit(status.stand)}`;$('#sub').classList.toggle('alt',alt);
   const tag=TAGE[T];$('#tagtext').textContent=T?`${tag.kurz} ${tag.dat}: Pisten laut letzter Meldung${T>=2?', Wetter nur Tendenz':''}`:`Heute, ${tag.dat}`;
   $('#zeilen').innerHTML=L.map(zeile).join('')||'<div class="leer">Kein Gebiet passt zu diesen Filtern.</div>';
   tageLeiste();
@@ -210,14 +212,20 @@ function details(g){
   ${g.hinweis?`<dt>Hinweis</dt><dd>${esc(g.hinweis)}</dd>`:''}</dl>
   <div class="acts"><a class="btn pri" href="https://www.google.com/maps/dir/?api=1&destination=${g.lat},${g.lon}" target="_blank" rel="noopener">Route</a>${g.web?`<a class="btn" href="${esc(g.web)}" target="_blank" rel="noopener">Website</a>`:''}<a class="btn" href="${bericht}" target="_blank" rel="noopener">Schneebericht</a></div>`;
 }
-function zeige(id,flug){
+/* Offenes Detailblatt mit neuen Werten füllen, ohne Grösse, Leseposition und Fokus zu verändern */
+function auffrischen(){
+  if(!gewaehlt)return;const b=$('#blatt'),y=b.scrollTop,fokus=b.contains(document.activeElement)?document.activeElement.id:null;
+  zeige(gewaehlt,false,true);b.scrollTop=y;
+  if(fokus!=null)(fokus&&document.getElementById(fokus)||b.querySelector('h2')).focus({preventScroll:true});
+}
+function zeige(id,flug,still){
   const g=G.find(x=>x.id===id);if(!g)return;gewaehlt=id;
-  const b=$('#blatt');b.innerHTML=details(g);b.hidden=false;b.scrollTop=0;b.querySelector('h2').focus({preventScroll:true});
+  const b=$('#blatt');b.innerHTML=details(g);b.hidden=false;b.scrollTop=0;if(!still)b.querySelector('h2').focus({preventScroll:true});
   $('#b-zu').onclick=schliesse;
-  b.classList.remove('gross');$('#b-griff').onclick=()=>{b.classList.toggle('gross');b.scrollTop=0};
+  if(!still)b.classList.remove('gross');$('#b-griff').onclick=()=>{b.classList.toggle('gross');b.scrollTop=0};
   $('#b-fav').onclick=()=>{fav.has(id)?fav.delete(id):fav.add(id);store.set('fav',[...fav]);const f=$('#b-fav');f.setAttribute('aria-pressed',fav.has(id));f.textContent=fav.has(id)?'★':'☆';zeichne()};
   if(map?.getLayer('wahl')){map.setFilter('wahl',['==',['get','id'],id]);
-    sichtbar(g,flug)}
+    if(!still)sichtbar(g,flug)}
 }
 /* Gewähltes Gebiet über dem Detailblatt zeigen (Handy) bzw. links davon (Desktop) */
 function sichtbar(g,flug){
@@ -281,6 +289,13 @@ $('#nav-karte').onclick=()=>ansicht('karte');$('#nav-liste').onclick=()=>ansicht
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#filter').hidden?schliesse():filterAuf(false)});
 $('#fuss').innerHTML=`Familie = 2 Erwachsene, 2 Kinder im Primarschulalter, günstigster gefundener Tarif. «ab» = dynamischer Mindestpreis, «ca.» = Beispielpreis. EUR zum Kurs ${daten.eur_chf.toString()}. Preise recherchiert am ${datum(daten.preise_stand)}. Schnee und Anlagen: Meldungen der Bergbahnen via <a href="https://snow.myswitzerland.com/schneebericht/">Schweiz Tourismus</a> und <a href="https://www.schneehoehen.de/">schneehoehen.de</a>, ohne Gewähr. Kinder: Familienbewertung von skiresort.com, sonst Anteil leichter Pisten, Kinderland und Label.`;
 ansicht('karte');zeichne();wetter();
+/* Zurück in der App: an einem neuen Tag neu laden, sonst nach 30 Minuten die Meldungen und bei Bedarf das Wetter erneuern */
+document.addEventListener('visibilitychange',async()=>{
+  if(document.hidden)return;
+  if(new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'})!==heute)return location.reload();
+  if(Date.now()-geladen>30*6e4)try{status=await lade('status');geladen=Date.now();for(const g of G)g.s=status.gebiete[g.id]||{};rechne();wetter()}catch(e){console.warn('Status',e)}
+  zeichne();auffrischen();
+});
 karte().catch(()=>{ansicht('liste');$('#map').innerHTML='<p style="padding:90px 20px;color:#15222d">Die Karte konnte nicht geladen werden. Die Liste funktioniert trotzdem.</p>'});
 </script>
 </body>

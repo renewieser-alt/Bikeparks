@@ -32,11 +32,12 @@ Skigebiete bis 110 km Luftlinie um Wil: Familienpreis (2 Erwachsene, 2 Kinder im
 Adresse: https://renewieser-alt.github.io/Bikeparks/ski/
 
 - `ski/data/gebiete.json` – Stammdaten, von Hand gepflegt: Preise mit Quelle (`preise_stand`), Kinder, Lage, Abfragequellen. `preis.fam` nur setzen, wenn der Familientarif günstiger ist als die Einzelkarten.
-- `ski/data/status.json` – schreibt die Action **Skikarte aktualisieren** (`.github/scripts/ski.py`) von November bis April dreimal täglich um 07:30, 08:45 und 17:40 (gestartet vom Google-Skript `tools/waechter.gs`, Reserve ist der Zeitplan auf GitHub mit `.github/scripts/ski_plan.py`). Quellen: Schweiz Tourismus (`ms:`), schneehoehen.de (`sh:`), ohne API-Key.
+- `ski/data/status.json` – schreibt die Action **Skikarte aktualisieren** (`.github/scripts/ski.py`) von November bis April dreimal täglich um 07:30, 08:45 und 17:40 (gestartet vom Google-Skript `tools/waechter.gs`, Reserve ist der Zeitplan auf GitHub mit `.github/scripts/ski_plan.py`). Quellen: Schweiz Tourismus (`ms:`), schneehoehen.de (`sh:`), ohne API-Key. Fällt eine Quelle aus oder baut sie ihre Seite um, bleiben die letzten Werte stehen, `gestoert` nennt die Quelle, der Lauf wird rot und der Wächter schreibt ein Mail.
 - `fahrt` = Fahrzeit ab Wil in Minuten (OSRM, ohne Verkehr, bis zur letzten befahrbaren Strasse + 5 min, einmalig gerechnet). Für ein neues Gebiet nachtragen.
 - `berg` = Bergstation des höchsten Lifts im Umkreis (OSM, Höhe aus Terrain Tiles). Das Wetter in der Liste gilt dort, in den Details zusätzlich für den Ort.
 - `preis.mofr` / `preis.sasu` = optionale Preise nur für Montag bis Freitag bzw. Samstag/Sonntag. Sie überschreiben den Grundpreis am passenden Tag.
 - Sonne, Wind und Neuschnee für heute plus 3 Tage lädt der Browser direkt von Open-Meteo (ohne Key, 3 h im Browser zwischengespeichert). Der Wind ist die stärkste Böe von 8 bis 17 Uhr aus den Stundenwerten, angezeigt ab 50 km/h.
+- Tagesstatus (`ski/lage.js`): Eine heutige Meldung mit offenen Liften geht den Saisondaten vor. 0 Lifte bei offenen Pisten zählen von 16 bis 8 Uhr als Betriebsschluss, tagsüber als geschlossen. Ab 18 h ohne neuen Stand warnt der Kopf.
 - Preise vor jeder Saison neu recherchieren.
 
 ## Skills Park Auslastung (`skillspark/`)
@@ -81,3 +82,11 @@ Die Zahlen rechnen dieselben Dateien wie in den Apps: `status.js` (Bikeparks), `
 ## Warnmail und Start der Skikarte (`tools/waechter.gs`)
 Google Apps Script, das die Skikarte dreimal täglich startet (braucht einen GitHub-Token als Script-Eigenschaft) und gegen 09:15 prüft, ob die Daten aller vier Apps aktuell sind, und nur bei Problemen ein Mail schickt.
 Läuft im eigenen Google-Konto statt auf GitHub, damit es nicht mit dem Zeitplan von GitHub ausfällt. Einrichtung steht oben in der Datei. Änderungen hier müssen von Hand ins Apps Script kopiert werden.
+
+## Tests (`tests/`)
+Laufen bei jedem Pull Request (Action **Tests**), ohne Installation auch lokal:
+
+```
+node --test tests/*.mjs
+python3 -m unittest discover tests
+```
