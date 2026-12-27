@@ -605,7 +605,7 @@ Temperatur
 Talstation Riedli (984 m.ü.M.)
 3 °C
 Bergstation Nüegg (1418 m.ü.M.)
-5 °C
+0 °C
 Schnee / Lawinengefahr
 Schnee
 Schneehöhe
@@ -667,7 +667,7 @@ Pistenzustand
 fahrbar
 Bemerkungen
 Nur kleine Schlittelarea beim Schwarzenberg geöffnet (ohne Liftunterstützung)
-Gastronomie (2/5 offen)
+Gastronomie (3/5 offen)
 Saloon
 Schneebar Wiriehorn
 Restaurant Riedli
@@ -694,7 +694,7 @@ offen
 in Vorbereitung
 geschlossen
 keine Meldung
-Letzte Änderung: 26.12.2026 12:15 Uhr
+Letzte Änderung: 27.12.2026 12:30 Uhr
 Pistenplan
 Preise Sommer
 Bergbahn
