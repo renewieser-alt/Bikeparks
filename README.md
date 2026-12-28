@@ -38,7 +38,8 @@ Adresse: https://renewieser-alt.github.io/Bikeparks/ski/
 - `preis.mofr` / `preis.sasu` = optionale Preise nur für Montag bis Freitag bzw. Samstag/Sonntag. Sie überschreiben den Grundpreis am passenden Tag.
 - Sonne, Wind und Neuschnee für heute plus 3 Tage lädt der Browser direkt von Open-Meteo (ohne Key, 3 h im Browser zwischengespeichert). Der Wind ist die stärkste Böe von 8 bis 17 Uhr aus den Stundenwerten, angezeigt ab 50 km/h.
 - Tagesstatus (`ski/lage.js`): Eine heutige Meldung mit offenen Liften geht den Saisondaten vor. Meldet ein Gebiet zwischen 16 und 8 Uhr 0 Lifte bei offenen Pisten (z.B. Laax nach Betriebsschluss), behält `ski.py` die Lifte der letzten Tagesmeldung. Ab 18 h ohne neuen Stand warnt der Kopf.
-- Preise vor jeder Saison neu recherchieren.
+- Knopf **Pistenplan**: `plan` in `gebiete.json` (von Hand) geht vor, sonst gilt `plan` in `status.json`, das `ski.py` bei Schweiz Tourismus mitliest. Fehlen beide, gibt es keinen Knopf. Die App verlinkt nur und zeigt keine Pläne an (Urheberrecht).
+- Preise und die `plan`-Links von Hand vor jeder Saison prüfen, vor allem PDF-Adressen mit Saison im Namen (Damüls).
 
 ## Skills Park Auslastung (`skillspark/`)
 Wann der Skills Park Winterthur leer oder voll ist: typische Woche, heutiger Verlauf, Monate, getrennt nach Schulzeit und Schulferien.

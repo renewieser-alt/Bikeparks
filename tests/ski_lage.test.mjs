@@ -1,7 +1,8 @@
 // Tagesstatus der Skikarte. Die Werte stammen aus echten Meldungen vom Dezember 2026.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { lage, meldungAlt, standAlt } from '../ski/lage.js';
+import { readFileSync } from 'node:fs';
+import { lage, meldungAlt, pistenplan, standAlt } from '../ski/lage.js';
 
 const laax = { saison_von: '2026-11-14', saison_bis: '2027-04-11', lifte_offen: 0, lifte: 26, km_offen: 114.3, km: 224, zustand: 'gut' };
 const frutt = { saison_von: '2026-12-12', saison_bis: '2027-01-01', lifte_offen: 15, lifte: 16, km_offen: 30, km: 38, gemeldet: '2027-01-02T07:30' };
@@ -45,4 +46,16 @@ test('Stand ist nach 18 Stunden veraltet, im Sommer nie', () => {
   assert.equal(standAlt('2026-12-27T08:42+01:00', Date.parse('2026-12-28T02:41+01:00')), false);
   assert.equal(standAlt('2026-12-27T08:42+01:00', Date.parse('2026-12-28T02:43+01:00')), true);
   assert.equal(standAlt('2027-04-30T18:00+02:00', Date.parse('2027-07-01T12:00+02:00')), false);
+});
+
+test('Pistenplan: von Hand gepflegter Link vor dem automatischen, sonst keiner', () => {
+  assert.equal(pistenplan({ plan: 'https://a.ch/', s: { plan: 'https://b.ch/' } }), 'https://a.ch/');
+  assert.equal(pistenplan({ s: { plan: 'https://b.ch/' } }), 'https://b.ch/');
+  assert.equal(pistenplan({ s: {} }), null);
+});
+test('Jedes Gebiet hat einen eigenen Link zum Pistenplan oder Schweiz Tourismus als Quelle', () => {
+  const { gebiete } = JSON.parse(readFileSync(new URL('../ski/data/gebiete.json', import.meta.url)));
+  for (const g of gebiete) if (g.plan) assert.match(g.plan, /^https:\/\/[^\s"]+$/, g.id);
+  const ohne = gebiete.filter(g => !g.plan && !g.quellen.some(q => q.startsWith('ms:')));
+  assert.deepEqual(ohne.map(g => g.id), ['menzenschwand']);      // kein Plan gefunden, 28.12.2026
 });

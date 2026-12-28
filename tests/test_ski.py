@@ -64,6 +64,32 @@ class Lesen(unittest.TestCase):
         self.assertEqual(d["lifte_offen"], 3)
 
 
+PLAN = '<a href="%s" target="_blank" class="PageHeader--gallerytoggle"><span class="PageHeader--gallerytoggle--label"><span class="Icon white" data-picto="pistenplan"></span> Pistenplan</span></a>'
+
+
+class Pistenplan(unittest.TestCase):
+    """Link zum Pistenplan von Schweiz Tourismus"""
+    def plan(self, seite, alt=ALT, quellen=("ms:1",)):
+        return pruefe(list(quellen), {"ms": seite, "sh": SH}, alt).get("plan")
+
+    def test_link_wird_gelesen_und_auf_https_gestellt(self):
+        andere = '<a href="https://a.ch/webcam" class="PageHeader--gallerytoggle"><span data-picto="webcam"></span> Webcam</a>'
+        self.assertEqual(self.plan(MS + andere + PLAN % "http://a.ch/?id=37&amp;tab=map"), "https://a.ch/?id=37&tab=map")
+
+    def test_link_bleibt_auch_wenn_die_lifte_von_der_zweiten_quelle_kommen(self):
+        leer = "<h1>Schneebericht Test</h1><p>Es sind keine aktuellen Daten vorhanden</p>"
+        self.assertEqual(self.plan(leer + PLAN % "https://a.ch/", quellen=("ms:1", "sh:x")), "https://a.ch/")
+
+    def test_letzter_link_bleibt_wenn_er_fehlt_oder_die_quelle_ausfaellt(self):
+        alt = ALT | {"plan": "https://a.ch/alt"}
+        for seite in (MS, OSError("weg")):
+            self.assertEqual(self.plan(seite, alt, ("ms:1", "sh:x")), "https://a.ch/alt")
+
+    def test_ohne_link_oder_mit_unbrauchbarem_link_kein_feld(self):
+        for seite in (MS, MS + PLAN % "", MS + PLAN % "javascript:alert(1)"):
+            self.assertIsNone(self.plan(seite))
+
+
 class Laden(unittest.TestCase):
     def setUp(self):
         ski.AUSFAELLE.clear()
