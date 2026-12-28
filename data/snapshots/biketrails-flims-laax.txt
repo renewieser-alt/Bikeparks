@@ -120,11 +120,11 @@ Winter
 Cash desks
 LAAX Store
 Today
-Sunday 27 December
+Monday 28 December
 View live map
 Mountain railways
 16 open
-5 closed
+15 closed
 Ticket offices
 3 open
 0 closed
@@ -134,7 +134,7 @@ Feeder Winter 2026/27
 View live map
 FlemX
 3 open
-1 closed
+2 closed
 FlemX Flims - Foppa
 Open
 18 Dec 2026 – 29 Mar 2027
@@ -165,7 +165,7 @@ Descent
 16:15 – 16:45
 View on map
 FlemX Segnes - Nagens Sura
-Opening soon
+Closed
 · strong wind
 18 Dec 2026 – 29 Mar 2027
 Daily
@@ -175,7 +175,7 @@ Descent
 View on map
 FlemX Segnes - Cassons
 Closed
-· Only downhill runs
+· strong wind
 18 Dec 2026 – 29 Mar 2027
 Daily
 08:45 – 16:00
@@ -184,7 +184,7 @@ Descent
 View on map
 Arena Express
 1 open
-0 closed
+2 closed
 GB 8 Flims - Plaun (1.Sektion)
 Open
 5 Dec 2026 – 29 Mar 2027
@@ -195,7 +195,7 @@ Descent
 Show 1 more date
 View on map
 GB 8 Plaun - Scansinas (2.Sektion)
-Opening soon
+Closed
 · strong winds
 12 Dec 2026 – 29 Mar 2027
 Daily
@@ -203,7 +203,7 @@ Daily
 Show 1 more date
 View on map
 GB 8 Scansinas - Nagens (3.Sektion)
-Opening soon
+Closed
 · strong winds
 12 Dec 2026 – 29 Mar 2027
 Daily
@@ -255,7 +255,7 @@ Show 4 more dates
 View on map
 Other mountain railways
 8 open
-4 closed
+11 closed
 Show all 19 other lifts
 * Subject to change
 All lifts are displayed live .

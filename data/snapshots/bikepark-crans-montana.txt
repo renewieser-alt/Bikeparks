@@ -1,5 +1,5 @@
 ### https://www.crans-montana.ch/en/downhill/
-1.5° C 22/24 Webcams
+4.9° C 22/24 Webcams
 EN 
 Activities
 Accommodation
@@ -95,7 +95,7 @@ Vous acceptez explicitement l'utilisation de cookies. Vous pouvez révoquer ce c
 Accepter
 
 ### https://www.crans-montana.ch/en/downhill/mapbike
-1.5° C 22/24 Webcams
+4.9° C 22/24 Webcams
 EN 
 Activities
 Accommodation
@@ -202,48 +202,6 @@ Closed
  15.78 km
  1283 m
  0 m
-Family Forest Loop 
-Open Easy
- 30 min
- 3.68 km
- 124 m
- 124 m
-Valais Bike Tour 1: Sion - Crans-Montana 
-Open
- 331 min
- 59.2 km
- 2261 m
- 1247 m
-Rhône Route - Stage 4: Sierre-Martigny 
-Open Medium
- 195 min
- 48.94 km
- 28 m
- 85 m
-Chemin du Vignoble (72) 
-Open
- 246 min
- 49.89 km
- 1072 m
- 933 m
-Miriouges Gravel 
-Open Easy
- 75 min
- 15.3 km
- 480 m
- 480 m
-Steve Morabito Climb 
-Open
- 129 min
- 17.67 km
- 1049 m
- 55 m
-Miriouges 9K Gravel 
-Open Easy
- 40 min
- 9.67 km
- 281 m
- 280 m
 Plaine Morte Bike 
 Closed Hard
  250 min
@@ -364,6 +322,48 @@ Closed Medium
  19.44 km
  676 m
  677 m
+Steve Morabito Climb 
+Closed
+ 129 min
+ 17.67 km
+ 1049 m
+ 55 m
+Valais Bike Tour 1: Sion - Crans-Montana 
+Closed
+ 331 min
+ 59.2 km
+ 2261 m
+ 1247 m
+Chemin du Vignoble (72) 
+Closed
+ 246 min
+ 49.89 km
+ 1072 m
+ 933 m
+Rhône Route - Stage 4: Sierre-Martigny 
+Closed Medium
+ 195 min
+ 48.94 km
+ 28 m
+ 85 m
+Family Forest Loop 
+Closed Easy
+ 30 min
+ 3.68 km
+ 124 m
+ 124 m
+Miriouges Gravel 
+Closed Easy
+ 75 min
+ 15.3 km
+ 480 m
+ 480 m
+Miriouges 9K Gravel 
+Closed Easy
+ 40 min
+ 9.67 km
+ 281 m
+ 280 m
 Stay in touch
 Crans-Montana Tourisme & Congrès
 Route des Arolles 4
@@ -380,7 +380,7 @@ Vous acceptez explicitement l'utilisation de cookies. Vous pouvez révoquer ce c
 Accepter
 
 ### https://www.crans-montana.ch/en/downhill/transports_bike
-1.5° C 22/24 Webcams
+4.9° C 22/24 Webcams
 EN 
 Activities
 Accommodation
@@ -423,7 +423,7 @@ Vous acceptez explicitement l'utilisation de cookies. Vous pouvez révoquer ce c
 Accepter
 
 ### https://www.crans-montana.ch/en/downhill/bike_shop
-1.5° C 22/24 Webcams
+4.9° C 22/24 Webcams
 EN 
 Activities
 Accommodation
@@ -437,9 +437,9 @@ Many sports shops offer the best equipment. Whether you want to buy or rent, you
 Shops: Bike shops
 Best Wear
 Shops: Bike shops
-Swiss Mountain Sports
-Shops: Bike shops
 Specialized
+Shops: Bike shops
+Swiss Mountain Sports
 Shops: Bike shops
 Avalanche Pro Shop
 Shops: Bike shops

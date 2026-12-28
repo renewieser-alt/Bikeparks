@@ -20,12 +20,12 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-1 C°
-wechselnd bewölkt, noch einzelne Schneeschauer
-110
-40
+3 C°
+stark bewölkt, noch einige Schneeflocken
+130
+60
 Neuschnee
-+ 10 cm
++ 20 cm
 ANLAGEN
 15 /15
 geöffnete Anlagen
@@ -70,11 +70,6 @@ KAUNERTAL
 NAUDERS
 TIROLER OBERLAND
 Top Event
-Sa. 28.Nov.2026 - So. 27.Dez.2026
-Bergweihnacht & Adventmarkt im Kaunertal
-Wenn der Winter Einzug hält und Land & Leute verzaubert, dann verwandelt sich das Kaunertal in ein Winterwundertal.Wenn der Winter Einzug hält und Land & Leute verzaubert, dann verwandelt sich das Kaunertal in ein Winterwundertal.
-ZUM EVENT
-Top Event
 Sa. 30.Jan.2027 - So. 31.Jan.2027
 Kaunertal Testival & Freeride Days
 Am 30. & 31. Jänner 2027 finden am Kaunertaler Gletscher die "Kaunertal Testival & Freeride Days" statt. Das kostenlose Testival wartet u.a. mit Workshops, einem gratis Pistenbully-Transport sowie musikalischen Highlights auf.
@@ -104,13 +99,12 @@ Kaunertal
 Luftgewehrschießen
 Sportschießanlage im Quellalpin Kaunertal
 Kaunertal
-21.12.2026 - 22.03.2027
-Rodelabend
-Jeden Montag
-Kaunertal
-21.12.2026 - 29.03.2027
-Schnuppertag Freeride
-Jeden Montag
+22.12.2026 - 23.03.2027
+Langlauf Schnupperkurs - Klassisch
+Jeden Dienstag
+22.12.2026 - 23.03.2027
+Fackelwanderung
+Jeden Dienstag
 ALLE VERANSTALTUNGEN VOR ORT
 Top Event
 Do. 31.Dez.2026 - 17:30
@@ -144,18 +138,18 @@ Erlebe zwei Tage voller Powder, Freeride-Action und neuestem Equipment beim Free
 ZUM EVENT
 ALLE TOP-EVENTS ANZEIGEN
 Events & Veranstaltungen
-20.12.2026 - 28.03.2027
-DJ Starskie
-Sonntags in der Schirmbar
-WINTER. WUNDER. WELT.
-27.12.2026 - 03.01.2027
-Alles Was Bock Macht
-Klassiker der Englischen, Deutschen und Austropop Musikgeschichte!
 Nauders
-JEDEN MONTAG
-14.12.2026 - 29.03.2027
-Geführte Wanderung Plamort
-Naturerlebnis Plamort
+JEDEN FREITAG
+29.12.2026
+Kiachl Freitag
+Nauders
+23.12.2026 - 02.03.2027
+Kinder Rock Musik Show in der Winter.Wunder.Welt
+Nauders
+JEDEN MITTWOCH
+23.12.2026 - 31.03.2027
+Geführte Wanderung Mutzkopf
+Naturerlebnis Mutzkopf
 ALLE VERANSTALTUNGEN VOR ORT
 Top Event
 Mo. 14.Dez.2026 - Do. 18.Mär.2027
@@ -266,12 +260,12 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-1 C°
-wechselnd bewölkt, noch einzelne Schneeschauer
-110
-40
+3 C°
+stark bewölkt, noch einige Schneeflocken
+130
+60
 Neuschnee
-+ 10 cm
++ 20 cm
 ANLAGEN
 15 /15
 geöffnete Anlagen
@@ -412,12 +406,12 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-1 C°
-wechselnd bewölkt, noch einzelne Schneeschauer
-110
-40
+3 C°
+stark bewölkt, noch einige Schneeflocken
+130
+60
 Neuschnee
-+ 10 cm
++ 20 cm
 ANLAGEN
 15 /15
 geöffnete Anlagen
@@ -582,12 +576,12 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-1 C°
-wechselnd bewölkt, noch einzelne Schneeschauer
-110
-40
+3 C°
+stark bewölkt, noch einige Schneeflocken
+130
+60
 Neuschnee
-+ 10 cm
++ 20 cm
 ANLAGEN
 15 /15
 geöffnete Anlagen
@@ -794,12 +788,12 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-1 C°
-wechselnd bewölkt, noch einzelne Schneeschauer
-110
-40
+3 C°
+stark bewölkt, noch einige Schneeflocken
+130
+60
 Neuschnee
-+ 10 cm
++ 20 cm
 ANLAGEN
 15 /15
 geöffnete Anlagen

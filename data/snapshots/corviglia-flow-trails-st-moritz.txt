@@ -122,7 +122,7 @@ Pisten
 Highlights
 Winterwanderwege
 CORVIGLIA
-Anlagen 22/23
+Anlagen 19/23
 Offen
 Interaktive Karte
 – Corviglia
@@ -184,7 +184,7 @@ Winterfahrplan
 15:45 Letzte Bergfahrt
 16:30 Letzte Talfahrt
 Abfahrten jeweils x.00, x.15, x.30, x.45
-Offen
+Geschlossen – Witterung
 Celerina – Marguns
 Kabinenbahn
 Winterfahrplan
@@ -234,7 +234,7 @@ Salastrains
 Sesselbahn 4er
 Winterfahrplan
 28.11.26 – 04.04.27
-Offen
+Geschlossen – technische Gründe
 FIS
 Sesselbahn 6er
 Winterfahrplan
@@ -279,7 +279,7 @@ Fuorcla Grischa
 Sesselbahn 3er
 Winterfahrplan
 19.12.26 – 04.04.27
-Offen
+Geschlossen – Witterung
 Lej da la Pêsch
 Sesselbahn 4er
 Winterfahrplan
@@ -301,8 +301,8 @@ Winterfahrplan
 04.12.26 – 04.04.27
 Offen
 MUOTTAS MURAGL
-Anlagen 1/1
-Offen
+Anlagen 0/1
+Ausser Betrieb
 Interaktive Karte
 – Muottas Muragl
 Muottas Muragl
@@ -314,7 +314,7 @@ Winterfahrplan
 23:00 Letzte Bergfahrt
 23:00 Letzte Talfahrt
 Abfahrten jeweils x.15, x.45
-Offen
+Geschlossen – technische Gründe
 BARRIEREFREI AUF CORVIGLIA UNTERWEGS
 Auch mobilitätseingeschränkte Gäste können das Bergpanorama auf Corviglia geniessen. Da die Zugänglichkeit je nach Anlage variiert, finden Sie in unserem Abschnitt zur barrierefreien Beförderung alle wichtigen Hinweise und Unterstützungsmöglichkeiten.
 Barrierefreiheit

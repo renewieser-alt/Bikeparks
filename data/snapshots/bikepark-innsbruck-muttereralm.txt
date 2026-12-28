@@ -10,7 +10,7 @@ Alle zulassen
 TMR Resorts
 Gopass E-Shop
 Preisliste
- 4 °C
+ 7 °C
 Webcam
 5 / 5
 Unterkunft
@@ -61,7 +61,7 @@ Bikes Länge
  Bag Jump 50 97 1597 1500
  The Naughty One 534 75 1430 1355
  The Crazy One 489 61 1431 1370
-aktualisiert: 27.12.2026 12:31
+aktualisiert: 28.12.2026 14:31
 Trails
 zu den Trails
 ROOKIE PARK
@@ -132,7 +132,7 @@ Alle zulassen
 TMR Resorts
 Gopass E-Shop
 Preisliste
- 4 °C
+ 7 °C
 Webcam
 5 / 5
 Unterkunft
@@ -162,31 +162,213 @@ Veranstaltungen
 Verleih
 Skischulen
 Winterpreise
-Offline
-Ticket Erw. Jug./Sen. Kind
-Tageskarte 57 46 38
-2-Tageskarte 111 89 73
-3-Tageskarte 166 133 110
-4-Tageskarte 217 174 143
-5-Tageskarte 257 206 170
-6-Tageskarte 308 247 204
-4 Stunden 50 40 33
-Berg- und Talfahrt 29 24 20
-Berg- oder Talfahrt 23 18 15
-Winter-Saisonkarte 420 340 280
+Erwachsene
+Erwachsene
+Kind
+Junior
+Senior
+ONLINE KAUFEN 
+Previous
+Next
+Montag
+28.12.
+Dienstag
+29.12.
+Mittwoch
+30.12.
+Donnerstag
+31.12.
+Freitag
+1.1.
+Samstag
+2.1.
+Sonntag
+3.1.
+Montag
+4.1.
+Dienstag
+5.1.
+Mittwoch
+6.1.
+Donnerstag
+7.1.
+Freitag
+8.1.
+Samstag
+9.1.
+Sonntag
+10.1.
+Montag
+11.1.
+Dienstag
+12.1.
+Mittwoch
+13.1.
+Donnerstag
+14.1.
+Freitag
+15.1.
+Samstag
+16.1.
+Sonntag
+17.1.
+Montag
+18.1.
+Dienstag
+19.1.
+Mittwoch
+20.1.
+Donnerstag
+21.1.
+Freitag
+22.1.
+Samstag
+23.1.
+Sonntag
+24.1.
+Montag
+25.1.
+Dienstag
+26.1.
+Mittwoch
+27.1.
+Donnerstag
+28.1.
+Freitag
+29.1.
+Samstag
+30.1.
+Sonntag
+31.1.
+Montag
+1.2.
+Dienstag
+2.2.
+Mittwoch
+3.2.
+Donnerstag
+4.2.
+Freitag
+5.2.
+Samstag
+6.2.
+Sonntag
+7.2.
+Montag
+8.2.
+Dienstag
+9.2.
+Mittwoch
+10.2.
+Donnerstag
+11.2.
+Freitag
+12.2.
+Samstag
+13.2.
+Sonntag
+14.2.
+Montag
+15.2.
+Dienstag
+16.2.
+Mittwoch
+17.2.
+Donnerstag
+18.2.
+Freitag
+19.2.
+Samstag
+20.2.
+Sonntag
+21.2.
+Montag
+22.2.
+Dienstag
+23.2.
+Mittwoch
+24.2.
+Donnerstag
+25.2.
+Freitag
+26.2.
+Samstag
+27.2.
+Sonntag
+28.2.
+Montag
+1.3.
+Dienstag
+2.3.
+Mittwoch
+3.3.
+Donnerstag
+4.3.
+Freitag
+5.3.
+Samstag
+6.3.
+Sonntag
+7.3.
+Montag
+8.3.
+Dienstag
+9.3.
+Mittwoch
+10.3.
+Donnerstag
+11.3.
+Freitag
+12.3.
+Samstag
+13.3.
+Sonntag
+14.3.
+Muttereralm
+KASSE
+Im Resort
+1-Tages-Skipass
+57€
+2-Tages-Skipass
+111€
+3-Tages-Skipass
+166€
+4-Tages-Skipass
+217€
+5-Tages-Skipass
+257€
+6-Tages-Skipass
+308€
+GOPASS TICKETS
+In the resort, payment by card only
+1-Tages-Skipass
+55€
+2-Tages-Skipass
+107€
+3-Tages-Skipass
+161€
+4-Tages-Skipass
+209€
+5-Tages-Skipass
+248€
+6-Tages-Skipass
+297€
+GOPASS E-SHOP
 Online
-Ticket Erw. Jug./Sen. Kind
-Tageskarte ab 29 ab 24 ab 20
-2-Tageskarte ab 57 ab 46 ab 38
-3-Tageskarte ab 85 ab 68 ab 56
-4-Tageskarte ab 111 ab 89 ab 73
-5-Tageskarte ab 131 ab 105 ab 87
-6-Tageskarte ab 157 ab 126 ab 104
-4 Stunden 40 32 27
-Berg- und Talfahrt 26 21 18
-Berg- oder Talfahrt 21 17 14
-Winter-Saisonkarte 390 320 260
-Mit „ab“ gekennzeichnete Onlinepreise sind Einstiegspreise.
+1-Tages-Skipass
+47€
+2-Tages-Skipass
+92€
+3-Tages-Skipass
+137€
+4-Tages-Skipass
+179€
+5-Tages-Skipass
+212€
+6-Tages-Skipass
+254€
+ONLINE KAUFEN
+Aktualisiert 2026-12-28 14:35:44
 Alterskategorien
 Kinder: Jahrgänge 2011–2020
 Jugend: Jahrgänge 2008–2010
@@ -238,7 +420,7 @@ Ab 26.12.: Familienrodelbahn geöffnet & Nockspitzbahn als Zubringer geöffnet.
 TMR Resorts
 Gopass E-Shop
 Preisliste
- 4 °C
+ 7 °C
 Webcam
 5 / 5
 Unterkunft
@@ -324,15 +506,6 @@ WEBDESIGN, PPC › NETSUCCESS.SK
 Ab 26.12.: Familienrodelbahn geöffnet & Nockspitzbahn als Zubringer geöffnet.
 
 ### https://www.muttereralm.at/bikepark/trails
-TMR Resorts
-Gopass E-Shop
-Preisliste
- 4 °C
-Webcam
-5 / 5
-Unterkunft
-Karte
-Folge uns
 Zustimmung
 Details
 Über Cookies
@@ -341,6 +514,15 @@ Wir verwenden Cookies, um Inhalte und Anzeigen zu personalisieren, Funktionen f�
 Ablehnen
 Anpassen
 Alle zulassen
+TMR Resorts
+Gopass E-Shop
+Preisliste
+ 7 °C
+Webcam
+5 / 5
+Unterkunft
+Karte
+Folge uns
 Muttereralm
 INFORMATIONEN 
 WINTER 
@@ -404,6 +586,15 @@ WEBDESIGN, PPC › NETSUCCESS.SK
 Ab 26.12.: Familienrodelbahn geöffnet & Nockspitzbahn als Zubringer geöffnet.
 
 ### https://www.muttereralm.at/bikepark/trails/the-shot-one-i-ii
+TMR Resorts
+Gopass E-Shop
+Preisliste
+ 7 °C
+Webcam
+5 / 5
+Unterkunft
+Karte
+Folge uns
 Zustimmung
 Details
 Über Cookies
@@ -412,15 +603,6 @@ Wir verwenden Cookies, um Inhalte und Anzeigen zu personalisieren, Funktionen f�
 Ablehnen
 Anpassen
 Alle zulassen
-TMR Resorts
-Gopass E-Shop
-Preisliste
- 4 °C
-Webcam
-5 / 5
-Unterkunft
-Karte
-Folge uns
 Muttereralm
 INFORMATIONEN 
 WINTER 

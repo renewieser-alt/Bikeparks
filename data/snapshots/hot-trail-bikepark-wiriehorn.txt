@@ -22,7 +22,6 @@ Anreise
 Karte & Übersicht
 Wetter & Livecams
 Aktuell
-Weihnachten am Wiriehorn
 Über uns
 Tickets & Betriebszeiten
 Gutschein
@@ -45,9 +44,6 @@ Tickets
 Betriebszeiten
 Webcams
 Anreise
-Erlebnis verschenken. Erlebnis gewinnen.
-Verschenk ein Erlebnis am Wiriehorn und gewinn mit etwas Glück selbst eins. Bis 24. Dezember verlosen wir sechs Erlebnisse, die Teilnahme ist gratis.
-Jetzt mitmachen
 Erlebniswelten
 Familien
 Gemeinsam Zeit verbringen, Neues entdecken und unvergessliche Momente erleben. Am Wiriehorn findet die ganze Familie passende Erlebnisse.
@@ -174,7 +170,6 @@ Anreise
 Karte & Übersicht
 Wetter & Livecams
 Aktuell
-Weihnachten am Wiriehorn
 Über uns
 Tickets & Betriebszeiten
 Gutschein
@@ -337,7 +332,6 @@ Anreise
 Karte & Übersicht
 Wetter & Livecams
 Aktuell
-Weihnachten am Wiriehorn
 Über uns
 Tickets & Betriebszeiten
 Gutschein
@@ -452,7 +446,6 @@ Anreise
 Karte & Übersicht
 Wetter & Livecams
 Aktuell
-Weihnachten am Wiriehorn
 Über uns
 Tickets & Betriebszeiten
 Gutschein
@@ -552,7 +545,6 @@ Anreise
 Karte & Übersicht
 Wetter & Livecams
 Aktuell
-Weihnachten am Wiriehorn
 Über uns
 Tickets & Betriebszeiten
 Gutschein
@@ -588,7 +580,9 @@ News
 Juhui, ab Do 24. Dezember täglich offen❄️
 Sesselbahn Riedli–Nüegg 8.30 bis 16.30 Uhr, Skilift Röschteschwend bis 16.00 Uhr. Über die Festtage bis 10. Januar fahren wir auch unter der Woche schon ab 8.30 Uhr, danach Montag bis Freitag ab 9.00 Uhr.
 Teilangebotsrabatt: 20 % auf Ski-Tageskarten und Stundenkarten für Erwachsene.
-Offen: Berghotel Nüegg, blaue Familienpiste Nr. 3 Schwarzenberg-Röschteschwend (perfekt für Familien), Figurenweg «Wiriespatz findet Freunde», zwei Schneeschuhtrails (unten noch wenig Schnee), Winterwanderweg via Entschwil (nicht präpariert, aber begehbar) und Abenteuerspielplatz auf eigene Verantwortung. Ab 25. Dezember auch die Schneebar Wiriehorn auf dem Schwarzenberg. Dort kannst du zudem ohne Lift in einer kleinen Schlittelarea in der Sonne schlitteln. Die langen Schlittelwege und der Doppelskilift öffnen, sobald genügend Schnee liegt.
+Offen: Berghotel Nüegg, blaue Familienpiste Nr. 3 Schwarzenberg-Röschteschwend (perfekt für Familien), Figurenweg «Wiriespatz findet Freunde», zwei Schneeschuhtrails (unten noch wenig Schnee), Winterwanderweg via Entschwil (nicht präpariert, aber begehbar) und Abenteuerspielplatz auf eigene Verantwortung. Auch die Schneebar Wiriehorn auf dem Schwarzenberg ist offen. Dort kannst du zudem ohne Lift in einer kleinen Schlittelarea in der Sonne schlitteln. Die langen Schlittelwege und der Doppelskilift öffnen, sobald genügend Schnee liegt.
+Après-Ski im Saloon bei der Talstation: Mo 28. bis Mi 30. Dezember ab 16.00 Uhr sowie Fr 1., 8. und 15. Januar ab 20.00 Uhr.
+Silvester im Berghotel Nüegg: feines Silvestermenü und Feier in den Bergen. Bergfahrt 18.30 bis 19.00 Uhr, Talfahrten 1.00 und 2.00 Uhr. Anmeldung 033 684 12 42 oder berghotel@wiriehorn.ch.
 Mietmaterial bei Stucki Sport an der Talstation. Wir freuen uns auf dich💙
 Saison / Betriebszeiten
 24.12.2026 - 10.01.2027: Weihnachtsferien (Hauptsaison)
@@ -603,9 +597,9 @@ Täglich, sofern es die Schneeverhältnisse erlauben.
 Wetter
 Temperatur
 Talstation Riedli (984 m.ü.M.)
-3 °C
+5 °C
 Bergstation Nüegg (1418 m.ü.M.)
-0 °C
+2 °C
 Schnee / Lawinengefahr
 Schnee
 Schneehöhe
@@ -626,7 +620,7 @@ Tubelfärrich (1725 m.ü.M.)
 Lawinengefahr
 Wiriehorn
 mässige Lawinengefahr
-Gefahrenstufe "mässig" (2) an allen Expositionen unter 2400m.
+Gefahrenstufe "mässig" (2=) an allen Expositionen über 2000m.
 Anlagen (3/5 offen)
 A • Wiriehorn: Riedli–Nüegg
 B • Skilift Skischule (beim Ferienzentrum)
@@ -667,7 +661,7 @@ Pistenzustand
 fahrbar
 Bemerkungen
 Nur kleine Schlittelarea beim Schwarzenberg geöffnet (ohne Liftunterstützung)
-Gastronomie (3/5 offen)
+Gastronomie (4/5 offen)
 Saloon
 Schneebar Wiriehorn
 Restaurant Riedli
@@ -694,7 +688,7 @@ offen
 in Vorbereitung
 geschlossen
 keine Meldung
-Letzte Änderung: 27.12.2026 12:30 Uhr
+Letzte Änderung: 28.12.2026 14:45 Uhr
 Pistenplan
 Preise Sommer
 Bergbahn
