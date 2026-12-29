@@ -3,7 +3,7 @@
    Die Namen beginnen mit «skikarte-», weil sich alle Apps unter derselben Adresse den Speicher teilen. */
 export const APP='skikarte-app',DATEN='skikarte-daten',KARTE='skikarte-karte';
 /* Alles, was die Seite zum Starten braucht. Neue Dateien hier ergänzen (ein Test vergleicht mit index.html). */
-export const HUELLE=['./','lage.js','offline.js','karte-worker.js','icon.png','../vendor/maplibre/maplibre-gl.css','../vendor/maplibre/maplibre-gl.mjs','../vendor/maplibre/maplibre-gl-worker.mjs'];
+export const HUELLE=['./','lage.js','offline.js','verlauf.js','karte-worker.js','icon.png','../vendor/maplibre/maplibre-gl.css','../vendor/maplibre/maplibre-gl.mjs','../vendor/maplibre/maplibre-gl-worker.mjs'];
 const MAX_KACHELN=600; // rund 40 MB, OpenFreeMap erlaubt für Offline-Karten 3000 Kacheln und 50 MB
 
 const oeffne=async name=>{try{return await caches.open(name)}catch{return null}};
@@ -48,3 +48,11 @@ export async function raeumeAuf(max=MAX_KACHELN){
 
 /** Gespeichertes Wetter auf die angezeigten Tage legen: Position jedes Tages in der Prognose, fehlende Tage am Ende fallen weg */
 export const wetterTage=(time,tage)=>{const P=[];for(const t of tage){const i=time.indexOf(t);if(i<0)break;P.push(i)}return P};
+
+/** Hinweis, wenn das Wetter fehlt oder alt ist, sonst ''. `von` = Text zum Alter einer veralteten Prognose, `fehlt` = keine Prognose für den gewählten Tag.
+    Ohne Netz steht die Ursache schon im Kopf, darum ist dann nicht vom Wetterdienst die Rede. */
+export function wetterHinweis({fehler,offline,von,fehlt}){
+  if(!fehler||!von&&!fehlt)return'';
+  if(offline)return fehlt?'Keine Wetterprognose gespeichert, auch Windwarnungen fehlen.':`Wetterprognose vom ${von}.`;
+  return'Wetterdienst antwortet nicht. '+(fehlt?'Wetter und Windwarnungen fehlen.':`Prognose vom ${von}.`);
+}
