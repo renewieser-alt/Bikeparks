@@ -101,7 +101,7 @@ footer{font-size:12.5px;color:var(--mut);padding:8px 4px 20px}
   <nav><button id="nav-karte">Karte</button><button id="nav-liste">Liste</button></nav>
 </div>
 <script type="module">
-import{lage,datum,meldungAlt,standAlt}from'./lage.js';
+import{lage,datum,meldungAlt,pistenplan,standAlt}from'./lage.js';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const zahl=(x,d=0)=>x.toLocaleString('de-CH',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -210,7 +210,7 @@ function details(g){
   <dt>Kinder</dt><dd><b>${{top:'Sehr geeignet',gut:'Gut geeignet',mittel:'Teilweise geeignet',unbekannt:'Keine Bewertung gefunden'}[k.stufe]}</b>${k.text?`<div>${esc(k.text)}</div>`:''}${plus.length?`<div class="small">${plus.map(esc).join(' · ')}</div>`:''}
   ${n?`<div class="balken" aria-hidden="true"><i style="--n:${n[0]};background:#2f7fd0"></i><i style="--n:${n[1]};background:#cf3f3a"></i><i style="--n:${n[2]};background:#4a4f57"></i></div><div class="small">${Math.round(n[0]/summe*100)} % leicht (${geld(n[0])} km), ${geld(n[1])} km mittel, ${geld(n[2])} km schwer</div>`:''}</dd>
   ${g.hinweis?`<dt>Hinweis</dt><dd>${esc(g.hinweis)}</dd>`:''}</dl>
-  <div class="acts"><a class="btn pri" href="https://www.google.com/maps/dir/?api=1&destination=${g.lat},${g.lon}" target="_blank" rel="noopener">Route</a>${g.web?`<a class="btn" href="${esc(g.web)}" target="_blank" rel="noopener">Website</a>`:''}<a class="btn" href="${bericht}" target="_blank" rel="noopener">Schneebericht</a></div>`;
+  <div class="acts"><a class="btn pri" href="https://www.google.com/maps/dir/?api=1&destination=${g.lat},${g.lon}" target="_blank" rel="noopener">Route</a>${pistenplan(g)?`<a class="btn" href="${esc(pistenplan(g))}" target="_blank" rel="noopener">Pistenplan</a>`:''}${g.web?`<a class="btn" href="${esc(g.web)}" target="_blank" rel="noopener">Website</a>`:''}<a class="btn" href="${bericht}" target="_blank" rel="noopener">Schneebericht</a></div>`;
 }
 /* Offenes Detailblatt mit neuen Werten füllen, ohne Grösse, Leseposition und Fokus zu verändern */
 function auffrischen(){

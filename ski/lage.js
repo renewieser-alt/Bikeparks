@@ -31,3 +31,5 @@ export function lage(s,heute,tag=heute){
   const teil=s.km?s.km_offen/s.km:s.lifte?s.lifte_offen/s.lifte:0;
   return teil>=.6?mit('voll','Grösstenteils offen'):mit('teil','Teilweise offen');
 }
+/* Link zum Pistenplan: von Hand gepflegt (gebiete.json) vor automatisch gelesen (status.json) */
+export const pistenplan=g=>g.plan||g.s.plan||null;

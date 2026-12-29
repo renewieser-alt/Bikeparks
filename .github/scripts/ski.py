@@ -4,6 +4,7 @@ Quellen je Gebiet stehen in ski/data/gebiete.json unter "quellen", die erste mit
   ms:<id>    Schneebericht von Schweiz Tourismus (snow.myswitzerland.com)
   sh:<slug>  schneehoehen.de
 Steht bei einem Gebiet "km_web", kommen die Pisten-km von dessen eigener Website, sofern sie lesbar sind.
+Der Link zum Pistenplan ("plan") kommt ebenfalls von Schweiz Tourismus.
 Fällt eine Abfrage aus oder fehlen auf der Seite die erwarteten Felder, bleiben die letzten Werte stehen und "fehler"
 sagt warum. Scheitert eine Quelle bei mehr als der Hälfte der Abfragen, steht sie in "gestoert" und das Skript endet
 nach dem Schreiben mit Fehler.
@@ -109,6 +110,15 @@ def lies_ms(s):
         "gemeldet": iso(m and m[1], "%d.%m.%Y, %H:%M")}
 
 
+def lies_plan(seite):
+    """Link hinter dem Knopf 'Pistenplan' bei Schweiz Tourismus: Karte des Gebiets oder Bild des Plans"""
+    for a in re.findall(r"<a\b.*?</a>", seite, flags=re.S):
+        url = re.search(r'href="https?://([^"]+)"', a)
+        if url and 'data-picto="pistenplan"' in a:
+            return "https://" + html.unescape(url[1])
+    return None
+
+
 def lies_sh(s):
     if "|Schneelage " not in s:
         raise ValueError("Seite nicht erkannt")
@@ -150,11 +160,14 @@ def betriebsschluss(d):
 
 def pruefe(gebiet, alt):
     jetzt = datetime.now(ZEIT).isoformat(timespec="minutes")
-    rest, fehler = {}, []
+    rest, fehler = {"plan": alt["plan"]} if "plan" in alt else {}, []      # Link zum Pistenplan gilt, bis ein neuer kommt
     for q in gebiet["quellen"]:
         art, key = q.split(":", 1)
         try:
-            d = {"ms": lies_ms, "sh": lies_sh}[art](text(laden(URL[art] + key)))
+            seite = laden(URL[art] + key)
+            d = {"ms": lies_ms, "sh": lies_sh}[art](text(seite))
+            if art == "ms":
+                d["plan"] = lies_plan(seite)
         except Exception as e:              # auch Unerwartetes darf nur dieses Gebiet treffen, nicht den ganzen Lauf
             fehler.append(f"{q}: {e}")
             BILANZ.append((art, False))
