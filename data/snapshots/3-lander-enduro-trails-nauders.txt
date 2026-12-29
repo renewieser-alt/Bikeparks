@@ -20,8 +20,8 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-3 C°
-stark bewölkt, noch einige Schneeflocken
+4 C°
+überwiegend sonnig, einige Wolken
 130
 60
 Neuschnee
@@ -98,20 +98,14 @@ Kaunertal
 26.12.2026 - 30.12.2026
 Luftgewehrschießen
 Sportschießanlage im Quellalpin Kaunertal
-Kaunertal
-22.12.2026 - 23.03.2027
-Langlauf Schnupperkurs - Klassisch
-Jeden Dienstag
 22.12.2026 - 23.03.2027
 Fackelwanderung
 Jeden Dienstag
+Kaunertal
+23.12.2026 - 31.03.2027
+Hochalpine Schneeschuhwanderung
+Jeden Mittwoch
 ALLE VERANSTALTUNGEN VOR ORT
-Top Event
-Do. 31.Dez.2026 - 17:30
-Bergsilvester
-AUF DER LÄRCHENALM
-LEIDER BEREITS AUSGEBUCHT Genießen Sie im urigen Ambiente der Lärchenalm ein traditionelles Silvester Menü mit Live Musik, Feuerwerk und anschließendem Silvesterrodeln.
-ZUM EVENT
 Top Event
 Do. 31.Dez.2026 - 21:00
 Silvesterparty
@@ -135,6 +129,12 @@ Sa. 16.Jan.2027 - So. 17.Jan.2027
 Freeridetestival Nauders
 EIN EINZIGARTIGES TERRAIN FÜR POWDER-LIEBHABER, DIE ABSEITS DER PISTE UNTERWEGS SEIN WOLLEN.
 Erlebe zwei Tage voller Powder, Freeride-Action und neuestem Equipment beim FreerideTestival in Nauders am Reschenpass.
+ZUM EVENT
+Top Event
+Sa. 23.Jan.2027 - Sa. 27.Feb.2027
+Ski & Snowboard Austria Snowpark Days
+NACHWUCHS FREESTYLE
+Ski Austria bietet in diesem Jahr wieder eine österreichweite „Coaching Tour“ in den besten Snowparks des Landes.
 ZUM EVENT
 ALLE TOP-EVENTS ANZEIGEN
 Events & Veranstaltungen
@@ -260,8 +260,8 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-3 C°
-stark bewölkt, noch einige Schneeflocken
+4 C°
+überwiegend sonnig, einige Wolken
 130
 60
 Neuschnee
@@ -406,8 +406,8 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-3 C°
-stark bewölkt, noch einige Schneeflocken
+4 C°
+überwiegend sonnig, einige Wolken
 130
 60
 Neuschnee
@@ -576,8 +576,8 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-3 C°
-stark bewölkt, noch einige Schneeflocken
+4 C°
+überwiegend sonnig, einige Wolken
 130
 60
 Neuschnee
@@ -788,8 +788,8 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-3 C°
-stark bewölkt, noch einige Schneeflocken
+4 C°
+überwiegend sonnig, einige Wolken
 130
 60
 Neuschnee

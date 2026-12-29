@@ -124,11 +124,11 @@ Skip to content
 summer
 winter
 Today
-5° 2°
-Tuesday
 4° 0°
 Wednesday
-5° 2°
+4° 1°
+Thursday
+2° -3°
 WEBCAM
 WEATHER
 CONTACT
@@ -188,8 +188,8 @@ Youtube
 #Lac_Blanc
 Partners
 Discover the partners of the Lac Blanc resort tourist office.
-Heitzmann Alphonse and son
-In the heart of the Alsace Wine Route, discover this family estate in Ammerschwihr. Taste their crémants and Grands Crus in our period cellar, a place for sharing and authenticity.
+Domaine des constellations
+Six appartments with private terraces designed with you in mind. Nordic baths, wellness and multi-activity area
 LEARN MORE
 Lac Blanc Station Tourist Office
 - Vosges Massif

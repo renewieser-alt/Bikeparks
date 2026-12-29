@@ -13,6 +13,7 @@ Ablehnen
 Hauptinhalt
 sr.skip-to.table-of-contents
 Hauptnavigation
+Aktuelle Info, 29.12.2026, 14.00 Uhr: Vereinzelte Parkplätze sind wieder verfügbar. Aber der Flumserberg ist immer noch stark ausgelastet. 
 INFORMATIONEN
 HEADER.MENU.SR-ONLY.CURRENT
 Toggle sub menu
@@ -43,12 +44,12 @@ BikerTransport-Tageskarten
 Saisonkarte inklusive BikerTransport
 16/17
 Betriebs­zeiten
-2 °C
+0 °C
 Webcams
 Karte
 16/17
 Betriebs­zeiten
-2 °C
+0 °C
 Webcams
 Karte
 ÖFFNUNGSZEITEN UND TARIFE
@@ -182,6 +183,7 @@ Ablehnen
 Hauptinhalt
 sr.skip-to.table-of-contents
 Hauptnavigation
+Aktuelle Info, 29.12.2026, 14.00 Uhr: Vereinzelte Parkplätze sind wieder verfügbar. Aber der Flumserberg ist immer noch stark ausgelastet. 
 INFORMATIONEN
 HEADER.MENU.SR-ONLY.CURRENT
 Toggle sub menu
@@ -195,17 +197,17 @@ DE
 TICKETS
 Table Of Content
 Alle offenen Anlagen auf einen Blick
-Montag, 28. Dezember 2026
+Dienstag, 29. Dezember 2026
 Aktuell geöffnete Anlagen
 Noch mehr Informationen zum Flumserberg
 16/17
 Betriebs­zeiten
-2 °C
+0 °C
 Webcams
 Karte
 16/17
 Betriebs­zeiten
-2 °C
+0 °C
 Webcams
 Karte
 Geöffnete Anlagen am Flumserberg
@@ -219,14 +221,14 @@ Welche Bahnen, Pisten, Snowparks, Langlaufloipen, Schlittelbahnen und Winterwand
 Anmelden für «Flumserberg heute» – Wintersportbericht 
 WINTERSPORTBERICHT
 WINTERBERICHT VOM
-Montag, 28. Dezember 2026
+Dienstag, 29. Dezember 2026
 Maschgenkamm
 Tannenboden
 Schneehöhe:
 75 cm
-40 cm
+38 cm
 Neuschnee:
-5 cm
+0 cm
 0 cm
 Offene Anlagen
 16/17
@@ -249,7 +251,7 @@ präp. Loipenkilometer 20/20
 Snowparks
 offene Snowparks 3/3
 Restaurant
-offene Restaurants 22/26
+offene Restaurants 21/26
 Bar
 offene Bars 6/11
 INTERSPORT Network Flumserberg
@@ -315,6 +317,7 @@ Ablehnen
 Hauptinhalt
 sr.skip-to.table-of-contents
 Hauptnavigation
+Aktuelle Info, 29.12.2026, 14.00 Uhr: Vereinzelte Parkplätze sind wieder verfügbar. Aber der Flumserberg ist immer noch stark ausgelastet. 
 INFORMATIONEN
 HEADER.MENU.SR-ONLY.CURRENT
 Toggle sub menu
@@ -340,12 +343,12 @@ Heidiland Infostelle Flumserberg
 Fahrplanperiode 2027
 16/17
 Betriebs­zeiten
-2 °C
+0 °C
 Webcams
 Karte
 16/17
 Betriebs­zeiten
-2 °C
+0 °C
 Webcams
 Karte
 Betriebszeiten
@@ -456,6 +459,7 @@ Ablehnen
 Hauptinhalt
 sr.skip-to.table-of-contents
 Hauptnavigation
+Aktuelle Info, 29.12.2026, 14.00 Uhr: Vereinzelte Parkplätze sind wieder verfügbar. Aber der Flumserberg ist immer noch stark ausgelastet. 
 INFORMATIONEN
 HEADER.MENU.SR-ONLY.CURRENT
 Toggle sub menu
@@ -474,12 +478,12 @@ Jahreskarte
 Wintertickets
 16/17
 Betriebs­zeiten
-2 °C
+0 °C
 Webcams
 Karte
 16/17
 Betriebs­zeiten
-2 °C
+0 °C
 Webcams
 Karte
 Tarife & Tickets
