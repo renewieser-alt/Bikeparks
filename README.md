@@ -38,6 +38,7 @@ Adresse: https://renewieser-alt.github.io/Bikeparks/ski/
 - `preis.mofr` / `preis.sasu` = optionale Preise nur für Montag bis Freitag bzw. Samstag/Sonntag. Sie überschreiben den Grundpreis am passenden Tag.
 - Sonne, Wind und Neuschnee für heute plus 3 Tage lädt der Browser direkt von Open-Meteo (ohne Key, 3 h im Browser zwischengespeichert). Der Wind ist die stärkste Böe von 8 bis 17 Uhr aus den Stundenwerten, angezeigt ab 50 km/h.
 - Tagesstatus (`ski/lage.js`): Eine heutige Meldung mit offenen Liften geht den Saisondaten vor. Meldet ein Gebiet zwischen 16 und 8 Uhr 0 Lifte bei offenen Pisten (z.B. Laax nach Betriebsschluss), behält `ski.py` die Lifte der letzten Tagesmeldung. Ab 18 h ohne neuen Stand warnt der Kopf.
+- **Offline**: Nach einmaligem Öffnen mit Netz startet die Seite auch ohne (`ski/sw.js`, `ski/offline.js`). Mit Netz gelten immer die frischen Daten, der Speicher ist nur die Reserve, der Kopf zeigt dann «Offline, Stand …». Vom Kartenhintergrund bleiben nur angeschaute Ausschnitte (max. 600 Kacheln, OpenFreeMap erlaubt offline 3000 und 50 MB je Download). Neue Dateien der Seite in `HUELLE` in `offline.js` ergänzen. Gilt nur für `ski/`, die anderen Apps bleiben unberührt.
 - Knopf **Pistenplan**: `plan` in `gebiete.json` (von Hand) geht vor, sonst gilt `plan` in `status.json`, das `ski.py` bei Schweiz Tourismus mitliest. Fehlen beide, gibt es keinen Knopf. Die App verlinkt nur und zeigt keine Pläne an (Urheberrecht).
 - Preise und die `plan`-Links von Hand vor jeder Saison prüfen, vor allem PDF-Adressen mit Saison im Namen (Damüls).
 

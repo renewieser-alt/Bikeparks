@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="../vendor/maplibre/maplibre-gl.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet" crossorigin>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#eef3f7,#0f161c);--card:light-dark(#fff,#18222b);--ink:light-dark(#15222d,#e9f0f5);--mut:light-dark(#566775,#9aabb8);
 --line:light-dark(#d5e0e8,#2b3944);--acc:light-dark(#14507f,#8cc4ef);--kopf:#14507f;--soft:light-dark(#e1edf6,#1c3344);--voll:#1b8a5a;--teil:#d99a00;--zu:#c2453d;--leer:#8391a0;--warn:light-dark(#b23c0e,#ffa270);--nav:60px}
@@ -102,12 +102,14 @@ footer{font-size:12.5px;color:var(--mut);padding:8px 4px 20px}
 </div>
 <script type="module">
 import{lage,datum,meldungAlt,pistenplan,standAlt}from'./lage.js';
+import{kachel,ladeDaten,raeumeAuf,wetterTage}from'./offline.js';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const zahl=(x,d=0)=>x.toLocaleString('de-CH',{minimumFractionDigits:d,maximumFractionDigits:d});
 const geld=x=>zahl(x,Number.isInteger(x)?0:2);
 const zeit=s=>datum(s)+(s.length>10?', '+s.slice(11,16):'');
 const heute=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'});
+const ortszeit=ms=>new Date(ms).toLocaleString('sv-SE',{timeZone:'Europe/Zurich'});
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('ski_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('ski_'+k,JSON.stringify(v))}catch{}}};
 const FARBE={voll:'#1b8a5a',teil:'#d99a00',zu:'#c2453d',leer:'#8391a0'};
 const KINDER={top:'Kinder top',gut:'Kinder gut',mittel:'Kinder mittel',unbekannt:''};
@@ -116,14 +118,14 @@ const BOE_WARN=60; // km/h, ab hier Hinweis auf mögliche Liftausfälle (Schätz
 let kmMin=+store.get('kmmin',0)||0;
 const filter=new Set(store.get('f',[])),fav=new Set(store.get('fav',[]));
 let G=[],FX=1,map=null,gewaehlt=null;
-const lade=f=>fetch(`data/${f}.json`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
-let geladen=Date.now(),[daten,status]=await Promise.all(['gebiete','status'].map(lade)).catch(e=>{$('#sub').textContent='Daten konnten nicht geladen werden. Bitte neu laden.';throw e});
+navigator.serviceWorker?.register('sw.js',{type:'module',updateViaCache:'none'}).catch(e=>console.warn('Offline-Speicher',e));
+let geladen=Date.now(),[{json:daten},{json:status,offline}]=await Promise.all(['gebiete','status'].map(f=>ladeDaten(f,3000))).catch(e=>{$('#sub').textContent='Daten konnten nicht geladen werden. Bitte neu laden.';throw e});
 FX=daten.eur_chf;
 
 /* Tage: heute + 3. Wetter von Open-Meteo, Preise je nach Wochentag (mofr/sasu überschreiben den Grundpreis) */
 const TAGE=[0,1,2,3].map(i=>{const d=new Date(heute+'T12:00:00');d.setDate(d.getDate()+i);const w=d.getDay();
   return{i,iso:d.toLocaleDateString('sv-SE'),we:w===0||w===6,kurz:i===0?'Heute':d.toLocaleDateString('de-CH',{weekday:'short'}).replace('.',''),dat:`${d.getDate()}.${d.getMonth()+1}.`}});
-let T=0,W={},WT={},HOEHE={};
+let T=0,W={},WT={},HOEHE={},wetterVon=0;
 function preisTag(p,we){const o=we?p.sasu:p.mofr;if(!o)return p;const q={...p,...o};if(o.erw!=null&&o.fam==null)delete q.fam;if(!('art' in o))delete q.art;return q}
 function rechne(){for(const g of G){g.l=lage(g.s,heute,TAGE[T].iso);const p=preisTag(g.preis,TAGE[T].we),f=p.cur==='EUR'?FX:1;g.pt=p;g.fam=Math.round((p.fam??2*p.erw+p.k6+p.k9)*f)}}
 G=daten.gebiete.map(g=>{const s=status.gebiete[g.id]||{};return{...g,s}});rechne();
@@ -146,11 +148,14 @@ async function wetter(){
     '&daily=weather_code,sunshine_duration,temperature_2m_max,snowfall_sum&hourly=wind_gusts_10m&forecast_days=4&timezone=Europe%2FZurich';
   const key='wetter3',alt=store.get(key,null);
   let r=alt&&Date.now()-alt.t<3*3600e3&&alt.tag===heute&&alt.n===P.length?alt.r:null;
-  if(!r){r=await fetch(u).then(x=>x.ok?x.json():null).catch(()=>null);if(r&&!Array.isArray(r))r=[r];if(Array.isArray(r)){r=r.map(boenTag);store.set(key,{t:Date.now(),tag:heute,n:P.length,r})}}
+  wetterVon=r?alt.t:Date.now();
+  if(!r){r=await fetch(u,{signal:AbortSignal.timeout(15e3)}).then(x=>x.ok?x.json():null).catch(()=>null);if(r&&!Array.isArray(r))r=[r];if(Array.isArray(r)){r=r.map(boenTag);store.set(key,{t:Date.now(),tag:heute,n:P.length,r})}}
+  if(!Array.isArray(r)&&alt?.n===P.length){r=alt.r;wetterVon=alt.t}      // ohne Netz die letzte Prognose, auch von gestern
   if(!Array.isArray(r))return;
+  W={};WT={};
   const T2={};
-  P.forEach(([id,art],i)=>{const d=r[i]?.daily;if(!d)return;if(art==='tal')HOEHE[id]=r[i].elevation;(T2[id]??={})[art]=d.time.map((_,k)=>({code:d.weather_code[k],sonne:Math.round((d.sunshine_duration[k]||0)/360)/10,boe:Math.round(d.boe[k]||0),tmax:Math.round(d.temperature_2m_max[k]),schnee:Math.round(d.snowfall_sum[k]||0)}))});
-  for(const[id,x]of Object.entries(T2)){W[id]=x.berg||x.tal;if(x.berg&&x.tal)WT[id]=x.tal}
+  P.forEach(([id,art],i)=>{const d=r[i]?.daily;if(!d)return;if(art==='tal')HOEHE[id]=r[i].elevation;(T2[id]??={})[art]=wetterTage(d.time,TAGE.map(t=>t.iso)).map(k=>({code:d.weather_code[k],sonne:Math.round((d.sunshine_duration[k]||0)/360)/10,boe:Math.round(d.boe[k]||0),tmax:Math.round(d.temperature_2m_max[k]),schnee:Math.round(d.snowfall_sum[k]||0)}))});
+  for(const[id,x]of Object.entries(T2)){if(!(x.berg||x.tal).length)continue;W[id]=x.berg||x.tal;if(x.berg&&x.tal)WT[id]=x.tal}
   zeichne();auffrischen();
 }
 function tageLeiste(){$('#tage').innerHTML=TAGE.map(t=>`<button class="tag${t.i>=2?' tend':''}" data-t="${t.i}" aria-pressed="${t.i===T}"${t.i>=2?' title="Tendenz"':''}>${t.kurz}${t.i?`<span class="dm"> ${t.dat.replace(/\d+\.$/,'')}</span>`:''}<small>${t.i?`<i>${t.dat} </i>`:''}${t.i>=2?'Tendenz':''}</small></button>`).join('')}
@@ -180,7 +185,8 @@ function zeichne(){
   const wert={km:g=>g.fahrt,preis:g=>g.fam,pisten:g=>-(frisch(g)?g.s.km_offen??-1:-2),schnee:g=>-(frisch(g)?g.s.berg??-1:-2)}[sort];
   L.sort((a,b)=>wert(a)-wert(b)||a.fahrt-b.fahrt);
   const alt=standAlt(status.stand,Date.now());
-  $('#sub').textContent=`${L.length} von ${G.length} Gebieten · ${alt?'Pisten veraltet, Stand':'Pisten: Stand'} ${zeit(status.stand)}`;$('#sub').classList.toggle('alt',alt);
+  const n=`${L.length} von ${G.length} Gebieten`;
+  $('#sub').textContent=offline?`Offline, Stand ${status.stand.startsWith(heute)?status.stand.slice(11,16):zeit(status.stand)} · ${n}`:`${n} · ${alt?'Pisten veraltet, Stand':'Pisten: Stand'} ${zeit(status.stand)}`;$('#sub').classList.toggle('alt',alt||offline);
   const tag=TAGE[T];$('#tagtext').textContent=T?`${tag.kurz} ${tag.dat}: Pisten laut letzter Meldung${T>=2?', Wetter nur Tendenz':''}`:`Heute, ${tag.dat}`;
   $('#zeilen').innerHTML=L.map(zeile).join('')||'<div class="leer">Kein Gebiet passt zu diesen Filtern.</div>';
   tageLeiste();
@@ -205,7 +211,7 @@ function details(g){
   ${sturm(g)?`<div class="wind" style="margin:0 0 10px">⚠️ ${T?TAGE[T].kurz+' '+TAGE[T].dat:'Heute'} Böen bis ${wtag(g).boe} km/h, Lifte könnten stillstehen<div class="small" style="font-weight:400">Windprognose, keine Meldung des Gebiets. ${pruefen()}.</div></div>`:''}
   ${da?`<div class="werte"><div><b>${s.berg==null?'–':s.berg+' cm'}</b><span>Schnee oben${s.tal!=null?`, unten ${s.tal}`:''}</span></div><div><b>${paar(s.lifte_offen,s.lifte)}</b><span>Lifte offen</span></div><div><b>${paar(s.km_offen,s.km)}</b><span>Pisten-km offen</span></div></div>
   <div class="small" style="margin-top:6px">${s.neu?`Neuschnee ${s.neu} cm. `:''}Gemeldet ${s.gemeldet?zeit(s.gemeldet):'ohne Datum'}, ${q==='ms'?'Schweiz Tourismus':'schneehoehen.de'}.${T?` Für ${TAGE[T].kurz} ${TAGE[T].dat} gibt es noch keine Meldung.`:''}${s.km_quelle==='web'?' Pisten-km von der Website des Gebiets.':''}${s.fehler?' Letzte Abfrage gescheitert, Werte können veraltet sein.':''}</div>`:'<div class="small">Das Gebiet meldet zurzeit keine Schnee- und Liftdaten. Vor der Fahrt anrufen oder auf der Website nachsehen.</div>'}
-  ${W[g.id]?`${g.berg&&WT[g.id]?`<div class="small" style="margin-top:10px"><b>Am Berg</b>, ${zahl(g.berg.ele)} m ü. M.</div>`:''}<div class="wetter">${W[g.id].map((w,i)=>`<div class="${i===T?'an':''}">${TAGE[i].kurz}<b>${WICON(w.code)}</b>${zahl(w.sonne)} h Sonne<br>${w.tmax}°${w.schnee?` · ${w.schnee} cm Neuschnee`:''}${w.boe>=50?`<br><span${w.boe>=BOE_WARN?' class="wind"':''}>Böen<br>${w.boe} km/h</span>`:''}</div>`).join('')}</div>${WT[g.id]?`<div class="small" style="margin-top:8px"><b>Im Tal</b> (Ort)</div><div class="wetter tal">${WT[g.id].map((w,i)=>`<div class="${i===T?'an':''}">${WICON(w.code)} ${zahl(w.sonne)} h<br>${w.tmax}°</div>`).join('')}</div>`:''}<div class="small" style="margin-top:4px">Open-Meteo${g.berg?', Berg = Bergstation des höchsten Lifts':HOEHE[g.id]!=null?`, Wetter auf ${zahl(Math.round(HOEHE[g.id]/10)*10)} m Höhe`:''}. Böen = stärkste Windspitze von 8 bis 17 Uhr, ab 50 km/h angezeigt, ab ${BOE_WARN} km/h mit Warnung (Prognose, keine Meldung des Gebiets). Ab übermorgen nur Tendenz.</div>`:''}
+  ${W[g.id]?`${g.berg&&WT[g.id]?`<div class="small" style="margin-top:10px"><b>Am Berg</b>, ${zahl(g.berg.ele)} m ü. M.</div>`:''}<div class="wetter">${W[g.id].map((w,i)=>`<div class="${i===T?'an':''}">${TAGE[i].kurz}<b>${WICON(w.code)}</b>${zahl(w.sonne)} h Sonne<br>${w.tmax}°${w.schnee?` · ${w.schnee} cm Neuschnee`:''}${w.boe>=50?`<br><span${w.boe>=BOE_WARN?' class="wind"':''}>Böen<br>${w.boe} km/h</span>`:''}</div>`).join('')}</div>${WT[g.id]?`<div class="small" style="margin-top:8px"><b>Im Tal</b> (Ort)</div><div class="wetter tal">${WT[g.id].map((w,i)=>`<div class="${i===T?'an':''}">${WICON(w.code)} ${zahl(w.sonne)} h<br>${w.tmax}°</div>`).join('')}</div>`:''}<div class="small" style="margin-top:4px">${Date.now()-wetterVon>3*3600e3?`<b>Prognose vom ${zeit(ortszeit(wetterVon))}.</b> `:''}Open-Meteo${g.berg?', Berg = Bergstation des höchsten Lifts':HOEHE[g.id]!=null?`, Wetter auf ${zahl(Math.round(HOEHE[g.id]/10)*10)} m Höhe`:''}. Böen = stärkste Windspitze von 8 bis 17 Uhr, ab 50 km/h angezeigt, ab ${BOE_WARN} km/h mit Warnung (Prognose, keine Meldung des Gebiets). Ab übermorgen nur Tendenz.</div>`:''}
   <dl><dt>Familie</dt><dd><big>${art(g)}CHF ${g.fam}</big> <span class="small">pro Tag</span>${g.preis.mofr||g.preis.sasu?`<div class="small">Preis für ${TAGE[T].we?'Samstag/Sonntag':'Montag bis Freitag'} (${TAGE[T].kurz})</div>`:''}<div>${eur?'EUR':'CHF'}: Erwachsene ${geld(p.erw)}, ${kind}${p.fam?`. Familientarif ${geld(p.fam)}`:''}</div>${p.info?`<div class="small">${esc(p.info)}</div>`:''}<div class="small">Quelle: ${esc(p.quelle)}</div></dd>
   <dt>Kinder</dt><dd><b>${{top:'Sehr geeignet',gut:'Gut geeignet',mittel:'Teilweise geeignet',unbekannt:'Keine Bewertung gefunden'}[k.stufe]}</b>${k.text?`<div>${esc(k.text)}</div>`:''}${plus.length?`<div class="small">${plus.map(esc).join(' · ')}</div>`:''}
   ${n?`<div class="balken" aria-hidden="true"><i style="--n:${n[0]};background:#2f7fd0"></i><i style="--n:${n[1]};background:#cf3f3a"></i><i style="--n:${n[2]};background:#4a4f57"></i></div><div class="small">${Math.round(n[0]/summe*100)} % leicht (${geld(n[0])} km), ${geld(n[1])} km mittel, ${geld(n[2])} km schwer</div>`:''}</dd>
@@ -242,9 +248,13 @@ const geo=()=>({type:'FeatureCollection',features:G.filter(passt).map(g=>({type:
 function kreis(h,km){const P=[];for(let i=0;i<=120;i++){const w=i/60*Math.PI;P.push([h.lon+km/(111.32*Math.cos(h.lat*Math.PI/180))*Math.sin(w),h.lat+km/110.9*Math.cos(w)])}return{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:P}}}
 async function karte(){
   const ml=await import('../vendor/maplibre/maplibre-gl.mjs'),h=daten.home,om='openmaptiles';
+  /* Alles für den Kartenhintergrund läuft über den Offline-Speicher: angeschaute Ausschnitte bleiben ohne Netz sichtbar */
+  ml.setWorkerUrl(new URL('karte-worker.js',location.href).href);
+  ml.addProtocol('vorrat',async(p,ab)=>{const r=await kachel(p.url.slice(9),ab.signal);return{data:await(p.type==='json'?r.json():r.arrayBuffer())}});
   const text=(farbe)=>({'text-color':farbe,'text-halo-color':'#fff','text-halo-width':1.6});
   const name=['coalesce',['get','name:de'],['get','name']];
   const m=new ml.Map({container:'map',bounds:innerWidth<900?[[8.4,46.6],[10.0,47.62]]:[[7.7,46.42],[10.55,48.0]],minZoom:6,maxZoom:14,dragRotate:false,pitchWithRotate:false,attributionControl:{compact:true},
+   transformRequest:u=>u.startsWith('https://')?{url:'vorrat://'+u}:undefined,
    style:{version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
     sources:{[om]:{type:'vector',url:'https://tiles.openfreemap.org/planet'},
       hoehe:{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:11,attribution:'Höhen: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a>'},
@@ -289,14 +299,31 @@ $('#nav-karte').onclick=()=>ansicht('karte');$('#nav-liste').onclick=()=>ansicht
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#filter').hidden?schliesse():filterAuf(false)});
 $('#fuss').innerHTML=`Familie = 2 Erwachsene, 2 Kinder im Primarschulalter, günstigster gefundener Tarif. «ab» = dynamischer Mindestpreis, «ca.» = Beispielpreis. EUR zum Kurs ${daten.eur_chf.toString()}. Preise recherchiert am ${datum(daten.preise_stand)}. Schnee und Anlagen: Meldungen der Bergbahnen via <a href="https://snow.myswitzerland.com/schneebericht/">Schweiz Tourismus</a> und <a href="https://www.schneehoehen.de/">schneehoehen.de</a>, ohne Gewähr. Kinder: Familienbewertung von skiresort.com, sonst Anteil leichter Pisten, Kinderland und Label.`;
 ansicht('karte');zeichne();wetter();
-/* Zurück in der App: an einem neuen Tag neu laden, sonst nach 30 Minuten die Meldungen und bei Bedarf das Wetter erneuern */
-document.addEventListener('visibilitychange',async()=>{
+/* Status und Wetter erneuern. Kommt das Netz zurück, auch fehlende Kartenteile nachladen. */
+let laeuft=false;
+async function erneuern(){
+  if(laeuft)return;laeuft=true;
+  try{
+    const vorher=offline,neu=await ladeDaten('status');status=neu.json;offline=neu.offline;
+    if(!offline)geladen=Date.now();
+    for(const g of G)g.s=status.gebiete[g.id]||{};
+    rechne();zeichne();auffrischen();
+    if(!offline)wetter();
+    if(vorher&&!offline)map?['openmaptiles','hoehe'].forEach(q=>map.getSource(q)&&map.refreshTiles(q)):zeigeKarte();
+  }catch(e){console.warn('Status',e)}finally{laeuft=false}
+}
+/* Zurück in der App: an einem neuen Tag neu laden, sonst nach 30 Minuten oder nach einem Start ohne Netz erneuern */
+document.addEventListener('visibilitychange',()=>{
   if(document.hidden)return;
   if(new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Zurich'})!==heute)return location.reload();
-  if(Date.now()-geladen>30*6e4)try{status=await lade('status');geladen=Date.now();for(const g of G)g.s=status.gebiete[g.id]||{};rechne();wetter()}catch(e){console.warn('Status',e)}
   zeichne();auffrischen();
+  if(offline||Date.now()-geladen>30*6e4)erneuern();
 });
-karte().catch(()=>{ansicht('liste');$('#map').innerHTML='<p style="padding:90px 20px;color:#15222d">Die Karte konnte nicht geladen werden. Die Liste funktioniert trotzdem.</p>'});
+addEventListener('online',erneuern);
+const nachfassen=()=>{if(offline&&!document.hidden)erneuern()};
+setTimeout(nachfassen,3e3);setInterval(nachfassen,60e3);      // beim Start wird nur 3 s gewartet, darum gleich nochmals mit mehr Geduld
+const zeigeKarte=()=>karte().then(()=>$('#kartenfehler')?.remove()).catch(()=>{if($('#kartenfehler'))return;ansicht('liste');$('#map').insertAdjacentHTML('beforebegin','<p id="kartenfehler" style="padding:90px 20px;margin:0">Die Karte konnte nicht geladen werden. Die Liste funktioniert trotzdem.</p>')});
+zeigeKarte();raeumeAuf();
 </script>
 </body>
 </html>
