@@ -13,6 +13,7 @@ Ablehnen
 Hauptinhalt
 sr.skip-to.table-of-contents
 Hauptnavigation
+Aufgrund der prognostizierten Windverhältnisse empfehlen wir die Anreise an den Flumserberg über Flums. 
 INFORMATIONEN
 HEADER.MENU.SR-ONLY.CURRENT
 Toggle sub menu
@@ -41,14 +42,14 @@ Tageskarten
 Einzelfahrten
 BikerTransport-Tageskarten
 Saisonkarte inklusive BikerTransport
-16/17
+8/17
 Betriebs­zeiten
-3 °C
+0 °C
 Webcams
 Karte
-16/17
+8/17
 Betriebs­zeiten
-3 °C
+0 °C
 Webcams
 Karte
 ÖFFNUNGSZEITEN UND TARIFE
@@ -182,6 +183,7 @@ Ablehnen
 Hauptinhalt
 sr.skip-to.table-of-contents
 Hauptnavigation
+Aufgrund der prognostizierten Windverhältnisse empfehlen wir die Anreise an den Flumserberg über Flums. 
 INFORMATIONEN
 HEADER.MENU.SR-ONLY.CURRENT
 Toggle sub menu
@@ -195,17 +197,17 @@ DE
 TICKETS
 Table Of Content
 Alle offenen Anlagen auf einen Blick
-Mittwoch, 30. Dezember 2026
+Donnerstag, 31. Dezember 2026
 Aktuell geöffnete Anlagen
 Noch mehr Informationen zum Flumserberg
-16/17
+8/17
 Betriebs­zeiten
-3 °C
+0 °C
 Webcams
 Karte
-16/17
+8/17
 Betriebs­zeiten
-3 °C
+0 °C
 Webcams
 Karte
 Geöffnete Anlagen am Flumserberg
@@ -219,7 +221,7 @@ Welche Bahnen, Pisten, Snowparks, Langlaufloipen, Schlittelbahnen und Winterwand
 Anmelden für «Flumserberg heute» – Wintersportbericht 
 WINTERSPORTBERICHT
 WINTERBERICHT VOM
-Mittwoch, 30. Dezember 2026
+Donnerstag, 31. Dezember 2026
 Maschgenkamm
 Tannenboden
 Schneehöhe:
@@ -229,13 +231,13 @@ Neuschnee:
 0 cm
 0 cm
 Offene Anlagen
-16/17
+8/17
 Totale Pistenlänge
 62/65 km
 LIVE-INFO
 Aktuell geöffnete Anlagen
 Anlagen
-offene Anlagen 16/17
+offene Anlagen 8/17
 Pisten
 verfügbare Pistenkilometer 62/65
 Schlitteln
@@ -249,7 +251,7 @@ präp. Loipenkilometer 20/20
 Snowparks
 offene Snowparks 3/3
 Restaurant
-offene Restaurants 23/26
+offene Restaurants 22/26
 Bar
 offene Bars 6/11
 INTERSPORT Network Flumserberg
@@ -257,7 +259,7 @@ offene Filialen 3/3
 LVS Avalanche Training Center
 offenes LVS Avalanche Training Center 1/1
 Skitouren-Pisten
-offene Skitourenpisten 2/3
+offene Skitourenpisten 3/3
 Noch mehr Informationen zum Flumserberg
 ALLE ÖFFNUNGSZEITEN UND ERREICHBARKEITEN AUF EINEN BLICK
 Betriebszeiten
@@ -315,6 +317,7 @@ Ablehnen
 Hauptinhalt
 sr.skip-to.table-of-contents
 Hauptnavigation
+Aufgrund der prognostizierten Windverhältnisse empfehlen wir die Anreise an den Flumserberg über Flums. 
 INFORMATIONEN
 HEADER.MENU.SR-ONLY.CURRENT
 Toggle sub menu
@@ -338,14 +341,14 @@ Aktuelles
 Öffnungszeiten Kassen
 Heidiland Infostelle Flumserberg
 Fahrplanperiode 2027
-16/17
+8/17
 Betriebs­zeiten
-3 °C
+0 °C
 Webcams
 Karte
-16/17
+8/17
 Betriebs­zeiten
-3 °C
+0 °C
 Webcams
 Karte
 Betriebszeiten
@@ -456,6 +459,7 @@ Ablehnen
 Hauptinhalt
 sr.skip-to.table-of-contents
 Hauptnavigation
+Aufgrund der prognostizierten Windverhältnisse empfehlen wir die Anreise an den Flumserberg über Flums. 
 INFORMATIONEN
 HEADER.MENU.SR-ONLY.CURRENT
 Toggle sub menu
@@ -472,14 +476,14 @@ Die Preise am Flumserberg
 Webshop
 Jahreskarte
 Wintertickets
-16/17
+8/17
 Betriebs­zeiten
-3 °C
+0 °C
 Webcams
 Karte
-16/17
+8/17
 Betriebs­zeiten
-3 °C
+0 °C
 Webcams
 Karte
 Tarife & Tickets

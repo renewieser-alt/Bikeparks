@@ -120,11 +120,11 @@ Winter
 Cash desks
 LAAX Store
 Today
-Wednesday 30 December
+Thursday 31 December
 View live map
 Mountain railways
-30 open
-1 closed
+4 open
+12 closed
 Ticket offices
 3 open
 0 closed
@@ -133,8 +133,8 @@ Shops & rental
 Feeder Winter 2026/27
 View live map
 FlemX
-5 open
-0 closed
+1 open
+3 closed
 FlemX Flims - Foppa
 Open
 18 Dec 2026 – 29 Mar 2027
@@ -142,14 +142,11 @@ Daily
 08:30 – 16:30
 Descent
 16:30 – 16:45
-26 Dec – 30 Dec 2026
-Daily
-Night sledging
-18:00 – 21:00
 Show 3 more dates
 View on map
 FlemX Foppa - Startgels
-Open
+Opening soon
+· Downhill runs only
 18 Dec 2026 – 29 Mar 2027
 Daily
 08:45 – 16:15
@@ -157,7 +154,8 @@ Descent
 16:15 – 16:45
 View on map
 FlemX Startgels - Segnes
-Open
+Closed
+· strong wind
 18 Dec 2026 – 29 Mar 2027
 Daily
 08:45 – 16:15
@@ -165,7 +163,8 @@ Descent
 16:15 – 16:45
 View on map
 FlemX Segnes - Nagens Sura
-Open
+Closed
+· strong wind
 18 Dec 2026 – 29 Mar 2027
 Daily
 08:45 – 16:15
@@ -173,7 +172,8 @@ Descent
 16:15 – 16:30
 View on map
 FlemX Segnes - Cassons
-Open
+Closed
+· Closed on 31.12.2026 due to the weather forecast
 18 Dec 2026 – 29 Mar 2027
 Daily
 08:45 – 16:00
@@ -181,10 +181,11 @@ Descent
 16:00 – 16:30
 View on map
 Arena Express
-3 open
+0 open
 0 closed
 GB 8 Flims - Plaun (1.Sektion)
-Open
+Opening soon
+· Downhill rides only
 5 Dec 2026 – 29 Mar 2027
 Daily
 08:30 – 16:15
@@ -193,24 +194,27 @@ Descent
 Show 1 more date
 View on map
 GB 8 Plaun - Scansinas (2.Sektion)
-Open
+Opening soon
+· strong winds
 12 Dec 2026 – 29 Mar 2027
 Daily
 08:45 – 16:30
 Show 1 more date
 View on map
 GB 8 Scansinas - Nagens (3.Sektion)
-Open
+Opening soon
+· strong winds
 12 Dec 2026 – 29 Mar 2027
 Daily
 08:45 – 16:30
 Show 1 more date
 View on map
 Aerial cableway LAAX
-1 open
+0 open
 0 closed
 LSB 1 Laax Murschetg - Crap Sogn Gion
-Open
+Opening soon
+· strong wind
 5 Dec 2026 – 29 Mar 2027
 Daily
 08:30 – 16:15
@@ -219,10 +223,11 @@ Descent
 Show 2 more dates
 View on map
 12-seater gondola lift Laax - Curnius
-2 open
+0 open
 0 closed
 GB 12 Laax Murschetg - Larnags (1.Sektion)
-Open
+Opening soon
+· strong wind
 7 Dec 2026 – 29 Mar 2027
 Daily
 08:30 – 16:30
@@ -231,7 +236,8 @@ Descent
 Show 2 more dates
 View on map
 GB 12 Larnags - Curnius (2.Sektion)
-Open
+Opening soon
+· strong wind
 7 Dec 2026 – 29 Mar 2027
 Daily
 08:30 – 16:30
@@ -250,8 +256,8 @@ Daily
 Show 4 more dates
 View on map
 Other mountain railways
-18 open
-1 closed
+2 open
+9 closed
 Show all 19 other lifts
 * Subject to change
 All lifts are displayed live .

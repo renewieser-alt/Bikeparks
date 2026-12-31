@@ -28,12 +28,12 @@ Alle Erlebnisse anzeigen
 UNSERE EVENT-HIGHLIGHTS
 AUF CORVIGLIA & MUOTTAS MURAGL
 Wer das Oberengadin geniesst, dem wird einiges geboten: ob etwas höher oben auf unseren zwei Bergen oder etwas weiter unten in unseren Hotspots in Celerina. Um zu sehen, was, wann und wo genau auf Corviglia, auf Muottas Muragl oder im und rund ums ALL IN ONE HOTEL INN LODGE stattfindet, lohnt sich ein kurzer Blick in unseren Eventkalender – es steht für jeden Geschmack etwas Einmaliges auf dem Programm.
-Glühweinspaziergang Celerina
-Lunch & Dance
-Beats & Drinks an der Sternbar Marguns
 Silvester auf Muottas Muragl
 White Silvester
 Silvester Chesa Marguns
+Glühweinspaziergang Celerina
+Lunch & Dance
+Beats & Drinks an der Sternbar Marguns
 FIS Para Alpine Ski World Cup
 Berggeschich­ten bei Feuerschein
 Piz Nair Sunrise Winter
@@ -122,7 +122,7 @@ Pisten
 Highlights
 Winterwanderwege
 CORVIGLIA
-Anlagen 23/23
+Anlagen 13/23
 Offen
 Interaktive Karte
 – Corviglia
@@ -184,7 +184,7 @@ Winterfahrplan
 15:45 Letzte Bergfahrt
 16:30 Letzte Talfahrt
 Abfahrten jeweils x.00, x.15, x.30, x.45
-Offen
+Geschlossen – Witterung
 Celerina – Marguns
 Kabinenbahn
 Winterfahrplan
@@ -224,27 +224,27 @@ Randolins – Munt da San Murezzan
 Sesselbahn 6er
 Winterfahrplan
 04.12.26 – 04.04.27
-Offen
+Geschlossen – Witterung
 Alp Giop – Munt da San Murezzan
 Sesselbahn 4er
 Winterfahrplan
 04.12.26 – 04.04.27
-Offen
+Geschlossen – Witterung
 Salastrains
 Sesselbahn 4er
 Winterfahrplan
 28.11.26 – 04.04.27
-Offen
+Geschlossen – Witterung
 FIS
 Sesselbahn 6er
 Winterfahrplan
 28.11.26 – 04.04.27
-Offen
+Geschlossen – Witterung
 Zauberteppich Runzöl
 Zauberteppich
 Winterfahrplan
 28.11.26 – 04.04.27
-Offen
+Geschlossen – Witterung
 Sass Runzöl
 Schlepplift
 Winterfahrplan
@@ -259,7 +259,7 @@ Plateau Nair
 Sesselbahn 4er
 Winterfahrplan
 28.11.26 – 04.04.27
-Offen
+Geschlossen – Witterung
 Trais Fluors
 Sesselbahn 6er
 Winterfahrplan
@@ -269,7 +269,7 @@ Zauberteppich Marguns
 Zauberteppich
 Winterfahrplan
 28.11.26 – 04.04.27
-Offen
+Geschlossen – Witterung
 Glüna
 Sesselbahn 4er
 Winterfahrplan
@@ -279,12 +279,12 @@ Fuorcla Grischa
 Sesselbahn 3er
 Winterfahrplan
 19.12.26 – 04.04.27
-Offen
+Geschlossen – Witterung
 Lej da la Pêsch
 Sesselbahn 4er
 Winterfahrplan
 19.12.26 – 04.04.27
-Offen
+Geschlossen – Witterung
 Quartas
 Schlepplift
 Winterfahrplan
