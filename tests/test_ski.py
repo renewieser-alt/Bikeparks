@@ -95,6 +95,22 @@ class Anlaesse(unittest.TestCase):
         self.assertEqual([(a["von"], a.get("bis"), a.get("wann"), a["titel"]) for a in d],
                          [("2026-12-31", "2027-01-02", None, "Ski- und Test"), ("2027-01-05", None, "19.00 Uhr", "Ski- und Test")])
 
+    def test_pizol_mit_absage_und_ort(self):
+        eintrag = ('<div class="cpt-item" date-start="%s" date-end="%s" time-start="18:00"><a href="https://pizol.com/veranstaltungen/x/" title="x">'
+                   '<div class="cpt-info"><p><b>Datum</b></p><p>Furt </p></div><h3 class="cpt-title"><p>%s</p></h3></a></div>')
+        seite = eintrag % ("2027-01-01", "2027-01-01", "Abgesagt! Ski &#038; Rodeln") + eintrag % ("2027-01-09", "2027-01-10", "Test") + eintrag % ("2027-03-01", "2027-03-01", "Zu spät")
+        d = self.lies(ski.anlaesse_pizol, {"pizol": seite})
+        self.assertEqual(d[0], {"von": "2027-01-01", "titel": "Abgesagt! Ski & Rodeln", "wann": "18.00 Uhr, Furt", "link": "https://pizol.com/veranstaltungen/x/"})
+        self.assertEqual([(a["von"], a.get("bis")) for a in d], [("2027-01-01", None), ("2027-01-09", "2027-01-10")])
+
+    def test_malbun_ein_und_mehrtaegig(self):
+        zeile = ('<tr><td class="sw-event-table__date">%s</td><td class="sw-event-table__title">St&ouml;ckli</td>'
+                 '<td class="sw-event-table__optional sw-event-table__place">Täli</td><td class="sw-event-table__optional sw-event-table__time"> 07:00 – 20:00 </td></tr>')
+        seite = '<table class="sw-event-table">' + "".join(zeile % x for x in ("30.01.27", "20.–\u206021.01.27", "31.12.–02.01.27", "13.03.27"))
+        d = self.lies(ski.anlaesse_malbun, {"bergbahnen": seite})
+        self.assertEqual([(a["von"], a.get("bis")) for a in d], [("2027-01-30", None), ("2027-01-20", "2027-01-21")] + [("2026-12-31", "2027-01-02")])
+        self.assertEqual((d[0]["titel"], d[0]["wann"]), ("Stöckli", "07.00 bis 20.00 Uhr, Täli"))
+
     def test_umgebaute_seite_ist_ein_fehler_und_die_letzten_anlaesse_bleiben(self):
         alt = {"anlaesse": [{"von": "2027-01-01", "titel": "Fest"}]}
         for gid in ski.ANLAESSE:

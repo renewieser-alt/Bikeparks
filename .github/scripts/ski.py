@@ -217,7 +217,55 @@ def anlaesse_flumserberg(heute, bis):
     return out
 
 
-ANLAESSE = {"gruesch-danusa": anlaesse_gruesch, "flumserberg": anlaesse_flumserberg}
+def anlaesse_pizol(heute, bis):
+    """Alle Termine der Saison auf einer Seite, wiederkehrende je Datum, Absagen stehen im Titel."""
+    out, gefunden = [], False
+    for tag, link, info, titel in re.findall(r'<div class="cpt-item"([^>]*)><a href="(https://pizol\.com/[^"]+)".*?<div class="cpt-info">(.*?)</div>.*?<h3 class="cpt-title">(.*?)</h3>', laden("https://pizol.com/aktuell/events/"), flags=re.S):
+        von, ende, zeit = (re.search(rf'{x}="([\d:-]+)"', tag) for x in ("date-start", "date-end", "time-start"))
+        if not von:
+            continue
+        gefunden = True
+        von, ende = von[1], ende[1] if ende else von[1]
+        if ende < heute or von > bis:
+            continue
+        ort = " ".join(text(info).strip("|").split("|")[-1].split()) if info.count("<p>") > 1 else ""
+        wann = ", ".join(x for x in (zeit and zeit[1].replace(":", ".") + " Uhr", ort) if x)
+        out.append({"von": von} | ({"bis": ende} if ende > von else {}) | {"titel": " ".join(text(titel).replace("\u00ad", "").strip("| \n").split())}
+                   | ({"wann": wann} if wann else {}) | {"link": html.unescape(link)})
+    if not gefunden:
+        raise ValueError("keine Anlässe gefunden")
+    return out
+
+
+def anlaesse_malbun(heute, bis):
+    """Tabelle auf der Startseite: '30.01.27' oder '20.–21.02.27'"""
+    seite = laden("https://www.bergbahnen.li/")
+    if "sw-event-table" not in seite:       # eine leere Tabelle ist dagegen erlaubt
+        raise ValueError("Veranstaltungskalender nicht gefunden")
+    out = []
+    for zeile in re.findall(r"<tr>(.*?)</tr>", seite, flags=re.S):
+        f = {k: " ".join(html.unescape(re.sub(r"<[^>]+>", "", v)).split()) for k, v in
+             re.findall(r'<td class="[^"]*sw-event-table__(date|title|place|time)">(.*?)</td>', zeile, flags=re.S)}
+        teile = re.findall(r"(\d+)\.(?:(\d+)\.)?(?:(\d{2}))?(?!\d)", f.get("date", ""))
+        if not teile or not f.get("title") or not all(teile[-1]):
+            continue
+        t, m, j = teile[-1]
+        ende = tag_iso(f"{t}.{m}.20{j}")
+        t, m, j = (teile[0][i] or teile[-1][i] for i in range(3))
+        von = tag_iso(f"{t}.{m}.20{j}")
+        if von > ende:                      # über Neujahr: '31.12.–02.01.27'
+            von = f"{int(von[:4]) - 1}{von[4:]}"
+        if ende < heute or von > bis:
+            continue
+        zeit = re.sub(r"\s*–\s*", " bis ", f.get("time", "")).replace(":", ".")
+        wann = ", ".join(x for x in (zeit and zeit + " Uhr", f.get("place")) if x)
+        link = re.search(r'href="(https://www\.bergbahnen\.li/[^"]+)"', zeile)
+        out.append({"von": von} | ({"bis": ende} if ende > von else {}) | {"titel": f["title"]}
+                   | ({"wann": wann} if wann else {}) | ({"link": link[1]} if link else {}))
+    return out
+
+
+ANLAESSE = {"gruesch-danusa": anlaesse_gruesch, "flumserberg": anlaesse_flumserberg, "pizol": anlaesse_pizol, "malbun": anlaesse_malbun}
 
 
 def anlaesse(gebiet, alt):
