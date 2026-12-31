@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { lage, meldungAlt, pistenplan, standAlt } from '../ski/lage.js';
+import { anlaesse, talabfahrt, lage, meldungAlt, pistenplan, standAlt } from '../ski/lage.js';
 
 const laax = { saison_von: '2026-11-14', saison_bis: '2027-04-11', lifte_offen: 0, lifte: 26, km_offen: 114.3, km: 224, zustand: 'gut' };
 const frutt = { saison_von: '2026-12-12', saison_bis: '2027-01-01', lifte_offen: 15, lifte: 16, km_offen: 30, km: 38, gemeldet: '2027-01-02T07:30' };
@@ -58,4 +58,31 @@ test('Jedes Gebiet hat einen eigenen Link zum Pistenplan oder Schweiz Tourismus 
   for (const g of gebiete) if (g.plan) assert.match(g.plan, /^https:\/\/[^\s"]+$/, g.id);
   const ohne = gebiete.filter(g => !g.plan && !g.quellen.some(q => q.startsWith('ms:')));
   assert.deepEqual(ohne.map(g => g.id), ['menzenschwand']);      // kein Plan gefunden, 28.12.2026
+});
+
+test('Talabfahrt: zu, teilweise offen, offen oder keine Angabe', () => {
+  assert.deepEqual(talabfahrt({ talabfahrt_offen: 0, talabfahrten: 2 }), { zu: true, t: 'Geschlossen' });
+  assert.deepEqual(talabfahrt({ talabfahrt_offen: 4, talabfahrten: 5 }), { zu: false, t: '4 von 5 offen' });
+  assert.deepEqual(talabfahrt({ talabfahrt_offen: 1 }), { zu: false, t: 'Offen' });
+  assert.equal(talabfahrt({}), null);
+});
+test('Anlässe: nur im Zeitraum, mehrtägige an jedem Tag, doppelte einmal, nach Datum sortiert', () => {
+  const g = {
+    anlaesse: [{ von: '2027-01-09', bis: '2027-01-10', titel: 'Skitest' }, { von: '2027-01-01', titel: 'Empfang' }],
+    s: { anlaesse: [{ von: '2027-01-01', titel: 'Empfang', wann: 'ab 11 Uhr' }] },
+  };
+  assert.deepEqual(anlaesse(g, '2027-01-01').map(a => a.wann), ['ab 11 Uhr']);
+  assert.deepEqual(anlaesse(g, '2027-01-10').map(a => a.titel), ['Skitest']);
+  assert.deepEqual(anlaesse(g, '2027-01-02'), []);
+  assert.deepEqual(anlaesse(g, '2027-01-01', '2027-01-31').map(a => a.titel), ['Empfang', 'Skitest']);
+  assert.deepEqual(anlaesse({ s: {} }, '2027-01-01'), []);
+});
+test('Von Hand gepflegte Anlässe haben gültige Tage, Titel und Links', () => {
+  const { gebiete } = JSON.parse(readFileSync(new URL('../ski/data/gebiete.json', import.meta.url)));
+  for (const g of gebiete) for (const a of g.anlaesse || []) {
+    assert.ok(a.titel, g.id);
+    for (const t of [a.von, a.bis ?? a.von]) assert.equal(new Date(t + 'T12:00:00Z').toISOString().slice(0, 10), t, g.id);
+    assert.ok((a.bis ?? a.von) >= a.von, g.id);
+    if (a.link) assert.match(a.link, /^https:\/\/[^\s"]+$/, g.id);
+  }
 });

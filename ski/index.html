@@ -56,6 +56,7 @@ select{border:1px solid var(--line);border-radius:12px;background:var(--card);mi
 .werte b{display:block;font-size:18px;line-height:1.25;white-space:nowrap}.werte span{font-size:12.5px;color:var(--mut)}
 dl{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;margin:14px 0 0;font-size:15px}dt{color:var(--mut);font-size:14px;padding-top:1px}dd{margin:0}dd big{font-size:20px;font-weight:800}
 .small{font-size:13px;color:var(--mut)}
+.anl{list-style:none;margin:0;padding:0}.anl li{margin-bottom:5px}summary{cursor:pointer;color:var(--acc);font-size:14px;padding:6px 0}
 .balken{display:flex;height:9px;border-radius:5px;overflow:hidden;margin:7px 0 4px;gap:2px}.balken i{flex:var(--n) 0 0}
 .acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .btn{flex:1 1 100px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;cursor:pointer}
@@ -102,7 +103,7 @@ footer{font-size:12.5px;color:var(--mut);padding:8px 4px 20px}
   <nav><button id="nav-karte">Karte</button><button id="nav-liste">Liste</button></nav>
 </div>
 <script type="module">
-import{lage,datum,meldungAlt,pistenplan,standAlt}from'./lage.js';
+import{anlaesse,lage,datum,meldungAlt,pistenplan,standAlt,talabfahrt}from'./lage.js';
 import{kachel,ladeDaten,raeumeAuf,wetterHinweis,wetterTage}from'./offline.js';
 import{gebietLink,verlauf}from'./verlauf.js';
 const $=s=>document.querySelector(s);
@@ -169,10 +170,21 @@ const art=g=>g.pt.art?g.pt.art+' ':'';
 const passt=g=>(!kmMin||offen(g)&&(g.s.km_offen??-1)>=kmMin)&&(!filter.has('offen')||offen(g))&&(!filter.has('kinder')||g.kinder.stufe==='top')&&(!filter.has('p150')||g.fam<=150)&&(!filter.has('nah')||g.fahrt<=60)&&(!filter.has('gross')||!g.klein)&&(!filter.has('fav')||fav.has(g.id));
 const offen=g=>g.l.k==='voll'||g.l.k==='teil';
 const frisch=g=>g.l.k!=='leer';
-/* Listenzeilen, immer in derselben Reihenfolge: Fahrt und Kinder, Wetter, Pisten und Schnee, Windwarnung */
-const pistenText=g=>!frisch(g)?g.l.t:[g.s.km_offen!=null&&g.s.km?`Pisten ${zahl(g.s.km_offen)}/${zahl(g.s.km)} km`:offen(g)&&g.s.lifte_offen!=null?`Lifte ${g.s.lifte_offen}/${g.s.lifte}`:g.l.t,g.s.berg!=null?`Schnee ${g.s.berg} cm`:'',offen(g)&&meldungAlt(g.s,heute)?'Meldung vom '+datum(g.s.gemeldet).replace(/\d+$/,''):''].filter(Boolean).join(' · ');
+const talZu=g=>offen(g)&&!!talabfahrt(g.s)?.zu;
+/* Anlässe: in der Liste jene am gewählten Tag, in den Details ab diesem Tag bis in 30 Tagen */
+const kurzTag=s=>{const d=new Date(s+'T12:00:00');return`${d.toLocaleDateString('de-CH',{weekday:'short'}).replace('.','')} ${d.getDate()}.${d.getMonth()+1}.`};
+const anlassZeile=g=>{const L=g.l.k==='zu'?[]:anlaesse(g,TAGE[T].iso);return L.length?`<span class="unter breit anlass">🎉 ${esc(L[0].titel)}${L[0].wann?`, ${esc(L[0].wann)}`:''}${L.length>1?` (+${L.length-1})`:''}</span>`:''};
+function anlassBlock(g){
+  const ende=new Date(heute+'T12:00:00');ende.setDate(ende.getDate()+30);
+  const L=anlaesse(g,TAGE[T].iso,ende.toLocaleDateString('sv-SE')),n=5;
+  if(!L.length&&!g.anlaesse_web)return'';
+  const z=a=>`<li><b>${kurzTag(a.von)}${a.bis?` bis ${kurzTag(a.bis)}`:''}</b> ${a.link?`<a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.titel)}</a>`:esc(a.titel)}${a.wann?`<span class="small">, ${esc(a.wann)}</span>`:''}</li>`;
+  return`<dt>Anlässe</dt><dd>${L.length?`<ul class="anl">${L.slice(0,n).map(z).join('')}</ul>${L.length>n?`<details><summary>${L.length-n} weitere bis ${kurzTag(L.at(-1).von)}</summary><ul class="anl">${L.slice(n).map(z).join('')}</ul></details>`:''}`:'<div class="small">Keine Anlässe in den nächsten 30 Tagen bekannt.</div>'}${g.anlaesse_web?`<div class="small"><a href="${esc(g.anlaesse_web)}" target="_blank" rel="noopener">Alle Anlässe des Gebiets</a></div>`:''}</dd>`;
+}
+/* Listenzeilen, immer in derselben Reihenfolge: Fahrt und Kinder, Wetter, Pisten, Schnee und Talabfahrt, Anlass, Windwarnung */
+const pistenText=g=>!frisch(g)?g.l.t:[g.s.km_offen!=null&&g.s.km?`Pisten ${zahl(g.s.km_offen)}/${zahl(g.s.km)} km`:offen(g)&&g.s.lifte_offen!=null?`Lifte ${g.s.lifte_offen}/${g.s.lifte}`:g.l.t,g.s.berg!=null?`Schnee ${g.s.berg} cm`:'',talZu(g)?'Talabfahrt zu':'',offen(g)&&meldungAlt(g.s,heute)?'Meldung vom '+datum(g.s.gemeldet).replace(/\d+$/,''):''].filter(Boolean).join(' · ');
 const zeile=g=>`<button class="zeile" data-id="${g.id}"><i class="punkt" style="--c:${FARBE[g.l.k]}" role="img" aria-label="${esc(g.l.t)}"></i><span><span class="name">${esc(g.name)}</span><span class="unter" style="display:block">${[hm(g.fahrt),KINDER[g.kinder.stufe]].filter(Boolean).join(' · ')}</span></span><span class="preis">${art(g)}${g.fam}<small>CHF Familie</small></span>
-  ${wtag(g)?`<span class="unter breit">${wtxt(wtag(g))}</span>`:''}<span class="unter breit">${esc(pistenText(g))}</span>${sturm(g)?`<span class="unter breit wind">⚠️ Windprognose: ${pruefen()}</span>`:''}</button>`;
+  ${wtag(g)?`<span class="unter breit">${wtxt(wtag(g))}</span>`:''}<span class="unter breit">${esc(pistenText(g))}</span>${anlassZeile(g)}${sturm(g)?`<span class="unter breit wind">⚠️ Windprognose: ${pruefen()}</span>`:''}</button>`;
 
 /* Filterblatt */
 const BLATT=['kinder','p150','nah','gross'];
@@ -215,11 +227,11 @@ function details(g){
   return `<button class="griff" id="b-griff" aria-label="Details vergrössern"></button><div class="btop"><h2 tabindex="-1">${esc(g.name)}<small>${esc(g.region)}${LAND[g.land]&&g.land!=='LI'?' ('+LAND[g.land]+')':''} · ${hm(g.fahrt)} Fahrt ohne Stau, ${g.km} km Luftlinie</small></h2>
    <button class="ik" id="b-fav" aria-label="Merken" aria-pressed="${fav.has(g.id)}">${fav.has(g.id)?'★':'☆'}</button><button class="ik" id="b-zu" aria-label="Schliessen">✕</button></div>
   <div class="lage"><i class="punkt" style="--c:${FARBE[g.l.k]}"></i><span>${esc(g.l.t)}${frisch(g)?esc(zustand):''}</span><span class="lp">${art(g)}CHF ${g.fam}<small> Familie</small></span></div>
-  ${sturm(g)?`<div class="wind" style="margin:0 0 10px">⚠️ ${T?TAGE[T].kurz+' '+TAGE[T].dat:'Heute'} Böen bis ${wtag(g).boe} km/h, Lifte könnten stillstehen<div class="small" style="font-weight:400">Windprognose, keine Meldung des Gebiets. ${pruefen()}.</div></div>`:''}
+  ${sturm(g)?`<div class="wind" style="margin:0 0 10px">⚠️ ${T?TAGE[T].kurz+' '+TAGE[T].dat:'Heute'} Böen bis ${wtag(g).boe} km/h, Lifte könnten stillstehen<div class="small" style="font-weight:400">Windprognose, keine Meldung des Gebiets. ${pruefen()}.${talZu(g)?' Die Talabfahrt ist zu, für den Rückweg ins Tal braucht Ihr die Bahn.':''}</div></div>`:''}
   ${da?`<div class="werte"><div><b>${s.berg==null?'–':s.berg+' cm'}</b><span>Schnee oben${s.tal!=null?`, unten ${s.tal}`:''}</span></div><div><b>${paar(s.lifte_offen,s.lifte)}</b><span>Lifte offen</span></div><div><b>${paar(s.km_offen,s.km)}</b><span>Pisten-km offen</span></div></div>
   <div class="small" style="margin-top:6px">${s.neu?`Neuschnee ${s.neu} cm. `:''}Gemeldet ${s.gemeldet?zeit(s.gemeldet):'ohne Datum'}, ${q==='ms'?'Schweiz Tourismus':'schneehoehen.de'}.${T?` Für ${TAGE[T].kurz} ${TAGE[T].dat} gibt es noch keine Meldung.`:''}${s.km_quelle==='web'?' Pisten-km von der Website des Gebiets.':''}${s.fehler?' Letzte Abfrage gescheitert, Werte können veraltet sein.':''}</div>`:'<div class="small">Das Gebiet meldet zurzeit keine Schnee- und Liftdaten. Vor der Fahrt anrufen oder auf der Website nachsehen.</div>'}
   ${W[g.id]?`${g.berg&&WT[g.id]?`<div class="small" style="margin-top:10px"><b>Am Berg</b>, ${zahl(g.berg.ele)} m ü. M.</div>`:''}<div class="wetter">${W[g.id].map((w,i)=>`<div class="${i===T?'an':''}">${TAGE[i].kurz}<b>${WICON(w.code)}</b>${zahl(w.sonne)} h Sonne<br>${w.tmax}°${w.schnee?` · ${w.schnee} cm Neuschnee`:''}${w.boe>=50?`<br><span${w.boe>=BOE_WARN?' class="wind"':''}>Böen<br>${w.boe} km/h</span>`:''}</div>`).join('')}</div>${WT[g.id]?`<div class="small" style="margin-top:8px"><b>Im Tal</b> (Ort)</div><div class="wetter tal">${WT[g.id].map((w,i)=>`<div class="${i===T?'an':''}">${WICON(w.code)} ${zahl(w.sonne)} h<br>${w.tmax}°</div>`).join('')}</div>`:''}<div class="small" style="margin-top:4px">${wetterAlt()?`<b>Prognose vom ${wetterAlt()}.</b> `:''}Open-Meteo${g.berg?', Berg = Bergstation des höchsten Lifts':HOEHE[g.id]!=null?`, Wetter auf ${zahl(Math.round(HOEHE[g.id]/10)*10)} m Höhe`:''}. Böen = stärkste Windspitze von 8 bis 17 Uhr, ab 50 km/h angezeigt, ab ${BOE_WARN} km/h mit Warnung (Prognose, keine Meldung des Gebiets). Ab übermorgen nur Tendenz.</div>`:wetterFehler?'<div class="small" style="margin-top:10px">Zurzeit keine Wetterprognose verfügbar.</div>':''}
-  <dl><dt>Familie</dt><dd><big>${art(g)}CHF ${g.fam}</big> <span class="small">pro Tag</span>${g.preis.mofr||g.preis.sasu?`<div class="small">Preis für ${TAGE[T].we?'Samstag/Sonntag':'Montag bis Freitag'} (${TAGE[T].kurz})</div>`:''}<div>${eur?'EUR':'CHF'}: Erwachsene ${geld(p.erw)}, ${kind}${p.fam?`. Familientarif ${geld(p.fam)}`:''}</div>${p.info?`<div class="small">${esc(p.info)}</div>`:''}<div class="small">Quelle: ${esc(p.quelle)}</div></dd>
+  <dl>${frisch(g)&&talabfahrt(s)?`<dt>Talabfahrt</dt><dd><b>${talabfahrt(s).t}</b>${talZu(g)?'<div class="small">Laut letzter Meldung. Für den Rückweg ins Tal die Bahn einplanen.</div>':''}</dd>`:''}${anlassBlock(g)}<dt>Familie</dt><dd><big>${art(g)}CHF ${g.fam}</big> <span class="small">pro Tag</span>${g.preis.mofr||g.preis.sasu?`<div class="small">Preis für ${TAGE[T].we?'Samstag/Sonntag':'Montag bis Freitag'} (${TAGE[T].kurz})</div>`:''}<div>${eur?'EUR':'CHF'}: Erwachsene ${geld(p.erw)}, ${kind}${p.fam?`. Familientarif ${geld(p.fam)}`:''}</div>${p.info?`<div class="small">${esc(p.info)}</div>`:''}<div class="small">Quelle: ${esc(p.quelle)}</div></dd>
   <dt>Kinder</dt><dd><b>${{top:'Sehr geeignet',gut:'Gut geeignet',mittel:'Teilweise geeignet',unbekannt:'Keine Bewertung gefunden'}[k.stufe]}</b>${k.text?`<div>${esc(k.text)}</div>`:''}${plus.length?`<div class="small">${plus.map(esc).join(' · ')}</div>`:''}
   ${n?`<div class="balken" aria-hidden="true"><i style="--n:${n[0]};background:#2f7fd0"></i><i style="--n:${n[1]};background:#cf3f3a"></i><i style="--n:${n[2]};background:#4a4f57"></i></div><div class="small">${Math.round(n[0]/summe*100)} % leicht (${geld(n[0])} km), ${geld(n[1])} km mittel, ${geld(n[2])} km schwer</div>`:''}</dd>
   ${g.hinweis?`<dt>Hinweis</dt><dd>${esc(g.hinweis)}</dd>`:''}</dl>

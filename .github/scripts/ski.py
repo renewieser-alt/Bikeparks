@@ -5,14 +5,16 @@ Quellen je Gebiet stehen in ski/data/gebiete.json unter "quellen", die erste mit
   sh:<slug>  schneehoehen.de
 Steht bei einem Gebiet "km_web", kommen die Pisten-km von dessen eigener Website, sofern sie lesbar sind.
 Der Link zum Pistenplan ("plan") kommt ebenfalls von Schweiz Tourismus.
+Offene Talabfahrten ("talabfahrt_offen", bei Schweiz Tourismus mit "talabfahrten" = total) nennen beide Quellen.
+Anlässe der nächsten 30 Tage liest das Skript bei den Gebieten in ANLAESSE von deren Website.
 Fällt eine Abfrage aus oder fehlen auf der Seite die erwarteten Felder, bleiben die letzten Werte stehen und "fehler"
 sagt warum. Scheitert eine Quelle bei mehr als der Hälfte der Abfragen, steht sie in "gestoert" und das Skript endet
 nach dem Schreiben mit Fehler.
 Aufruf: python3 .github/scripts/ski.py [gebiet-id ...]
 """
-import html, http.client, json, re, sys, time, urllib.request
+import html, http.client, json, re, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -103,6 +105,9 @@ def lies_ms(s):
         ko = min(pisten_summe(s), kt or 0)
         ko = int(ko) if ko == int(ko) else ko
     m = re.search(r"Letzte Aktualisierung: ([\d.]+, [\d:]+)", s)
+    to, tt = paar(feld(s, r"Talabfahrten \(heute offen / total\)"))
+    if tt:                                  # "0/0" heisst: das Gebiet hat keine oder meldet keine
+        d |= {"talabfahrt_offen": to, "talabfahrten": tt}
     return d | {
         "lifte_offen": lo, "lifte": lt, "km_offen": ko, "km": kt,
         "berg": zahl(feld(s, "Schneehöhe Pistengebiet oben")), "tal": zahl(feld(s, "Schneehöhe im Ort")),
@@ -130,7 +135,8 @@ def lies_sh(s):
     return {
         "lifte_offen": lo, "lifte": lt, "km_offen": ko, "km": kt,
         "berg": zahl(feld(s, r"Schneehöhe \(Bergstation\):")), "tal": zahl(feld(s, r"Schneehöhe \(Talstation\):")),
-        "neu": zahl(feld(s, "Neuschneemenge:")), "zustand": None if zustand == "k.A." else zustand,
+        "neu": zahl(feld(s, "Neuschneemenge:")), "talabfahrt_offen": {"geöffnet": 1, "geschlossen": 0}.get(feld(s, "Talabfahrt:")),
+        "zustand": None if zustand == "k.A." else zustand,
         "gemeldet": (iso(m and m[1], "%d.%m.%Y") or "")[:10] or None}
 
 
@@ -150,6 +156,81 @@ def km_web(gebiet):
     except (OSError, ValueError) as e:
         print(f"::warning::{gebiet['id']}: Pisten-km der Website nicht lesbar, nehme die Hauptquelle ({e})")
         return {}
+
+
+VORAUS = 30         # Tage, für die Anlässe gelesen werden
+
+
+def tag_iso(s):
+    """'1.1.2027' -> '2027-01-01'"""
+    return datetime.strptime(s, "%d.%m.%Y").date().isoformat()
+
+
+def anlaesse_gruesch(heute, bis):
+    """Übersicht mit Datum und Titel, Zeit und Ort stehen auf der Seite des Anlasses."""
+    seite = laden("https://www.gruesch-danusa.ch/events")
+    liste = re.findall(r'<h6>(\d+\.\d+\.\d{4})</h6>.*?href="(https://www\.gruesch-danusa\.ch/event/[^"]+)"[^>]*>\s*<h5>(.*?)</h5>', seite, flags=re.S)
+    if not liste:
+        raise ValueError("keine Anlässe gefunden")
+    out = []
+    for datum, link, titel in liste:
+        von = tag_iso(datum)
+        if not heute <= von <= bis:
+            continue
+        a = {"von": von, "titel": text(titel).strip(), "link": link}
+        try:
+            angaben = re.search(r"\|Datum\|(.*?)\|Pistenbericht\|", text(laden(urllib.parse.quote(link, safe=":/%"))), flags=re.S)
+            felder = angaben[1].split("|") if angaben else []
+            zeit = next((x for x in felder if re.search(r"\d Uhr", x) and len(x) <= 45), None)
+            ort = felder[felder.index("Ort") + 1] if "Ort" in felder[:-1] else None
+            a["wann"] = ", ".join(x for x in (zeit, ort) if x) or None
+        except OSError as e:
+            print(f"::warning::{link}: {e}")
+        out.append({k: v for k, v in a.items() if v})
+    return out
+
+
+def anlaesse_flumserberg(heute, bis):
+    """Nach Datum sortierte Übersicht, sechs Anlässe je Seite."""
+    out, gefunden = [], False
+    for nr in range(1, 11):
+        seite = laden(f"https://www.flumserberg.ch/events?page={nr}")
+        tage = []
+        for block in seite.split('class="horizontal-teaser__date"')[1:]:
+            t = re.search(r"<time[^>]*>(.*?)</time>", block, flags=re.S)
+            a = re.search(r'<h3[^>]*>\s*<a href="(/[^"]+)"[^>]*>(.*?)</a>', block, flags=re.S)
+            daten = re.findall(r"\d+\.\d+\.\d{4}", t[1]) if t else []
+            if not a or not daten:
+                continue
+            von, ende = tag_iso(daten[0]), tag_iso(daten[-1])
+            tage.append(von)
+            if ende < heute or von > bis:
+                continue
+            zeit = re.search(r"\d+\.\d\d Uhr", t[1])
+            out.append({"von": von} | ({"bis": ende} if ende > von else {}) | {"titel": " ".join(html.unescape(a[2]).split())}
+                       | ({"wann": zeit[0]} if zeit else {}) | {"link": "https://www.flumserberg.ch" + a[1]})
+        gefunden |= bool(tage)
+        if not tage or min(tage) > bis:
+            break
+    if not gefunden:
+        raise ValueError("keine Anlässe gefunden")
+    return out
+
+
+ANLAESSE = {"gruesch-danusa": anlaesse_gruesch, "flumserberg": anlaesse_flumserberg}
+
+
+def anlaesse(gebiet, alt):
+    """Kommende Anlässe von der Website. Nicht lesbar: die letzten bleiben, die Seite blendet vergangene aus."""
+    if gebiet["id"] not in ANLAESSE:
+        return {}
+    heute = datetime.now(ZEIT).date()
+    try:
+        liste = ANLAESSE[gebiet["id"]](heute.isoformat(), (heute + timedelta(days=VORAUS)).isoformat())
+    except Exception as e:                  # Beigabe: darf Lifte und Pisten nie stören
+        print(f"::warning::{gebiet['id']}: Anlässe nicht lesbar, behalte die letzten ({e})")
+        liste = alt.get("anlaesse", [])
+    return {"anlaesse": sorted(liste, key=lambda a: a["von"])} if liste else {}
 
 
 def betriebsschluss(d):
@@ -184,6 +265,11 @@ def pruefe(gebiet, alt):
     return rest | {"geprueft": jetzt, "keine_daten": True}
 
 
+def neu_lesen(gebiet, alt):
+    d = pruefe(gebiet, {k: v for k, v in alt.items() if k != "anlaesse"})
+    return d | anlaesse(gebiet, alt)
+
+
 def main():
     gebiete = json.loads((DATA / "gebiete.json").read_text())["gebiete"]
     ziel = DATA / "status.json"
@@ -194,7 +280,7 @@ def main():
     BILANZ.clear()
     wahl = [g for g in gebiete if not nur or g["id"] in nur]
     with ThreadPoolExecutor(4) as ex:
-        neu = dict(zip([g["id"] for g in wahl], ex.map(lambda g: pruefe(g, alt.get(g["id"], {})), wahl)))
+        neu = dict(zip([g["id"] for g in wahl], ex.map(lambda g: neu_lesen(g, alt.get(g["id"], {})), wahl)))
     out = {g["id"]: neu.get(g["id"]) or alt.get(g["id"]) for g in gebiete}
     out = {k: v for k, v in out.items() if v}
     quote = {art: [ok for a, ok in BILANZ if a == art] for art in URL}

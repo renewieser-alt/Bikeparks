@@ -64,6 +64,45 @@ class Lesen(unittest.TestCase):
         self.assertEqual(d["lifte_offen"], 3)
 
 
+    def test_talabfahrten(self):
+        d = ski.lies_ms(ski.text(MS + "<p>Talabfahrten (heute offen / total)</p><p>0/2</p>"))
+        self.assertEqual((d["talabfahrt_offen"], d["talabfahrten"]), (0, 2))
+        self.assertNotIn("talabfahrt_offen", ski.lies_ms(ski.text(MS)))
+        self.assertNotIn("talabfahrt_offen", ski.lies_ms(ski.text(MS + "<p>Talabfahrten (heute offen / total)</p><p>0/0</p>")))
+        for wert, soll in (("geöffnet", 1), ("geschlossen", 0), ("k.A.", None)):
+            self.assertEqual(ski.lies_sh(ski.text(SH + f"<p>Talabfahrt:</p><p>{wert}</p>"))["talabfahrt_offen"], soll)
+
+
+class Anlaesse(unittest.TestCase):
+    """Anlässe von den Websites der Gebiete"""
+    GD = '<h6>%s</h6><a class="x" href="https://www.gruesch-danusa.ch/event/a"><h5>Neujahr &amp; Fest</h5></a>'
+    GD_DETAIL = "<p>Datum</p><p>1. Januar 2027</p><p>ab 11.00 Uhr</p><p>Ort</p><p>Bergstation</p><p>Pistenbericht</p>"
+    FL = ('<div class="horizontal-teaser__date"><time datetimex>%s</time></div><h3 class="h4"><a href="/events/x_1" class="l">Ski- und\n Test</a></h3>')
+
+    def lies(self, funktion, seiten):
+        with mock.patch.object(ski, "laden", lambda url: next((s for teil, s in seiten.items() if teil in url), "")):
+            return funktion("2027-01-01", "2027-01-31")
+
+    def test_gruesch_mit_zeit_und_ort(self):
+        seiten = {"/events": self.GD % "1.1.2027" + self.GD % "1.3.2027", "/event/a": self.GD_DETAIL}
+        self.assertEqual(self.lies(ski.anlaesse_gruesch, seiten), [
+            {"von": "2027-01-01", "titel": "Neujahr & Fest", "link": "https://www.gruesch-danusa.ch/event/a", "wann": "ab 11.00 Uhr, Bergstation"}])
+
+    def test_flumserberg_ein_und_mehrtaegig(self):
+        seiten = {"page=1": self.FL % "31.12.2026 13.00 Uhr" + self.FL % "31.12.2026 - 02.01.2027" + self.FL % "05.01.2027 19.00 Uhr",
+                  "page=2": self.FL % "01.02.2027"}
+        d = self.lies(ski.anlaesse_flumserberg, seiten)
+        self.assertEqual([(a["von"], a.get("bis"), a.get("wann"), a["titel"]) for a in d],
+                         [("2026-12-31", "2027-01-02", None, "Ski- und Test"), ("2027-01-05", None, "19.00 Uhr", "Ski- und Test")])
+
+    def test_umgebaute_seite_ist_ein_fehler_und_die_letzten_anlaesse_bleiben(self):
+        alt = {"anlaesse": [{"von": "2027-01-01", "titel": "Fest"}]}
+        for gid in ski.ANLAESSE:
+            with mock.patch.object(ski, "laden", lambda url: "<p>neu</p>"), contextlib.redirect_stdout(io.StringIO()) as aus:
+                self.assertEqual(ski.anlaesse({"id": gid}, alt), alt)
+            self.assertIn("::warning::", aus.getvalue())
+
+
 PLAN = '<a href="%s" target="_blank" class="PageHeader--gallerytoggle"><span class="PageHeader--gallerytoggle--label"><span class="Icon white" data-picto="pistenplan"></span> Pistenplan</span></a>'
 
 
