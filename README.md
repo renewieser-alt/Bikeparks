@@ -42,6 +42,8 @@ Adresse: https://renewieser-alt.github.io/Bikeparks/ski/
 - **Zurück-Taste und Links** (`ski/verlauf.js`): Jedes offene Blatt hat einen Eintrag im Browserverlauf, «Zurück» schliesst das oberste. `ski/#gebiet=<id>` öffnet ein Gebiet direkt, der Knopf **Teilen** verschickt diesen Link. Eine `id` in `gebiete.json` darum nicht mehr ändern.
 - Fällt Open-Meteo aus, steht unter den Filtern ein Hinweis, mit dem Alter der letzten Prognose, falls eine gespeichert ist.
 - Knopf **Pistenplan**: `plan` in `gebiete.json` (von Hand) geht vor, sonst gilt `plan` in `status.json`, das `ski.py` bei Schweiz Tourismus mitliest. Fehlen beide, gibt es keinen Knopf. Die App verlinkt nur und zeigt keine Pläne an (Urheberrecht).
+- **Talabfahrt**: `talabfahrt_offen` / `talabfahrten` in `status.json` aus beiden Quellen (schneehoehen.de nennt nur offen oder geschlossen, also 1 oder 0). Die Liste zeigt nur «Talabfahrt zu», die Details immer den Stand. Ohne Angabe steht nichts.
+- **Anlässe**: Bei den Gebieten in `ANLAESSE` (`ski.py`, zurzeit Grüsch-Danusa und Flumserberg) liest die Action die nächsten 30 Tage von der Website. Lässt sich eine Seite nicht lesen, bleiben die letzten stehen und der Lauf warnt nur (kein Mail). Andere Gebiete von Hand in `gebiete.json`: `anlaesse` mit `von`, `titel` und optional `bis`, `wann` (Zeit und Ort), `link`. `anlaesse_web` = Link zur Übersicht. Vergangene blendet die Seite aus. Die Einträge von Hand (Pizol, Migros Ski Days, Stand 31.12.2026) vor jeder Saison erneuern.
 - Preise und die `plan`-Links von Hand vor jeder Saison prüfen, vor allem PDF-Adressen mit Saison im Namen (Damüls).
 
 ## Skills Park Auslastung (`skillspark/`)

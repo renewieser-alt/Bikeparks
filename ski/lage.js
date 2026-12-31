@@ -33,3 +33,18 @@ export function lage(s,heute,tag=heute){
 }
 /* Link zum Pistenplan: von Hand gepflegt (gebiete.json) vor automatisch gelesen (status.json) */
 export const pistenplan=g=>g.plan||g.s.plan||null;
+
+/** Talabfahrt laut letzter Meldung: {zu, t} oder null, wenn das Gebiet nichts dazu meldet */
+export function talabfahrt(s){
+  const n=s.talabfahrt_offen,von=s.talabfahrten;
+  if(n==null)return null;
+  return{zu:n===0,t:n===0?'Geschlossen':von>1?`${n} von ${von} offen`:'Offen'};
+}
+/** Anlässe vom ersten bis zum letzten Tag (JJJJ-MM-TT), von Hand gepflegte (gebiete.json) und gelesene (status.json) */
+export function anlaesse(g,von,bis=von){
+  const da=new Set();
+  return[...(g.s.anlaesse||[]),...(g.anlaesse||[])].filter(a=>{
+    const key=a.von+a.titel;
+    return a.von<=bis&&(a.bis||a.von)>=von&&!da.has(key)&&da.add(key);
+  }).sort((a,b)=>a.von.localeCompare(b.von));
+}
