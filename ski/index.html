@@ -173,7 +173,7 @@ const frisch=g=>g.l.k!=='leer';
 const talZu=g=>offen(g)&&!!talabfahrt(g.s)?.zu;
 /* Anlässe: in der Liste jene am gewählten Tag, in den Details ab diesem Tag bis in 30 Tagen */
 const kurzTag=s=>{const d=new Date(s+'T12:00:00');return`${d.toLocaleDateString('de-CH',{weekday:'short'}).replace('.','')} ${d.getDate()}.${d.getMonth()+1}.`};
-const anlassZeile=g=>{const L=g.l.k==='zu'?[]:anlaesse(g,TAGE[T].iso);return L.length?`<span class="unter breit anlass">🎉 ${esc(L[0].titel)}${L[0].wann?`, ${esc(L[0].wann)}`:''}${L.length>1?` (+${L.length-1})`:''}</span>`:''};
+const anlassZeile=g=>{const L=g.l.k==='zu'?[]:anlaesse(g,TAGE[T].iso);return L.length?`<span class="unter breit anlass">${/^abgesagt/i.test(L[0].titel)?'❌':'🎉'} ${esc(L[0].titel)}${L[0].wann?`, ${esc(L[0].wann)}`:''}${L.length>1?` (+${L.length-1})`:''}</span>`:''};
 function anlassBlock(g){
   const ende=new Date(heute+'T12:00:00');ende.setDate(ende.getDate()+30);
   const L=anlaesse(g,TAGE[T].iso,ende.toLocaleDateString('sv-SE')),n=5;
