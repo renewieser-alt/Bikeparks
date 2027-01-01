@@ -56,7 +56,7 @@ Adresse: https://renewieser-alt.github.io/Bikeparks/skillspark/
 - Der Zähler verpasst Eintritte und steht abends oft unter null. Die Seite verteilt diese Abweichung gleichmässig über den Tag.
 
 ## Freizeitkarte (`freizeit/`)
-Rund 170 Ausflugsziele für Kinder bis 110 km Luftlinie und 2 Stunden Fahrt ab Wil: Freestyle- und Trampolinhallen, Indoor-Bike, Bäder, Klettern, Lasertag, Indoorspielplätze, Museen, Freizeitparks, Rodelbahnen, Seilparks, Freibäder, Minigolf, Erlebniswege, Wildparks und Zoos, im Winter Eisbahnen und Schlittelwege. Mit Familienpreis und Öffnungszeiten, bei Zielen im Freien mit Wetter (Open-Meteo, Code aus `pumptrack/daten.js`), wo vorhanden mit Auslastung.
+Rund 190 Ausflugsziele für Kinder bis 110 km Luftlinie und 2 Stunden Fahrt ab Wil: Freestyle- und Trampolinhallen, Indoor-Bike, Bäder, Klettern, Lasertag, Indoorspielplätze, Museen, Freizeitparks, Rodelbahnen, Seilparks, Freibäder, Minigolf, Rund- und Kugelbahnwege, Wildparks und Zoos, im Winter Eisbahnen und Schlittelwege. Mit Familienpreis und Öffnungszeiten, bei Zielen im Freien mit Wetter (Open-Meteo, Code aus `pumptrack/daten.js`), wo vorhanden mit Auslastung.
 Adresse: https://renewieser-alt.github.io/Bikeparks/freizeit/
 
 - `freizeit/data/ziele.json` – alle Angaben, von Hand gepflegt. `stand` = Datum der Recherche, ab einem halben Jahr zeigt die Startseite «Veraltet».
@@ -66,6 +66,9 @@ Adresse: https://renewieser-alt.github.io/Bikeparks/freizeit/
 - `saison`: `["MM-TT", "MM-TT"]`, ausserhalb steht «Saisonpause».
 - `perioden`: `[{von, bis, zeiten, preis, …}]`, wenn Zeiten oder Preis je Saison wechseln (`MM-TT`). `winter`, `sommer` = Text zu saisonalen Zusatzangeboten in den Details. `wenn` = Bedingung wie «nur bei Schnee», das Ziel erscheint dann grau statt grün. Steht darin «Wetter», ist es bei einer Prognose unter 1 mm Regen grün.
 - `live`: `skillspark` (typischer Wert und Tageskurve aus `skillspark/data`), `crowdmonitor` (öffentliche Besucherzähler, der Browser fragt sie direkt ab) oder nur ein Link.
+- `weg` = Länge, Gehzeit, `rund` (Start = Ziel) und Kinderwagen. `parken` = Parkplätze (ohne `lat`/`lon` sucht die Navigation nach dem Namen). `halt` = Haltestelle mit Nummer, `zurueck` = andere Haltestelle für die Rückfahrt.
+- `freizeit/data/wege.json` – Wegverlauf und Posten aus OpenStreetMap für Ziele, bei denen sie dort erfasst sind (ODbL).
+- `freizeit/anreise.js` – Verbindungen ab Wil SG, der Browser fragt transport.opendata.ch beim Öffnen eines Ziels (heute ab jetzt, sonst ab 08:30).
 - `fahrt` = Minuten ab Wil (OSRM, ohne Verkehr), `km` = Luftlinie. Für neue Ziele nachtragen.
 - Eine wöchentliche Aufgabe prüft Zeiten und Preise reihum gegen die Quellen und schlägt Änderungen als Pull Request vor. `stand` bei einem Ziel = zuletzt geprüft.
 - `node --test tests/*.mjs` prüft Aufbau und Widersprüche der Daten, auch automatisch bei jedem Pull Request (Action **Tests**).
