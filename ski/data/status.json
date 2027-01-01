@@ -604,7 +604,13 @@
    "zustand": "gut",
    "gemeldet": "2027-01-01T14:47",
    "quelle": "ms:49",
-   "geprueft": "2027-01-01T17:40+01:00"
+   "geprueft": "2027-01-01T17:40+01:00",
+   "vorhin": {
+    "lifte_offen": 6,
+    "km_offen": 35.4,
+    "talabfahrt_offen": 0,
+    "gemeldet": "2027-01-01T08:47"
+   }
   },
   "brandnertal": {
    "lifte_offen": 13,
@@ -717,7 +723,13 @@
      "titel": "Schrottoabend in der FuXlounge",
      "link": "https://www.gruesch-danusa.ch/event/schrottoabend-in-der-fuxlounge"
     }
-   ]
+   ],
+   "vorhin": {
+    "lifte_offen": 9,
+    "km_offen": 16.6,
+    "talabfahrt_offen": 0,
+    "gemeldet": "2027-01-01T07:56"
+   }
   },
   "schetteregg": {
    "lifte_offen": 4,

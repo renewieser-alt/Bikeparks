@@ -59,6 +59,20 @@ class Lesen(unittest.TestCase):
         self.assertEqual(lifte("16:45", 0), 0)       # war schon tagsüber zu
         self.assertEqual(lifte("16:45", 9, km="0"), 0)
 
+    def test_schliessung_im_lauf_des_tages_behaelt_die_offene_meldung(self):
+        def lauf(alt, zeit, lifte="0/16", tag="27.12.2026"):
+            return pruefe(["ms:1"], {"ms": MS.replace("15/16", lifte).replace("27.12.2026, 08:40", f"{tag}, {zeit}")}, alt)
+        morgen = lauf({}, "08:40", "15/16")
+        self.assertNotIn("vorhin", morgen)
+        zu = lauf(morgen, "14:47")
+        self.assertEqual(zu["lifte_offen"], 0)
+        self.assertEqual(zu["vorhin"], {"lifte_offen": 15, "km_offen": 18, "gemeldet": "2026-12-27T08:40"})
+        self.assertEqual(lauf(zu, "15:30")["vorhin"], zu["vorhin"])              # bleibt bei weiteren Läufen
+        self.assertNotIn("vorhin", lauf(zu, "15:45", "3/16"))                    # wieder offen
+        self.assertNotIn("vorhin", lauf(zu, "08:40", tag="28.12.2026"))          # am nächsten Tag wirklich zu
+        self.assertNotIn("vorhin", lauf(lauf({}, "04:01", "15/16"), "08:40"))    # nachts gemeldet = Stand vom Vortag
+        self.assertNotIn("vorhin", lauf(lauf(morgen, "07:30", tag="28.12.2026"), "08:40", tag="28.12.2026"))
+
     def test_unerwarteter_fehler_betrifft_nur_diese_quelle(self):
         d = pruefe(["ms:1", "sh:x"], {"ms": AttributeError("kaputt"), "sh": SH})
         self.assertEqual(d["lifte_offen"], 3)
