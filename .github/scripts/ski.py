@@ -293,19 +293,24 @@ def offen(d):
     return bool(werte) and all(werte)
 
 
-def vorhin(d, alt):
-    """Schliesst ein Gebiet im Lauf des Tages (Sturm, Betriebsschluss), bleibt die letzte offene Meldung dieses Tages erhalten.
-    Die Seite nimmt sie für die Folgetage. Meldungen vor 7 Uhr und übernommene Lifte zeigen den Vortag und zählen nicht."""
-    tag = (d.get("gemeldet") or "")[:10]
-    if not tag or offen(d) or "lifte_offen" not in d:
+def vorhin(d, alt, jetzt):
+    """War ein Gebiet offen und meldet danach 0 Lifte (Sturm, Feierabend), bleibt die letzte offene Meldung erhalten, bis es
+    am nächsten Morgen neu meldet. "zu" nennt die Zeit der ersten geschlossenen Meldung. Die Seite rechnet damit weiter.
+    Nächtliche Meldungen mit 0 Liften sagen nichts über den neuen Tag. Offene Meldungen vor 7 Uhr und übernommene Lifte
+    zeigen den Vortag und belegen darum nicht, dass das Gebiet am gleichen Tag offen war."""
+    gemeldet = d.get("gemeldet") or ""
+    if not gemeldet or offen(d) or "lifte_offen" not in d:
         return {}
-    if offen(alt):
-        zeit = alt.get("gemeldet") or ""
-        if zeit[:10] != tag or zeit[11:13] and int(zeit[11:13]) < 7 or alt.get("uebernommen"):
-            return {}
-        return {"vorhin": {k: alt[k] for k in ("lifte_offen", "km_offen", "talabfahrt_offen", "gemeldet") if k in alt}}
-    v = alt.get("vorhin")
-    return {"vorhin": v} if v and v["gemeldet"][:10] == tag else {}
+    tag, stunde = gemeldet[:10], gemeldet[11:13]
+    nachts = stunde != "" and (stunde < "07" or stunde < "08" and betriebsschluss(d))
+    if not offen(alt):
+        v = alt.get("vorhin")
+        return {"vorhin": v} if v and (nachts or v["gemeldet"][:10] == tag) else {}
+    zeit = alt.get("gemeldet") or ""
+    if not nachts and (zeit[:10] != tag or zeit[11:13] and zeit[11:13] < "07" or alt.get("uebernommen")):
+        return {}
+    werte = {k: alt[k] for k in ("lifte_offen", "km_offen", "talabfahrt_offen", "gemeldet") if k in alt}
+    return {"vorhin": werte | {"zu": gemeldet if stunde else tag + jetzt[10:16]}}
 
 
 def pruefe(gebiet, alt):
@@ -330,7 +335,7 @@ def pruefe(gebiet, alt):
                 d["uebernommen"] = True
         if "lifte_offen" in d or "km_offen" in d:
             d = rest | d | km_web(gebiet)
-            return d | vorhin(d, alt) | {"quelle": q, "geprueft": jetzt}
+            return d | vorhin(d, alt, jetzt) | {"quelle": q, "geprueft": jetzt}
         rest |= d
     if fehler:                              # Abfrage gescheitert: letzte Werte behalten
         return alt | {"geprueft": jetzt, "fehler": "; ".join(fehler)}

@@ -193,7 +193,7 @@ function filterblatt(){
   $('#filter').innerHTML=`<h3>${T?'Zuletzt offene Pisten':'Offene Pisten'}</h3><div class="wahl">${[0,5,10,20,40].map(k=>`<button class="chip" data-km="${k}" aria-pressed="${k===kmMin}">${k?`ab ${k} km`:'alle'}</button>`).join('')}</div>
     <h3>Familie</h3><div class="wahl">${f('kinder','Kinder top')}${f('p150','bis CHF 150')}</div>
     <h3>Anfahrt und Grösse</h3><div class="wahl">${f('nah','bis 1 h Fahrt')}${f('gross','ohne Kleinlifte')}</div>
-    <p class="small">Die Gebiete melden nur, was heute offen ist. Für künftige Tage heisst der Filter darum «Zuletzt offen»: laut letzter Meldung offen und, soweit bekannt, am gewählten Tag in der Saison. Hat ein Gebiet erst im Lauf des Tages geschlossen, z.B. wegen Sturm, bleibt es mit einem Hinweis dabei.</p>
+    <p class="small">Die Gebiete melden nur, was heute offen ist. Für künftige Tage heisst der Filter darum «Zuletzt offen»: laut letzter Meldung offen und, soweit bekannt, am gewählten Tag in der Saison. Schliesst ein Gebiet am Nachmittag, z.B. wegen Sturm, gilt es bis zur nächsten Morgenmeldung weiter als offen, mit einem Hinweis.</p>
     <div class="fb"><button class="btn" id="f-weg">Zurücksetzen</button><button class="btn pri" id="f-zu">${n===1?'1 Gebiet':n+' Gebiete'} zeigen</button></div>`;
 }
 function filterAuf(auf){$('#filter').hidden=!auf;$('#b-filter').setAttribute('aria-expanded',auf);if(auf){filterblatt();$('#filter').scrollTop=0}zurueck.melde()}

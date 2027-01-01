@@ -607,7 +607,8 @@
     "lifte_offen": 6,
     "km_offen": 35.4,
     "talabfahrt_offen": 0,
-    "gemeldet": "2027-01-01T08:47"
+    "gemeldet": "2027-01-01T08:47",
+    "zu": "2027-01-01T14:47"
    },
    "quelle": "ms:49",
    "geprueft": "2027-01-01T20:23+01:00"
@@ -707,7 +708,8 @@
     "lifte_offen": 9,
     "km_offen": 16.6,
     "talabfahrt_offen": 0,
-    "gemeldet": "2027-01-01T07:56"
+    "gemeldet": "2027-01-01T07:56",
+    "zu": "2027-01-01T15:50"
    },
    "quelle": "ms:122",
    "geprueft": "2027-01-01T20:23+01:00",
@@ -1357,7 +1359,8 @@
     "lifte_offen": 2,
     "km_offen": 5.1,
     "talabfahrt_offen": 1,
-    "gemeldet": "2027-01-01T16:16"
+    "gemeldet": "2027-01-01T16:16",
+    "zu": "2027-01-01T19:15"
    },
    "quelle": "ms:24",
    "geprueft": "2027-01-01T20:23+01:00"
