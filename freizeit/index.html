@@ -60,6 +60,9 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;margin:14px 0 0;fon
 .small{font-size:13px;color:var(--mut)}
 .acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .btn{flex:1 1 100px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;cursor:pointer}
+.tl{border:0;background:none;color:var(--acc);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;padding:10px 8px;margin:-10px 0}
+#start-wahl{width:min(400px,calc(100vw - 32px));max-height:80vh;margin-top:12vh;border:0;border-radius:18px;padding:18px;background:var(--card);color:var(--ink)}#start-wahl::backdrop{background:#0006}
+#start-wahl h2{margin:0;font-size:18px}#start-q{width:100%;box-sizing:border-box;min-height:46px;margin:12px 0 6px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}#start-l{display:grid;gap:8px;margin:8px 0 12px}
 .btn.pri{background:var(--kopf);border-color:var(--kopf);color:#fff}
 #legende{position:absolute;left:8px;top:8px;background:#fffffff0;color:#15222d;border-radius:12px;padding:7px 11px;font-size:13px;line-height:1.55;box-shadow:0 1px 5px #0003}
 #legende div{display:flex;align-items:center;gap:7px}#legende .punkt{width:10px;height:10px}
@@ -102,12 +105,14 @@ footer{font-size:12.5px;color:var(--mut);padding:8px 4px 20px}
     <div id="legende"><div><i class="punkt" style="--c:var(--offen)"></i>offen</div><div id="leg-sp"><i class="punkt" style="--c:var(--spaeter)"></i>öffnet noch</div><div><i class="punkt" style="--c:var(--zu)"></i>zu</div><div><i class="punkt" style="--c:var(--pause)"></i>Saisonpause</div><div><i class="punkt" style="--c:var(--leer)"></i>prüfen</div><div>Zahl = Familie CHF</div></div></div>
   <section id="filter" aria-label="Filter" hidden></section>
   <section id="blatt" aria-label="Details zum Ziel" hidden></section>
+  <dialog id="start-wahl" aria-labelledby="start-t"><h2 id="start-t">Abfahrtsort</h2><input id="start-q" type="search" placeholder="Bahnhof oder Haltestelle suchen" aria-label="Bahnhof oder Haltestelle suchen" autocomplete="off" enterkeyhint="search"><div id="start-l" aria-live="polite"></div>
+   <div class="small">Gilt für alle Ziele und bleibt auf diesem Gerät gespeichert.</div><div class="acts"><button class="btn" id="start-zu">Abbrechen</button></div></dialog>
   <nav><button id="nav-karte">Karte</button><button id="nav-liste">Liste</button></nav>
 </div>
 <script type="module">
 import{lage,familie,saisonal,immer,jetztCH,plusTage,tageszeiten,feiertag,uhr}from'./zeiten.js';
 import{ladeLive,gueltig}from'./live.js';
-import{verbindungen}from'./anreise.js';
+import{verbindungen,sucheOrte,WIL}from'./anreise.js';
 import{punkte,distanz}from'./weg.js';
 import{ladeWetter,tag as wetterTag,icon}from'../pumptrack/daten.js';
 const $=s=>document.querySelector(s);
@@ -193,23 +198,39 @@ function wetter(z){
 const navi=(ziel,art)=>`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ziel)}&travelmode=${art}`;
 const parkziel=(z,p)=>p.lat?`${p.lat},${p.lon}`:`${p.name}, ${z.ort}`;
 const oev=(von,nach)=>`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(von)}&destination=${encodeURIComponent(nach)}&travelmode=transit`;
+/* Abfahrtsort: gilt für alle Ziele und bleibt nur auf diesem Gerät gespeichert */
+let start=(s=>s?.id&&s.name?s:WIL)(store.get('start',null));
+/* Namen ohne Komma sind Bahnhöfe, mit Komma Bus- und andere Haltestellen */
+const startOrt=()=>start.name.includes(',')?start.name:start.name+', Bahnhof';
+function startWaehlen(){
+  const d=$('#start-wahl'),q=$('#start-q'),L=$('#start-l');let uhr,ab;
+  const zeigeOrte=O=>{L.innerHTML=O.map((o,i)=>`<button class="btn" data-o="${i}">${esc(o.name)}</button>`).join('');
+    L.querySelectorAll('button').forEach(b=>b.onclick=()=>{const{id,name}=O[+b.dataset.o];start={id,name};store.set('start',start);d.close();if(gewaehlt)auffrischen()})};
+  const fest=()=>zeigeOrte(start.id===WIL.id?[WIL]:[start,WIL]);
+  q.value='';fest();
+  q.oninput=()=>{clearTimeout(uhr);ab?.abort();const t=q.value.trim();if(t.length<3)return fest();
+    uhr=setTimeout(()=>{const s=ab=new AbortController();sucheOrte(t,s.signal).then(O=>{if(s.signal.aborted)return;O.length?zeigeOrte(O):L.innerHTML='<div class="small">Keine Haltestelle gefunden.</div>'},()=>{if(!s.signal.aborted)L.innerHTML='<div class="small">Suche nicht erreichbar, bitte später nochmals versuchen.</div>'})},300)};
+  d.onclose=()=>{clearTimeout(uhr);ab?.abort();$('#b-start')?.focus({preventScroll:true})};
+  d.showModal();
+}
+document.addEventListener('click',e=>{if(e.target.closest('#b-start'))startWaehlen();else if(e.target.id==='start-wahl'||e.target.id==='start-zu')$('#start-wahl').close()});
 function anreise(z){
   const h=z.halt;
   return(z.parken?`<dt>Auto</dt><dd>${z.parken.map(p=>`<div><a href="${navi(parkziel(z,p),'driving')}" target="_blank" rel="noopener">P ${esc(p.name)}</a>${p.info?`<div class="small">${esc(p.info)}</div>`:''}</div>`).join('')}</dd>`:'')
-    +(h?`<dt>Bahn, Bus</dt><dd><b>${esc(h.name)}</b>${h.info?`<div class="small">${esc(h.info)}</div>`:''}<div id="fahrplan" aria-live="polite">${fahrplan(z)}</div>
-    <div><a href="${oev('Wil SG, Bahnhof',h.name)}" target="_blank" rel="noopener">Hinfahrt</a> · <a href="${oev(h.zurueck??h.name,'Wil SG, Bahnhof')}" target="_blank" rel="noopener">Rückfahrt${h.zurueck?` ab ${esc(h.zurueck)}`:''}</a></div></dd>`:'');
+    +(h?`<dt>Bahn, Bus</dt><dd><b>${esc(h.name)}</b>${h.info?`<div class="small">${esc(h.info)}</div>`:''}<div class="small">ab ${esc(start.name)} <button class="tl" id="b-start" aria-label="Abfahrtsort ändern, jetzt ${esc(start.name)}">Ändern</button></div><div id="fahrplan" aria-live="polite">${fahrplan(z)}</div>
+    <div><a href="${oev(startOrt(),h.name)}" target="_blank" rel="noopener">Hinfahrt</a> · <a href="${oev(h.zurueck??h.name,startOrt())}" target="_blank" rel="noopener">Rückfahrt${h.zurueck?` ab ${esc(h.zurueck)}`:''}</a></div></dd>`:'');
 }
 const FP={};
 function fahrplan(z){
-  const k=z.halt.name+'|'+tag(),da=FP[k];
-  verbindungen(z.halt,tag(),T===0?jetzt.minute:null).then(l=>l,()=>null).then(l=>{if(FP[k]===l)return;FP[k]=l;const f=$('#fahrplan');if(f&&gewaehlt===z.id&&k===z.halt.name+'|'+tag())f.innerHTML=fahrplanText(l)});
+  const schl=()=>start.id+'|'+z.halt.name+'|'+tag(),k=schl(),da=FP[k];
+  verbindungen(z.halt,tag(),T===0?jetzt.minute:null,start).then(l=>l,()=>null).then(l=>{if(FP[k]===l)return;FP[k]=l;const f=$('#fahrplan');if(f&&gewaehlt===z.id&&k===schl())f.innerHTML=fahrplanText(l)});
   return da===undefined?'<span class="small">Verbindungen laden …</span>':fahrplanText(da);
 }
 function fahrplanText(l){
   if(!l)return'<span class="small">Fahrplan nicht erreichbar, bitte über Hinfahrt öffnen.</span>';
   const L=l.filter(v=>T||v.t>Date.now()-6e4).slice(0,3);
   if(!L.length)return'<span class="small">Keine Verbindung gefunden.</span>';
-  return`<div class="small">ab Wil SG, ${T?`${tagName(T)} ab 8:30`:'nächste Verbindungen'}</div><table class="plan">${L.map(v=>`<tr><td>${v.tag!==tag()?WT[(new Date(v.tag+'T00:00Z').getUTCDay()+6)%7]+' ':''}${v.ab}–${v.an}${v.spaet?` <span class="small">+${v.spaet} min</span>`:''}</td><td>${hm(v.dauer)}</td><td>${esc(v.linien.join(', '))}</td></tr>`).join('')}</table>`;
+  return`<div class="small">${T?`${tagName(T)} ab 8:30`:'Nächste Verbindungen'}</div><table class="plan">${L.map(v=>`<tr><td>${v.tag!==tag()?WT[(new Date(v.tag+'T00:00Z').getUTCDay()+6)%7]+' ':''}${v.ab}–${v.an}${v.spaet?` <span class="small">+${v.spaet} min</span>`:''}</td><td>${hm(v.dauer)}</td><td>${esc(v.linien.join(', '))}</td></tr>`).join('')}</table>`;
 }
 function details(z){
   const p=z.p,l=live(z);
