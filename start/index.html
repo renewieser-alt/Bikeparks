@@ -47,7 +47,7 @@ const TEILE=['../status.js','../ski/lage.js','../freizeit/zeiten.js','../skillsp
 await Promise.all(TEILE.map(t=>fetch(t,{cache:'no-cache'}).then(r=>r.arrayBuffer()).catch(()=>{})));
 const teil=t=>import(t).catch(e=>{document.querySelectorAll('.lage').forEach(x=>{x.textContent='Laden fehlgeschlagen, bitte die Seite neu laden.'});throw e});
 await new Promise((ok, nein) => { const s = document.createElement('script'); s.src = '../status.js'; s.onload = ok; s.onerror = nein; document.head.append(s); }).catch(() => {});
-const { lage } = await teil('../ski/lage.js');
+const { fuerTag, lage } = await teil('../ski/lage.js');
 const { lage: zielLage, jetztCH } = await teil('../freizeit/zeiten.js');
 const { AUF, uhr, mittel, offen, istSonder, spanne, lokal, baueTage, ladeAuslastung } = await teil('../skillspark/auslastung.js');
 const { WIL, km, ladeTracks, ladeWetter, tag: pumpTag } = await teil('../pumptrack/daten.js');
@@ -69,7 +69,7 @@ async function zeile(id, lade) {
 
 zeile('ski', async () => {
   const [g, s] = await Promise.all([json('../ski/data/gebiete.json'), json('../ski/data/status.json')]);
-  const n = g.gebiete.filter(x => ['voll', 'teil'].includes(lage(s.gebiete[x.id] ?? {}, heute).k)).length;
+  const n = g.gebiete.filter(x => ['voll', 'teil'].includes(lage(fuerTag(s.gebiete[x.id] ?? {}, heute), heute).k)).length;
   const saison = [11, 12, 1, 2, 3, 4].includes(+heute.slice(5, 7));       // nur dann läuft die Abfrage
   return [n || saison ? `${n} von ${g.gebiete.length} Gebieten offen` : 'Saisonpause', stand(Date.parse(s.stand), saison ? 18 : Infinity)];
 });

@@ -66,10 +66,14 @@ class Lesen(unittest.TestCase):
         self.assertNotIn("vorhin", morgen)
         zu = lauf(morgen, "14:47")
         self.assertEqual(zu["lifte_offen"], 0)
-        self.assertEqual(zu["vorhin"], {"lifte_offen": 15, "km_offen": 18, "gemeldet": "2026-12-27T08:40"})
+        self.assertEqual(zu["vorhin"], {"lifte_offen": 15, "km_offen": 18, "gemeldet": "2026-12-27T08:40", "zu": "2026-12-27T14:47"})
         self.assertEqual(lauf(zu, "15:30")["vorhin"], zu["vorhin"])              # bleibt bei weiteren Läufen
         self.assertNotIn("vorhin", lauf(zu, "15:45", "3/16"))                    # wieder offen
         self.assertNotIn("vorhin", lauf(zu, "08:40", tag="28.12.2026"))          # am nächsten Tag wirklich zu
+        nacht = lauf(zu, "04:01", tag="28.12.2026")
+        self.assertEqual(nacht["vorhin"], zu["vorhin"])                          # nachts 0 Lifte ist keine neue Information
+        self.assertNotIn("vorhin", lauf(nacht, "08:40", tag="28.12.2026"))
+        self.assertNotIn("vorhin", lauf(nacht, "08:40", "15/16", tag="28.12.2026"))
         self.assertNotIn("vorhin", lauf(lauf({}, "04:01", "15/16"), "08:40"))    # nachts gemeldet = Stand vom Vortag
         self.assertNotIn("vorhin", lauf(lauf(morgen, "07:30", tag="28.12.2026"), "08:40", tag="28.12.2026"))
 
