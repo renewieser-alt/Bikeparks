@@ -2,13 +2,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { anlaesse, talabfahrt, lage, meldungAlt, pistenplan, standAlt } from '../ski/lage.js';
+import { anlaesse, fuerTag, talabfahrt, lage, meldungAlt, pistenplan, standAlt } from '../ski/lage.js';
 
 const laax = { saison_von: '2026-11-14', saison_bis: '2027-04-11', lifte_offen: 0, lifte: 26, km_offen: 114.3, km: 224, zustand: 'gut' };
 const frutt = { saison_von: '2026-12-12', saison_bis: '2027-01-01', lifte_offen: 15, lifte: 16, km_offen: 30, km: 38, gemeldet: '2027-01-02T07:30' };
 
 test('0 Lifte heisst geschlossen, auch wenn noch Pisten gemeldet sind', () => {
   for (const zeit of ['T08:40', 'T16:45', '']) assert.equal(lage({ ...laax, gemeldet: '2026-12-27' + zeit }, '2026-12-27').k, 'zu');
+});
+
+test('Am Nachmittag geschlossen: heute zu, für Folgetage zählt die offene Meldung', () => {
+  const elm = { lifte_offen: 0, lifte: 6, km_offen: 35.4, km: 40.4, gemeldet: '2027-01-01T14:47', vorhin: { lifte_offen: 6, km_offen: 35.4, gemeldet: '2027-01-01T08:47' } };
+  const am = (s, heute, tag) => lage(fuerTag(s, heute, tag), heute, tag);
+  assert.equal(am(elm, '2027-01-01', '2027-01-01').k, 'zu');
+  assert.deepEqual(am(elm, '2027-01-01', '2027-01-02'), { k: 'voll', t: 'Zuletzt grösstenteils offen, am Nachmittag geschlossen' });
+  assert.equal(am(elm, '2027-01-02', '2027-01-02').k, 'zu');
+  assert.equal(am({ ...elm, saison_bis: '2027-01-01' }, '2027-01-01', '2027-01-02').k, 'leer');
+  assert.equal(am({ ...elm, vorhin: undefined }, '2027-01-01', '2027-01-02').k, 'zu');
 });
 
 test('Eine heutige Meldung mit offenen Liften geht dem Saisonende vor', () => {

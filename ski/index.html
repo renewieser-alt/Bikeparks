@@ -103,7 +103,7 @@ footer{font-size:12.5px;color:var(--mut);padding:8px 4px 20px}
   <nav><button id="nav-karte">Karte</button><button id="nav-liste">Liste</button></nav>
 </div>
 <script type="module">
-import{anlaesse,lage,datum,meldungAlt,pistenplan,standAlt,talabfahrt}from'./lage.js';
+import{anlaesse,fuerTag,lage,datum,meldungAlt,pistenplan,standAlt,talabfahrt}from'./lage.js';
 import{kachel,ladeDaten,raeumeAuf,wetterHinweis,wetterTage}from'./offline.js';
 import{gebietLink,verlauf}from'./verlauf.js';
 const $=s=>document.querySelector(s);
@@ -131,8 +131,8 @@ const TAGE=[0,1,2,3].map(i=>{const d=new Date(heute+'T12:00:00');d.setDate(d.get
 let T=0,W={},WT={},HOEHE={},wetterVon=0,wetterFehler=false,wetterLauf=0;
 const wetterAlt=()=>wetterVon&&Date.now()-wetterVon>3*3600e3?zeit(ortszeit(wetterVon)):'';
 function preisTag(p,we){const o=we?p.sasu:p.mofr;if(!o)return p;const q={...p,...o};if(o.erw!=null&&o.fam==null)delete q.fam;if(!('art' in o))delete q.art;return q}
-function rechne(){for(const g of G){g.l=lage(g.s,heute,TAGE[T].iso);const p=preisTag(g.preis,TAGE[T].we),f=p.cur==='EUR'?FX:1;g.pt=p;g.fam=Math.round((p.fam??2*p.erw+p.k6+p.k9)*f)}}
-G=daten.gebiete.map(g=>{const s=status.gebiete[g.id]||{};return{...g,s}});rechne();
+function rechne(){for(const g of G){g.s=fuerTag(g.meldung,heute,TAGE[T].iso);g.l=lage(g.s,heute,TAGE[T].iso);const p=preisTag(g.preis,TAGE[T].we),f=p.cur==='EUR'?FX:1;g.pt=p;g.fam=Math.round((p.fam??2*p.erw+p.k6+p.k9)*f)}}
+G=daten.gebiete.map(g=>({...g,meldung:status.gebiete[g.id]||{}}));rechne();
 const hm=m=>m==null?'':m<60?`${m} min`:`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')} h`;
 const WICON=c=>c==null?'':c<=1?'☀️':c<=2?'🌤️':c===3?'☁️':c<=48?'🌫️':c<=67||c>=80&&c<=82?'🌧️':c<=77||c>=85&&c<=86?'🌨️':'⛈️';
 const wtag=(g,t=T)=>W[g.id]?.[t];
@@ -182,7 +182,7 @@ function anlassBlock(g){
   return`<dt>Anlässe</dt><dd>${L.length?`<ul class="anl">${L.slice(0,n).map(z).join('')}</ul>${L.length>n?`<details><summary>${L.length-n} weitere bis ${kurzTag(L.at(-1).von)}</summary><ul class="anl">${L.slice(n).map(z).join('')}</ul></details>`:''}`:'<div class="small">Keine Anlässe in den nächsten 30 Tagen bekannt.</div>'}${g.anlaesse_web?`<div class="small"><a href="${esc(g.anlaesse_web)}" target="_blank" rel="noopener">Alle Anlässe des Gebiets</a></div>`:''}</dd>`;
 }
 /* Listenzeilen, immer in derselben Reihenfolge: Fahrt und Kinder, Wetter, Pisten, Schnee und Talabfahrt, Anlass, Windwarnung */
-const pistenText=g=>!frisch(g)?g.l.t:[g.s.km_offen!=null&&g.s.km?`Pisten ${zahl(g.s.km_offen)}/${zahl(g.s.km)} km`:offen(g)&&g.s.lifte_offen!=null?`Lifte ${g.s.lifte_offen}/${g.s.lifte}`:g.l.t,g.s.berg!=null?`Schnee ${g.s.berg} cm`:'',talZu(g)?'Talabfahrt zu':'',offen(g)&&meldungAlt(g.s,heute)?'Meldung vom '+datum(g.s.gemeldet).replace(/\d+$/,''):''].filter(Boolean).join(' · ');
+const pistenText=g=>!frisch(g)?g.l.t:[g.s.km_offen!=null&&g.s.km?`Pisten ${zahl(g.s.km_offen)}/${zahl(g.s.km)} km`:offen(g)&&g.s.lifte_offen!=null?`Lifte ${g.s.lifte_offen}/${g.s.lifte}`:g.l.t,g.s.nachher||'',g.s.berg!=null?`Schnee ${g.s.berg} cm`:'',talZu(g)?'Talabfahrt zu':'',offen(g)&&meldungAlt(g.s,heute)?'Meldung vom '+datum(g.s.gemeldet).replace(/\d+$/,''):''].filter(Boolean).join(' · ');
 const zeile=g=>`<button class="zeile" data-id="${g.id}"><i class="punkt" style="--c:${FARBE[g.l.k]}" role="img" aria-label="${esc(g.l.t)}"></i><span><span class="name">${esc(g.name)}</span><span class="unter" style="display:block">${[hm(g.fahrt),KINDER[g.kinder.stufe]].filter(Boolean).join(' · ')}</span></span><span class="preis">${art(g)}${g.fam}<small>CHF Familie</small></span>
   ${wtag(g)?`<span class="unter breit">${wtxt(wtag(g))}</span>`:''}<span class="unter breit">${esc(pistenText(g))}</span>${anlassZeile(g)}${sturm(g)?`<span class="unter breit wind">⚠️ Windprognose: ${pruefen()}</span>`:''}</button>`;
 
@@ -193,7 +193,7 @@ function filterblatt(){
   $('#filter').innerHTML=`<h3>${T?'Zuletzt offene Pisten':'Offene Pisten'}</h3><div class="wahl">${[0,5,10,20,40].map(k=>`<button class="chip" data-km="${k}" aria-pressed="${k===kmMin}">${k?`ab ${k} km`:'alle'}</button>`).join('')}</div>
     <h3>Familie</h3><div class="wahl">${f('kinder','Kinder top')}${f('p150','bis CHF 150')}</div>
     <h3>Anfahrt und Grösse</h3><div class="wahl">${f('nah','bis 1 h Fahrt')}${f('gross','ohne Kleinlifte')}</div>
-    <p class="small">Die Gebiete melden nur, was heute offen ist. Für künftige Tage heisst der Filter darum «Zuletzt offen»: laut letzter Meldung offen und, soweit bekannt, am gewählten Tag in der Saison.</p>
+    <p class="small">Die Gebiete melden nur, was heute offen ist. Für künftige Tage heisst der Filter darum «Zuletzt offen»: laut letzter Meldung offen und, soweit bekannt, am gewählten Tag in der Saison. Hat ein Gebiet erst im Lauf des Tages geschlossen, z.B. wegen Sturm, bleibt es mit einem Hinweis dabei.</p>
     <div class="fb"><button class="btn" id="f-weg">Zurücksetzen</button><button class="btn pri" id="f-zu">${n===1?'1 Gebiet':n+' Gebiete'} zeigen</button></div>`;
 }
 function filterAuf(auf){$('#filter').hidden=!auf;$('#b-filter').setAttribute('aria-expanded',auf);if(auf){filterblatt();$('#filter').scrollTop=0}zurueck.melde()}
@@ -340,7 +340,7 @@ async function erneuern(){
   try{
     const vorher=offline,neu=await ladeDaten('status');status=neu.json;offline=neu.offline;
     if(!offline)geladen=Date.now();
-    for(const g of G)g.s=status.gebiete[g.id]||{};
+    for(const g of G)g.meldung=status.gebiete[g.id]||{};
     rechne();zeichne();auffrischen();
     if(!offline)wetter();
     if(vorher&&!offline)map?['openmaptiles','hoehe'].forEach(q=>map.getSource(q)&&map.refreshTiles(q)):zeigeKarte();

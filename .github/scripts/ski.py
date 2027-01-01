@@ -287,6 +287,27 @@ def betriebsschluss(d):
     return d.get("lifte_offen") == 0 and d.get("km_offen", 0) > 0 and zeit != "" and not 8 <= int(zeit) < 16
 
 
+def offen(d):
+    """Wie laeuft() in ski/lage.js: Lifte laufen und Pisten sind offen, soweit gemeldet"""
+    werte = [d[k] for k in ("lifte_offen", "km_offen") if k in d]
+    return bool(werte) and all(werte)
+
+
+def vorhin(d, alt):
+    """Schliesst ein Gebiet im Lauf des Tages (Sturm, Betriebsschluss), bleibt die letzte offene Meldung dieses Tages erhalten.
+    Die Seite nimmt sie für die Folgetage. Meldungen vor 7 Uhr und übernommene Lifte zeigen den Vortag und zählen nicht."""
+    tag = (d.get("gemeldet") or "")[:10]
+    if not tag or offen(d) or "lifte_offen" not in d:
+        return {}
+    if offen(alt):
+        zeit = alt.get("gemeldet") or ""
+        if zeit[:10] != tag or zeit[11:13] and int(zeit[11:13]) < 7 or alt.get("uebernommen"):
+            return {}
+        return {"vorhin": {k: alt[k] for k in ("lifte_offen", "km_offen", "talabfahrt_offen", "gemeldet") if k in alt}}
+    v = alt.get("vorhin")
+    return {"vorhin": v} if v and v["gemeldet"][:10] == tag else {}
+
+
 def pruefe(gebiet, alt):
     jetzt = datetime.now(ZEIT).isoformat(timespec="minutes")
     rest, fehler = {"plan": alt["plan"]} if "plan" in alt else {}, []      # Link zum Pistenplan gilt, bis ein neuer kommt
@@ -305,8 +326,11 @@ def pruefe(gebiet, alt):
         d = {k: v for k, v in d.items() if v is not None}
         if betriebsschluss(d) and "lifte_offen" in alt:
             d["lifte_offen"] = alt["lifte_offen"]        # letzte Tagesmeldung, bis das Gebiet am Morgen neu meldet
+            if d["gemeldet"][11:13] < "08":
+                d["uebernommen"] = True
         if "lifte_offen" in d or "km_offen" in d:
-            return rest | d | km_web(gebiet) | {"quelle": q, "geprueft": jetzt}
+            d = rest | d | km_web(gebiet)
+            return d | vorhin(d, alt) | {"quelle": q, "geprueft": jetzt}
         rest |= d
     if fehler:                              # Abfrage gescheitert: letzte Werte behalten
         return alt | {"geprueft": jetzt, "fehler": "; ".join(fehler)}
