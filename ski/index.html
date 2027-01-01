@@ -103,7 +103,7 @@ footer{font-size:12.5px;color:var(--mut);padding:8px 4px 20px}
   <nav><button id="nav-karte">Karte</button><button id="nav-liste">Liste</button></nav>
 </div>
 <script type="module">
-import{anlaesse,fuerTag,lage,datum,meldungAlt,pistenplan,standAlt,talabfahrt}from'./lage.js';
+import{anlaesse,fuerTag,lage,datum,meldungAlt,offeneKm,pistenplan,standAlt,talabfahrt}from'./lage.js';
 import{kachel,ladeDaten,raeumeAuf,wetterHinweis,wetterTage}from'./offline.js';
 import{gebietLink,verlauf}from'./verlauf.js';
 const $=s=>document.querySelector(s);
@@ -182,7 +182,7 @@ function anlassBlock(g){
   return`<dt>Anlässe</dt><dd>${L.length?`<ul class="anl">${L.slice(0,n).map(z).join('')}</ul>${L.length>n?`<details><summary>${L.length-n} weitere bis ${kurzTag(L.at(-1).von)}</summary><ul class="anl">${L.slice(n).map(z).join('')}</ul></details>`:''}`:'<div class="small">Keine Anlässe in den nächsten 30 Tagen bekannt.</div>'}${g.anlaesse_web?`<div class="small"><a href="${esc(g.anlaesse_web)}" target="_blank" rel="noopener">Alle Anlässe des Gebiets</a></div>`:''}</dd>`;
 }
 /* Listenzeilen, immer in derselben Reihenfolge: Fahrt und Kinder, Wetter, Pisten, Schnee und Talabfahrt, Anlass, Windwarnung */
-const pistenText=g=>!frisch(g)?g.l.t:[g.s.km_offen!=null&&g.s.km?`Pisten ${zahl(g.s.km_offen)}/${zahl(g.s.km)} km`:offen(g)&&g.s.lifte_offen!=null?`Lifte ${g.s.lifte_offen}/${g.s.lifte}`:g.l.t,g.s.nachher||'',g.s.berg!=null?`Schnee ${g.s.berg} cm`:'',talZu(g)?'Talabfahrt zu':'',offen(g)&&meldungAlt(g.s,heute)?'Meldung vom '+datum(g.s.gemeldet).replace(/\d+$/,''):''].filter(Boolean).join(' · ');
+const pistenText=g=>!frisch(g)?g.l.t:[g.l.k==='zu'&&g.s.km_offen>0?g.l.t:g.s.km_offen!=null&&g.s.km?`Pisten ${zahl(g.s.km_offen)}/${zahl(g.s.km)} km`:offen(g)&&g.s.lifte_offen!=null?`Lifte ${g.s.lifte_offen}/${g.s.lifte}`:g.l.t,g.s.nachher||'',g.s.berg!=null?`Schnee ${g.s.berg} cm`:'',talZu(g)?'Talabfahrt zu':'',offen(g)&&meldungAlt(g.s,heute)?'Meldung vom '+datum(g.s.gemeldet).replace(/\d+$/,''):''].filter(Boolean).join(' · ');
 const zeile=g=>`<button class="zeile" data-id="${g.id}"><i class="punkt" style="--c:${FARBE[g.l.k]}" role="img" aria-label="${esc(g.l.t)}"></i><span><span class="name">${esc(g.name)}</span><span class="unter" style="display:block">${[hm(g.fahrt),KINDER[g.kinder.stufe]].filter(Boolean).join(' · ')}</span></span><span class="preis">${art(g)}${g.fam}<small>CHF Familie</small></span>
   ${wtag(g)?`<span class="unter breit">${wtxt(wtag(g))}</span>`:''}<span class="unter breit">${esc(pistenText(g))}</span>${anlassZeile(g)}${sturm(g)?`<span class="unter breit wind">⚠️ Windprognose: ${pruefen()}</span>`:''}</button>`;
 
@@ -200,7 +200,7 @@ function filterAuf(auf){$('#filter').hidden=!auf;$('#b-filter').setAttribute('ar
 
 function zeichne(){
   const sort=$('#sort').value,L=G.filter(passt);
-  const wert={km:g=>g.fahrt,preis:g=>g.fam,pisten:g=>-(frisch(g)?g.s.km_offen??-1:-2),schnee:g=>-(frisch(g)?g.s.berg??-1:-2)}[sort];
+  const wert={km:g=>g.fahrt,preis:g=>g.fam,pisten:g=>-(frisch(g)?offeneKm(g.s,g.l)??-1:-2),schnee:g=>-(frisch(g)?g.s.berg??-1:-2)}[sort];
   L.sort((a,b)=>wert(a)-wert(b)||a.fahrt-b.fahrt);
   const alt=standAlt(status.stand,Date.now());
   const n=`${L.length} von ${G.length} Gebieten`;
@@ -229,7 +229,7 @@ function details(g){
   <div class="lage"><i class="punkt" style="--c:${FARBE[g.l.k]}"></i><span>${esc(g.l.t)}${frisch(g)?esc(zustand):''}</span><span class="lp">${art(g)}CHF ${g.fam}<small> Familie</small></span></div>
   ${sturm(g)?`<div class="wind" style="margin:0 0 10px">⚠️ ${T?TAGE[T].kurz+' '+TAGE[T].dat:'Heute'} Böen bis ${wtag(g).boe} km/h, Lifte könnten stillstehen<div class="small" style="font-weight:400">Windprognose, keine Meldung des Gebiets. ${pruefen()}.${talZu(g)?' Die Talabfahrt ist zu, für den Rückweg ins Tal braucht Ihr die Bahn.':''}</div></div>`:''}
   ${da?`<div class="werte"><div><b>${s.berg==null?'–':s.berg+' cm'}</b><span>Schnee oben${s.tal!=null?`, unten ${s.tal}`:''}</span></div><div><b>${paar(s.lifte_offen,s.lifte)}</b><span>Lifte offen</span></div><div><b>${paar(s.km_offen,s.km)}</b><span>Pisten-km offen</span></div></div>
-  <div class="small" style="margin-top:6px">${s.neu?`Neuschnee ${s.neu} cm. `:''}Gemeldet ${s.gemeldet?zeit(s.gemeldet):'ohne Datum'}, ${q==='ms'?'Schweiz Tourismus':'schneehoehen.de'}.${T?` Für ${TAGE[T].kurz} ${TAGE[T].dat} gibt es noch keine Meldung.`:''}${s.km_quelle==='web'?' Pisten-km von der Website des Gebiets.':''}${s.fehler?' Letzte Abfrage gescheitert, Werte können veraltet sein.':''}</div>`:'<div class="small">Das Gebiet meldet zurzeit keine Schnee- und Liftdaten. Vor der Fahrt anrufen oder auf der Website nachsehen.</div>'}
+  <div class="small" style="margin-top:6px">${s.neu?`Neuschnee ${s.neu} cm. `:''}Gemeldet ${s.gemeldet?zeit(s.gemeldet):'ohne Datum'}, ${q==='ms'?'Schweiz Tourismus':'schneehoehen.de'}.${T?` Für ${TAGE[T].kurz} ${TAGE[T].dat} gibt es noch keine Meldung.`:''}${s.km_quelle==='web'?' Pisten-km von der Website des Gebiets.':''}${g.l.k==='zu'&&s.km_offen>0?' Das Gebiet führt die Pisten noch als offen, die Lifte stehen aber still.':''}${s.fehler?' Letzte Abfrage gescheitert, Werte können veraltet sein.':''}</div>`:'<div class="small">Das Gebiet meldet zurzeit keine Schnee- und Liftdaten. Vor der Fahrt anrufen oder auf der Website nachsehen.</div>'}
   ${W[g.id]?`${g.berg&&WT[g.id]?`<div class="small" style="margin-top:10px"><b>Am Berg</b>, ${zahl(g.berg.ele)} m ü. M.</div>`:''}<div class="wetter">${W[g.id].map((w,i)=>`<div class="${i===T?'an':''}">${TAGE[i].kurz}<b>${WICON(w.code)}</b>${zahl(w.sonne)} h Sonne<br>${w.tmax}°${w.schnee?` · ${w.schnee} cm Neuschnee`:''}${w.boe>=50?`<br><span${w.boe>=BOE_WARN?' class="wind"':''}>Böen<br>${w.boe} km/h</span>`:''}</div>`).join('')}</div>${WT[g.id]?`<div class="small" style="margin-top:8px"><b>Im Tal</b> (Ort)</div><div class="wetter tal">${WT[g.id].map((w,i)=>`<div class="${i===T?'an':''}">${WICON(w.code)} ${zahl(w.sonne)} h<br>${w.tmax}°</div>`).join('')}</div>`:''}<div class="small" style="margin-top:4px">${wetterAlt()?`<b>Prognose vom ${wetterAlt()}.</b> `:''}Open-Meteo${g.berg?', Berg = Bergstation des höchsten Lifts':HOEHE[g.id]!=null?`, Wetter auf ${zahl(Math.round(HOEHE[g.id]/10)*10)} m Höhe`:''}. Böen = stärkste Windspitze von 8 bis 17 Uhr, ab 50 km/h angezeigt, ab ${BOE_WARN} km/h mit Warnung (Prognose, keine Meldung des Gebiets). Ab übermorgen nur Tendenz.</div>`:wetterFehler?'<div class="small" style="margin-top:10px">Zurzeit keine Wetterprognose verfügbar.</div>':''}
   <dl>${frisch(g)&&talabfahrt(s)?`<dt>Talabfahrt</dt><dd><b>${talabfahrt(s).t}</b>${talZu(g)?'<div class="small">Laut letzter Meldung. Für den Rückweg ins Tal die Bahn einplanen.</div>':''}</dd>`:''}${anlassBlock(g)}<dt>Familie</dt><dd><big>${art(g)}CHF ${g.fam}</big> <span class="small">pro Tag</span>${g.preis.mofr||g.preis.sasu?`<div class="small">Preis für ${TAGE[T].we?'Samstag/Sonntag':'Montag bis Freitag'} (${TAGE[T].kurz})</div>`:''}<div>${eur?'EUR':'CHF'}: Erwachsene ${geld(p.erw)}, ${kind}${p.fam?`. Familientarif ${geld(p.fam)}`:''}</div>${p.info?`<div class="small">${esc(p.info)}</div>`:''}<div class="small">Quelle: ${esc(p.quelle)}</div></dd>
   <dt>Kinder</dt><dd><b>${{top:'Sehr geeignet',gut:'Gut geeignet',mittel:'Teilweise geeignet',unbekannt:'Keine Bewertung gefunden'}[k.stufe]}</b>${k.text?`<div>${esc(k.text)}</div>`:''}${plus.length?`<div class="small">${plus.map(esc).join(' · ')}</div>`:''}
@@ -277,7 +277,7 @@ const zurueck=verlauf({lies:()=>({g:gewaehlt,f:!$('#filter').hidden}),setze(z){
 function ansicht(v){document.body.classList.toggle('liste',v==='liste');if(v!=='liste')requestAnimationFrame(()=>{map?.resize();map?.triggerRepaint()});$('#nav-karte').setAttribute('aria-pressed',v!=='liste');$('#nav-liste').setAttribute('aria-pressed',v==='liste')}
 
 const geo=()=>({type:'FeatureCollection',features:G.filter(passt).map(g=>({type:'Feature',geometry:{type:'Point',coordinates:[g.lon,g.lat]},
-  properties:{id:g.id,name:g.name,preis:art(g)+g.fam,farbe:FARBE[g.l.k],rand:sturm(g)?'#15222d':'#fff',r:frisch(g)&&g.s.km_offen>0?Math.min(15,5.5+Math.sqrt(g.s.km_offen)*1.25):5,rang:({voll:0,teil:1000,zu:3000,leer:4000})[g.l.k]-(g.s.km_offen||0)}}))});
+  properties:{id:g.id,name:g.name,preis:art(g)+g.fam,farbe:FARBE[g.l.k],rand:sturm(g)?'#15222d':'#fff',r:frisch(g)&&offeneKm(g.s,g.l)>0?Math.min(15,5.5+Math.sqrt(g.s.km_offen)*1.25):5,rang:({voll:0,teil:1000,zu:3000,leer:4000})[g.l.k]-(g.s.km_offen||0)}}))});
 /* Umkreis als Linie */
 function kreis(h,km){const P=[];for(let i=0;i<=120;i++){const w=i/60*Math.PI;P.push([h.lon+km/(111.32*Math.cos(h.lat*Math.PI/180))*Math.sin(w),h.lat+km/110.9*Math.cos(w)])}return{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:P}}}
 async function karte(){

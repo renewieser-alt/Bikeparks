@@ -12,6 +12,9 @@ export const meldungAlt=(s,heute)=>!!s.gemeldet&&s.gemeldet.slice(0,10)<heute;
 /** Die Abfrage läuft von November bis April dreimal täglich, nach 18 h ohne neuen Stand stimmt etwas nicht. */
 export const standAlt=(stand,ms)=>![5,6,7,8,9,10].includes(new Date(ms).getMonth()+1)&&ms-Date.parse(stand)>18*36e5;
 
+/** Offene Pisten-km fürs Anzeigen und Sortieren. Ein geschlossenes Gebiet hat keine, auch wenn es die Pisten noch als offen führt. */
+export const offeneKm=(s,l)=>l.k==='zu'&&s.km_offen!=null?0:s.km_offen;
+
 /** Meldung, die für den gewählten Tag zählt. Hat ein Gebiet erst im Lauf des Tages geschlossen, gilt für spätere Tage
     die letzte offene Meldung (`vorhin`), `nachher` nennt die Schliessung. Heute zählt immer die neueste. */
 export function fuerTag(s,heute,tag){
