@@ -2654,7 +2654,7 @@
    "fahrt": 13,
    "km": 12,
    "weg": {"km": 6.3, "dauer": "3 bis 3½ h", "rund": false, "wagen": "bedingt, es gibt Stufen und enge Stellen"},
-   "parken": [{"name": "Nähe Weberei Matzingen", "lat": 47.52561, "lon": 8.91953, "info": "5 Minuten zum Start, Signalisation beachten"}],
+   "parken": [{"name": "Oberes Mätteli, Frauenfeld", "lat": 47.55936, "lon": 8.89952, "info": "Am Ziel beim Bahnhof. Samstag und Sonntag gratis, sonst kostenpflichtig. Mit der S15 zum Start, zu Fuss zurück. In Matzingen gibt es beim Start keine öffentlichen Parkplätze."}, {"name": "Marktplatz, Frauenfeld", "lat": 47.55409, "lon": 8.89965, "info": "Samstag und Sonntag gratis, sonst kostenpflichtig. Ein Teil der Plätze ist auf 2 Stunden beschränkt."}],
    "halt": {"name": "Weberei Matzingen", "id": "8506173", "zurueck": "Frauenfeld"},
    "stand": "2027-01-01"
   },

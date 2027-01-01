@@ -8,6 +8,7 @@ const D = JSON.parse(readFileSync(new URL('../freizeit/data/ziele.json', import.
 /** Sammelt alle Verstösse, damit ein Lauf alles auf einmal zeigt */
 const pruefe = (name, f) => test(name, () => { const L = []; for (const z of D.ziele) f(z, m => L.push(`${z.id}: ${m}`)); assert.deepEqual(L, []); });
 
+const WEGE = JSON.parse(readFileSync(new URL('../freizeit/data/wege.json', import.meta.url))).wege;
 const FELDER = 'id name ort land lat lon kat text preis zeiten web quelle feiertag sonder zeiten_info live innen aussen fahrt km ferien ab saison perioden winter sommer wenn hinweis anmeldung festtage stand weg parken halt'.split(' ');
 const PERIODE = 'von bis zeiten preis feiertag ferien festtage'.split(' ');
 const PREIS = 'erw kind1 kind2 fam cur basis info zuschauen art'.split(' ');
@@ -72,7 +73,9 @@ pruefe('Wege und Anreise', (z, m) => {
   if (z.weg && !(z.weg.km > 0 && z.weg.dauer && typeof z.weg.rund === 'boolean')) m('weg unvollständig');
   if (z.halt && !(z.halt.name && /^85\d{5}$/.test(z.halt.id))) m('Haltestelle ohne Namen oder Nummer');
   if (z.kat[0] === 'weg' && !(z.weg && z.halt)) m('Weg ohne Länge oder Haltestelle');
-  for (const p of z.parken ?? []) if (!p.name || p.lat && km(p, z) > 1) m(`Parkplatz ${p.name} zu weit weg`);
+  // Bei Wegen mit verschiedenem Start und Ziel darf der Parkplatz auch am Ziel liegen
+  const ende = z.halt?.zurueck && WEGE[z.id]?.linie.at(-1).at(-1);
+  for (const p of z.parken ?? []) if (!p.name || p.lat && km(p, z) > 1 && !(ende && km(p, { lat: ende[1], lon: ende[0] }) < 1)) m(`Parkplatz ${p.name} zu weit weg`);
 });
 test('Wegverläufe gehören zu einem Ziel, beginnen in der Nähe und sind so lang wie angegeben', () => {
   const W = JSON.parse(readFileSync(new URL('../freizeit/data/wege.json', import.meta.url))).wege, P = ([lon, lat]) => ({ lat, lon });
