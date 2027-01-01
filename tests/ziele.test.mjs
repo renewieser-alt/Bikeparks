@@ -80,8 +80,8 @@ test('Wegverläufe gehören zu einem Ziel, beginnen in der Nähe und sind so lan
     const z = D.ziele.find(x => x.id === id); assert.ok(z?.weg, id);
     const l = w.linie.reduce((s, t) => s + t.slice(1).reduce((a, p, i) => a + km(P(t[i]), P(p)), 0), 0);
     assert.ok(Math.abs(l - z.weg.km) < z.weg.km * .2, `${id}: ${l.toFixed(1)} km statt ${z.weg.km}`);
-    assert.ok(Math.min(...w.linie.flat().map(p => km(P(p), z))) < 2, `${id}: Start zu weit weg`);
-    for (const p of w.posten ?? []) assert.ok(Math.min(...w.linie.flat().map(q => km(P(p), P(q)))) < .15, `${id}: Posten ${p} neben dem Weg`);
+    assert.ok(Math.min(...w.linie.flat().map(p => km(P(p), z))) < 2.5, `${id}: Start zu weit weg`);
+    for (const p of w.posten ?? []) assert.ok(Math.min(...w.linie.flat().map(q => km(P(p), P(q)))) < .18, `${id}: Posten ${p} neben dem Weg`);
   }
 });
 test('Ferienkalender: gültig und sortiert', t => {

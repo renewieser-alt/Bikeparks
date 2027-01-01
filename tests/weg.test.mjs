@@ -18,6 +18,19 @@ test('Rugelreise: 12 Kugelbahnen in Laufrichtung, Extras nahe am Weg', () => {
   for (const p of P) { assert.ok(p.name); assert.ok(lageAmWeg(W.kugelbahnweg.linie, [p.lon, p.lat]).neben < .15, p.name); }
 });
 test('Wege ohne Posten haben keine Punkte, Distanz lesbar', () => {
-  assert.deepEqual(punkte(W.schoggiweg), []); assert.deepEqual(punkte(undefined), []);
+  assert.deepEqual(punkte({ linie: W.schoggiweg.linie }), []); assert.deepEqual(punkte(undefined), []);
   assert.equal(distanz(.344), '340 m'); assert.equal(distanz(1.24), '1.2 km');
+});
+test('Posten mit eigenem Namen behalten Nummer und Bezeichnung', () => {
+  const p = punkte(W.klangweg).find(x => x.nr === 3);
+  assert.equal(p.name, 'Kuhlöckler'); assert.equal(p.art, 'Klangstation 3');
+});
+test('Alle Wege: Punkte benannt und nahe an der Linie, Posten in Laufrichtung, ungefähre Verläufe mit Hinweis', () => {
+  for (const [id, w] of Object.entries(W)) {
+    const P = punkte(w), nr = P.filter(p => p.nr).map(p => p.nr);
+    assert.ok(P.length, id);
+    assert.deepEqual(nr, [...nr].sort((a, b) => a - b), id);
+    for (const p of P) { assert.ok(p.name && (p.nr || p.icon), `${id} ${p.lon}`); assert.ok(lageAmWeg(w.linie, [p.lon, p.lat]).neben < .18, `${id}: ${p.name}`); }
+    if (w.ungefaehr) assert.ok(w.hinweis, id);
+  }
 });
