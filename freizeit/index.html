@@ -110,11 +110,15 @@ footer{font-size:12.5px;color:var(--mut);padding:8px 4px 20px}
   <nav><button id="nav-karte">Karte</button><button id="nav-liste">Liste</button></nav>
 </div>
 <script type="module">
-import{lage,familie,saisonal,immer,jetztCH,plusTage,tageszeiten,feiertag,uhr}from'./zeiten.js';
-import{ladeLive,gueltig}from'./live.js';
-import{verbindungen,sucheOrte,WIL}from'./anreise.js';
-import{punkte,distanz}from'./weg.js';
-import{ladeWetter,tag as wetterTag,icon}from'../pumptrack/daten.js';
+/* Programmteile vor dem Start beim Server abgleichen: GitHub Pages lässt Dateien 10 Minuten im Zwischenspeicher, nach einem Update träfe sonst die neue Seite auf alte Dateien */
+const TEILE=['./zeiten.js','./live.js','../skillspark/auslastung.js','./anreise.js','./weg.js','../pumptrack/daten.js'];
+await Promise.all(TEILE.map(t=>fetch(t,{cache:'no-cache'}).then(r=>r.arrayBuffer()).catch(()=>{})));
+const teil=t=>import(t).catch(e=>{document.getElementById('sub').textContent='Laden fehlgeschlagen, bitte die Seite neu laden.';throw e});
+const{lage,familie,saisonal,immer,jetztCH,plusTage,tageszeiten,feiertag,uhr}=await teil('./zeiten.js');
+const{ladeLive,gueltig}=await teil('./live.js');
+const{verbindungen,sucheOrte,WIL}=await teil('./anreise.js');
+const{punkte,distanz}=await teil('./weg.js');
+const{ladeWetter,tag:wetterTag,icon}=await teil('../pumptrack/daten.js');
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const geld=x=>x.toLocaleString('de-CH',{minimumFractionDigits:Number.isInteger(x)?0:2,maximumFractionDigits:2});
