@@ -120,11 +120,11 @@ Winter
 Cash desks
 LAAX Store
 Today
-Thursday 31 December
+Friday 1 January
 View live map
 Mountain railways
-4 open
-12 closed
+10 open
+11 closed
 Ticket offices
 3 open
 0 closed
@@ -133,8 +133,8 @@ Shops & rental
 Feeder Winter 2026/27
 View live map
 FlemX
-1 open
-3 closed
+4 open
+1 closed
 FlemX Flims - Foppa
 Open
 18 Dec 2026 – 29 Mar 2027
@@ -142,11 +142,14 @@ Daily
 08:30 – 16:30
 Descent
 16:30 – 16:45
-Show 3 more dates
+1 Jan 2027
+Daily
+Night sledging
+18:00 – 21:00
+Show 2 more dates
 View on map
 FlemX Foppa - Startgels
-Opening soon
-· Downhill runs only
+Open
 18 Dec 2026 – 29 Mar 2027
 Daily
 08:45 – 16:15
@@ -154,8 +157,7 @@ Descent
 16:15 – 16:45
 View on map
 FlemX Startgels - Segnes
-Closed
-· strong wind
+Open
 18 Dec 2026 – 29 Mar 2027
 Daily
 08:45 – 16:15
@@ -163,8 +165,7 @@ Descent
 16:15 – 16:45
 View on map
 FlemX Segnes - Nagens Sura
-Closed
-· strong wind
+Open
 18 Dec 2026 – 29 Mar 2027
 Daily
 08:45 – 16:15
@@ -173,7 +174,7 @@ Descent
 View on map
 FlemX Segnes - Cassons
 Closed
-· Closed on 31.12.2026 due to the weather forecast
+· strong wind
 18 Dec 2026 – 29 Mar 2027
 Daily
 08:45 – 16:00
@@ -185,7 +186,7 @@ Arena Express
 0 closed
 GB 8 Flims - Plaun (1.Sektion)
 Opening soon
-· Downhill rides only
+· Currently downhill runs only, strong winds
 5 Dec 2026 – 29 Mar 2027
 Daily
 08:30 – 16:15
@@ -210,11 +211,10 @@ Daily
 Show 1 more date
 View on map
 Aerial cableway LAAX
-0 open
+1 open
 0 closed
 LSB 1 Laax Murschetg - Crap Sogn Gion
-Opening soon
-· strong wind
+Open
 5 Dec 2026 – 29 Mar 2027
 Daily
 08:30 – 16:15
@@ -223,11 +223,10 @@ Descent
 Show 2 more dates
 View on map
 12-seater gondola lift Laax - Curnius
-0 open
+2 open
 0 closed
 GB 12 Laax Murschetg - Larnags (1.Sektion)
-Opening soon
-· strong wind
+Open
 7 Dec 2026 – 29 Mar 2027
 Daily
 08:30 – 16:30
@@ -236,8 +235,7 @@ Descent
 Show 2 more dates
 View on map
 GB 12 Larnags - Curnius (2.Sektion)
-Opening soon
-· strong wind
+Open
 7 Dec 2026 – 29 Mar 2027
 Daily
 08:30 – 16:30
@@ -257,7 +255,7 @@ Show 4 more dates
 View on map
 Other mountain railways
 2 open
-9 closed
+10 closed
 Show all 19 other lifts
 * Subject to change
 All lifts are displayed live .
@@ -442,7 +440,7 @@ DATENSCHUTZ
 BARRIEREFREIHEIT
 FAQ
 KONTAKT
-© 2026 Laax
+© 2027 Laax
 +41819277105
 feedback@laax.com
 Deutsch

@@ -1,6 +1,8 @@
 ### https://www.skipass-chatel.com/en/
-WARNING
-Possible storm Thu 31 Dec & Fri 1 Jan: lifts and links may close
+WEATHER ALERT
+Storm warning for Friday, January 1, 2027:
+Lifts may close, Avoriaz connection closed
+More details
 PASSES/TICKETS
 THE AREA
 ACTIVITIES
@@ -27,7 +29,7 @@ Liberte Saison Fr
 Carpet Lifts / Drag Lifts
 Duration
 1st day of use
-December
+January
 Sun
 Mon
 Tue
@@ -35,8 +37,11 @@ Wed
 Thu
 Fri
 Sat
+27
+28
 29
 30
+31
 1
 2
 3
@@ -74,9 +79,6 @@ Sat
 4
 5
 6
-7
-8
-9
 Personnes
 Child
 5 - 11 years
@@ -226,8 +228,10 @@ Mentions légales
 Conditions Générales de Vente
 
 ### https://www.skipass-chatel.com/en/tarifs-hiver
-WARNING
-Possible storm Thu 31 Dec & Fri 1 Jan: lifts and links may close
+WEATHER ALERT
+Storm warning for Friday, January 1, 2027:
+Lifts may close, Avoriaz connection closed
+More details
 PASSES/TICKETS
 THE AREA
 ACTIVITIES
@@ -310,8 +314,10 @@ Châtel Réservation
 Weather & Status
 
 ### https://www.skipass-chatel.com/en/tarifs-famille-tribu
-WARNING
-Possible storm Thu 31 Dec & Fri 1 Jan: lifts and links may close
+WEATHER ALERT
+Storm warning for Friday, January 1, 2027:
+Lifts may close, Avoriaz connection closed
+More details
 PASSES/TICKETS
 THE AREA
 ACTIVITIES
@@ -397,8 +403,10 @@ Châtel Réservation
 Weather & Status
 
 ### https://www.skipass-chatel.com/en/ouverture-saison26-27
-WARNING
-Possible storm Thu 31 Dec & Fri 1 Jan: lifts and links may close
+WEATHER ALERT
+Storm warning for Friday, January 1, 2027:
+Lifts may close, Avoriaz connection closed
+More details
 PASSES/TICKETS
 THE AREA
 ACTIVITIES
@@ -472,8 +480,10 @@ Châtel Réservation
 Weather & Status
 
 ### https://www.skipass-chatel.com/en/meteo
-WARNING
-Possible storm Thu 31 Dec & Fri 1 Jan: lifts and links may close
+WEATHER ALERT
+Storm warning for Friday, January 1, 2027:
+Lifts may close, Avoriaz connection closed
+More details
 PASSES/TICKETS
 THE AREA
 ACTIVITIES

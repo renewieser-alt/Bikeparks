@@ -20,8 +20,8 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-2 C°
-stark bewölkt, noch einzelne Schneeschauer
+-2 C°
+wechselnd bewölkt, größere Auflockerung
 130
 60
 ANLAGEN
@@ -93,23 +93,17 @@ ZUM EVENT
 ALLE TOP-EVENTS ANZEIGEN
 Events & Veranstaltungen
 Kaunertal
-25.12.2026 - 02.04.2027
-Gletschersafari
-Jeden Freitag
-Kaunertal
-01.01.2027
-Neujahrsspiel der Musikkapelle Kaunertal
-Kaunertal
 21.12.2026 - 22.03.2027
 Rodelabend
 Jeden Montag
+Kaunertal
+22.12.2026 - 23.03.2027
+Langlauf Schnupperkurs - Klassisch
+Jeden Dienstag
+Kaunertal
+01.01.2027
+Neujahrsspiel der Musikkapelle Kaunertal
 ALLE VERANSTALTUNGEN VOR ORT
-Top Event
-Do. 31.Dez.2026 - 21:00
-Silvesterparty
-DER FREIWILLIGEN FEUERWEHR NAUDERS
-Ortszentrum | Herzlplatz
-ZUM EVENT
 Top Event
 Di. 05.Jan.2027 - Mo. 01.Feb.2027
 Frozen Lights
@@ -134,22 +128,26 @@ Ski & Snowboard Austria Snowpark Days
 NACHWUCHS FREESTYLE
 Ski Austria bietet in diesem Jahr wieder eine österreichweite „Coaching Tour“ in den besten Snowparks des Landes.
 ZUM EVENT
+Top Event
+Di. 26.Jan.2027 - Fr. 05.Feb.2027
+Skisisters Trips
+Skisisters: eine Community von Frauen, die die Leidenschaft für das Skifahren teilen. Das Angebot ist für Frauen im Alter von 18 bis 35 Jahren, die bereits Erfahrung im Skifahren haben und kurze Kurven auf einer roten Piste meistern können.  Zum Programm gehören unter anderem auch Nachtrodeln und ein Sunrise-Frühstück.
+ZUM EVENT
 ALLE TOP-EVENTS ANZEIGEN
 Events & Veranstaltungen
 Nauders
-18.12.2026 - 01.04.2027
-Bauernmarkt
-VOM BECKAHOF UND BRENNERHOF
+JEDEN FREITAG
+01.01.2027 - 26.03.2027
+Schlossbesichtigung
+im Schloss Naudersberg
 Nauders
-DONNERSTAG
-31.12.2026
-Silvesterparty im Ibex
-HAPPY NEW YEAR!!!
-Nauders
-DONNERSTAG
-01.01.2027
-Neujahrsständchen
-der Musikkapelle Nauders
+JEDEN SAMSTAG
+19.12.2026 - 27.03.2027
+Skitouren - Abend
+zum Bergresort Jochelius
+20.12.2026 - 28.03.2027
+DJ Starskie
+Sonntags in der Schirmbar
 ALLE VERANSTALTUNGEN VOR ORT
 Top Event
 Mo. 14.Dez.2026 - Do. 18.Mär.2027
@@ -183,20 +181,21 @@ Finde Ruhe & Kraft in der unberührten Natur des Tiroler Oberlandes! 
 ZUM EVENT
 ALLE TOP-EVENTS ANZEIGEN
 Events & Veranstaltungen
-Prutz
-31.12.2026
-Silvesterparty
-Countdown zu 1000 Jahre Prutz
-Pfunds
-DONNERSTAG
-31.12.2026
-Silvesterparty
-Pfunds
 Ried im Oberinntal
 TÄGLICH
 29.11.2026 - 06.01.2027
 Grüble Weihnacht
 Rieder Weihnachtsweg
+Ried im Oberinntal
+JEDEN MITTWOCH
+30.12.2026 - 24.02.2027
+Eisstockschießen
+am Eislaufplatz in Ried
+Fendels
+JEDEN FREITAG
+08.01.2027 - 26.02.2027
+Mountaincart-Fahren im Winter
+Winterberg Fendels
 ALLE VERANSTALTUNGEN VOR ORT
 NATUREISLAUFFLÄCHE, TUBINGBAHN, ÜBERDACHTES FÖRDERBAND & VIELES MEHR
 Winter.Wunder.Welt Nauders
@@ -260,8 +259,8 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-2 C°
-stark bewölkt, noch einzelne Schneeschauer
+-2 C°
+wechselnd bewölkt, größere Auflockerung
 130
 60
 ANLAGEN
@@ -405,8 +404,8 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-2 C°
-stark bewölkt, noch einzelne Schneeschauer
+-2 C°
+wechselnd bewölkt, größere Auflockerung
 130
 60
 ANLAGEN
@@ -573,8 +572,8 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-2 C°
-stark bewölkt, noch einzelne Schneeschauer
+-2 C°
+wechselnd bewölkt, größere Auflockerung
 130
 60
 ANLAGEN
@@ -783,8 +782,8 @@ ERLEBNISSE BUCHEN
 TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
-2 C°
-stark bewölkt, noch einzelne Schneeschauer
+-2 C°
+wechselnd bewölkt, größere Auflockerung
 130
 60
 ANLAGEN

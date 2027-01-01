@@ -13,7 +13,8 @@ Ablehnen
 Hauptinhalt
 sr.skip-to.table-of-contents
 Hauptnavigation
-Aufgrund der prognostizierten Windverhältnisse empfehlen wir die Anreise an den Flumserberg über Flums. 
+Einschränkungen/Unterbrüche infolge Wind erwartet. Nachtskifahren abgesagt!
+GEÖFFNETE ANLAGEN
 INFORMATIONEN
 HEADER.MENU.SR-ONLY.CURRENT
 Toggle sub menu
@@ -42,12 +43,12 @@ Tageskarten
 Einzelfahrten
 BikerTransport-Tageskarten
 Saisonkarte inklusive BikerTransport
-8/17
+11/17
 Betriebs­zeiten
 0 °C
 Webcams
 Karte
-8/17
+11/17
 Betriebs­zeiten
 0 °C
 Webcams
@@ -168,6 +169,141 @@ AGB
 Datenschutz
 Impressum
 
+### https://www.flumserberg.ch/en/information/Open-facilities/Winter
+Diese Webseite verwendet Cookies
+Wir verwenden Cookies, um Inhalte und Anzeigen zu personalisieren, Funktionen für soziale Medien anbieten zu können und die Zugriffe auf unsere Webseite zu analysieren. Ausserdem geben wir Informationen zu Ihrer Verwendung unserer Webseite an unsere Partner für soziale Medien, Werbung und Analysen weiter. Unsere Partner führen diese Informationen möglicherweise mit weiteren Daten zusammen, die Sie ihnen bereitgestellt haben oder die sie im Rahmen Ihrer Nutzung der Dienste gesammelt haben.
+Einwilligungsauswahl
+Notwendig
+Präferenzen
+Statistiken
+Marketing
+Details zeigen
+Alle zulassen
+Auswahl erlauben
+Ablehnen
+Main content
+sr.skip-to.table-of-contents
+Main navigation
+ Restrictions/disruptions due to wind are expected. Night skiing cancelled!
+OPEN FACILITIES
+INFORMATION
+HEADER.MENU.SR-ONLY.CURRENT
+Toggle sub menu
+EXPERIENCE WINTER
+Toggle sub menu
+EXPERIENCE SUMMER
+Toggle sub menu
+EVENTS
+ACCOMMODATION
+EN
+TICKETS
+Table Of Content
+All open facilities at a glance
+Friday, 01 January 2027
+Open facilities
+More information about Flumserberg
+11/17
+Opening hours
+0 °C
+Webcams
+Map
+11/17
+Opening hours
+0 °C
+Webcams
+Map
+Open facilities on Flumserberg
+ Home
+ Information
+ Open facilities
+ Open facilities
+SLOPES, MOUNTAIN RAILWAYS AND MORE – INCLUDING WINTER REPORT
+All open facilities at a glance
+Skiing, snowboarding, sledging, winter hiking, … On Flumserberg, you can experience winter in all its facets. If there is one thing that the largest winter sports destination between Zurich and Chur offers above all, it is the opportunity to simply enjoy life.
+Which facilities, slopes, snow parks, cross-country ski trails, sledging runs and winter hiking trails are currently open? Can I spend my ski day just the way I planned? How many facilities are there? Find out by having a look at the convenient overview of Bergbahnen Flumserberg – including winter report and the most important facts and figures about the ski resort!
+Sign up for "Flumserberg today" – snow report 
+SNOW REPORT
+WINTER REPORT FROM
+Friday, 01 January 2027
+Maschgenkamm
+Tannenboden
+Snow height:
+95 cm
+50 cm
+fresh snow:
+20 cm
+10 cm
+Open facilities
+11/17
+Total length of slope
+62/65 km
+LIVE INFO
+Open facilities
+Facilities
+open facilities 11/17
+Slopes
+Total length of slope 62/65
+Sledging
+open sled offers 3/3
+Winter hiking
+kilometers of prepared winter hiking trails 35/35
+Snowshoe trails
+open Snowshoe trails 3/3
+Cross-country skiing
+groomed cross-country skiing trail kilometres 20/20
+Snow parks
+open snow parks 3/3
+Restaurant
+open restaurants 22/26
+Bar
+open bars 7/11
+INTERSPORT Network Flumserberg
+open shops 3/3
+LVS Avalanche Training Center
+open LVS Avalanche Training Center 1/1
+Skitouring slopes
+open skitouring slopes 2/3
+More information about Flumserberg
+OPENING HOURS AND AVAILABILITY AT A GLANCE
+Operating hours
+Webcams
+Weather
+ALL PRICES AT A GLANCE
+Tickets & rates
+Wildlife areas at Flumserberg
+Newsletter
+Whether upcoming events, special offers or exciting news – sign up for the Flumserberg newsletter today and stay informed about the very latest highlights from Flumserberg. You can unsubscribe from the newsletter at any time.
+Bergbahnen Flumserberg AG
+Molseralpstrasse 9
+8898 Flumserberg
++41 81 720 15 15
++41 81 720 15 19  
+info@flumserbergbahnen.ch
+Heidiland Tourism SA
+Tourist Office Flumserberg
+Flumserbergstrasse 196
+8898 Flumserberg
++41 81 720 18 18
+flumserberg@heidiland.com
+Ski School Flumserberg
+Flumserbergstrasse 196
+8898 Flumserberg
++41 81 733 39 39
+info@sssf.ch
+Good to know
+Bergbahnen Flumserberg AG
+Contact
+Jobs
+Lost and found
+Downloads & media
+Order voucher
+Order for brochures
+© 2020 Bergbahnen Flumserberg AG
+Partners
+Terms & Conditions
+Privacy Policy
+Imprint
+
 ### https://www.flumserberg.ch/de/informationen/Geoeffnete-Anlagen/Winter
 Diese Webseite verwendet Cookies
 Wir verwenden Cookies, um Inhalte und Anzeigen zu personalisieren, Funktionen für soziale Medien anbieten zu können und die Zugriffe auf unsere Webseite zu analysieren. Ausserdem geben wir Informationen zu Ihrer Verwendung unserer Webseite an unsere Partner für soziale Medien, Werbung und Analysen weiter. Unsere Partner führen diese Informationen möglicherweise mit weiteren Daten zusammen, die Sie ihnen bereitgestellt haben oder die sie im Rahmen Ihrer Nutzung der Dienste gesammelt haben.
@@ -183,7 +319,8 @@ Ablehnen
 Hauptinhalt
 sr.skip-to.table-of-contents
 Hauptnavigation
-Aufgrund der prognostizierten Windverhältnisse empfehlen wir die Anreise an den Flumserberg über Flums. 
+Einschränkungen/Unterbrüche infolge Wind erwartet. Nachtskifahren abgesagt!
+GEÖFFNETE ANLAGEN
 INFORMATIONEN
 HEADER.MENU.SR-ONLY.CURRENT
 Toggle sub menu
@@ -197,15 +334,15 @@ DE
 TICKETS
 Table Of Content
 Alle offenen Anlagen auf einen Blick
-Donnerstag, 31. Dezember 2026
+Freitag, 01. Januar 2027
 Aktuell geöffnete Anlagen
 Noch mehr Informationen zum Flumserberg
-8/17
+11/17
 Betriebs­zeiten
 0 °C
 Webcams
 Karte
-8/17
+11/17
 Betriebs­zeiten
 0 °C
 Webcams
@@ -221,23 +358,23 @@ Welche Bahnen, Pisten, Snowparks, Langlaufloipen, Schlittelbahnen und Winterwand
 Anmelden für «Flumserberg heute» – Wintersportbericht 
 WINTERSPORTBERICHT
 WINTERBERICHT VOM
-Donnerstag, 31. Dezember 2026
+Freitag, 01. Januar 2027
 Maschgenkamm
 Tannenboden
 Schneehöhe:
-75 cm
-38 cm
+95 cm
+50 cm
 Neuschnee:
-0 cm
-0 cm
+20 cm
+10 cm
 Offene Anlagen
-8/17
+11/17
 Totale Pistenlänge
 62/65 km
 LIVE-INFO
 Aktuell geöffnete Anlagen
 Anlagen
-offene Anlagen 8/17
+offene Anlagen 11/17
 Pisten
 verfügbare Pistenkilometer 62/65
 Schlitteln
@@ -253,13 +390,13 @@ offene Snowparks 3/3
 Restaurant
 offene Restaurants 22/26
 Bar
-offene Bars 6/11
+offene Bars 7/11
 INTERSPORT Network Flumserberg
 offene Filialen 3/3
 LVS Avalanche Training Center
 offenes LVS Avalanche Training Center 1/1
 Skitouren-Pisten
-offene Skitourenpisten 3/3
+offene Skitourenpisten 2/3
 Noch mehr Informationen zum Flumserberg
 ALLE ÖFFNUNGSZEITEN UND ERREICHBARKEITEN AUF EINEN BLICK
 Betriebszeiten
@@ -317,7 +454,8 @@ Ablehnen
 Hauptinhalt
 sr.skip-to.table-of-contents
 Hauptnavigation
-Aufgrund der prognostizierten Windverhältnisse empfehlen wir die Anreise an den Flumserberg über Flums. 
+Einschränkungen/Unterbrüche infolge Wind erwartet. Nachtskifahren abgesagt!
+GEÖFFNETE ANLAGEN
 INFORMATIONEN
 HEADER.MENU.SR-ONLY.CURRENT
 Toggle sub menu
@@ -341,12 +479,12 @@ Aktuelles
 Öffnungszeiten Kassen
 Heidiland Infostelle Flumserberg
 Fahrplanperiode 2027
-8/17
+11/17
 Betriebs­zeiten
 0 °C
 Webcams
 Karte
-8/17
+11/17
 Betriebs­zeiten
 0 °C
 Webcams
@@ -411,117 +549,6 @@ Weitere Informationen
 Weitere Wintererlebnisse
 Sportgeschäfte
 Restaurants
-Newsletter
-Ob anstehende Events, Sonderangebote oder interessante Neuigkeiten - melden Sie sich noch heute für den Flumserberg Newsletter an und seien Sie stets über die aktuellsten Highlights vom Flumserberg informiert. Eine Abmeldung vom Newsletter ist jederzeit wieder möglich.
-Bergbahnen Flumserberg
-Molseralpstrasse 9
-8898 Flumserberg
-+41 81 720 15 15
-+41 81 720 15 19  
-info@flumserbergbahnen.ch
-Heidiland Tourismus
-Infostelle Flumserberg
-Flumserbergstrasse 196
-8898 Flumserberg
-+41 81 720 18 18
-flumserberg@heidiland.com
-Schweizer Ski- und Snowboardschule
-Flumserbergstrasse 196
-8898 Flumserberg
-+41 81 733 39 39
-info@sssf.ch
-Wissenswertes
-Bergbahnen Flumserberg
-Kontakt
-Jobs
-Fundservice
-Downloads & Medien
-Gutschein bestellen
-Prospektbestellung
-© 2020 Bergbahnen Flumserberg AG
-Partner
-AGB
-Datenschutz
-Impressum
-
-### https://www.flumserberg.ch/tarife-tickets
-Diese Webseite verwendet Cookies
-Wir verwenden Cookies, um Inhalte und Anzeigen zu personalisieren, Funktionen für soziale Medien anbieten zu können und die Zugriffe auf unsere Webseite zu analysieren. Ausserdem geben wir Informationen zu Ihrer Verwendung unserer Webseite an unsere Partner für soziale Medien, Werbung und Analysen weiter. Unsere Partner führen diese Informationen möglicherweise mit weiteren Daten zusammen, die Sie ihnen bereitgestellt haben oder die sie im Rahmen Ihrer Nutzung der Dienste gesammelt haben.
-Einwilligungsauswahl
-Notwendig
-Präferenzen
-Statistiken
-Marketing
-Details zeigen
-Alle zulassen
-Auswahl erlauben
-Ablehnen
-Hauptinhalt
-sr.skip-to.table-of-contents
-Hauptnavigation
-Aufgrund der prognostizierten Windverhältnisse empfehlen wir die Anreise an den Flumserberg über Flums. 
-INFORMATIONEN
-HEADER.MENU.SR-ONLY.CURRENT
-Toggle sub menu
-WINTER ERLEBEN
-Toggle sub menu
-SOMMER ERLEBEN
-Toggle sub menu
-EVENTS
-UNTERKÜNFTE
-DE
-TICKETS
-Table Of Content
-Die Preise am Flumserberg
-Webshop
-Jahreskarte
-Wintertickets
-8/17
-Betriebs­zeiten
-0 °C
-Webcams
-Karte
-8/17
-Betriebs­zeiten
-0 °C
-Webcams
-Karte
-Tarife & Tickets
- Home
- Informationen
- Tarife & Tickets
-FÜR KOSTBARES FERIENGLÜCK
-Die Preise am Flumserberg
-Gönnen Sie sich eine wohlverdiente Auszeit in der einzigartigen Bergwelt zwischen Zürich und Chur! Von Skitickets, über Gruppenpreise und Schultarife für den Winter, bis hin zu abgestimmten Angeboten für sommerliches Vergnügen am BikerBerg Flumserberg auf der Rodelbahn FLOOMZER oder dem Kletterturm CLiiMBER – informieren Sie sich über die verschiedenen Preise.
-Folgende Tarife und Tickets sind Ihre Eintrittskarte für erlebnisreiche Ferientage am Flumserberg:
-JETZT WINTERTICKET SICHERN
-Webshop
-Tarife Jahreskarten
-Sie möchten den Flumserberg gerne das ganze Jahr geniessen? Alle Infos zur Jahreskarte erhalten Sie hier.
-ZU DEN TARIFEN
-FREUDE SCHENKEN
-Geschenkideen
-Sie sind auf der Suche nach einem passenden Präsent? Wie wäre es mit einem Flumserberg-Wertgutschein?
-MEHR ERFAHREN
-12
-Ein- & Mehrtages Skitickets
-Sichern Sie sich Ihr Ein- oder Mehrtages-Skiticket und geniessen Sie perfekte Pistentage, frische Bergluft und jede Menge Wintersport.
-ZU DEN TARIFEN
-Tarife Schlitteltickets
-Mit dem Schlittelticket erleben Sie winterlichen Fahrspass, rasante Abfahrten und unvergessliche Momente inmitten der verschneiten Bergwelt.
-ZU DEN TARIFEN
-Schneeschuhlaufen, Winterwandern & Skitouren
-Ob beim Schneeschuhlaufen, Winterwandern oder auf Skitour – erkunden Sie verschneite Landschaften, geniessen Sie die klare Bergluft und erleben Sie die Natur von ihrer schönsten Seite.
-ZU DEN TARIFEN
-Gruppenpreise Winter
-Ob Skitag, Winterausflug oder gemeinsames Abenteuer in den Bergen – profitieren Sie von attraktiven Gruppenpreisen und geniessen Sie unvergessliche Wintermomente gemeinsam.
-ZU DEN TARIFEN
-Winter-Tarife für Schulklassen
-Planen Sie den nächsten Klassenausflug? Entdecken Sie, warum der Flumserberg zum unvergesslichen Wintererlebnis für Schulen und Gruppen wird.
-ZU DEN TARIFEN
-Busgruppenpreise Winter
-Profitieren Sie von speziellen Konditionen für Busgruppen und machen Sie Ihren Winterausflug in die Berge zu einem rundum gelungenen Erlebnis.
-ZU DEN TARIFEN
 Newsletter
 Ob anstehende Events, Sonderangebote oder interessante Neuigkeiten - melden Sie sich noch heute für den Flumserberg Newsletter an und seien Sie stets über die aktuellsten Highlights vom Flumserberg informiert. Eine Abmeldung vom Newsletter ist jederzeit wieder möglich.
 Bergbahnen Flumserberg

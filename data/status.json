@@ -1,11 +1,11 @@
 {
- "geprueft": "2026-12-31T12:43:52+00:00",
+ "geprueft": "2027-01-01T13:12:14+00:00",
  "ki": false,
  "modell": null,
- "eur_chf": 0.921,
+ "eur_chf": 0.9209,
  "parks": {
   "bike-halle-uetikon-am-see": {
-   "geprueft": "2026-12-31T12:43:53+00:00",
+   "geprueft": "2027-01-01T13:12:15+00:00",
    "seiten": [
     {
      "url": "https://bikehalle-uetikon.ch/",
@@ -27,7 +27,7 @@
    "fehler": null,
    "ok": true,
    "hash": "c47cc06daed0a31f",
-   "letzter_erfolg": "2026-12-31T12:43:53+00:00",
+   "letzter_erfolg": "2027-01-01T13:12:15+00:00",
    "geaendert": "2026-12-29T13:03:52+00:00",
    "hinweise": {
     "preise": [
@@ -40,22 +40,30 @@
    "ki": null
   },
   "flumserberg-bikerberg": {
-   "geprueft": "2026-12-31T12:43:59+00:00",
+   "geprueft": "2027-01-01T13:12:22+00:00",
    "seiten": [
     {
      "url": "https://www.flumserberg.ch/de/informationen/Tarife-Tickets/BikerBerg",
      "final": "https://www.flumserberg.ch/de/informationen/Tarife-Tickets/BikerBerg",
      "http": 200,
      "ok": true,
-     "zeichen": 7686,
+     "zeichen": 7677,
      "warnung": null
+    },
+    {
+     "url": "https://www.flumserberg.ch/en/information/Open-facilities/Winter",
+     "final": "https://www.flumserberg.ch/en/information/Open-facilities/Winter",
+     "http": 200,
+     "ok": true,
+     "zeichen": 3699,
+     "auto": true
     },
     {
      "url": "https://www.flumserberg.ch/de/informationen/Geoeffnete-Anlagen/Winter",
      "final": "https://www.flumserberg.ch/de/informationen/Geoeffnete-Anlagen/Winter",
      "http": 200,
      "ok": true,
-     "zeichen": 3730,
+     "zeichen": 3715,
      "auto": true
     },
     {
@@ -63,30 +71,23 @@
      "final": "https://www.flumserberg.ch/betriebszeiten",
      "http": 200,
      "ok": true,
-     "zeichen": 5674,
-     "auto": true
-    },
-    {
-     "url": "https://www.flumserberg.ch/tarife-tickets",
-     "final": "https://www.flumserberg.ch/tarife-tickets",
-     "http": 200,
-     "ok": true,
-     "zeichen": 4012,
+     "zeichen": 5665,
      "auto": true
     }
    ],
    "fehler": null,
    "ok": true,
-   "hash": "f73cf0fe6e29a955",
-   "letzter_erfolg": "2026-12-31T12:43:59+00:00",
-   "geaendert": "2026-12-31T12:43:59+00:00",
+   "hash": "78314277d3e21348",
+   "letzter_erfolg": "2027-01-01T13:12:22+00:00",
+   "geaendert": "2027-01-01T13:12:22+00:00",
    "hinweise": {
     "preise": [
      "Der Aufpreis für den BikerTransport beträgt bei einem gültigen Bergbahnticket (Wander-Tickets oder Jahreskarte) CHF 6.00 pro Bike, Bahn & Fahrt.",
      "CHF 474.00 CHF 379.00 CHF 237.00"
     ],
     "daten": [
-     "Donnerstag, 31. Dezember 2026",
+     "Friday, 01 January 2027",
+     "Freitag, 01. Januar 2027",
      "Spezielle Öffnungszeiten: 31.12.2026 - 01.01.2027 08.30 bis 12.00 und 13.00 bis 16.00 Uhr",
      "Hier finden Sie die Betriebszeiten der Fahrplanperiode ab Sonntag, 13. Dezember 2026 bis Samstag, 11. Dezember 2027 im Überblick."
     ]
@@ -94,7 +95,7 @@
    "ki": null
   },
   "highmatrausch-dornbirn-indoor-pumptrack": {
-   "geprueft": "2026-12-31T12:44:07+00:00",
+   "geprueft": "2027-01-01T13:12:31+00:00",
    "seiten": [
     {
      "url": "https://www.highmatrausch.at/",
@@ -116,7 +117,7 @@
    "fehler": null,
    "ok": true,
    "hash": "772121ad8142bef7",
-   "letzter_erfolg": "2026-12-31T12:44:07+00:00",
+   "letzter_erfolg": "2027-01-01T13:12:31+00:00",
    "geaendert": "2026-12-28T13:42:01+00:00",
    "hinweise": {
     "preise": [
@@ -135,7 +136,7 @@
    "ki": null
   },
   "alpenbikepark-chur": {
-   "geprueft": "2026-12-31T12:44:18+00:00",
+   "geprueft": "2027-01-01T13:12:44+00:00",
    "seiten": [
     {
      "url": "https://www.alpenbikepark.ch/",
@@ -157,7 +158,7 @@
    "fehler": null,
    "ok": true,
    "hash": "f454a01cf5ecc10b",
-   "letzter_erfolg": "2026-12-31T12:44:18+00:00",
+   "letzter_erfolg": "2027-01-01T13:12:44+00:00",
    "geaendert": "2026-12-11T14:33:14+00:00",
    "hinweise": {
     "preise": [
@@ -178,22 +179,22 @@
    "ki": null
   },
   "trailpark-hochjoch-silvretta-montafon": {
-   "geprueft": "2026-12-31T12:44:42+00:00",
+   "geprueft": "2027-01-01T13:12:59+00:00",
    "seiten": [
     {
      "url": "https://www.silvretta-montafon.at/en/activities/mountain-biking/trailpark-hochjoch",
      "final": "https://www.silvretta-montafon.at/en/activities/mountain-biking/trailpark-hochjoch",
      "http": 200,
      "ok": true,
-     "zeichen": 2933,
+     "zeichen": 2935,
      "warnung": null
     }
    ],
    "fehler": null,
    "ok": true,
-   "hash": "ceff544eeba6c4df",
-   "letzter_erfolg": "2026-12-31T12:44:42+00:00",
-   "geaendert": "2026-12-31T12:44:42+00:00",
+   "hash": "2979d0f93187a504",
+   "letzter_erfolg": "2027-01-01T13:12:59+00:00",
+   "geaendert": "2027-01-01T13:12:59+00:00",
    "hinweise": {
     "preise": [],
     "daten": []
@@ -201,7 +202,7 @@
    "ki": null
   },
   "bikepark-brandnertal": {
-   "geprueft": "2026-12-31T12:44:46+00:00",
+   "geprueft": "2027-01-01T13:13:02+00:00",
    "seiten": [
     {
      "url": "https://www.bikepark-brandnertal.at",
@@ -238,9 +239,9 @@
    ],
    "fehler": null,
    "ok": true,
-   "hash": "c6c930bf1013c460",
-   "letzter_erfolg": "2026-12-31T12:44:46+00:00",
-   "geaendert": "2026-12-31T12:44:46+00:00",
+   "hash": "70051438ad143e4f",
+   "letzter_erfolg": "2027-01-01T13:13:02+00:00",
+   "geaendert": "2027-01-01T13:13:02+00:00",
    "hinweise": {
     "preise": [
      "1 Sektion mit Bike € 21 € 17 € 13",
@@ -264,14 +265,14 @@
    "ki": null
   },
   "bike-kingdom-lenzerheide": {
-   "geprueft": "2026-12-31T12:45:53+00:00",
+   "geprueft": "2027-01-01T13:13:20+00:00",
    "seiten": [
     {
      "url": "https://www.bikekingdom.ch/",
      "final": "https://www.bikekingdom.ch/de",
      "http": 200,
      "ok": true,
-     "zeichen": 5963,
+     "zeichen": 5968,
      "warnung": null
     },
     {
@@ -279,7 +280,7 @@
      "final": "https://www.bikekingdom.ch/de/Touren-und-Trails",
      "http": 200,
      "ok": true,
-     "zeichen": 4981,
+     "zeichen": 4986,
      "auto": true
     },
     {
@@ -287,7 +288,7 @@
      "final": "https://www.bikekingdom.ch/de/Touren-und-Trails/Trailmap",
      "http": 200,
      "ok": true,
-     "zeichen": 4206,
+     "zeichen": 4211,
      "auto": true
     },
     {
@@ -295,7 +296,7 @@
      "final": "https://www.bikekingdom.ch/de/Touren-und-Trails/Tourenmap",
      "http": 200,
      "ok": true,
-     "zeichen": 4265,
+     "zeichen": 4270,
      "auto": true
     },
     {
@@ -303,15 +304,15 @@
      "final": "https://www.bikekingdom.ch/de/Touren-und-Trails/Familie",
      "http": 200,
      "ok": true,
-     "zeichen": 5241,
+     "zeichen": 5246,
      "auto": true
     }
    ],
    "fehler": null,
    "ok": true,
-   "hash": "4c12ac177629cb9c",
-   "letzter_erfolg": "2026-12-31T12:45:53+00:00",
-   "geaendert": "2026-12-31T12:45:53+00:00",
+   "hash": "e4056bc5b6f3c52d",
+   "letzter_erfolg": "2027-01-01T13:13:20+00:00",
+   "geaendert": "2027-01-01T13:13:20+00:00",
    "hinweise": {
     "preise": [],
     "daten": [
@@ -324,7 +325,7 @@
    "ki": null
   },
   "biketrails-flims-laax": {
-   "geprueft": "2026-12-31T12:46:12+00:00",
+   "geprueft": "2027-01-01T13:13:40+00:00",
    "seiten": [
     {
      "url": "https://laax.com/en/biking",
@@ -339,7 +340,7 @@
      "final": "https://www.laax.com/en/opening-hours",
      "http": 200,
      "ok": true,
-     "zeichen": 5990,
+     "zeichen": 5893,
      "auto": true
     },
     {
@@ -369,9 +370,9 @@
    ],
    "fehler": null,
    "ok": true,
-   "hash": "8ca7c6249b83ce2a",
-   "letzter_erfolg": "2026-12-31T12:46:12+00:00",
-   "geaendert": "2026-12-31T12:46:12+00:00",
+   "hash": "03501f62be812f81",
+   "letzter_erfolg": "2027-01-01T13:13:40+00:00",
+   "geaendert": "2027-01-01T13:13:40+00:00",
    "hinweise": {
     "preise": [],
     "daten": [
@@ -379,16 +380,16 @@
      "High season: 18 Dec. 2026 – 29 Mar. 2027",
      "Low season: 30 March – 15 April 2027",
      "18 Dec 2026 – 29 Mar 2027",
+     "1 Jan 2027",
      "5 Dec 2026 – 29 Mar 2027",
      "12 Dec 2026 – 29 Mar 2027",
-     "7 Dec 2026 – 29 Mar 2027",
-     "18 Dec 2026 – 21 Mar 2027"
+     "7 Dec 2026 – 29 Mar 2027"
     ]
    },
    "ki": null
   },
   "gotschna-freeride-klosters": {
-   "geprueft": "2026-12-31T12:46:21+00:00",
+   "geprueft": "2027-01-01T13:13:50+00:00",
    "seiten": [
     {
      "url": "https://www.davosklostersmountains.ch/",
@@ -401,9 +402,9 @@
    ],
    "fehler": null,
    "ok": true,
-   "hash": "1a9f961199b972d0",
-   "letzter_erfolg": "2026-12-31T12:46:21+00:00",
-   "geaendert": "2026-12-31T12:46:21+00:00",
+   "hash": "fe4b662fc3bc220e",
+   "letzter_erfolg": "2027-01-01T13:13:50+00:00",
+   "geaendert": "2027-01-01T13:13:50+00:00",
    "hinweise": {
     "preise": [],
     "daten": []
@@ -411,7 +412,7 @@
    "ki": null
   },
   "bikepark-hindelang-hornbahn": {
-   "geprueft": "2026-12-31T12:46:23+00:00",
+   "geprueft": "2027-01-01T13:13:52+00:00",
    "seiten": [],
    "fehler": "keine Seite",
    "ok": false,
@@ -422,7 +423,7 @@
    "ki": null
   },
   "davos-bikepark-farich": {
-   "geprueft": "2026-12-31T12:46:23+00:00",
+   "geprueft": "2027-01-01T13:13:52+00:00",
    "seiten": [
     {
      "url": "https://www.davos.ch/en/activities/on-the-bike/mountain-bike/pumptracks-and-skills-parks",
@@ -436,7 +437,7 @@
    "fehler": null,
    "ok": true,
    "hash": "58e8eeac98d48187",
-   "letzter_erfolg": "2026-12-31T12:46:23+00:00",
+   "letzter_erfolg": "2027-01-01T13:13:52+00:00",
    "geaendert": "2026-12-31T12:46:23+00:00",
    "hinweise": {
     "preise": [],
@@ -445,14 +446,14 @@
    "ki": null
   },
   "engelberg-titlis-bike-trails": {
-   "geprueft": "2026-12-31T12:46:28+00:00",
+   "geprueft": "2027-01-01T13:13:58+00:00",
    "seiten": [
     {
      "url": "https://www.engelberg.ch/en/summer/biking",
      "final": "https://www.engelberg.ch/sommer/bike/",
      "http": 200,
      "ok": true,
-     "zeichen": 9387,
+     "zeichen": 9473,
      "warnung": null
     },
     {
@@ -460,7 +461,7 @@
      "final": "https://www.engelberg.ch/sommer/bike/bikerouten/bike-only-trails/",
      "http": 200,
      "ok": true,
-     "zeichen": 5324,
+     "zeichen": 5410,
      "auto": true
     },
     {
@@ -468,7 +469,7 @@
      "final": "https://www.engelberg.ch/sommer/bike/bikerouten/?oid=38361976",
      "http": 200,
      "ok": true,
-     "zeichen": 1328,
+     "zeichen": 1414,
      "auto": true
     },
     {
@@ -476,7 +477,7 @@
      "final": "https://www.engelberg.ch/sommer/bike/bikerouten/?oid=51453545",
      "http": 200,
      "ok": true,
-     "zeichen": 1328,
+     "zeichen": 1414,
      "auto": true
     },
     {
@@ -484,15 +485,15 @@
      "final": "https://www.engelberg.ch/bergbahnen/preise-sommer/",
      "http": 200,
      "ok": true,
-     "zeichen": 3978,
+     "zeichen": 4064,
      "auto": true
     }
    ],
    "fehler": null,
    "ok": true,
-   "hash": "94cbaca69db43b61",
-   "letzter_erfolg": "2026-12-31T12:46:28+00:00",
-   "geaendert": "2026-12-11T14:34:59+00:00",
+   "hash": "1cd7790f6a6ff50d",
+   "letzter_erfolg": "2027-01-01T13:13:58+00:00",
+   "geaendert": "2027-01-01T13:13:58+00:00",
    "hinweise": {
     "preise": [
      "Kombipreis 44.00 CHF",
@@ -501,12 +502,14 @@
      "47.00 CHF",
      "AB 190.00 CHF"
     ],
-    "daten": []
+    "daten": [
+     "Aufgrund der Sturmsituation bleibt der Skibetrieb heute, 1. Januar 2027, geschlossen."
+    ]
    },
    "ki": null
   },
   "bikepark-albstadt": {
-   "geprueft": "2026-12-31T12:46:59+00:00",
+   "geprueft": "2027-01-01T13:14:53+00:00",
    "seiten": [
     {
      "url": "https://www.bikepark-albstadt.de",
@@ -552,7 +555,7 @@
    "fehler": null,
    "ok": true,
    "hash": "e40dd1cc93b16c61",
-   "letzter_erfolg": "2026-12-31T12:46:59+00:00",
+   "letzter_erfolg": "2027-01-01T13:14:53+00:00",
    "geaendert": "2026-12-23T11:52:30+00:00",
    "hinweise": {
     "preise": [
@@ -566,7 +569,7 @@
    "ki": null
   },
   "bikepark-todtnau": {
-   "geprueft": "2026-12-31T12:47:08+00:00",
+   "geprueft": "2027-01-01T13:15:04+00:00",
    "seiten": [
     {
      "url": "https://www.bikepark-todtnau.de/",
@@ -587,9 +590,9 @@
    ],
    "fehler": null,
    "ok": true,
-   "hash": "0c4e805b741dc8c2",
-   "letzter_erfolg": "2026-12-31T12:47:08+00:00",
-   "geaendert": "2026-12-31T12:47:08+00:00",
+   "hash": "0b12a78fdee35e29",
+   "letzter_erfolg": "2027-01-01T13:15:04+00:00",
+   "geaendert": "2027-01-01T13:15:04+00:00",
    "hinweise": {
     "preise": [
      "Tageskarte: 34,50 €",
@@ -613,7 +616,7 @@
    "ki": null
   },
   "swiss-bike-park-oberried": {
-   "geprueft": "2026-12-31T12:47:35+00:00",
+   "geprueft": "2027-01-01T13:15:31+00:00",
    "seiten": [
     {
      "url": "https://swissbikepark.ch/",
@@ -643,7 +646,7 @@
    "fehler": null,
    "ok": true,
    "hash": "7208a84bf5a0e7be",
-   "letzter_erfolg": "2026-12-31T12:47:35+00:00",
+   "letzter_erfolg": "2027-01-01T13:15:31+00:00",
    "geaendert": "2026-12-31T12:47:35+00:00",
    "hinweise": {
     "preise": [
@@ -668,14 +671,14 @@
    "ki": null
   },
   "bikepark-serfaus-fiss-ladis": {
-   "geprueft": "2026-12-31T12:47:51+00:00",
+   "geprueft": "2027-01-01T13:15:47+00:00",
    "seiten": [
     {
      "url": "https://www.bike-sfl.at/en/bike-park/prices-opening-times/all-mountain",
      "final": "https://www.bike-sfl.at/en/info-service/ticket-prices/all-mountain-bike-ticket",
      "http": 200,
      "ok": true,
-     "zeichen": 2101,
+     "zeichen": 2103,
      "warnung": null
     },
     {
@@ -683,7 +686,7 @@
      "final": "https://www.bike-sfl.at/en/singletrails",
      "http": 200,
      "ok": true,
-     "zeichen": 4713,
+     "zeichen": 4715,
      "auto": true
     },
     {
@@ -691,7 +694,7 @@
      "final": "https://www.bike-sfl.at/en/info-service/trailstatus-opening-hours",
      "http": 200,
      "ok": true,
-     "zeichen": 5773,
+     "zeichen": 5779,
      "auto": true
     },
     {
@@ -699,7 +702,7 @@
      "final": "https://www.bike-sfl.at/en/singletrails/ticket-prices",
      "http": 200,
      "ok": true,
-     "zeichen": 3569,
+     "zeichen": 3571,
      "auto": true
     },
     {
@@ -707,39 +710,39 @@
      "final": "https://www.bike-sfl.at/en/bikepark/ticket-prices",
      "http": 200,
      "ok": true,
-     "zeichen": 3565,
+     "zeichen": 3567,
      "auto": true
     }
    ],
    "fehler": null,
    "ok": true,
-   "hash": "b2e551c95810b620",
-   "letzter_erfolg": "2026-12-31T12:47:51+00:00",
-   "geaendert": "2026-12-31T12:47:51+00:00",
+   "hash": "5e5a0079bf59a40d",
+   "letzter_erfolg": "2027-01-01T13:15:47+00:00",
+   "geaendert": "2027-01-01T13:15:47+00:00",
    "hinweise": {
     "preise": [],
     "daten": [
      "13. Juni to 11. October 2026",
-     "Open Almbahn Cable car 9.30am - 4.00pm open daily from 20 June to 11 October 2026",
      "Open Alpkopfbahn Cable car 8.30am - 5.00pm open daily from 13 June to 11 October 2026",
      "Open Komperdellbahn Cable car 8.30am - 5.00pm open daily from 13 June to 11 October 2026",
      "Open Lazidbahn Cable car 8.30am - 4.30pm open daily from 20 June to 11 October 2026",
      "Open Möseralmbahn Cable car 8.30am - 5.00pm Open daily from 13 June to 11 October 2026",
      "Open Schönjochbahn I Cable car 8.30am - 4.30pm Open daily from 13 June to 11 October 2026",
-     "Open Schönjochbahn II Cable car 8.30am - 4.30pm Open daily from 13 June to 11 October 2026"
+     "Open Serfaus Underground Underground 7.45am - 5.45pm open daily from 13 June to 11 October 2026",
+     "Open Sonnenbahn Ladis-Fiss Cable car 8.30am - 5.00pm Open daily from 13 June to 11 October 2026"
     ]
    },
    "ki": null
   },
   "corviglia-flow-trails-st-moritz": {
-   "geprueft": "2026-12-31T12:48:02+00:00",
+   "geprueft": "2027-01-01T13:15:59+00:00",
    "seiten": [
     {
      "url": "https://www.mountains.ch/",
      "final": "https://www.mountains.ch/de",
      "http": 200,
      "ok": true,
-     "zeichen": 4602,
+     "zeichen": 4533,
      "warnung": null
     },
     {
@@ -761,9 +764,9 @@
    ],
    "fehler": null,
    "ok": true,
-   "hash": "d0024bec68b7b69e",
-   "letzter_erfolg": "2026-12-31T12:48:02+00:00",
-   "geaendert": "2026-12-31T12:48:02+00:00",
+   "hash": "a50441fa1b284043",
+   "letzter_erfolg": "2027-01-01T13:15:59+00:00",
+   "geaendert": "2027-01-01T13:15:59+00:00",
    "hinweise": {
     "preise": [],
     "daten": []
@@ -771,14 +774,14 @@
    "ki": null
   },
   "hot-trail-bikepark-wiriehorn": {
-   "geprueft": "2026-12-31T12:48:10+00:00",
+   "geprueft": "2027-01-01T13:16:08+00:00",
    "seiten": [
     {
      "url": "https://www.wiriehorn.ch",
      "final": "https://www.wiriehorn.ch/de/",
      "http": 200,
      "ok": true,
-     "zeichen": 3518,
+     "zeichen": 3447,
      "warnung": null
     },
     {
@@ -786,7 +789,7 @@
      "final": "https://www.wiriehorn.ch/de/erleben/bikepark-diemtigtal/",
      "http": 200,
      "ok": true,
-     "zeichen": 5783,
+     "zeichen": 5712,
      "warnung": null
     },
     {
@@ -794,7 +797,7 @@
      "final": "https://www.wiriehorn.ch/de/planen/karte-uebersicht/",
      "http": 200,
      "ok": true,
-     "zeichen": 2492,
+     "zeichen": 2421,
      "auto": true
     },
     {
@@ -802,7 +805,7 @@
      "final": "https://www.wiriehorn.ch/de/planen/wetter-livecams/",
      "http": 200,
      "ok": true,
-     "zeichen": 1921,
+     "zeichen": 1850,
      "auto": true
     },
     {
@@ -810,15 +813,15 @@
      "final": "https://www.wiriehorn.ch/de/tickets-betriebsinfos/",
      "http": 200,
      "ok": true,
-     "zeichen": 7124,
+     "zeichen": 6885,
      "auto": true
     }
    ],
    "fehler": null,
    "ok": true,
-   "hash": "c2d6ec7559dc8cfb",
-   "letzter_erfolg": "2026-12-31T12:48:10+00:00",
-   "geaendert": "2026-12-31T12:48:10+00:00",
+   "hash": "9918915c76148dd7",
+   "letzter_erfolg": "2027-01-01T13:16:08+00:00",
+   "geaendert": "2027-01-01T13:16:08+00:00",
    "hinweise": {
     "preise": [],
     "daten": [
@@ -829,14 +832,14 @@
    "ki": null
   },
   "3-lander-enduro-trails-nauders": {
-   "geprueft": "2026-12-31T12:48:31+00:00",
+   "geprueft": "2027-01-01T13:16:29+00:00",
    "seiten": [
     {
      "url": "https://www.nauders.com",
      "final": "https://www.nauders.com/de",
      "http": 200,
      "ok": true,
-     "zeichen": 8373,
+     "zeichen": 8769,
      "warnung": null
     },
     {
@@ -844,7 +847,7 @@
      "final": "https://www.nauders.com/tarife",
      "http": 200,
      "ok": true,
-     "zeichen": 4663,
+     "zeichen": 4661,
      "auto": true
     },
     {
@@ -852,7 +855,7 @@
      "final": "https://www.nauders.com/de/Ihr-Nauders/Im-Sommer/Trailrunning",
      "http": 200,
      "ok": true,
-     "zeichen": 6593,
+     "zeichen": 6591,
      "auto": true
     },
     {
@@ -860,7 +863,7 @@
      "final": "https://www.nauders.com/de/Ihr-Nauders/Im-Winter/Skipasspreise",
      "http": 200,
      "ok": true,
-     "zeichen": 7881,
+     "zeichen": 7879,
      "auto": true
     },
     {
@@ -868,17 +871,18 @@
      "final": "https://www.nauders.com/de/Ihr-Nauders/Sommer-Winter-Bergbahnen",
      "http": 200,
      "ok": true,
-     "zeichen": 3313,
+     "zeichen": 3311,
      "auto": true
     }
    ],
    "fehler": null,
    "ok": true,
-   "hash": "f76b37ce804972e0",
-   "letzter_erfolg": "2026-12-31T12:48:31+00:00",
-   "geaendert": "2026-12-31T12:48:31+00:00",
+   "hash": "1e925dc33c37f341",
+   "letzter_erfolg": "2027-01-01T13:16:29+00:00",
+   "geaendert": "2027-01-01T13:16:29+00:00",
    "hinweise": {
     "preise": [
+     "Di. 26.Jan.2027 - Fr. 05.Feb.2027",
      "Fr. 18.Jun.2027 - So. 20.Jun.2027",
      "Fr. 25.Jun.2027 - So. 27.Jun.2027",
      "Tageskarte € 28,50 € 17,50 € 23,00 € 27,50",
@@ -889,24 +893,23 @@
      "€ 233,50",
      "€ 55,00",
      "€ 108,50",
-     "€ 146,00",
-     "Tageskarte € 50,50 € 23,00 € 38,50"
+     "€ 146,00"
     ],
     "daten": [
      "Freeride Action auf höchstem Niveau am 17. April 2027 am Kaunertaler Gletscher.",
      "DAS TRAIL RUNNING EVENT VON 29.06.-03.07.2027",
-     "25.12.2026 - 02.04.2027",
      "21.12.2026 - 22.03.2027",
-     "18.12.2026 - 01.04.2027",
-     "29.11.2026 - 06.01.2027",
-     "30.04. - 02.05.2027 | 06.05.2027 - 09.05.2027",
-     "14.05. - 17.10.2027 täglich"
+     "22.12.2026 - 23.03.2027",
+     "01.01.2027 - 26.03.2027",
+     "19.12.2026 - 27.03.2027",
+     "20.12.2026 - 28.03.2027",
+     "29.11.2026 - 06.01.2027"
     ]
    },
    "ki": null
   },
   "scott-bikepark-oberammergau": {
-   "geprueft": "2026-12-31T12:49:02+00:00",
+   "geprueft": "2027-01-01T13:17:01+00:00",
    "seiten": [
     {
      "url": "https://www.bikepark-oberammergau.de/bikeparkpreise/",
@@ -921,7 +924,7 @@
      "final": "https://www.bikepark-oberammergau.de/bikepark/",
      "http": 200,
      "ok": true,
-     "zeichen": 11299,
+     "zeichen": 11314,
      "auto": true
     },
     {
@@ -935,9 +938,9 @@
    ],
    "fehler": null,
    "ok": true,
-   "hash": "582d888f14eba961",
-   "letzter_erfolg": "2026-12-31T12:49:02+00:00",
-   "geaendert": "2026-12-21T12:25:36+00:00",
+   "hash": "78da6232a1547243",
+   "letzter_erfolg": "2027-01-01T13:17:01+00:00",
+   "geaendert": "2027-01-01T13:17:01+00:00",
    "hinweise": {
     "preise": [
      "Tagesticket (10 bis 17:30 Uhr) 36 € 27 € 23 €",
@@ -958,7 +961,7 @@
    "ki": null
   },
   "trail-arena-tesserete": {
-   "geprueft": "2026-12-31T12:49:11+00:00",
+   "geprueft": "2027-01-01T13:17:10+00:00",
    "seiten": [
     {
      "url": "https://www.ticino.ch/en/facility/area-trail-tesserete-pump-track/6d7daf6b-2668-4964-ae8e-249c29944689",
@@ -971,9 +974,9 @@
    ],
    "fehler": null,
    "ok": true,
-   "hash": "42fbad1e6758ca22",
-   "letzter_erfolg": "2026-12-31T12:49:11+00:00",
-   "geaendert": "2026-12-31T12:49:11+00:00",
+   "hash": "50598f3959be83f4",
+   "letzter_erfolg": "2027-01-01T13:17:10+00:00",
+   "geaendert": "2027-01-01T13:17:10+00:00",
    "hinweise": {
     "preise": [],
     "daten": []
@@ -981,14 +984,14 @@
    "ki": null
   },
   "bike-republic-solden": {
-   "geprueft": "2026-12-31T12:49:24+00:00",
+   "geprueft": "2027-01-01T13:17:24+00:00",
    "seiten": [
     {
      "url": "https://www.soelden.com/en/region-villages/soelden-a-z/bike-republic-soelden.i-1d1f6859-d7c7-4672-8464-de7ebc9abc8e",
      "final": "https://www.soelden.com/en/region-villages/soelden-a-z/bike-republic-soelden.i-1d1f6859-d7c7-4672-8464-de7ebc9abc8e",
      "http": 200,
      "ok": true,
-     "zeichen": 3562,
+     "zeichen": 3560,
      "warnung": null
     },
     {
@@ -996,7 +999,7 @@
      "final": "https://www.soelden.com/en/search-book/ski-mountain-lift-tickets",
      "http": 200,
      "ok": true,
-     "zeichen": 5094,
+     "zeichen": 5090,
      "auto": true
     },
     {
@@ -1004,7 +1007,7 @@
      "final": "https://www.soelden.com/en/activities/winter/skiing-snowboarding/skipasses-prices",
      "http": 200,
      "ok": true,
-     "zeichen": 4157,
+     "zeichen": 4155,
      "auto": true
     },
     {
@@ -1012,7 +1015,7 @@
      "final": "https://www.soelden.com/en/activities/winter/skiing-snowboarding/skipasses-prices/winter",
      "http": 200,
      "ok": true,
-     "zeichen": 6169,
+     "zeichen": 6167,
      "auto": true
     },
     {
@@ -1020,21 +1023,21 @@
      "final": "https://www.soelden.com/en/activities/winter/skiing-snowboarding/skipasses-prices/autumn-spring",
      "http": 200,
      "ok": true,
-     "zeichen": 5673,
+     "zeichen": 5671,
      "auto": true
     }
    ],
    "fehler": null,
    "ok": true,
-   "hash": "688760efcb13d952",
-   "letzter_erfolg": "2026-12-31T12:49:24+00:00",
-   "geaendert": "2026-12-31T12:49:24+00:00",
+   "hash": "a7d11b17bb01d35b",
+   "letzter_erfolg": "2027-01-01T13:17:24+00:00",
+   "geaendert": "2027-01-01T13:17:24+00:00",
    "hinweise": {
     "preise": [
      "from € 409.00",
      "from € 81.80 per day",
-     "from € 510.00",
-     "from € 85.00 per day",
+     "from € 508.50",
+     "from € 84.75 per day",
      "from € 478.50",
      "from € 79.75 per day"
     ],
@@ -1046,14 +1049,14 @@
    "ki": null
   },
   "bikepark-innsbruck-muttereralm": {
-   "geprueft": "2026-12-31T12:49:41+00:00",
+   "geprueft": "2027-01-01T13:17:38+00:00",
    "seiten": [
     {
      "url": "https://www.muttereralm.at/de/bikepark/information/102-0.html",
      "final": "https://www.muttereralm.at/bikepark",
      "http": 200,
      "ok": true,
-     "zeichen": 3183,
+     "zeichen": 3304,
      "warnung": null
     },
     {
@@ -1061,7 +1064,7 @@
      "final": "https://www.muttereralm.at/winter/preise",
      "http": 200,
      "ok": true,
-     "zeichen": 4102,
+     "zeichen": 4206,
      "auto": true
     },
     {
@@ -1069,7 +1072,7 @@
      "final": "https://www.muttereralm.at/bikepark/the-jumpline",
      "http": 200,
      "ok": true,
-     "zeichen": 1976,
+     "zeichen": 2098,
      "auto": true
     },
     {
@@ -1077,7 +1080,7 @@
      "final": "https://www.muttereralm.at/bikepark/trails",
      "http": 200,
      "ok": true,
-     "zeichen": 1628,
+     "zeichen": 1750,
      "auto": true
     },
     {
@@ -1085,15 +1088,15 @@
      "final": "https://www.muttereralm.at/bikepark/trails/the-shot-one-i-ii",
      "http": 200,
      "ok": true,
-     "zeichen": 2365,
+     "zeichen": 2487,
      "auto": true
     }
    ],
    "fehler": null,
    "ok": true,
-   "hash": "4fc5178ba5a45a56",
-   "letzter_erfolg": "2026-12-31T12:49:41+00:00",
-   "geaendert": "2026-12-31T12:49:41+00:00",
+   "hash": "044e161d32247fa1",
+   "letzter_erfolg": "2027-01-01T13:17:38+00:00",
+   "geaendert": "2027-01-01T13:17:38+00:00",
    "hinweise": {
     "preise": [],
     "daten": []
@@ -1101,7 +1104,7 @@
    "ki": null
   },
   "adventure-bikepark-bad-wildbad": {
-   "geprueft": "2026-12-31T12:49:59+00:00",
+   "geprueft": "2027-01-01T13:17:55+00:00",
    "seiten": [
     {
      "url": "https://www.bad-wildbad.de/en/bikepark",
@@ -1116,15 +1119,15 @@
      "final": "https://www.bad-wildbad.de/en/wildline/",
      "http": 200,
      "ok": true,
-     "zeichen": 4143,
+     "zeichen": 4091,
      "auto": true
     }
    ],
    "fehler": null,
    "ok": true,
-   "hash": "b98452812c9038c8",
-   "letzter_erfolg": "2026-12-31T12:49:59+00:00",
-   "geaendert": "2026-12-31T12:49:59+00:00",
+   "hash": "4dff303fe26a9e40",
+   "letzter_erfolg": "2027-01-01T13:17:55+00:00",
+   "geaendert": "2027-01-01T13:17:55+00:00",
    "hinweise": {
     "preise": [
      "Single ticket: 9.50 €",
@@ -1139,7 +1142,7 @@
    "ki": null
   },
   "livigno-mottolino-bikepark-carosello-300": {
-   "geprueft": "2026-12-31T12:50:04+00:00",
+   "geprueft": "2027-01-01T13:18:02+00:00",
    "seiten": [
     {
      "url": "https://www.mottolino.com/en/summer/mottolino-rates/",
@@ -1185,7 +1188,7 @@
    "fehler": null,
    "ok": true,
    "hash": "d856f0584588d2bf",
-   "letzter_erfolg": "2026-12-31T12:50:04+00:00",
+   "letzter_erfolg": "2027-01-01T13:18:02+00:00",
    "geaendert": "2026-12-28T13:48:05+00:00",
    "hinweise": {
     "preise": [],
@@ -1194,7 +1197,7 @@
    "ki": null
   },
   "bike-park-du-lac-blanc": {
-   "geprueft": "2026-12-31T12:50:14+00:00",
+   "geprueft": "2027-01-01T13:18:10+00:00",
    "seiten": [
     {
      "url": "https://www.lac-blanc.com/bike-park",
@@ -1209,15 +1212,15 @@
      "final": "https://www.lac-blanc.com/en/detail/13812/4115/230112514/hiking-tour-the-bike-park-walk-station-du-lac-blanc-1200/",
      "http": 200,
      "ok": true,
-     "zeichen": 2212,
+     "zeichen": 2172,
      "auto": true
     }
    ],
    "fehler": null,
    "ok": true,
-   "hash": "b49baa7ef99d39f7",
-   "letzter_erfolg": "2026-12-31T12:50:14+00:00",
-   "geaendert": "2026-12-31T12:50:14+00:00",
+   "hash": "893131c6b992f9b1",
+   "letzter_erfolg": "2027-01-01T13:18:10+00:00",
+   "geaendert": "2027-01-01T13:18:10+00:00",
    "hinweise": {
     "preise": [
      "Adult rate 33 €"
@@ -1227,7 +1230,7 @@
    "ki": null
   },
   "area-47-indoor-bikepark": {
-   "geprueft": "2026-12-31T12:50:28+00:00",
+   "geprueft": "2027-01-01T13:18:34+00:00",
    "seiten": [
     {
      "url": "https://area47.at/en/indoor-bikepark/",
@@ -1280,15 +1283,15 @@
    ],
    "fehler": null,
    "ok": true,
-   "hash": "99f5cd1cad15398a",
-   "letzter_erfolg": "2026-12-31T12:50:28+00:00",
-   "geaendert": "2026-12-30T12:23:22+00:00",
+   "hash": "8655136ce1b78ca4",
+   "letzter_erfolg": "2027-01-01T13:18:34+00:00",
+   "geaendert": "2027-01-01T13:18:34+00:00",
    "hinweise": {
     "preise": [
      "from € 23,00",
      "from € 33,00",
      "from € 115,00",
-     "from € 40,00",
+     "from € 42,00",
      "from € 207,00",
      "from € 298,00",
      "from € 490,00",
@@ -1301,7 +1304,7 @@
    "ki": null
   },
   "bikepark-lenggries": {
-   "geprueft": "2026-12-31T12:50:38+00:00",
+   "geprueft": "2027-01-01T13:18:44+00:00",
    "seiten": [
     {
      "url": "https://www.lenggries.de/en/active/summer/cycling/bike-park",
@@ -1314,9 +1317,9 @@
    ],
    "fehler": null,
    "ok": true,
-   "hash": "ff0d82fbcc599d69",
-   "letzter_erfolg": "2026-12-31T12:50:38+00:00",
-   "geaendert": "2026-12-11T14:53:08+00:00",
+   "hash": "e0c84af6dfc7afc6",
+   "letzter_erfolg": "2027-01-01T13:18:44+00:00",
+   "geaendert": "2027-01-01T13:18:44+00:00",
    "hinweise": {
     "preise": [],
     "daten": []
@@ -1324,7 +1327,7 @@
    "ki": null
   },
   "bikepark-crans-montana": {
-   "geprueft": "2026-12-31T12:50:41+00:00",
+   "geprueft": "2027-01-01T13:18:46+00:00",
    "seiten": [
     {
      "url": "https://www.crans-montana.ch/en/downhill/",
@@ -1361,9 +1364,9 @@
    ],
    "fehler": null,
    "ok": true,
-   "hash": "80564d79d2c3570c",
-   "letzter_erfolg": "2026-12-31T12:50:41+00:00",
-   "geaendert": "2026-12-31T12:50:41+00:00",
+   "hash": "b60e22efbc5456cf",
+   "letzter_erfolg": "2027-01-01T13:18:46+00:00",
+   "geaendert": "2027-01-01T13:18:46+00:00",
    "hinweise": {
     "preise": [],
     "daten": []
@@ -1371,7 +1374,7 @@
    "ki": null
   },
   "verbier-bikepark": {
-   "geprueft": "2026-12-31T12:51:03+00:00",
+   "geprueft": "2027-01-01T13:19:09+00:00",
    "seiten": [
     {
      "url": "https://www.verbier.ch/en/offers/mountain-lifts-cyclists-verbier-en-2994458",
@@ -1385,7 +1388,7 @@
    "fehler": null,
    "ok": true,
    "hash": "b01d889bb381d12c",
-   "letzter_erfolg": "2026-12-31T12:51:03+00:00",
+   "letzter_erfolg": "2027-01-01T13:19:09+00:00",
    "geaendert": "2026-12-18T10:56:00+00:00",
    "hinweise": {
     "preise": [
@@ -1399,22 +1402,22 @@
    "ki": null
   },
   "bikepark-region-dents-du-midi-champery-l": {
-   "geprueft": "2026-12-31T12:51:16+00:00",
+   "geprueft": "2027-01-01T13:19:22+00:00",
    "seiten": [
     {
      "url": "https://www.regiondentsdumidi.ch/",
      "final": "https://www.regiondentsdumidi.ch/",
      "http": 200,
      "ok": true,
-     "zeichen": 6054,
+     "zeichen": 5952,
      "warnung": null
     }
    ],
    "fehler": null,
    "ok": true,
-   "hash": "c51649bbe958ce76",
-   "letzter_erfolg": "2026-12-31T12:51:16+00:00",
-   "geaendert": "2026-12-31T12:51:16+00:00",
+   "hash": "f77b202fe2c11ce2",
+   "letzter_erfolg": "2027-01-01T13:19:22+00:00",
+   "geaendert": "2027-01-01T13:19:22+00:00",
    "hinweise": {
     "preise": [
      "DÈS CHF 550.-"
@@ -1424,7 +1427,7 @@
    "ki": null
   },
   "epic-bikepark-leogang": {
-   "geprueft": "2026-12-31T12:51:24+00:00",
+   "geprueft": "2027-01-01T13:19:29+00:00",
    "seiten": [
     {
      "url": "https://bikepark.saalfelden-leogang.com/Operating-hours-and-prices",
@@ -1469,9 +1472,9 @@
    ],
    "fehler": null,
    "ok": true,
-   "hash": "70a7f1456c26314f",
-   "letzter_erfolg": "2026-12-31T12:51:24+00:00",
-   "geaendert": "2026-12-30T12:24:19+00:00",
+   "hash": "0104cd9566e6bdbd",
+   "letzter_erfolg": "2027-01-01T13:19:29+00:00",
+   "geaendert": "2027-01-01T13:19:29+00:00",
    "hinweise": {
     "preise": [
      "€ 6,00",
@@ -1491,7 +1494,7 @@
    "ki": null
   },
   "bikecircus-saalbach-hinterglemm": {
-   "geprueft": "2026-12-31T12:51:35+00:00",
+   "geprueft": "2027-01-01T13:19:41+00:00",
    "seiten": [
     {
      "url": "https://bike.saalbach.com",
@@ -1504,9 +1507,9 @@
    ],
    "fehler": null,
    "ok": true,
-   "hash": "4f5a6a669530848e",
-   "letzter_erfolg": "2026-12-31T12:51:35+00:00",
-   "geaendert": "2026-12-31T12:51:35+00:00",
+   "hash": "6b71e09f56f05fe5",
+   "letzter_erfolg": "2027-01-01T13:19:41+00:00",
+   "geaendert": "2027-01-01T13:19:41+00:00",
    "hinweise": {
     "preise": [],
     "daten": []
@@ -1514,7 +1517,7 @@
    "ki": null
   },
   "bike-park-val-di-sole-daolasa": {
-   "geprueft": "2026-12-31T12:51:39+00:00",
+   "geprueft": "2027-01-01T13:19:45+00:00",
    "seiten": [
     {
      "url": "https://www.visitvaldisole.it/it/bike-park-val-di-sole",
@@ -1528,7 +1531,7 @@
    "fehler": null,
    "ok": true,
    "hash": "088fbea9d6f329d7",
-   "letzter_erfolg": "2026-12-31T12:51:39+00:00",
+   "letzter_erfolg": "2027-01-01T13:19:45+00:00",
    "geaendert": "2026-12-11T14:54:16+00:00",
    "hinweise": {
     "preise": [
@@ -1539,14 +1542,14 @@
    "ki": null
   },
   "portes-du-soleil-fr-chatel-les-gets-morz": {
-   "geprueft": "2026-12-31T12:51:42+00:00",
+   "geprueft": "2027-01-01T13:19:48+00:00",
    "seiten": [
     {
      "url": "https://www.skipass-chatel.com/en/",
      "final": "https://www.skipass-chatel.com/en/",
      "http": 200,
      "ok": true,
-     "zeichen": 5656,
+     "zeichen": 5698,
      "warnung": null
     },
     {
@@ -1554,7 +1557,7 @@
      "final": "https://www.skipass-chatel.com/en/tarifs-hiver",
      "http": 200,
      "ok": true,
-     "zeichen": 2143,
+     "zeichen": 2183,
      "auto": true
     },
     {
@@ -1562,7 +1565,7 @@
      "final": "https://www.skipass-chatel.com/en/tarifs-famille-tribu",
      "http": 200,
      "ok": true,
-     "zeichen": 2885,
+     "zeichen": 2925,
      "auto": true
     },
     {
@@ -1570,7 +1573,7 @@
      "final": "https://www.skipass-chatel.com/en/ouverture-saison26-27",
      "http": 200,
      "ok": true,
-     "zeichen": 1778,
+     "zeichen": 1818,
      "auto": true
     },
     {
@@ -1578,15 +1581,15 @@
      "final": "https://www.skipass-chatel.com/en/meteo",
      "http": 200,
      "ok": true,
-     "zeichen": 1347,
+     "zeichen": 1387,
      "auto": true
     }
    ],
    "fehler": null,
    "ok": true,
-   "hash": "16fa5013deb6482a",
-   "letzter_erfolg": "2026-12-31T12:51:42+00:00",
-   "geaendert": "2026-12-31T12:51:42+00:00",
+   "hash": "b9c42b89546f6ee1",
+   "letzter_erfolg": "2027-01-01T13:19:48+00:00",
+   "geaendert": "2027-01-01T13:19:48+00:00",
    "hinweise": {
     "preise": [
      "55,00 €",
