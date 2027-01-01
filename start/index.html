@@ -41,12 +41,16 @@ p{margin:0}.lage{margin-top:3px}.stand{margin-top:2px;font-size:13.5px;color:var
 <a href="/Sonnensuche/" id="sonne"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffb000" d="M0 0h64v64H0z"/><circle cx="32" cy="32" r="11" fill="#fff"/><path stroke="#fff" stroke-width="4" stroke-linecap="round" d="M32 10v5M32 49v5M10 32h5M49 32h5M16.500 16.500l3.500 3.500M44 44l3.500 3.500M16.500 47.500 20 44M44 20l3.500-3.500"/></svg>
 <div><h2>Sonnensuche</h2><p class="lage">Wird geladen …</p><p class="stand"></p></div></a>
 </main>
-<script src="../status.js"></script>
 <script type="module">
-import { lage } from '../ski/lage.js';
-import { lage as zielLage, jetztCH } from '../freizeit/zeiten.js';
-import { AUF, uhr, mittel, offen, istSonder, spanne, lokal, baueTage, ladeAuslastung } from '../skillspark/auslastung.js';
-import { WIL, km, ladeTracks, ladeWetter, tag as pumpTag } from '../pumptrack/daten.js';
+/* Programmteile vor dem Start beim Server abgleichen: GitHub Pages lässt Dateien 10 Minuten im Zwischenspeicher, nach einem Update träfe sonst die neue Seite auf alte Dateien */
+const TEILE=['../status.js','../ski/lage.js','../freizeit/zeiten.js','../skillspark/auslastung.js','../pumptrack/daten.js'];
+await Promise.all(TEILE.map(t=>fetch(t,{cache:'no-cache'}).then(r=>r.arrayBuffer()).catch(()=>{})));
+const teil=t=>import(t).catch(e=>{document.querySelectorAll('.lage').forEach(x=>{x.textContent='Laden fehlgeschlagen, bitte die Seite neu laden.'});throw e});
+await new Promise((ok, nein) => { const s = document.createElement('script'); s.src = '../status.js'; s.onload = ok; s.onerror = nein; document.head.append(s); }).catch(() => {});
+const { lage } = await teil('../ski/lage.js');
+const { lage: zielLage, jetztCH } = await teil('../freizeit/zeiten.js');
+const { AUF, uhr, mittel, offen, istSonder, spanne, lokal, baueTage, ladeAuslastung } = await teil('../skillspark/auslastung.js');
+const { WIL, km, ladeTracks, ladeWetter, tag: pumpTag } = await teil('../pumptrack/daten.js');
 const json = u => fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw Error(`${u}: ${r.status}`); return r.json(); });
 const jetzt = new Date(), hier = lokal(+jetzt), heute = hier.toISOString().slice(0, 10), minute = hier.getUTCHours() * 60 + hier.getUTCMinutes();
 document.getElementById('tag').textContent = jetzt.toLocaleDateString('de-CH', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Zurich' });

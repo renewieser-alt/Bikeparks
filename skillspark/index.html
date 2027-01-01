@@ -48,7 +48,11 @@ svg{display:block;width:100%;height:auto;touch-action:pan-y}svg text{fill:var(--
 <section><h2>Zu den Daten</h2><p class="mut" style="margin-bottom:0">Quelle ist die öffentliche Anzeige des Skills Park (100 % = 500 Personen im Sportbereich, ohne Bistro). Der Zähler erfasst nicht jeden Eintritt und steht nach Ladenschluss oft unter null. Diese Abweichung ist hier gleichmässig über den Tag verteilt herausgerechnet, Abendwerte sind deshalb Näherungen. Der laufende Tag ist nicht korrigiert. Sonderöffnungszeiten kommen von skillspark.ch, die jährlichen Feiertage gelten auch rückwirkend. Solche Tage fehlen in den typischen Werten. Schulferien nach Plan der Stadt Winterthur. Am Sonntag von 10 bis 12 Uhr ist der Park für Kinder bis 6 Jahre reserviert.</p></section>
 </main>
 <script type="module">
-import { AUF, zu, uhr, mittel, lokal, wochentag, offen, istSonder, spanne, baueTage, ladeAuslastung } from './auslastung.js';
+/* Programmteile vor dem Start beim Server abgleichen: GitHub Pages lässt Dateien 10 Minuten im Zwischenspeicher, nach einem Update träfe sonst die neue Seite auf alte Dateien */
+const TEILE=['./auslastung.js'];
+await Promise.all(TEILE.map(t=>fetch(t,{cache:'no-cache'}).then(r=>r.arrayBuffer()).catch(()=>{})));
+const teil=t=>import(t).catch(e=>{document.getElementById('stand').textContent='Laden fehlgeschlagen, bitte die Seite neu laden.';throw e});
+const { AUF, zu, uhr, mittel, lokal, wochentag, offen, istSonder, spanne, baueTage, ladeAuslastung } = await teil('./auslastung.js');
 const $ = id => document.getElementById(id);
 const TAGE = ['Mo','Di','Mi','Do','Fr','Sa','So'], LANG = ['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
 const MON = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];

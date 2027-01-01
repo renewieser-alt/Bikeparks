@@ -60,6 +60,8 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;margin:14px 0 0;fon
 .small{font-size:13px;color:var(--mut)}
 .acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .btn{flex:1 1 100px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;cursor:pointer}
+.vb summary{display:flex;gap:4px 12px;align-items:center;min-height:38px;cursor:pointer;font-size:14.5px;list-style:none}.vb summary::-webkit-details-marker{display:none}.vb summary::after{content:'▾';margin-left:auto;color:var(--acc);font-size:16px}.vb[open] summary::after{content:'▴'}.vb summary>span:first-child{min-width:88px}.vb summary>span:nth-child(2){min-width:46px}.vb summary>span:nth-child(-n+2){flex:none;white-space:nowrap}
+.ablauf{display:grid;grid-template-columns:44px 1fr;gap:5px 8px;font-size:14.5px;margin:2px 0 10px;padding:10px 12px;border-radius:12px;background:var(--bg)}.ablauf i{font-style:normal;font-variant-numeric:tabular-nums}.ablauf .um{color:var(--acc);font-weight:600}
 .tl{border:0;background:none;color:var(--acc);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;padding:10px 8px;margin:-10px 0}
 #start-wahl{width:min(400px,calc(100vw - 32px));max-height:80vh;margin-top:12vh;border:0;border-radius:18px;padding:18px;background:var(--card);color:var(--ink)}#start-wahl::backdrop{background:#0006}
 #start-wahl h2{margin:0;font-size:18px}#start-q{width:100%;box-sizing:border-box;min-height:46px;margin:12px 0 6px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}#start-l{display:grid;gap:8px;margin:8px 0 12px}
@@ -224,7 +226,15 @@ function anreise(z){
     +(h?`<dt>Bahn, Bus</dt><dd><b>${esc(h.name)}</b>${h.info?`<div class="small">${esc(h.info)}</div>`:''}<div class="small">ab ${esc(start.name)} <button class="tl" id="b-start" aria-label="Abfahrtsort ändern, jetzt ${esc(start.name)}">Ändern</button></div><div id="fahrplan" aria-live="polite">${fahrplan(z)}</div>
     <div><a href="${oev(startOrt(),h.name)}" target="_blank" rel="noopener">Hinfahrt</a> · <a href="${oev(h.zurueck??h.name,startOrt())}" target="_blank" rel="noopener">Rückfahrt${h.zurueck?` ab ${esc(h.zurueck)}`:''}</a></div></dd>`:'');
 }
-const FP={};
+const FP={},OFFEN=new Set();
+document.addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(k!=null)e.target.open?OFFEN.add(k):OFFEN.delete(k)},true);
+/* Ablauf einer Verbindung: wo ein- und aussteigen, wie lange zum Umsteigen */
+function ablaufText(v){
+  const ort=(n,g)=>`<b>${esc(n)}</b>${g?`, ${esc(g)}`:''}`;
+  return`<div class="ablauf">${v.ablauf.map(a=>a.art==='umsteigen'?`<i>⇄</i><div class="um">Umsteigen, ${a.min} min Zeit${a.fuss?`, davon ${a.fuss} min zu Fuss`:''}</div>`
+    :a.art==='fuss'?`<i>${a.ab}</i><div>${a.min} min zu Fuss von ${esc(a.von)} nach ${esc(a.nach)}</div>`
+    :`<i>${a.ab}</i><div>${ort(a.von,a.gleisAb)}${a.spaet?` <span class="small">+${a.spaet} min</span>`:''}<div class="small">${esc(a.linie)}${a.richtung?` Richtung ${esc(a.richtung)}`:''}</div></div><i>${a.an}</i><div>${ort(a.nach,a.gleisAn)}</div>`).join('')}</div>`;
+}
 function fahrplan(z){
   const schl=()=>start.id+'|'+z.halt.name+'|'+tag(),k=schl(),da=FP[k];
   verbindungen(z.halt,tag(),T===0?jetzt.minute:null,start).then(l=>l,()=>null).then(l=>{if(FP[k]===l)return;FP[k]=l;const f=$('#fahrplan');if(f&&gewaehlt===z.id&&k===schl())f.innerHTML=fahrplanText(l)});
@@ -234,7 +244,8 @@ function fahrplanText(l){
   if(!l)return'<span class="small">Fahrplan nicht erreichbar, bitte über Hinfahrt öffnen.</span>';
   const L=l.filter(v=>T||v.t>Date.now()-6e4).slice(0,3);
   if(!L.length)return'<span class="small">Keine Verbindung gefunden.</span>';
-  return`<div class="small">${T?`${tagName(T)} ab 8:30`:'Nächste Verbindungen'}</div><table class="plan">${L.map(v=>`<tr><td>${v.tag!==tag()?WT[(new Date(v.tag+'T00:00Z').getUTCDay()+6)%7]+' ':''}${v.ab}–${v.an}${v.spaet?` <span class="small">+${v.spaet} min</span>`:''}</td><td>${hm(v.dauer)}</td><td>${esc(v.linien.join(', '))}</td></tr>`).join('')}</table>`;
+  return`<div class="small">${T?`${tagName(T)} ab 8:30`:'Nächste Verbindungen'}, antippen für Details</div>${L.map((v,i)=>{const k=v.t+v.linien.join();
+    return`<details class="vb" data-k="${esc(k)}"${OFFEN.has(k)?' open':''}><summary id="vb-${i}"><span>${v.tag!==tag()?WT[(new Date(v.tag+'T00:00Z').getUTCDay()+6)%7]+' ':''}${v.ab}–${v.an}${v.spaet?` <span class="small">+${v.spaet} min</span>`:''}</span><span>${hm(v.dauer)}</span><span>${esc(v.linien.join(', '))}</span></summary>${ablaufText(v)}</details>`}).join('')}`;
 }
 function details(z){
   const p=z.p,l=live(z);
