@@ -108,6 +108,7 @@ footer{font-size:12.5px;color:var(--mut);padding:8px 4px 20px}
 import{lage,familie,saisonal,immer,jetztCH,plusTage,tageszeiten,feiertag,uhr}from'./zeiten.js';
 import{ladeLive,gueltig}from'./live.js';
 import{verbindungen}from'./anreise.js';
+import{punkte,distanz}from'./weg.js';
 import{ladeWetter,tag as wetterTag,icon}from'../pumptrack/daten.js';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -123,7 +124,7 @@ const daten=await fetch('data/ziele.json',{cache:'no-cache'}).then(r=>{if(!r.ok)
 /* Wegverläufe und Posten; ohne sie fehlt nur die Linie auf der Karte */
 const WEGE=await fetch('data/wege.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>d.wege).catch(()=>({}));
 const Z=daten.ziele,FX=daten.eur_chf,LIVE={};
-let map=null,gewaehlt=null,T=0,jetzt=jetztCH();
+let map=null,gewaehlt=null,punkt=null,T=0,jetzt=jetztCH();
 const tag=()=>plusTage(jetzt.tag,T);
 const tagName=i=>i===0?'Heute':i===1?'Morgen':WT[(new Date(plusTage(jetzt.tag,i)+'T00:00Z').getUTCDay()+6)%7];
 function rechne(){jetzt=jetztCH();for(const z of Z){z.w=z.aussen?wetterTag(z,tag()):null;z.l=lage(z,tag(),jetzt,daten.ferien,z.w);z.p=saisonal(z,tag()).preis;z.chf=familie(z.p,FX)}}
@@ -231,12 +232,12 @@ function details(z){
 }
 /* Offenes Detailblatt mit neuen Werten füllen, ohne Grösse, Leseposition und Fokus zu verändern */
 function auffrischen(){
-  if(!gewaehlt)return;const b=$('#blatt'),y=b.scrollTop,fokus=b.contains(document.activeElement)?document.activeElement.id:null;
+  if(!gewaehlt||punkt!=null)return;const b=$('#blatt'),y=b.scrollTop,fokus=b.contains(document.activeElement)?document.activeElement.id:null;
   zeige(gewaehlt,false,true);b.scrollTop=y;
   if(fokus!=null)(fokus&&document.getElementById(fokus)||b.querySelector('h2')).focus({preventScroll:true});
 }
 function zeige(id,flug,still){
-  const z=Z.find(x=>x.id===id);if(!z)return;gewaehlt=id;
+  const z=Z.find(x=>x.id===id);if(!z)return;gewaehlt=id;punkt=null;
   const b=$('#blatt');b.innerHTML=details(z);b.hidden=false;b.scrollTop=0;if(!still)b.querySelector('h2').focus({preventScroll:true});
   $('#b-zu').onclick=schliesse;
   if(!still)b.classList.remove('gross');$('#b-griff').onclick=()=>{b.classList.toggle('gross');b.scrollTop=0};
@@ -247,7 +248,21 @@ function zeige(id,flug,still){
 }
 /* Verlauf und Posten des gewählten Wegs */
 const wegGeo=id=>{const w=WEGE[id];return{type:'FeatureCollection',features:w?[{type:'Feature',properties:{},geometry:{type:'MultiLineString',coordinates:w.linie}},
-  ...(w.posten??[]).map(([lon,lat],i)=>({type:'Feature',properties:{nr:String(i+1)},geometry:{type:'Point',coordinates:[lon,lat]}}))]:[]}};
+  ...punkte(w).map((p,i)=>({type:'Feature',properties:{i,nr:p.nr?String(p.nr):'',bild:p.icon?'x-'+p.icon:'',an:i===punkt},geometry:{type:'Point',coordinates:[p.lon,p.lat]}}))]:[]}};
+/* Ein Punkt auf dem Weg: kurze Karte statt der ganzen Details, mit Blättern in Laufrichtung */
+function zeigePunkt(i){
+  const P=punkte(WEGE[gewaehlt]),p=P[i],z=Z.find(x=>x.id===gewaehlt);if(!p)return;punkt=i;
+  const b=$('#blatt'),knopf=(j,t,pfeil)=>P[j]?`<button class="btn" data-p="${j}" aria-label="${t}: ${esc(P[j].name)}">${pfeil<0?'‹ ':''}${P[j].icon??'Nr. '+P[j].nr+','} ${distanz(Math.abs(P[j].ab-p.ab))}${pfeil>0?' ›':''}</button>`:`<button class="btn" disabled style="opacity:.4">${pfeil<0?'Start':'Ziel'}</button>`;
+  b.innerHTML=`<div class="btop" style="margin-top:10px"><h2 tabindex="-1">${p.icon?p.icon+' ':''}${esc(p.name)}<small>${esc(z.name)}, ${distanz(p.ab)} ab Start</small></h2><button class="ik" id="p-zu" aria-label="Zurück zum Weg">✕</button></div>
+   ${p.info?`<div style="margin-top:8px">${esc(p.info)}</div>`:''}
+   <div class="acts">${knopf(i-1,'Zurück',-1)}${knopf(i+1,'Weiter',1)}</div>
+   <div class="acts" style="margin-top:8px"><a class="btn pri" href="${navi(p.lat+','+p.lon,'walking')}" target="_blank" rel="noopener">Hierhin laufen</a><button class="btn" id="p-weg">Ganzer Weg</button></div>`;
+  b.hidden=false;b.classList.remove('gross');b.scrollTop=0;b.querySelector('h2').focus({preventScroll:true});
+  $('#p-zu').onclick=()=>zeige(gewaehlt,false,true);$('#p-weg').onclick=()=>{const id=gewaehlt;zeige(id,false,true);wegZeigen(id)};
+  b.querySelectorAll('[data-p]').forEach(k=>k.onclick=()=>zeigePunkt(+k.dataset.p));
+  map.getSource('weg').setData(wegGeo(gewaehlt));
+  const mob=innerWidth<900;map.easeTo({center:[p.lon,p.lat],zoom:Math.max(map.getZoom(),14.3),offset:mob?[0,-b.offsetHeight/2]:[-215,0],duration:500});
+}
 function wegZeigen(id){
   if(!map)return;ansicht('karte');const b=$('#blatt'),mob=innerWidth<900;b.classList.remove('gross');b.scrollTop=0;
   const P=WEGE[id].linie.flat(),x=P.map(p=>p[0]),y=P.map(p=>p[1]);
@@ -259,7 +274,7 @@ function sichtbar(g,flug){
   const frei=mob?pt.y>16&&pt.y<H-h-24&&pt.x>16&&pt.x<c.clientWidth-16:pt.x<c.clientWidth-430&&pt.x>16&&pt.y>16&&pt.y<H-16;
   if(flug||!frei)map.easeTo({center:[g.lon,g.lat],zoom:flug?Math.max(map.getZoom(),9):map.getZoom(),offset:mob?[0,-h/2]:[-215,0],duration:500});
 }
-function schliesse(){$('#blatt').hidden=true;gewaehlt=null;if(map?.getLayer('wahl')){map.setFilter('wahl',['==',['get','id'],'']);map.getSource('weg').setData(wegGeo(null))}}
+function schliesse(){$('#blatt').hidden=true;gewaehlt=null;punkt=null;if(map?.getLayer('wahl')){map.setFilter('wahl',['==',['get','id'],'']);map.getSource('weg').setData(wegGeo(null))}}
 function ansicht(v){document.body.classList.toggle('liste',v==='liste');if(v!=='liste')requestAnimationFrame(()=>{map?.resize();map?.triggerRepaint()});$('#nav-karte').setAttribute('aria-pressed',v!=='liste');$('#nav-liste').setAttribute('aria-pressed',v==='liste')}
 
 const RANG={offen:0,spaeter:100,leer:200,zu:300,pause:400};
@@ -271,7 +286,7 @@ async function karte(){
   const ml=await import('../vendor/maplibre/maplibre-gl.mjs'),h=daten.home,om='openmaptiles',NAH=9.4;   // ab dieser Stufe zeigen die Punkte das Symbol der Art
   const text=(farbe)=>({'text-color':farbe,'text-halo-color':'#fff','text-halo-width':1.6});
   const name=['coalesce',['get','name:de'],['get','name']];
-  const m=new ml.Map({container:'map',bounds:innerWidth<900?[[8.3,47.0],[9.85,47.85]]:[[7.7,46.7],[10.4,48.0]],minZoom:6,maxZoom:14,dragRotate:false,pitchWithRotate:false,attributionControl:{compact:true},
+  const m=new ml.Map({container:'map',bounds:innerWidth<900?[[8.3,47.0],[9.85,47.85]]:[[7.7,46.7],[10.4,48.0]],minZoom:6,maxZoom:16,dragRotate:false,pitchWithRotate:false,attributionControl:{compact:true},
    style:{version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
     sources:{[om]:{type:'vector',url:'https://tiles.openfreemap.org/planet'},
       hoehe:{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:11,attribution:'Höhen: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a>'},
@@ -289,8 +304,10 @@ async function karte(){
      {id:'punkte',type:'circle',source:'ziele',maxzoom:NAH,layout:{'circle-sort-key':['-',0,['get','rang']]},paint:{'circle-radius':['interpolate',['linear'],['zoom'],7,['*',.75,['get','r']],10,['get','r']],'circle-color':['get','farbe'],'circle-stroke-color':'#fff','circle-stroke-width':1.8}},
      {id:'ringe',type:'circle',source:'ziele',minzoom:NAH,layout:{'circle-sort-key':['-',0,['get','rang']]},paint:{'circle-radius':['*',1.6,['get','r']],'circle-color':'#fff','circle-stroke-color':['get','farbe'],'circle-stroke-width':3.5}},
      {id:'wahl',type:'circle',source:'ziele',filter:['==',['get','id'],''],paint:{'circle-radius':['step',['zoom'],15,9.4,19],'circle-color':'transparent','circle-stroke-color':'#a8325e','circle-stroke-width':3.5}},
-     {id:'posten',type:'circle',source:'weg',minzoom:11,filter:['==',['geometry-type'],'Point'],paint:{'circle-radius':['interpolate',['linear'],['zoom'],11,5,13,9],'circle-color':'#a8325e','circle-stroke-color':'#fff','circle-stroke-width':1.5}},
-     {id:'posten-nr',type:'symbol',source:'weg',minzoom:12.3,filter:['==',['geometry-type'],'Point'],layout:{'text-field':['get','nr'],'text-font':['Noto Sans Bold'],'text-size':11,'text-allow-overlap':true},paint:{'text-color':'#fff'}},
+     {id:'posten-an',type:'circle',source:'weg',minzoom:11,filter:['==',['get','an'],true],paint:{'circle-radius':18,'circle-color':'#a8325e','circle-opacity':.25,'circle-stroke-color':'#a8325e','circle-stroke-width':2.5}},
+     {id:'extras',type:'circle',source:'weg',minzoom:12,filter:['!=',['coalesce',['get','bild'],''],''],paint:{'circle-radius':11,'circle-color':'#fff','circle-stroke-color':'#a8325e','circle-stroke-width':1.5}},
+     {id:'posten',type:'circle',source:'weg',minzoom:11,filter:['!=',['coalesce',['get','nr'],''],''],paint:{'circle-radius':['interpolate',['linear'],['zoom'],11,5,13,9],'circle-color':'#a8325e','circle-stroke-color':'#fff','circle-stroke-width':1.5}},
+     {id:'posten-nr',type:'symbol',source:'weg',minzoom:12.3,filter:['!=',['coalesce',['get','nr'],''],''],layout:{'text-field':['get','nr'],'text-font':['Noto Sans Bold'],'text-size':11,'text-allow-overlap':true},paint:{'text-color':'#fff'}},
      {id:'orte',type:'symbol',source:om,'source-layer':'place',filter:['in',['get','class'],['literal',['city','town']]],layout:{'text-field':name,'text-font':['Noto Sans Regular'],'text-size':11.5},paint:text('#6b7884')},
      {id:'preise',type:'symbol',source:'ziele',layout:{'symbol-sort-key':['get','rang'],'text-field':['step',['zoom'],['get','preis'],9.4,['format',['get','preis'],{'font-scale':1.08},'\n',{},['get','name'],{'font-scale':.84}]],'text-font':['Noto Sans Bold'],'text-size':13,'text-variable-anchor':['top','bottom','left','right'],'text-radial-offset':['step',['zoom'],.85,9.4,1.25],'text-justify':'auto','text-line-height':1.1,'text-padding':3},paint:text('#15222d')},
      {id:'wil-p',type:'circle',source:'wil',paint:{'circle-radius':6,'circle-color':'#a8325e','circle-stroke-color':'#fff','circle-stroke-width':2}},
@@ -298,15 +315,18 @@ async function karte(){
   /* Symbole der Arten als Bild, weil die Kartenschrift keine Emojis kennt */
   m.once('style.load',()=>{
     for(const[id,k]of Object.entries(KAT)){const c=document.createElement('canvas');c.width=c.height=40;const x=c.getContext('2d',{willReadFrequently:true});x.font='28px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(k.icon,20,22);m.addImage('k-'+id,x.getImageData(0,0,40,40),{pixelRatio:2})}
+    for(const i of new Set(Object.values(WEGE).flatMap(w=>(w.extras??[]).map(e=>e[2])))){const c=document.createElement('canvas');c.width=c.height=40;const x=c.getContext('2d',{willReadFrequently:true});x.font='26px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(i,20,22);m.addImage('x-'+i,x.getImageData(0,0,40,40),{pixelRatio:2})}
+    m.addLayer({id:'extras-bild',type:'symbol',source:'weg',minzoom:12,filter:['!=',['coalesce',['get','bild'],''],''],layout:{'icon-image':['get','bild'],'icon-size':.75,'icon-allow-overlap':true,'icon-ignore-placement':true}},'posten');
     m.addLayer({id:'bilder',type:'symbol',source:'ziele',minzoom:NAH,layout:{'symbol-sort-key':['-',0,['get','rang']],'icon-image':['get','bild'],'icon-size':['*',.125,['get','r']],'icon-allow-overlap':true,'icon-ignore-placement':true}},'wahl')});
   m.touchZoomRotate.disableRotation();
   if(innerWidth>=900)m.addControl(new ml.NavigationControl({showCompass:false}),'top-right');
   m.addControl(new ml.GeolocateControl({positionOptions:{enableHighAccuracy:true}}),'top-right');
-  m.on('click',e=>{const r=14,f=m.queryRenderedFeatures([[e.point.x-r,e.point.y-r],[e.point.x+r,e.point.y+r]],{layers:['punkte','ringe','preise']});
-    if(!f.length)return schliesse();
+  m.on('click',e=>{const r=14,f=m.queryRenderedFeatures([[e.point.x-r,e.point.y-r],[e.point.x+r,e.point.y+r]],{layers:['punkte','ringe','preise','posten','extras']});
+    /* Neben einem Punkt zurück zum Weg, auf der Linie passiert nichts, sonst schliessen */
+    if(!f.length){if(punkt!=null)return zeige(gewaehlt,false,true);return m.queryRenderedFeatures([[e.point.x-r,e.point.y-r],[e.point.x+r,e.point.y+r]],{layers:['weg']}).length?undefined:schliesse()}
     const d=x=>{const q=m.project(x.geometry.coordinates);return Math.hypot(q.x-e.point.x,q.y-e.point.y)};
-    zeige(f.sort((a,b)=>d(a)-d(b))[0].properties.id)});
-  for(const l of['punkte','ringe','preise']){m.on('mouseenter',l,()=>m.getCanvas().style.cursor='pointer');m.on('mouseleave',l,()=>m.getCanvas().style.cursor='')}
+    const t=f.sort((a,b)=>d(a)-d(b))[0].properties;t.i!=null?zeigePunkt(t.i):zeige(t.id)});
+  for(const l of['punkte','ringe','preise','posten','extras']){m.on('mouseenter',l,()=>m.getCanvas().style.cursor='pointer');m.on('mouseleave',l,()=>m.getCanvas().style.cursor='')}
   m.once('load',()=>{const a=document.querySelector('.maplibregl-ctrl-attrib');a?.classList.remove('maplibregl-compact-show');a?.removeAttribute('open')});
   map=m;if(gewaehlt)m.once('load',()=>gewaehlt&&zeige(gewaehlt));
 }
@@ -323,7 +343,7 @@ $('#sort').value=store.get('sort','fahrt');$('#sort').onchange=zeichne;
 $('#tage').onclick=e=>{const b=e.target.closest('.tag');if(!b)return;T=+b.dataset.t;neu()};
 $('#zeilen').onclick=e=>{const z=e.target.closest('[data-id]');if(z)zeige(z.dataset.id,true)};
 $('#nav-karte').onclick=()=>ansicht('karte');$('#nav-liste').onclick=()=>ansicht('liste');
-addEventListener('keydown',e=>{if(e.key==='Escape')$('#filter').hidden?schliesse():filterAuf(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#filter').hidden?punkt!=null?zeige(gewaehlt,false,true):schliesse():filterAuf(false)});
 $('#fuss').innerHTML=`Familie = 2 Erwachsene, 2 Kinder im Primarschulalter, alle aktiv dabei, Normalpreis ohne Leihmaterial. Die Dauer steht beim Preis und unterscheidet sich je Ziel. «ab» = dynamischer Mindestpreis. EUR zum Kurs ${FX}. Preise und Öffnungszeiten recherchiert am ${datum(daten.stand)}, ohne Gewähr. Grau = an Feiertagen oder in den Schulferien fehlt eine genaue Angabe, Besuch nur auf Anmeldung oder abhängig von Schnee und Wetter (bei Prognose unter 1 mm Regen grün). Wetter: <a href="https://open-meteo.com/">Open-Meteo</a>, von 8 Uhr bis Sonnenuntergang, ab übermorgen nur Tendenz. Fahrplan: <a href="https://transport.opendata.ch/">transport.opendata.ch</a>. Wege und die meisten Parkplätze: OpenStreetMap, vor Ort gilt die Signalisation. «Ohne Regen» blendet Ziele im Freien ab 1 mm Regen aus. Skigebiete, Bikeparks und Pumptracks stehen in den <a href="../start/">anderen Apps</a>.`;
 ansicht('karte');rechne();zeichne();
 let liveZeit=0;
