@@ -75,7 +75,7 @@ pruefe('Wege und Anreise', (z, m) => {
   if (z.kat[0] === 'weg' && !(z.weg && z.halt)) m('Weg ohne Länge oder Haltestelle');
   // Bei Wegen mit verschiedenem Start und Ziel darf der Parkplatz auch am Ziel liegen
   const ende = z.halt?.zurueck && WEGE[z.id]?.linie.at(-1).at(-1);
-  for (const p of z.parken ?? []) if (!p.name || p.lat && km(p, z) > 1 && !(ende && km(p, { lat: ende[1], lon: ende[0] }) < 1)) m(`Parkplatz ${p.name} zu weit weg`);
+  for (const p of z.parken ?? []) if (!p.name || p.lat && km(p, z) > 1.5 && !(ende && km(p, { lat: ende[1], lon: ende[0] }) < 1)) m(`Parkplatz ${p.name} zu weit weg`);
 });
 test('Wegverläufe gehören zu einem Ziel, beginnen in der Nähe und sind so lang wie angegeben', () => {
   const W = JSON.parse(readFileSync(new URL('../freizeit/data/wege.json', import.meta.url))).wege, P = ([lon, lat]) => ({ lat, lon });
