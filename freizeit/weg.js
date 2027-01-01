@@ -13,10 +13,10 @@ export function lageAmWeg(linie, [lon, lat]) {
   return best;
 }
 
-/** Alle Punkte eines Wegs in Laufrichtung: [{lon, lat, nr, name, info, icon, ab}]. nr nur bei Posten, icon nur bei Extras */
+/** Alle Punkte eines Wegs in Laufrichtung: [{lon, lat, nr, name, info, icon, ab}]. nr nur bei Posten, icon nur bei Extras, art nur bei Posten mit eigenem Namen */
 export function punkte(w) {
   if (!w) return [];
-  const posten = (w.posten ?? []).map(([lon, lat, info], i) => ({ lon, lat, nr: i + 1, name: `${w.art ?? 'Posten'} ${i + 1}`, info }));
+  const posten = (w.posten ?? []).map(([lon, lat, info, name], i) => ({ lon, lat, nr: i + 1, name: name ?? `${w.art ?? 'Posten'} ${i + 1}`, art: name && `${w.art ?? 'Posten'} ${i + 1}`, info }));
   const extras = (w.extras ?? []).map(([lon, lat, icon, name, info]) => ({ lon, lat, icon, name, info }));
   return [...posten, ...extras].map(p => ({ ...p, ab: lageAmWeg(w.linie, [p.lon, p.lat]).ab })).sort((a, b) => a.ab - b.ab);
 }
