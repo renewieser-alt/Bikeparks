@@ -68,7 +68,7 @@ Adresse: https://renewieser-alt.github.io/Bikeparks/freizeit/
 - `live`: `skillspark` (typischer Wert und Tageskurve aus `skillspark/data`), `crowdmonitor` (öffentliche Besucherzähler, der Browser fragt sie direkt ab) oder nur ein Link.
 - `weg` = Länge, Gehzeit, `rund` (Start = Ziel) und Kinderwagen. `parken` = Parkplätze (ohne `lat`/`lon` sucht die Navigation nach dem Namen). `halt` = Haltestelle mit Nummer, `zurueck` = andere Haltestelle für die Rückfahrt.
 - `freizeit/data/wege.json` – Wegverlauf und Posten aus OpenStreetMap für Ziele, bei denen sie dort erfasst sind (ODbL). `posten` = `[lon, lat, Info, Name]` in Laufrichtung (Info und Name freiwillig), `extras` = `[lon, lat, Symbol, Name, Info]` für Grillstellen, WC und Haltestellen, `art` = Bezeichnung der Posten, `hinweis` = Text bei den Details. `ungefaehr: true` = Verlauf aus den beschriebenen Orten über Wanderwege zusammengesetzt, auf der Karte gestrichelt. `freizeit/weg.js` rechnet die Distanzen entlang des Wegs.
-- `freizeit/anreise.js` – Verbindungen ab Wil SG oder dem gewählten Abfahrtsort (nur auf dem Gerät gespeichert), der Browser fragt transport.opendata.ch beim Öffnen eines Ziels (heute ab jetzt, sonst ab 08:30).
+- `freizeit/anreise.js` – Verbindungen ab Wil SG oder dem gewählten Abfahrtsort (nur auf dem Gerät gespeichert), der Browser fragt transport.opendata.ch beim Öffnen eines Ziels (heute ab jetzt, sonst ab 08:30). `ablauf` liefert Umsteigeorte, Gleise und Umsteigezeit, sichtbar beim Antippen einer Verbindung.
 - `fahrt` = Minuten ab Wil (OSRM, ohne Verkehr), `km` = Luftlinie. Für neue Ziele nachtragen.
 - Eine wöchentliche Aufgabe prüft Zeiten und Preise reihum gegen die Quellen und schlägt Änderungen als Pull Request vor. `stand` bei einem Ziel = zuletzt geprüft.
 - `node --test tests/*.mjs` prüft Aufbau und Widersprüche der Daten, auch automatisch bei jedem Pull Request (Action **Tests**).
@@ -100,3 +100,6 @@ Laufen bei jedem Pull Request (Action **Tests**), ohne Installation auch lokal:
 node --test tests/*.mjs
 python3 -m unittest discover tests
 ```
+
+## Updates
+GitHub Pages lässt Dateien 10 Minuten im Zwischenspeicher des Browsers. Damit eine neue Seite nie auf alte Programmteile trifft, gleichen `freizeit/`, `start/`, `pumptrack/` und `skillspark/` ihre Module vor dem Start ab (Liste `TEILE`), die Skikarte im Service Worker. Die Bikepark-Seite trägt die Prüfsumme jedes Skripts in der Adresse: nach einer Änderung nennt `tests/module.test.mjs` den neuen Wert.
