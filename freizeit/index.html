@@ -107,6 +107,7 @@ footer{font-size:12.5px;color:var(--mut);padding:8px 4px 20px}
 <script type="module">
 import{lage,familie,saisonal,immer,jetztCH,plusTage,tageszeiten,feiertag,uhr}from'./zeiten.js';
 import{ladeLive,gueltig}from'./live.js';
+import{verbindungen}from'./anreise.js';
 import{ladeWetter,tag as wetterTag,icon}from'../pumptrack/daten.js';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -119,6 +120,8 @@ const LAND={CH:'',LI:' (FL)',AT:' (AT)',DE:' (DE)'};
 const WT=['Mo','Di','Mi','Do','Fr','Sa','So'];
 const filter=new Set(store.get('f',[])),fav=new Set(store.get('fav',[]));
 const daten=await fetch('data/ziele.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(e=>{$('#sub').textContent='Daten konnten nicht geladen werden. Bitte neu laden.';throw e});
+/* Wegverläufe und Posten; ohne sie fehlt nur die Linie auf der Karte */
+const WEGE=await fetch('data/wege.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>d.wege).catch(()=>({}));
 const Z=daten.ziele,FX=daten.eur_chf,LIVE={};
 let map=null,gewaehlt=null,T=0,jetzt=jetztCH();
 const tag=()=>plusTage(jetzt.tag,T);
@@ -167,6 +170,7 @@ function zeichne(){
 }
 /* Zeiten der nächsten sieben Tage, inklusive Ferien- und Sonderzeiten */
 function plan(z){
+  if([0,1,2,3,4,5,6].every(i=>{const x=tageszeiten(z,plusTage(jetzt.tag,i),daten.ferien);return x?.f.some(immer)&&!x.unsicher}))return'<div>Immer offen</div>';
   return'<table class="plan">'+[0,1,2,3,4,5,6].map(i=>{const t=plusTage(jetzt.tag,i),x=tageszeiten(z,t,daten.ferien),w=WT[(new Date(t+'T00:00Z').getUTCDay()+6)%7];
     return`<tr class="${i===T?'an':''}"><td>${w} ${+t.slice(8)}.${+t.slice(5,7)}.</td><td>${x.f.some(immer)?'immer offen':x.f.length?x.f.map(([a,b])=>`${uhr(a)}–${uhr(b)}`).join(', '):x.saison?'Saisonpause':'geschlossen'}${x.unsicher?` <span class="small">${esc(x.unsicher)}, bitte prüfen</span>`:''}</td></tr>`}).join('')+'</table>';
 }
@@ -184,6 +188,28 @@ function wetter(z){
   const L=[0,1,2,3,4].map(i=>[i,wetterTag(z,plusTage(jetzt.tag,i))]).filter(([,w])=>w);
   return L.length?`<div class="wetter">${L.map(([i,w])=>`<button data-t="${i}" aria-pressed="${i===T}">${tagName(i)}<b>${icon(w.code)} ${w.tmax}°</b>${regenText(w)}</button>`).join('')}</div>`:'';
 }
+/* Anreise ab Wil: Parkplätze als Link zur Navigation, Bahn und Bus mit den nächsten Verbindungen */
+const navi=(ziel,art)=>`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ziel)}&travelmode=${art}`;
+const parkziel=(z,p)=>p.lat?`${p.lat},${p.lon}`:`${p.name}, ${z.ort}`;
+const oev=(von,nach)=>`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(von)}&destination=${encodeURIComponent(nach)}&travelmode=transit`;
+function anreise(z){
+  const h=z.halt;
+  return(z.parken?`<dt>Auto</dt><dd>${z.parken.map(p=>`<div><a href="${navi(parkziel(z,p),'driving')}" target="_blank" rel="noopener">P ${esc(p.name)}</a>${p.info?`<div class="small">${esc(p.info)}</div>`:''}</div>`).join('')}</dd>`:'')
+    +(h?`<dt>Bahn, Bus</dt><dd><b>${esc(h.name)}</b>${h.info?`<div class="small">${esc(h.info)}</div>`:''}<div id="fahrplan" aria-live="polite">${fahrplan(z)}</div>
+    <div><a href="${oev('Wil SG, Bahnhof',h.name)}" target="_blank" rel="noopener">Hinfahrt</a> · <a href="${oev(h.zurueck??h.name,'Wil SG, Bahnhof')}" target="_blank" rel="noopener">Rückfahrt${h.zurueck?` ab ${esc(h.zurueck)}`:''}</a></div></dd>`:'');
+}
+const FP={};
+function fahrplan(z){
+  const k=z.halt.name+'|'+tag(),da=FP[k];
+  verbindungen(z.halt,tag(),T===0?jetzt.minute:null).then(l=>l,()=>null).then(l=>{if(FP[k]===l)return;FP[k]=l;const f=$('#fahrplan');if(f&&gewaehlt===z.id&&k===z.halt.name+'|'+tag())f.innerHTML=fahrplanText(l)});
+  return da===undefined?'<span class="small">Verbindungen laden …</span>':fahrplanText(da);
+}
+function fahrplanText(l){
+  if(!l)return'<span class="small">Fahrplan nicht erreichbar, bitte über Hinfahrt öffnen.</span>';
+  const L=l.filter(v=>T||v.t>Date.now()-6e4).slice(0,3);
+  if(!L.length)return'<span class="small">Keine Verbindung gefunden.</span>';
+  return`<div class="small">ab Wil SG, ${T?`${tagName(T)} ab 8:30`:'nächste Verbindungen'}</div><table class="plan">${L.map(v=>`<tr><td>${v.tag!==tag()?WT[(new Date(v.tag+'T00:00Z').getUTCDay()+6)%7]+' ':''}${v.ab}–${v.an}${v.spaet?` <span class="small">+${v.spaet} min</span>`:''}</td><td>${hm(v.dauer)}</td><td>${esc(v.linien.join(', '))}</td></tr>`).join('')}</table>`;
+}
 function details(z){
   const p=z.p,l=live(z);
   const einzel=p&&z.chf===0?'':p&&(p.erw!=null?`${p.cur}: Erwachsene ${p.erw===0?'gratis':geld(p.erw)}, ${p.kind1===0&&p.kind2===0?'Kinder gratis':p.kind1===p.kind2?`Kind ${geld(p.kind1)}`:`Kinder ${p.kind1===0?'gratis':geld(p.kind1)} und ${geld(p.kind2)}`}${p.fam!=null?`. Familientarif ${geld(p.fam)}`:''}`:p.fam!=null?`Familientarif ${p.cur} ${geld(p.fam)}`:'');
@@ -197,10 +223,11 @@ function details(z){
   ${wetter(z)}
   <dl><dt>Familie</dt><dd>${p?`<big>${z.chf===0?'gratis':chf(z)}</big> <span class="small">${esc(p.basis)}</span><div>${einzel}</div>${nurK!=null?`<div>Eltern schauen nur zu: CHF ${nurK}</div>`:''}${p.info?`<div class="small">${esc(p.info)}</div>`:''}`:'Kein Preis gefunden, siehe Website'}</dd>
   <dt>Zeiten</dt><dd>${(z.zeiten||z.perioden)&&z.l.k!=='pause'?plan(z):esc(z.l.t)}${z.zeiten_info?`<div class="small">${esc(z.zeiten_info)}</div>`:''}</dd>
+  ${z.weg?`<dt>Weg</dt><dd>${z.weg.km.toLocaleString('de-CH')} km, ${esc(z.weg.dauer)}, ${z.weg.rund?'Rundweg':'Start und Ziel verschieden'}${z.weg.wagen?`<div class="small">Kinderwagen: ${esc(z.weg.wagen)}</div>`:''}${WEGE[z.id]?'<div><button class="btn" id="b-weg" style="margin-top:6px">Weg auf der Karte zeigen</button></div>':''}</dd>`:''}${anreise(z)}
   ${z.winter?`<dt>Winter</dt><dd>${esc(z.winter)}</dd>`:''}${z.sommer?`<dt>Sommer</dt><dd>${esc(z.sommer)}</dd>`:''}
   ${z.ab?`<dt>Alter</dt><dd>${esc(z.ab)}</dd>`:''}${z.hinweis?`<dt>Hinweis</dt><dd>${esc(z.hinweis)}</dd>`:''}</dl>
   <div class="small" style="margin-top:10px">Quelle: ${esc(z.quelle)}, geprüft am ${datum(z.stand??daten.stand)}.</div>
-  <div class="acts"><a class="btn pri" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(z.name+', '+z.ort)}" target="_blank" rel="noopener">Route</a><a class="btn" href="${esc(z.web)}" target="_blank" rel="noopener">Website</a>${z.live?.link?`<a class="btn" href="${esc(z.live.link)}" target="_blank" rel="noopener">Auslastung</a>`:''}</div>`;
+  <div class="acts"><a class="btn pri" href="${navi(z.parken?parkziel(z,z.parken[0]):z.name+', '+z.ort,'driving')}" target="_blank" rel="noopener">Route</a><a class="btn" href="${esc(z.web)}" target="_blank" rel="noopener">Website</a>${z.live?.link?`<a class="btn" href="${esc(z.live.link)}" target="_blank" rel="noopener">Auslastung</a>`:''}</div>`;
 }
 /* Offenes Detailblatt mit neuen Werten füllen, ohne Grösse, Leseposition und Fokus zu verändern */
 function auffrischen(){
@@ -215,7 +242,16 @@ function zeige(id,flug,still){
   if(!still)b.classList.remove('gross');$('#b-griff').onclick=()=>{b.classList.toggle('gross');b.scrollTop=0};
   b.querySelector('.wetter')?.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){T=+t.dataset.t;neu()}});
   $('#b-fav').onclick=()=>{fav.has(id)?fav.delete(id):fav.add(id);store.set('fav',[...fav]);const f=$('#b-fav');f.setAttribute('aria-pressed',fav.has(id));f.textContent=fav.has(id)?'★':'☆';zeichne()};
-  if(map?.getLayer('wahl')){map.setFilter('wahl',['==',['get','id'],id]);if(!still)sichtbar(z,flug)}
+  const w=$('#b-weg');if(w)w.onclick=()=>wegZeigen(id);
+  if(map?.getLayer('wahl')){map.setFilter('wahl',['==',['get','id'],id]);map.getSource('weg').setData(wegGeo(id));if(!still)sichtbar(z,flug)}
+}
+/* Verlauf und Posten des gewählten Wegs */
+const wegGeo=id=>{const w=WEGE[id];return{type:'FeatureCollection',features:w?[{type:'Feature',properties:{},geometry:{type:'MultiLineString',coordinates:w.linie}},
+  ...(w.posten??[]).map(([lon,lat],i)=>({type:'Feature',properties:{nr:String(i+1)},geometry:{type:'Point',coordinates:[lon,lat]}}))]:[]}};
+function wegZeigen(id){
+  if(!map)return;ansicht('karte');const b=$('#blatt'),mob=innerWidth<900;b.classList.remove('gross');b.scrollTop=0;
+  const P=WEGE[id].linie.flat(),x=P.map(p=>p[0]),y=P.map(p=>p[1]);
+  requestAnimationFrame(()=>map.fitBounds([[Math.min(...x),Math.min(...y)],[Math.max(...x),Math.max(...y)]],{padding:mob?{top:28,left:28,right:28,bottom:Math.min(b.offsetHeight+24,map.getContainer().clientHeight*.6)}:{top:50,left:50,right:460,bottom:50},duration:600}));
 }
 /* Gewähltes Ziel über dem Detailblatt zeigen (Handy) bzw. links davon (Desktop) */
 function sichtbar(g,flug){
@@ -223,7 +259,7 @@ function sichtbar(g,flug){
   const frei=mob?pt.y>16&&pt.y<H-h-24&&pt.x>16&&pt.x<c.clientWidth-16:pt.x<c.clientWidth-430&&pt.x>16&&pt.y>16&&pt.y<H-16;
   if(flug||!frei)map.easeTo({center:[g.lon,g.lat],zoom:flug?Math.max(map.getZoom(),9):map.getZoom(),offset:mob?[0,-h/2]:[-215,0],duration:500});
 }
-function schliesse(){$('#blatt').hidden=true;gewaehlt=null;map?.getLayer('wahl')&&map.setFilter('wahl',['==',['get','id'],''])}
+function schliesse(){$('#blatt').hidden=true;gewaehlt=null;if(map?.getLayer('wahl')){map.setFilter('wahl',['==',['get','id'],'']);map.getSource('weg').setData(wegGeo(null))}}
 function ansicht(v){document.body.classList.toggle('liste',v==='liste');if(v!=='liste')requestAnimationFrame(()=>{map?.resize();map?.triggerRepaint()});$('#nav-karte').setAttribute('aria-pressed',v!=='liste');$('#nav-liste').setAttribute('aria-pressed',v==='liste')}
 
 const RANG={offen:0,spaeter:100,leer:200,zu:300,pause:400};
@@ -239,7 +275,7 @@ async function karte(){
    style:{version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
     sources:{[om]:{type:'vector',url:'https://tiles.openfreemap.org/planet'},
       hoehe:{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:11,attribution:'Höhen: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a>'},
-      kreis:{type:'geojson',data:kreis(h,daten.radius_km)},wil:{type:'geojson',data:{type:'Feature',properties:{},geometry:{type:'Point',coordinates:[h.lon,h.lat]}}},ziele:{type:'geojson',data:geo()}},
+      kreis:{type:'geojson',data:kreis(h,daten.radius_km)},wil:{type:'geojson',data:{type:'Feature',properties:{},geometry:{type:'Point',coordinates:[h.lon,h.lat]}}},ziele:{type:'geojson',data:geo()},weg:{type:'geojson',data:wegGeo(null)}},
     layers:[{id:'grund',type:'background',paint:{'background-color':'#f3f6f8'}},
      {id:'wald',type:'fill',source:om,'source-layer':'landcover',filter:['==',['get','class'],'wood'],paint:{'fill-color':'#d5e3dd','fill-opacity':.7}},
      {id:'relief',type:'hillshade',source:'hoehe',paint:{'hillshade-exaggeration':.45,'hillshade-shadow-color':'#54718a','hillshade-highlight-color':'#ffffff','hillshade-accent-color':'#8ea6b8'}},
@@ -248,9 +284,13 @@ async function karte(){
      {id:'strasse',type:'line',source:om,'source-layer':'transportation',minzoom:9,filter:['in',['get','class'],['literal',['trunk','primary','secondary']]],paint:{'line-color':'#c9d0d6','line-width':['interpolate',['linear'],['zoom'],9,.6,13,2.5]}},
      {id:'grenze',type:'line',source:om,'source-layer':'boundary',filter:['all',['==',['get','admin_level'],2],['!=',['get','maritime'],1]],paint:{'line-color':'#7b8794','line-width':1.3,'line-dasharray':[4,2]}},
      {id:'kreis',type:'line',source:'kreis',paint:{'line-color':'#a8325e','line-width':1.2,'line-dasharray':[2,3],'line-opacity':.6}},
+     {id:'weg-rand',type:'line',source:'weg',filter:['!=',['geometry-type'],'Point'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#fff','line-width':7}},
+     {id:'weg',type:'line',source:'weg',filter:['!=',['geometry-type'],'Point'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#a8325e','line-width':3.5}},
      {id:'punkte',type:'circle',source:'ziele',maxzoom:NAH,layout:{'circle-sort-key':['-',0,['get','rang']]},paint:{'circle-radius':['interpolate',['linear'],['zoom'],7,['*',.75,['get','r']],10,['get','r']],'circle-color':['get','farbe'],'circle-stroke-color':'#fff','circle-stroke-width':1.8}},
      {id:'ringe',type:'circle',source:'ziele',minzoom:NAH,layout:{'circle-sort-key':['-',0,['get','rang']]},paint:{'circle-radius':['*',1.6,['get','r']],'circle-color':'#fff','circle-stroke-color':['get','farbe'],'circle-stroke-width':3.5}},
      {id:'wahl',type:'circle',source:'ziele',filter:['==',['get','id'],''],paint:{'circle-radius':['step',['zoom'],15,9.4,19],'circle-color':'transparent','circle-stroke-color':'#a8325e','circle-stroke-width':3.5}},
+     {id:'posten',type:'circle',source:'weg',minzoom:11,filter:['==',['geometry-type'],'Point'],paint:{'circle-radius':['interpolate',['linear'],['zoom'],11,5,13,9],'circle-color':'#a8325e','circle-stroke-color':'#fff','circle-stroke-width':1.5}},
+     {id:'posten-nr',type:'symbol',source:'weg',minzoom:12.3,filter:['==',['geometry-type'],'Point'],layout:{'text-field':['get','nr'],'text-font':['Noto Sans Bold'],'text-size':11,'text-allow-overlap':true},paint:{'text-color':'#fff'}},
      {id:'orte',type:'symbol',source:om,'source-layer':'place',filter:['in',['get','class'],['literal',['city','town']]],layout:{'text-field':name,'text-font':['Noto Sans Regular'],'text-size':11.5},paint:text('#6b7884')},
      {id:'preise',type:'symbol',source:'ziele',layout:{'symbol-sort-key':['get','rang'],'text-field':['step',['zoom'],['get','preis'],9.4,['format',['get','preis'],{'font-scale':1.08},'\n',{},['get','name'],{'font-scale':.84}]],'text-font':['Noto Sans Bold'],'text-size':13,'text-variable-anchor':['top','bottom','left','right'],'text-radial-offset':['step',['zoom'],.85,9.4,1.25],'text-justify':'auto','text-line-height':1.1,'text-padding':3},paint:text('#15222d')},
      {id:'wil-p',type:'circle',source:'wil',paint:{'circle-radius':6,'circle-color':'#a8325e','circle-stroke-color':'#fff','circle-stroke-width':2}},
@@ -284,7 +324,7 @@ $('#tage').onclick=e=>{const b=e.target.closest('.tag');if(!b)return;T=+b.datase
 $('#zeilen').onclick=e=>{const z=e.target.closest('[data-id]');if(z)zeige(z.dataset.id,true)};
 $('#nav-karte').onclick=()=>ansicht('karte');$('#nav-liste').onclick=()=>ansicht('liste');
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#filter').hidden?schliesse():filterAuf(false)});
-$('#fuss').innerHTML=`Familie = 2 Erwachsene, 2 Kinder im Primarschulalter, alle aktiv dabei, Normalpreis ohne Leihmaterial. Die Dauer steht beim Preis und unterscheidet sich je Ziel. «ab» = dynamischer Mindestpreis. EUR zum Kurs ${FX}. Preise und Öffnungszeiten recherchiert am ${datum(daten.stand)}, ohne Gewähr. Grau = an Feiertagen oder in den Schulferien fehlt eine genaue Angabe, Besuch nur auf Anmeldung oder abhängig von Schnee und Wetter (bei Prognose unter 1 mm Regen grün). Wetter: <a href="https://open-meteo.com/">Open-Meteo</a>, von 8 Uhr bis Sonnenuntergang, ab übermorgen nur Tendenz. «Ohne Regen» blendet Ziele im Freien ab 1 mm Regen aus. Skigebiete, Bikeparks und Pumptracks stehen in den <a href="../start/">anderen Apps</a>.`;
+$('#fuss').innerHTML=`Familie = 2 Erwachsene, 2 Kinder im Primarschulalter, alle aktiv dabei, Normalpreis ohne Leihmaterial. Die Dauer steht beim Preis und unterscheidet sich je Ziel. «ab» = dynamischer Mindestpreis. EUR zum Kurs ${FX}. Preise und Öffnungszeiten recherchiert am ${datum(daten.stand)}, ohne Gewähr. Grau = an Feiertagen oder in den Schulferien fehlt eine genaue Angabe, Besuch nur auf Anmeldung oder abhängig von Schnee und Wetter (bei Prognose unter 1 mm Regen grün). Wetter: <a href="https://open-meteo.com/">Open-Meteo</a>, von 8 Uhr bis Sonnenuntergang, ab übermorgen nur Tendenz. Fahrplan: <a href="https://transport.opendata.ch/">transport.opendata.ch</a>. Wege und die meisten Parkplätze: OpenStreetMap, vor Ort gilt die Signalisation. «Ohne Regen» blendet Ziele im Freien ab 1 mm Regen aus. Skigebiete, Bikeparks und Pumptracks stehen in den <a href="../start/">anderen Apps</a>.`;
 ansicht('karte');rechne();zeichne();
 let liveZeit=0;
 function holeLive(){if(Date.now()-liveZeit<5*6e4)return;liveZeit=Date.now();ladeLive(Z,(id,wert)=>{LIVE[id]=wert;zeichne();if(gewaehlt===id)auffrischen()})}

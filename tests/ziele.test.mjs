@@ -8,7 +8,7 @@ const D = JSON.parse(readFileSync(new URL('../freizeit/data/ziele.json', import.
 /** Sammelt alle Verstösse, damit ein Lauf alles auf einmal zeigt */
 const pruefe = (name, f) => test(name, () => { const L = []; for (const z of D.ziele) f(z, m => L.push(`${z.id}: ${m}`)); assert.deepEqual(L, []); });
 
-const FELDER = 'id name ort land lat lon kat text preis zeiten web quelle feiertag sonder zeiten_info live innen aussen fahrt km ferien ab saison perioden winter sommer wenn hinweis anmeldung festtage stand'.split(' ');
+const FELDER = 'id name ort land lat lon kat text preis zeiten web quelle feiertag sonder zeiten_info live innen aussen fahrt km ferien ab saison perioden winter sommer wenn hinweis anmeldung festtage stand weg parken halt'.split(' ');
 const PERIODE = 'von bis zeiten preis feiertag ferien festtage'.split(' ');
 const PREIS = 'erw kind1 kind2 fam cur basis info zuschauen art'.split(' ');
 const PFLICHT = 'id name ort land lat lon kat text web quelle fahrt km'.split(' ');
@@ -67,6 +67,22 @@ pruefe('Ferien und Wetter im Text stehen auch als Feld', (z, m) => {
   const t = z.zeiten_info ?? '';
   if (/ferien/i.test(t) && !teile(z).some(x => x.ferien) && !FERIEN_OK.includes(z.id)) m('Ferienzeiten nur im Text, Feld ferien fehlt');
   if (/wetter/i.test(t) && !z.wenn && !WETTER_OK.includes(z.id)) m('Wetter nur im Text, Feld wenn fehlt');
+});
+pruefe('Wege und Anreise', (z, m) => {
+  if (z.weg && !(z.weg.km > 0 && z.weg.dauer && typeof z.weg.rund === 'boolean')) m('weg unvollständig');
+  if (z.halt && !(z.halt.name && /^85\d{5}$/.test(z.halt.id))) m('Haltestelle ohne Namen oder Nummer');
+  if (z.kat[0] === 'weg' && !(z.weg && z.halt)) m('Weg ohne Länge oder Haltestelle');
+  for (const p of z.parken ?? []) if (!p.name || p.lat && km(p, z) > 1) m(`Parkplatz ${p.name} zu weit weg`);
+});
+test('Wegverläufe gehören zu einem Ziel, beginnen in der Nähe und sind so lang wie angegeben', () => {
+  const W = JSON.parse(readFileSync(new URL('../freizeit/data/wege.json', import.meta.url))).wege, P = ([lon, lat]) => ({ lat, lon });
+  for (const [id, w] of Object.entries(W)) {
+    const z = D.ziele.find(x => x.id === id); assert.ok(z?.weg, id);
+    const l = w.linie.reduce((s, t) => s + t.slice(1).reduce((a, p, i) => a + km(P(t[i]), P(p)), 0), 0);
+    assert.ok(Math.abs(l - z.weg.km) < z.weg.km * .2, `${id}: ${l.toFixed(1)} km statt ${z.weg.km}`);
+    assert.ok(Math.min(...w.linie.flat().map(p => km(P(p), z))) < 2, `${id}: Start zu weit weg`);
+    for (const p of w.posten ?? []) assert.ok(Math.min(...w.linie.flat().map(q => km(P(p), P(q)))) < .15, `${id}: Posten ${p[2]} neben dem Weg`);
+  }
 });
 test('Ferienkalender: gültig und sortiert', t => {
   for (const [r, L] of Object.entries(D.ferien)) {
