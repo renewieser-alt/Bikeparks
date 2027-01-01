@@ -20,9 +20,10 @@ async function seite(e){
   if(!offline)e.waitUntil(erneuere().catch(()=>{}));
   return antwort;
 }
+/* no-cache: sonst träfe nach einem Update die neue Seite bis zu 10 Minuten auf alte Dateien aus dem Zwischenspeicher */
 async function datei(url){
   if(Date.now()<ohneNetzBis){const alt=await caches.match(url,{cacheName:APP});if(alt)return alt}
-  return(await mitReserve(url,{speicher:APP,frist:4000,ablegen:false})).antwort;
+  return(await mitReserve(url,{speicher:APP,frist:4000,init:{cache:'no-cache'},ablegen:false})).antwort;
 }
 /* Schrift: ändert sich nie, darum zuerst aus dem Speicher. Sonst hält sie bei schlechtem Netz den Start auf. */
 async function schrift(req){
