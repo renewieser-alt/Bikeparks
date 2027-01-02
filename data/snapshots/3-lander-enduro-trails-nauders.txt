@@ -21,11 +21,11 @@ TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
 -2 C°
-wechselnd bewölkt, größere Auflockerung
+stark bewölkt, noch einige Schneeflocken
 130
 60
 ANLAGEN
-13 /15
+15 /15
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET
@@ -97,12 +97,12 @@ Kaunertal
 Rodelabend
 Jeden Montag
 Kaunertal
-22.12.2026 - 23.03.2027
-Langlauf Schnupperkurs - Klassisch
-Jeden Dienstag
-Kaunertal
-01.01.2027
-Neujahrsspiel der Musikkapelle Kaunertal
+21.12.2026 - 29.03.2027
+Schnuppertag Freeride
+Jeden Montag
+Fliess
+28.12.2026 - 15.02.2027
+Forschertag im Naturparkhaus Kaunergrat
 ALLE VERANSTALTUNGEN VOR ORT
 Top Event
 Di. 05.Jan.2027 - Mo. 01.Feb.2027
@@ -136,11 +136,6 @@ ZUM EVENT
 ALLE TOP-EVENTS ANZEIGEN
 Events & Veranstaltungen
 Nauders
-JEDEN FREITAG
-01.01.2027 - 26.03.2027
-Schlossbesichtigung
-im Schloss Naudersberg
-Nauders
 JEDEN SAMSTAG
 19.12.2026 - 27.03.2027
 Skitouren - Abend
@@ -148,6 +143,10 @@ zum Bergresort Jochelius
 20.12.2026 - 28.03.2027
 DJ Starskie
 Sonntags in der Schirmbar
+WINTER. WUNDER. WELT.
+27.12.2026 - 03.01.2027
+Alles Was Bock Macht
+Klassiker der Englischen, Deutschen und Austropop Musikgeschichte!
 ALLE VERANSTALTUNGEN VOR ORT
 Top Event
 Mo. 14.Dez.2026 - Do. 18.Mär.2027
@@ -260,11 +259,11 @@ TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
 -2 C°
-wechselnd bewölkt, größere Auflockerung
+stark bewölkt, noch einige Schneeflocken
 130
 60
 ANLAGEN
-13 /15
+15 /15
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET
@@ -405,11 +404,11 @@ TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
 -2 C°
-wechselnd bewölkt, größere Auflockerung
+stark bewölkt, noch einige Schneeflocken
 130
 60
 ANLAGEN
-13 /15
+15 /15
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET
@@ -573,11 +572,11 @@ TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
 -2 C°
-wechselnd bewölkt, größere Auflockerung
+stark bewölkt, noch einige Schneeflocken
 130
 60
 ANLAGEN
-13 /15
+15 /15
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET
@@ -783,11 +782,11 @@ TICKETS
 TOUREN & KARTEN
 WETTER & SCHNEE
 -2 C°
-wechselnd bewölkt, größere Auflockerung
+stark bewölkt, noch einige Schneeflocken
 130
 60
 ANLAGEN
-13 /15
+15 /15
 geöffnete Anlagen
 WEBCAM
 AKTUELL GEÖFFNET

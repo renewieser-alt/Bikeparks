@@ -119,7 +119,7 @@ Pisten
 Highlights
 Winterwanderwege
 CORVIGLIA
-Anlagen 13/23
+Anlagen 22/23
 Offen
 Interaktive Karte
 – Corviglia
@@ -181,7 +181,7 @@ Winterfahrplan
 15:45 Letzte Bergfahrt
 16:30 Letzte Talfahrt
 Abfahrten jeweils x.00, x.15, x.30, x.45
-Geschlossen – Witterung
+Offen
 Celerina – Marguns
 Kabinenbahn
 Winterfahrplan
@@ -221,22 +221,22 @@ Randolins – Munt da San Murezzan
 Sesselbahn 6er
 Winterfahrplan
 04.12.26 – 04.04.27
-Geschlossen – Witterung
+Offen
 Alp Giop – Munt da San Murezzan
 Sesselbahn 4er
 Winterfahrplan
 04.12.26 – 04.04.27
-Geschlossen – Witterung
+Offen
 Salastrains
 Sesselbahn 4er
 Winterfahrplan
 28.11.26 – 04.04.27
-Geschlossen – Witterung
+Offen
 FIS
 Sesselbahn 6er
 Winterfahrplan
 28.11.26 – 04.04.27
-Geschlossen – Witterung
+Offen
 Zauberteppich Runzöl
 Zauberteppich
 Winterfahrplan
@@ -256,7 +256,7 @@ Plateau Nair
 Sesselbahn 4er
 Winterfahrplan
 28.11.26 – 04.04.27
-Geschlossen – Witterung
+Offen
 Trais Fluors
 Sesselbahn 6er
 Winterfahrplan
@@ -271,17 +271,17 @@ Glüna
 Sesselbahn 4er
 Winterfahrplan
 28.11.26 – 04.04.27
-Geschlossen – Witterung
+Offen
 Fuorcla Grischa
 Sesselbahn 3er
 Winterfahrplan
 19.12.26 – 04.04.27
-Geschlossen – Witterung
+Offen
 Lej da la Pêsch
 Sesselbahn 4er
 Winterfahrplan
 19.12.26 – 04.04.27
-Geschlossen – Witterung
+Offen
 Quartas
 Schlepplift
 Winterfahrplan

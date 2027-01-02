@@ -31,14 +31,14 @@ TOUREN & TRAILS
 Endlose Trails für dich und dein Bike
 Wetter aktuell
 AROSA
--7 °C
--3 °C
+-9 °C
+-4 °C
 Berg
 Tal
 AROSA WETTER IN DETAIL
 LENZERHEIDE
--6 °C
--1 °C
+-8 °C
+-3 °C
 Berg
 Tal
 LENZERHEIDE WETTER IN DETAIL
@@ -56,7 +56,7 @@ OFFENE TRAILS
 Urdenbahn
 AROSA 
  LENZERHEIDE
-geschlossen
+geöffnet
 TICKETSHOP
  Total entspannt online buchen. Bergbahntickets für das Bike Kingdom.
 Gültig von
@@ -249,14 +249,14 @@ TOUREN & TRAILS
 Endlose Trails für dich und dein Bike
 Wetter aktuell
 AROSA
--7 °C
--3 °C
+-9 °C
+-4 °C
 Berg
 Tal
 AROSA WETTER IN DETAIL
 LENZERHEIDE
--6 °C
--1 °C
+-8 °C
+-3 °C
 Berg
 Tal
 LENZERHEIDE WETTER IN DETAIL
@@ -274,7 +274,7 @@ OFFENE TRAILS
 Urdenbahn
 AROSA 
  LENZERHEIDE
-geschlossen
+geöffnet
 TICKETSHOP
  Total entspannt online buchen. Bergbahntickets für das Bike Kingdom.
 Gültig von
@@ -418,14 +418,14 @@ TOUREN & TRAILS
 Endlose Trails für dich und dein Bike
 Wetter aktuell
 AROSA
--7 °C
--3 °C
+-9 °C
+-4 °C
 Berg
 Tal
 AROSA WETTER IN DETAIL
 LENZERHEIDE
--6 °C
--1 °C
+-8 °C
+-3 °C
 Berg
 Tal
 LENZERHEIDE WETTER IN DETAIL
@@ -443,7 +443,7 @@ OFFENE TRAILS
 Urdenbahn
 AROSA 
  LENZERHEIDE
-geschlossen
+geöffnet
 TICKETSHOP
  Total entspannt online buchen. Bergbahntickets für das Bike Kingdom.
 Gültig von
@@ -563,14 +563,14 @@ TOUREN & TRAILS
 Endlose Trails für dich und dein Bike
 Wetter aktuell
 AROSA
--7 °C
--3 °C
+-9 °C
+-4 °C
 Berg
 Tal
 AROSA WETTER IN DETAIL
 LENZERHEIDE
--6 °C
--1 °C
+-8 °C
+-3 °C
 Berg
 Tal
 LENZERHEIDE WETTER IN DETAIL
@@ -588,7 +588,7 @@ OFFENE TRAILS
 Urdenbahn
 AROSA 
  LENZERHEIDE
-geschlossen
+geöffnet
 TICKETSHOP
  Total entspannt online buchen. Bergbahntickets für das Bike Kingdom.
 Gültig von
@@ -707,14 +707,14 @@ TOUREN & TRAILS
 Endlose Trails für dich und dein Bike
 Wetter aktuell
 AROSA
--7 °C
--3 °C
+-9 °C
+-4 °C
 Berg
 Tal
 AROSA WETTER IN DETAIL
 LENZERHEIDE
--6 °C
--1 °C
+-8 °C
+-3 °C
 Berg
 Tal
 LENZERHEIDE WETTER IN DETAIL
@@ -732,7 +732,7 @@ OFFENE TRAILS
 Urdenbahn
 AROSA 
  LENZERHEIDE
-geschlossen
+geöffnet
 TICKETSHOP
  Total entspannt online buchen. Bergbahntickets für das Bike Kingdom.
 Gültig von
